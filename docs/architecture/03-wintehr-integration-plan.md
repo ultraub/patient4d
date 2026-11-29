@@ -8,14 +8,41 @@ Owner: workstream 5. Decisions: `02-adr-extension-architecture.md` and
 | Piece | Location | State |
 |---|---|---|
 | WintEHR module (manifest, tab, declared packages, backend proxy, tests) | this repo, `integrations/wintehr-module/` | composes into WintEHR; its tests pass in WintEHR's Vitest and pytest |
-| WintEHR platform support | WintEHR branch `feat/module-dependencies` (local commit, not pushed) | plain and composed checkouts both pass tests, lint and build |
+| WintEHR platform support | merged to WintEHR `master` (pull request #403) | plain and composed checkouts both pass tests, lint and build; CI green |
 | FHIR read path | `services/api/p4d/ehr/wintehr.py` | tested against a fake HAPI built from the seed bundle |
 | Generic state from FHIR | `services/api/p4d/clinical_state/fhir_engine.py` | tested the same way; derives no findings |
-| Demo patient | `fixtures/fhir/hf-001.bundle.json`, `tools/seed_wintehr.py` | dry-run verified; not yet applied to a real HAPI |
+| Demo patient | `fixtures/fhir/hf-001.bundle.json`, `tools/seed_wintehr.py` | loaded into a real HAPI server (22 resources) |
 
-Not yet verified on a running WintEHR stack: the tab inside a logged-in
-chart, the backend proxy end to end, the seed bundle against real HAPI,
-`FhirStateEngine` on real Synthea patients, and the Docker image builds.
+### Verified on a running WintEHR server (2026-11-29)
+
+On a WintEHR development server running the production compose profile
+(4 backend workers, nginx, HAPI with Synthea patients), with Patient4D
+composed from this repository:
+
+| Check | Result |
+|---|---|
+| WintEHR's frontend and backend Docker images build with the module composed | built; the tab is its own chunk |
+| WintEHR's working tree after composing | no tracked file changed |
+| `/api/health` after the update | healthy, no failed routers, one live-update relay per worker |
+| The module setting `module.patient4d.api_url` set through the Command Center API | accepted; took effect without a restart |
+| `/api/patient4d/health` through nginx and the backend | Patient4D answered on 6 of 6 requests across the workers |
+| `tools/seed_wintehr.py --apply` against real HAPI | 22 resources created; the patient opens in the WintEHR chart with its problem, medication, lab and vitals |
+| `FhirStateEngine` on a Synthea patient | valid state: 81 observations (blood pressure read from panel components), 58 problems, imaging studies; no findings invented |
+| The Patient4D tab in a logged-in chart | renders natively with the 3D view; data arrives through WintEHR's backend |
+
+Found in that run:
+
+- The tab was too short for the 3D view at laptop size; fixed
+  (`Patient4DTab.jsx`).
+- **The demo state is shared.** The list of introduced evidence is one
+  in-memory session in the Patient4D API, keyed by patient. Two people
+  looking at the demo patient see and change the same stage.
+- Synthea `ImagingStudy` resources carry no description, so they are listed
+  as "Imaging study".
+
+Still not verified: the full six-stage demo driven from inside the chart by
+one person from start to finish, and a production-style deployment of the
+Patient4D API (it ran as an ad hoc container).
 
 ## Include Patient4D in a WintEHR deployment
 
@@ -54,6 +81,67 @@ To take it out again: `python3 scripts/sync-modules.py --reset`. To switch
 it off without removing it: `WINTEHR_DISABLED_MODULES=patient4d` and
 `REACT_APP_DISABLED_MODULES=patient4d`.
 
+## Deploying to a WintEHR server that is already running
+
+Use this when WintEHR is deployed with Docker and holds data. It follows
+WintEHR's own rule for running servers: rebuild the application images only,
+never rerun `deploy.sh`. Hosts and credentials are not written here.
+
+```bash
+# On the server. WintEHR checkout at ~/WintEHR, on a commit that has the
+# module platform (master after pull request #403).
+
+# 1. Put this repository next to WintEHR. It is private: clone with a deploy
+#    key, or copy an archive:   git archive main | ssh <host> 'tar -x -C ~/patient4d'
+#    Extract over the existing directory on later updates; do not delete it
+#    while the API container below is running (it is mounted from there).
+
+# 2. Run the Patient4D API on WintEHR's Docker network
+docker run -d --name patient4d-api --restart unless-stopped \
+  --network wintehr_emr-network \
+  -v $HOME/patient4d:/app:ro -w /app/services/api \
+  -e P4D_EHR_MODE=wintehr -e P4D_FHIR_BASE_URL=http://hapi-fhir:8080/fhir \
+  -e P4D_WINTEHR_UI_URL=<the URL people open WintEHR at> \
+  python:3.12-slim sh -c "pip install -q --no-cache-dir 'fastapi>=0.115' \
+    'uvicorn[standard]>=0.30' 'httpx>=0.27' 'jsonschema>=4.23' 'pydantic>=2.8' \
+    && exec uvicorn p4d.app:app --host 0.0.0.0 --port 8010"
+
+# 3. Compose the module into WintEHR and rebuild the two app images
+cd ~/WintEHR
+printf '{ "modules": [ { "key": "patient4d", "source": "../patient4d/integrations/wintehr-module" } ] }\n' > wintehr.modules.json
+python3 scripts/sync-modules.py
+docker compose --profile prod build backend-prod frontend-prod
+docker compose --profile prod up -d --no-deps backend-prod frontend-prod
+
+# 4. Tell the module where the API is: Command Center, Settings,
+#    "Patient4D API address" = http://patient4d-api:8010   (admin only)
+
+# 5. Load the synthetic demo patient
+docker exec patient4d-api python /app/tools/seed_wintehr.py \
+  --fhir-base http://hapi-fhir:8080/fhir --apply
+```
+
+Check it: `curl <wintehr>/api/patient4d/health` returns Patient4D's health
+JSON; then open `/patients/p4d-hf-001/clinical` and the Patient4D tab.
+
+To update after a change here: extract the new archive over `~/patient4d`,
+`docker restart patient4d-api` if Python changed, re-run
+`scripts/sync-modules.py`, and rebuild `frontend-prod` (and `backend-prod`
+if the module's `backend/` changed).
+
+To remove it: `python3 scripts/sync-modules.py --reset`, rebuild the two
+images, `docker rm -f patient4d-api`, and
+`tools/seed_wintehr.py --apply --remove` for the demo patient.
+
+Notes for whoever operates it:
+
+- The frontend image runs `npm install` with the module present, so the
+  first build after composing takes longer.
+- The demo patient is written straight to HAPI. It is tagged synthetic and
+  uses fixed ids, so loading it twice updates rather than duplicates.
+- The API holds demo state in memory; `docker restart patient4d-api` resets
+  the demo to stage 1.
+
 ## After changing the module or the workspace
 
 Re-run `python3 scripts/sync-modules.py` in WintEHR (the dev server picks up
@@ -80,7 +168,7 @@ and Emotion go under `peerDependencies` there, never `dependencies`.
 
 ## Remaining integration work
 
-1. **Live verification** of the items listed above, on a running stack.
+1. **Per-viewer demo state** (see "Found in that run").
 2. **Demo patient derivation from live FHIR** (workstream 2, handoff H3).
    Today the curated case wins for `p4d-hf-001` in every mode, as the
    rehearsed fallback.

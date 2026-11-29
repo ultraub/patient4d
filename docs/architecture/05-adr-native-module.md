@@ -94,6 +94,8 @@ Patient4D composed from this repository:
   installed inside the module, which broke the build. Composition now keeps
   it and the dependency check detects that state.
 
-Not verified: the tab inside a logged-in chart on a running WintEHR stack,
-the backend proxy against a live Patient4D API through WintEHR, and the
-changed Docker build steps (Docker was not running).
+Verified later the same day on a running WintEHR development server
+(production profile): the Docker images build with the module composed, the
+tab renders in a logged-in chart, and the backend proxy reaches the
+Patient4D API on every worker. The full table is in
+`03-wintehr-integration-plan.md`.

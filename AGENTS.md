@@ -1,6 +1,8 @@
 # Patient4D: context for coding agents and developers
 
-Read this first, then the brief for your workstream in `docs/workstreams/`.
+Read this first, then `docs/TEAM-PLAN.md` (who does what) and the brief for
+your workstream in `docs/workstreams/`. `docs/TESTING.md` shows how to test
+your part without WintEHR.
 
 ## What we are building
 

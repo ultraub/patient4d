@@ -2,11 +2,13 @@
 
 ## Branches
 
-- `main`: always demo-able. Only `integration` merges into it, at checkpoints.
-- `integration`: the shared branch. Small pull requests, merged at least daily.
-- `feature/clinical-agent`, `feature/clinical-state`, `feature/avatar`,
-  `feature/imaging`, `feature/integration`: one per workstream. Rebase on
-  `integration` before opening a pull request.
+- `main` is the only long-lived branch and is always demo-able.
+- Work on a short-lived branch named for your workstream and the change, for
+  example `agent/tool-loop`, `state/severity-rules`, `avatar/thorax-model`,
+  `imaging/ct-mesh`, `integration/session-state`. Open a pull request to
+  `main`, merge at least daily, and delete the branch when it merges.
+- Keep pull requests small. A stand-in is replaced behind its interface, so
+  half-finished work can merge as long as the old path still runs.
 
 A pull request merges when `npm run check` passes and the owner of every
 touched path has approved (`.github/CODEOWNERS`).

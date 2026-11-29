@@ -54,5 +54,12 @@ tools/                  fixture generator, placeholder mesh writer, WintEHR seed
 docs/                   architecture decisions, five workstream briefs, demo script
 ```
 
-Start with [AGENTS.md](AGENTS.md), then your workstream brief in
-[docs/workstreams/](docs/workstreams/).
+## Where to start
+
+| You want | Read |
+|---|---|
+| Who does what, and what to do first | [docs/TEAM-PLAN.md](docs/TEAM-PLAN.md) |
+| How to test your part with no WintEHR | [docs/TESTING.md](docs/TESTING.md) |
+| Rules and conventions for people and coding agents | [AGENTS.md](AGENTS.md) |
+| Your full brief | [docs/workstreams/](docs/workstreams/) |
+| Running inside WintEHR | [docs/architecture/03-wintehr-integration-plan.md](docs/architecture/03-wintehr-integration-plan.md) |

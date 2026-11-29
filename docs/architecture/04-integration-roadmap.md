@@ -92,7 +92,7 @@ check on the demo machine. Fallbacks rehearsed (below).
 
 1. Contracts and fixtures frozen for additive-only change (now).
 2. Each workstream replaces its stand-in behind its interface, on its branch.
-3. Merge to `integration` daily; `npm run check` is the gate.
+3. Merge to `main` daily through small pull requests; `npm run check` is the gate.
 4. Integration owner swaps implementations in `Services` / `WorkspacePage`
    one at a time, in this order: imaging engine, state engine, avatar, agent.
 5. WintEHR mode last, after the fixture-mode workflow is solid.

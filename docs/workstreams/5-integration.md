@@ -21,8 +21,7 @@ WintEHR. You do not implement clinical, imaging, 3D or reasoning logic.
 - `services/api/p4d/app.py`, `ehr/`, `settings.py`, `store.py`, `errors.py`
 - `apps/web/src/workspace/`, `state/`, `data/`, `harness/` shell
 - `integrations/wintehr-module/`, `tools/`, `.github/`, root config and docs
-- The WintEHR branch `feat/module-dependencies` (platform support for modules that
-  declare their own packages; no Patient4D content)
+- The deployment of Patient4D on any WintEHR server the team uses
 
 ## What already works (verified)
 
@@ -35,10 +34,17 @@ WintEHR. You do not implement clinical, imaging, 3D or reasoning logic.
   WintEHR's `git status` shows none of it.
 - The workspace rendering in a browser from WintEHR's own dev server.
 
-Not yet verified, because no WintEHR stack was running: the tab inside a
-logged-in chart, the module's backend proxy end to end, the seed bundle
-against real HAPI, `FhirStateEngine` on real Synthea data, and the changed
-Docker build steps. **These are your first tasks.**
+Verified on a running WintEHR server on 2026-11-29 (details in the
+integration plan): WintEHR's Docker images build with the module composed,
+the tab renders in a logged-in chart, requests reach the Patient4D API
+through WintEHR on every backend worker, the seed bundle loads into real
+HAPI, and `FhirStateEngine` returns a valid state for a Synthea patient.
+
+Known gaps from that run, now your tasks: the demo state is one shared
+in-memory session (everyone viewing the patient sees the same stage);
+Synthea imaging studies have no description, so they show as "Imaging
+study"; and this repository's CI does not yet compose the module into
+WintEHR.
 
 ## Interfaces you hold steady
 
@@ -55,16 +61,14 @@ Docker build steps. **These are your first tasks.**
 
 ## Tasks
 
-1. Publish the repository (see "Publishing" below), set branch protection,
-   replace the placeholders in `.github/CODEOWNERS`, create `integration`
-   and the five feature branches.
-2. Bring up WintEHR and complete the live verification in
-   `docs/architecture/03-wintehr-integration-plan.md`. Fix the seed bundle
-   for anything real HAPI rejects.
-3. Push the WintEHR branch `feat/module-dependencies` and open a pull
-   request there once the tab is verified in a chart (WintEHR's
-   `verifying-live-endpoints` procedure applies). It contains platform
-   changes only.
+1. Add the team as collaborators, protect `main` (require the `check` job),
+   and replace the placeholders in `.github/CODEOWNERS`.
+2. Per-viewer demo state: key the introduced-evidence list by a session id
+   from the browser instead of by patient alone (`services/api/p4d/store.py`).
+3. A CI job here that checks out WintEHR, composes the module
+   (`scripts/sync-modules.py`, `npm run modules:install`), and runs
+   `npm run lint:modules`, the module's tests and a build. The WintEHR
+   platform support is merged on its `master`.
 4. Swap in each workstream's real implementation as it lands, one at a time:
    imaging engine, state engine, avatar, agent. Each swap is one line.
 5. Integration smoke test that runs the demo sequence against the real
@@ -82,7 +86,7 @@ Docker build steps. **These are your first tasks.**
 ## Acceptance criteria
 
 - A new developer gets a running workspace from the README in under ten minutes.
-- `npm run check` is green on `integration` at every checkpoint.
+- `npm run check` is green on `main` at all times.
 - From the WintEHR chart of the demo patient, the Patient4D tab shows the
   workspace for that patient, natively in the chart.
 - Switching patients in WintEHR shows the new patient with no leftover state.
@@ -97,8 +101,8 @@ derived state; message brokers; multi-user sessions; production auth.
 
 ## Composing from the published repository
 
-The repository is published (private) with `main` and `integration`. A
-WintEHR deployment can compose the module straight from it:
+The repository is published (private); `main` is the only long-lived
+branch. A WintEHR deployment can compose the module straight from it:
 
 ```json
 { "modules": [ { "key": "patient4d",
