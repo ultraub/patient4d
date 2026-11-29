@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.env
+.env.*
+!.env.example
+.DS_Store
+# Imaging data never goes in git: DICOM, volumes and large meshes live outside the repo.
+*.dcm
+*.nii
+*.nii.gz
+*.nrrd
+data/

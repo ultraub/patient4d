@@ -1,0 +1,182 @@
+{
+  "studyId": "img-ct-1",
+  "patientId": "p4d-hf-001",
+  "synthetic": true,
+  "evidence": [
+    {
+      "id": "img-ct-1-e1",
+      "patientId": "p4d-hf-001",
+      "studyId": "img-ct-1",
+      "modality": "CT",
+      "anatomyIds": [
+        "pleural_space_left",
+        "pleural_space_right"
+      ],
+      "concept": "pleural_effusion",
+      "label": "Residual small-to-moderate bilateral pleural effusions",
+      "assertion": "present",
+      "observedAt": "2026-11-23T14:20:00Z",
+      "availableAt": "2026-11-23T15:30:00Z",
+      "sourceType": "radiology_report",
+      "reviewStatus": "source_report",
+      "sourceReference": {
+        "id": "src-img-ct-1-e1",
+        "kind": "diagnostic_report",
+        "label": "CT chest report",
+        "fhir": {
+          "resourceType": "DiagnosticReport",
+          "id": "p4d-hf-001-rpt-ct-1"
+        },
+        "studyId": "img-ct-1",
+        "synthetic": true,
+        "span": {
+          "text": "Residual small-to-moderate bilateral pleural effusions, right larger than left."
+        }
+      },
+      "severity": "moderate",
+      "meshAssetIds": [
+        "mesh-ct1-pleural-right"
+      ]
+    },
+    {
+      "id": "img-ct-1-e2",
+      "patientId": "p4d-hf-001",
+      "studyId": "img-ct-1",
+      "modality": "CT",
+      "anatomyIds": [
+        "lung_left.lower_lobe",
+        "lung_right.lower_lobe"
+      ],
+      "concept": "compressive_atelectasis",
+      "label": "Compressive atelectasis of both lower lobes",
+      "assertion": "present",
+      "observedAt": "2026-11-23T14:20:00Z",
+      "availableAt": "2026-11-23T15:30:00Z",
+      "sourceType": "radiology_report",
+      "reviewStatus": "source_report",
+      "sourceReference": {
+        "id": "src-img-ct-1-e2",
+        "kind": "diagnostic_report",
+        "label": "CT chest report",
+        "fhir": {
+          "resourceType": "DiagnosticReport",
+          "id": "p4d-hf-001-rpt-ct-1"
+        },
+        "studyId": "img-ct-1",
+        "synthetic": true,
+        "span": {
+          "text": "Compressive atelectasis of both lower lobes adjacent to the effusions."
+        }
+      },
+      "severity": "moderate",
+      "meshAssetIds": [
+        "mesh-ct1-lung-left",
+        "mesh-ct1-lung-right"
+      ]
+    },
+    {
+      "id": "img-ct-1-e3",
+      "patientId": "p4d-hf-001",
+      "studyId": "img-ct-1",
+      "modality": "CT",
+      "anatomyIds": [
+        "lung_left",
+        "lung_right"
+      ],
+      "concept": "pulmonary_interstitial_opacities",
+      "label": "Interstitial thickening improved",
+      "assertion": "present",
+      "observedAt": "2026-11-23T14:20:00Z",
+      "availableAt": "2026-11-23T15:30:00Z",
+      "sourceType": "radiology_report",
+      "reviewStatus": "source_report",
+      "sourceReference": {
+        "id": "src-img-ct-1-e3",
+        "kind": "diagnostic_report",
+        "label": "CT chest report",
+        "fhir": {
+          "resourceType": "DiagnosticReport",
+          "id": "p4d-hf-001-rpt-ct-1"
+        },
+        "studyId": "img-ct-1",
+        "synthetic": true,
+        "span": {
+          "text": "Interstitial thickening has improved compared with the admission radiograph."
+        }
+      },
+      "severity": "mild",
+      "trajectory": "improving"
+    }
+  ],
+  "meshAssets": [
+    {
+      "assetId": "mesh-ct1-lung-left",
+      "anatomyId": "lung_left",
+      "label": "Left lung (PLACEHOLDER shape)",
+      "sourceStudyId": "img-ct-1",
+      "acquisitionTime": "2026-11-23T14:20:00Z",
+      "geometryType": "patient_specific",
+      "format": "glb",
+      "url": "meshes/mesh-ct1-lung-left.glb",
+      "coordinateSystem": "model",
+      "units": "arbitrary",
+      "upAxis": "y",
+      "scale": 1.0,
+      "registeredToAvatar": false,
+      "provenance": {
+        "method": "placeholder",
+        "tool": "tools/make_placeholder_glb.py",
+        "createdAt": "2026-11-29T00:00:00Z",
+        "notes": "Stand-in shape. NOT derived from imaging. Replace with a real CT segmentation mesh (workstream 4)."
+      },
+      "reviewStatus": "unreviewed",
+      "placeholder": true
+    },
+    {
+      "assetId": "mesh-ct1-lung-right",
+      "anatomyId": "lung_right",
+      "label": "Right lung (PLACEHOLDER shape)",
+      "sourceStudyId": "img-ct-1",
+      "acquisitionTime": "2026-11-23T14:20:00Z",
+      "geometryType": "patient_specific",
+      "format": "glb",
+      "url": "meshes/mesh-ct1-lung-right.glb",
+      "coordinateSystem": "model",
+      "units": "arbitrary",
+      "upAxis": "y",
+      "scale": 1.0,
+      "registeredToAvatar": false,
+      "provenance": {
+        "method": "placeholder",
+        "tool": "tools/make_placeholder_glb.py",
+        "createdAt": "2026-11-29T00:00:00Z",
+        "notes": "Stand-in shape. NOT derived from imaging. Replace with a real CT segmentation mesh (workstream 4)."
+      },
+      "reviewStatus": "unreviewed",
+      "placeholder": true
+    },
+    {
+      "assetId": "mesh-ct1-pleural-right",
+      "anatomyId": "pleural_space_right",
+      "label": "Right pleural effusion (PLACEHOLDER shape)",
+      "sourceStudyId": "img-ct-1",
+      "acquisitionTime": "2026-11-23T14:20:00Z",
+      "geometryType": "patient_specific",
+      "format": "glb",
+      "url": "meshes/mesh-ct1-pleural-right.glb",
+      "coordinateSystem": "model",
+      "units": "arbitrary",
+      "upAxis": "y",
+      "scale": 1.0,
+      "registeredToAvatar": false,
+      "provenance": {
+        "method": "placeholder",
+        "tool": "tools/make_placeholder_glb.py",
+        "createdAt": "2026-11-29T00:00:00Z",
+        "notes": "Stand-in shape. NOT derived from imaging. Replace with a real CT segmentation mesh (workstream 4)."
+      },
+      "reviewStatus": "unreviewed",
+      "placeholder": true
+    }
+  ]
+}

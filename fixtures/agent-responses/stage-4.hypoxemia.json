@@ -1,0 +1,159 @@
+{
+  "id": "ar-fixture-s4-hypoxemia",
+  "patientId": "p4d-hf-001",
+  "patientStateVersion": 4,
+  "asOf": "2026-11-23T08:00:00Z",
+  "generatedAt": "2026-11-23T08:00:00Z",
+  "mode": "mock",
+  "assessment": "Persistent hypoxemia; oxygen requirement up from 2 to 4 L/min. Systemic congestion is improving, so congestion alone no longer accounts for it. No cross-sectional chest imaging is available, so the lungs and pleura are not characterized beyond the admission radiograph. Still unknown: Why oxygenation has not improved with decongestion; Cross-sectional characterization of lungs and pleura.",
+  "claims": [
+    {
+      "text": "Persistent hypoxemia; oxygen requirement up from 2 to 4 L/min.",
+      "certainty": "established",
+      "evidenceIds": [
+        "obs-spo2-2",
+        "obs-o2flow-2"
+      ]
+    },
+    {
+      "text": "Systemic congestion is improving (weight and edema) while the oxygen requirement is not.",
+      "certainty": "established",
+      "evidenceIds": [
+        "obs-weight-1",
+        "obs-weight-2",
+        "obs-spo2-2",
+        "obs-o2flow-2"
+      ]
+    }
+  ],
+  "evidenceIds": [
+    "obs-spo2-2",
+    "obs-o2flow-2",
+    "obs-weight-1",
+    "obs-weight-2"
+  ],
+  "resolvedQuestions": [
+    "q-lv-function"
+  ],
+  "remainingQuestions": [
+    {
+      "id": "q-valves",
+      "question": "Is there significant valvular disease?",
+      "anatomyIds": [
+        "heart.mitral_valve",
+        "heart.aortic_valve"
+      ],
+      "priority": "medium",
+      "decisionRelevance": "Valve disease can cause or worsen heart failure and changes management.",
+      "missingInformation": [
+        "Mechanism of mitral regurgitation (functional versus primary)"
+      ],
+      "status": "partially_resolved",
+      "evidenceIds": [
+        "src-img-echo-1-e4"
+      ],
+      "statusRationale": "Echocardiography grades the mitral regurgitation and excludes significant aortic stenosis; the mechanism is not stated."
+    },
+    {
+      "id": "q-etiology",
+      "question": "What is the underlying cause of the cardiomyopathy?",
+      "anatomyIds": [
+        "heart"
+      ],
+      "priority": "high",
+      "decisionRelevance": "Ischemic and non-ischemic causes are investigated and treated differently.",
+      "missingInformation": [
+        "Ischemic evaluation",
+        "Myocardial tissue characterization"
+      ],
+      "status": "unresolved",
+      "evidenceIds": [
+        "src-img-echo-1-e1",
+        "src-img-echo-1-e3"
+      ],
+      "statusRationale": "The phenotype (dilated ventricle, global hypokinesis) is characterized; that does not establish the cause."
+    },
+    {
+      "id": "q-hypoxemia",
+      "question": "What explains the hypoxemia?",
+      "anatomyIds": [
+        "lung_left",
+        "lung_right",
+        "pleural_space_left",
+        "pleural_space_right"
+      ],
+      "priority": "high",
+      "decisionRelevance": "Persistent hypoxemia determines oxygen support, discharge readiness and whether another diagnosis is being missed.",
+      "missingInformation": [
+        "Why oxygenation has not improved with decongestion",
+        "Cross-sectional characterization of lungs and pleura"
+      ],
+      "status": "partially_resolved",
+      "evidenceIds": [
+        "src-img-cxr-1-e2",
+        "obs-weight-1",
+        "obs-weight-2",
+        "obs-spo2-2",
+        "obs-o2flow-2"
+      ],
+      "statusRationale": "Congestion is improving but the oxygen requirement is not; congestion alone no longer accounts for the hypoxemia."
+    },
+    {
+      "id": "q-renal",
+      "question": "Is renal function tolerating diuresis?",
+      "anatomyIds": [
+        "kidneys"
+      ],
+      "priority": "medium",
+      "decisionRelevance": "Guides diuretic dosing.",
+      "missingInformation": [
+        "Serum creatinine and electrolytes trend (not in the available record)"
+      ],
+      "status": "unresolved",
+      "evidenceIds": []
+    }
+  ],
+  "suggestedActions": [
+    {
+      "id": "sa-1",
+      "action": "Consider cross-sectional chest imaging",
+      "rationale": "Oxygen requirement is not improving with decongestion and the lungs and pleura are characterized only by the admission radiograph.",
+      "clinicalQuestionIds": [
+        "q-hypoxemia"
+      ],
+      "evidenceIds": [
+        "obs-weight-1",
+        "obs-weight-2",
+        "obs-spo2-2",
+        "obs-o2flow-2"
+      ],
+      "requiresClinicianReview": true,
+      "expectedInformationGain": "Parenchymal and pleural causes of persistent hypoxemia."
+    },
+    {
+      "id": "sa-2",
+      "action": "Check whether creatinine and electrolytes are already in the record before ordering",
+      "rationale": "Renal function during diuresis is not present in the available data.",
+      "clinicalQuestionIds": [
+        "q-renal"
+      ],
+      "evidenceIds": [],
+      "requiresClinicianReview": true
+    }
+  ],
+  "visualCommands": [
+    {
+      "id": "vc-1",
+      "action": "set_layer",
+      "layer": "uncertainty"
+    },
+    {
+      "id": "vc-2",
+      "action": "highlight_anatomy",
+      "anatomyIds": [
+        "lung_left",
+        "lung_right"
+      ]
+    }
+  ]
+}

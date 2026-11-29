@@ -1,0 +1,150 @@
+{
+  "id": "ar-fixture-s5-latest_study",
+  "patientId": "p4d-hf-001",
+  "patientStateVersion": 5,
+  "asOf": "2026-11-23T15:30:00Z",
+  "generatedAt": "2026-11-23T15:30:00Z",
+  "mode": "mock",
+  "assessment": "CT chest without contrast adds: Interstitial thickening improved; Residual small-to-moderate bilateral pleural effusions; Compressive atelectasis of both lower lobes. Questions it informs: What explains the hypoxemia? (partially resolved).",
+  "claims": [
+    {
+      "text": "Interstitial thickening improved.",
+      "certainty": "established",
+      "evidenceIds": [
+        "src-img-ct-1-e3"
+      ]
+    },
+    {
+      "text": "Residual small-to-moderate bilateral pleural effusions.",
+      "certainty": "established",
+      "evidenceIds": [
+        "src-img-ct-1-e1"
+      ]
+    },
+    {
+      "text": "Compressive atelectasis of both lower lobes.",
+      "certainty": "established",
+      "evidenceIds": [
+        "src-img-ct-1-e2"
+      ]
+    }
+  ],
+  "evidenceIds": [
+    "src-img-ct-1-e3",
+    "src-img-ct-1-e1",
+    "src-img-ct-1-e2"
+  ],
+  "resolvedQuestions": [
+    "q-lv-function"
+  ],
+  "remainingQuestions": [
+    {
+      "id": "q-valves",
+      "question": "Is there significant valvular disease?",
+      "anatomyIds": [
+        "heart.mitral_valve",
+        "heart.aortic_valve"
+      ],
+      "priority": "medium",
+      "decisionRelevance": "Valve disease can cause or worsen heart failure and changes management.",
+      "missingInformation": [
+        "Mechanism of mitral regurgitation (functional versus primary)"
+      ],
+      "status": "partially_resolved",
+      "evidenceIds": [
+        "src-img-echo-1-e4"
+      ],
+      "statusRationale": "Echocardiography grades the mitral regurgitation and excludes significant aortic stenosis; the mechanism is not stated."
+    },
+    {
+      "id": "q-etiology",
+      "question": "What is the underlying cause of the cardiomyopathy?",
+      "anatomyIds": [
+        "heart"
+      ],
+      "priority": "high",
+      "decisionRelevance": "Ischemic and non-ischemic causes are investigated and treated differently.",
+      "missingInformation": [
+        "Ischemic evaluation",
+        "Myocardial tissue characterization"
+      ],
+      "status": "unresolved",
+      "evidenceIds": [
+        "src-img-echo-1-e1",
+        "src-img-echo-1-e3"
+      ],
+      "statusRationale": "The phenotype (dilated ventricle, global hypokinesis) is characterized; that does not establish the cause."
+    },
+    {
+      "id": "q-hypoxemia",
+      "question": "What explains the hypoxemia?",
+      "anatomyIds": [
+        "lung_left",
+        "lung_right",
+        "pleural_space_left",
+        "pleural_space_right"
+      ],
+      "priority": "high",
+      "decisionRelevance": "Persistent hypoxemia determines oxygen support, discharge readiness and whether another diagnosis is being missed.",
+      "missingInformation": [
+        "Relative contribution of atelectasis and effusions to the hypoxemia",
+        "Pulmonary vasculature (not assessed on non-contrast CT)"
+      ],
+      "status": "partially_resolved",
+      "evidenceIds": [
+        "src-img-ct-1-e3",
+        "obs-weight-1",
+        "obs-weight-2",
+        "obs-spo2-2",
+        "obs-o2flow-2",
+        "src-img-ct-1-e2"
+      ],
+      "statusRationale": "CT shows residual effusions with compressive lower-lobe atelectasis, a plausible contributor. Causation is not established and the pulmonary arteries were not assessed."
+    },
+    {
+      "id": "q-renal",
+      "question": "Is renal function tolerating diuresis?",
+      "anatomyIds": [
+        "kidneys"
+      ],
+      "priority": "medium",
+      "decisionRelevance": "Guides diuretic dosing.",
+      "missingInformation": [
+        "Serum creatinine and electrolytes trend (not in the available record)"
+      ],
+      "status": "unresolved",
+      "evidenceIds": []
+    }
+  ],
+  "suggestedActions": [
+    {
+      "id": "sa-1",
+      "action": "Check whether creatinine and electrolytes are already in the record before ordering",
+      "rationale": "Renal function during diuresis is not present in the available data.",
+      "clinicalQuestionIds": [
+        "q-renal"
+      ],
+      "evidenceIds": [],
+      "requiresClinicianReview": true
+    }
+  ],
+  "visualCommands": [
+    {
+      "id": "vc-1",
+      "action": "open_study",
+      "studyId": "img-ct-1"
+    },
+    {
+      "id": "vc-2",
+      "action": "highlight_anatomy",
+      "anatomyIds": [
+        "lung_left",
+        "lung_right",
+        "pleural_space_left",
+        "pleural_space_right",
+        "lung_left.lower_lobe",
+        "lung_right.lower_lobe"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+"""Server-side guard on agent output. Runs on every AgentResponse, mock or LLM.
+
+- the response must match the AgentResponse contract;
+- every evidence id must exist in the state the agent was given (no invented
+  evidence), every anatomy id in the registry, every study id in the state;
+- offending references and commands are dropped and reported in `warnings`
+  rather than failing the whole answer;
+- every suggested action is forced to requiresClinicianReview = true.
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+from p4d import contracts
+from p4d.anatomy import get_registry
+from p4d.errors import P4DError
+
+
+def validate_agent_response(response: dict[str, Any], state: dict[str, Any]) -> dict[str, Any]:
+    registry = get_registry()
+    known_evidence = {e["id"] for e in state["evidence"]}
+    known_studies = {s["id"] for s in state["imagingStudies"]}
+    known_questions = {q["id"] for q in state["clinicalQuestions"]}
+    warnings: list[str] = list(response.get("warnings", []))
+
+    def keep_evidence(ids: list[str], where: str) -> list[str]:
+        unknown = [i for i in ids if i not in known_evidence]
+        if unknown:
+            warnings.append(f"Dropped unknown evidence ids from {where}: {', '.join(unknown)}")
+        return [i for i in ids if i in known_evidence]
+
+    response = {**response}
+    response["evidenceIds"] = keep_evidence(response.get("evidenceIds", []), "response")
+    response["claims"] = [
+        {**c, "evidenceIds": keep_evidence(c.get("evidenceIds", []), "claim")} for c in response.get("claims", [])
+    ]
+    response["resolvedQuestions"] = [q for q in response.get("resolvedQuestions", []) if q in known_questions]
+    response["suggestedActions"] = [
+        {
+            **a,
+            "evidenceIds": keep_evidence(a.get("evidenceIds", []), f"action {a.get('id')}"),
+            "clinicalQuestionIds": [q for q in a.get("clinicalQuestionIds", []) if q in known_questions],
+            "requiresClinicianReview": True,
+        }
+        for a in response.get("suggestedActions", [])
+    ]
+
+    commands = []
+    for command in response.get("visualCommands", []):
+        problems = contracts.errors("VisualCommand", command)
+        problems += [f"unknown anatomy '{a}'" for a in command.get("anatomyIds", []) if not registry.has(a)]
+        if "studyId" in command and command["studyId"] not in known_studies:
+            problems.append(f"unknown study '{command['studyId']}'")
+        problems += [f"unknown evidence '{e}'" for e in command.get("evidenceIds", []) if e not in known_evidence]
+        if problems:
+            warnings.append(f"Dropped visual command {command.get('id', '?')}: {'; '.join(problems)}")
+        else:
+            commands.append(command)
+    response["visualCommands"] = commands
+
+    if warnings:
+        response["warnings"] = warnings
+    try:
+        return contracts.validate("AgentResponse", response)
+    except ValueError as exc:
+        raise P4DError("agent_unavailable", f"Agent produced an invalid response: {exc}") from exc

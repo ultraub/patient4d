@@ -1,0 +1,103 @@
+{
+  "studyId": "img-cxr-1",
+  "patientId": "p4d-hf-001",
+  "synthetic": true,
+  "evidence": [
+    {
+      "id": "img-cxr-1-e1",
+      "patientId": "p4d-hf-001",
+      "studyId": "img-cxr-1",
+      "modality": "CR",
+      "anatomyIds": [
+        "heart"
+      ],
+      "concept": "cardiomegaly",
+      "label": "Cardiomegaly",
+      "assertion": "present",
+      "observedAt": "2026-11-20T09:05:00Z",
+      "availableAt": "2026-11-20T09:40:00Z",
+      "sourceType": "radiology_report",
+      "reviewStatus": "source_report",
+      "sourceReference": {
+        "id": "src-img-cxr-1-e1",
+        "kind": "diagnostic_report",
+        "label": "Chest radiograph report",
+        "fhir": {
+          "resourceType": "DiagnosticReport",
+          "id": "p4d-hf-001-rpt-cxr-1"
+        },
+        "studyId": "img-cxr-1",
+        "synthetic": true,
+        "span": {
+          "text": "The cardiac silhouette is enlarged."
+        }
+      },
+      "severity": "moderate"
+    },
+    {
+      "id": "img-cxr-1-e2",
+      "patientId": "p4d-hf-001",
+      "studyId": "img-cxr-1",
+      "modality": "CR",
+      "anatomyIds": [
+        "lung_left",
+        "lung_right"
+      ],
+      "concept": "pulmonary_interstitial_opacities",
+      "label": "Bilateral interstitial opacities",
+      "assertion": "present",
+      "observedAt": "2026-11-20T09:05:00Z",
+      "availableAt": "2026-11-20T09:40:00Z",
+      "sourceType": "radiology_report",
+      "reviewStatus": "source_report",
+      "sourceReference": {
+        "id": "src-img-cxr-1-e2",
+        "kind": "diagnostic_report",
+        "label": "Chest radiograph report",
+        "fhir": {
+          "resourceType": "DiagnosticReport",
+          "id": "p4d-hf-001-rpt-cxr-1"
+        },
+        "studyId": "img-cxr-1",
+        "synthetic": true,
+        "span": {
+          "text": "Bilateral interstitial opacities with septal lines."
+        }
+      },
+      "severity": "moderate"
+    },
+    {
+      "id": "img-cxr-1-e3",
+      "patientId": "p4d-hf-001",
+      "studyId": "img-cxr-1",
+      "modality": "CR",
+      "anatomyIds": [
+        "pleural_space_left",
+        "pleural_space_right"
+      ],
+      "concept": "pleural_effusion",
+      "label": "Small bilateral pleural effusions",
+      "assertion": "present",
+      "observedAt": "2026-11-20T09:05:00Z",
+      "availableAt": "2026-11-20T09:40:00Z",
+      "sourceType": "radiology_report",
+      "reviewStatus": "source_report",
+      "sourceReference": {
+        "id": "src-img-cxr-1-e3",
+        "kind": "diagnostic_report",
+        "label": "Chest radiograph report",
+        "fhir": {
+          "resourceType": "DiagnosticReport",
+          "id": "p4d-hf-001-rpt-cxr-1"
+        },
+        "studyId": "img-cxr-1",
+        "synthetic": true,
+        "span": {
+          "text": "Small bilateral pleural effusions."
+        }
+      },
+      "severity": "mild"
+    }
+  ],
+  "meshAssets": []
+}

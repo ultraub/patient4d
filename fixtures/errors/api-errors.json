@@ -1,0 +1,30 @@
+{
+  "stale_state": {
+    "error": {
+      "code": "stale_state",
+      "message": "The patient state changed since this question was asked. Reload the state and ask again.",
+      "details": {
+        "currentVersion": 5,
+        "requestVersion": 4
+      }
+    }
+  },
+  "patient_not_found": {
+    "error": {
+      "code": "patient_not_found",
+      "message": "No fixture patient 'nobody'"
+    }
+  },
+  "agent_unavailable": {
+    "error": {
+      "code": "agent_unavailable",
+      "message": "No LLM agent is configured"
+    }
+  },
+  "ehr_unavailable": {
+    "error": {
+      "code": "ehr_unavailable",
+      "message": "WintEHR FHIR server unreachable"
+    }
+  }
+}

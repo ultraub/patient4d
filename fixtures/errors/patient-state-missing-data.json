@@ -1,0 +1,667 @@
+{
+  "schemaVersion": "0.1.0",
+  "patientId": "p4d-hf-001",
+  "encounterId": "p4d-hf-001-enc-1",
+  "asOf": "2026-11-20T10:00:00Z",
+  "version": 1,
+  "isHistorical": false,
+  "source": "fixture",
+  "synthetic": true,
+  "demographics": {
+    "name": "Morgan Ellery (SYNTHETIC)",
+    "sex": "male",
+    "birthDate": "1962-03-14",
+    "ageYears": 64,
+    "mrn": "P4D-DEMO-001"
+  },
+  "observations": [
+    {
+      "id": "obs-hr-1",
+      "concept": "heart_rate",
+      "label": "Heart rate",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "8867-4"
+      },
+      "value": 112,
+      "unit": "/min",
+      "interpretation": "abnormal",
+      "observedAt": "2026-11-20T08:10:00Z",
+      "availableAt": "2026-11-20T08:30:00Z",
+      "evidenceIds": [
+        "obs-hr-1"
+      ]
+    },
+    {
+      "id": "obs-rr-1",
+      "concept": "respiratory_rate",
+      "label": "Respiratory rate",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "9279-1"
+      },
+      "value": 28,
+      "unit": "/min",
+      "interpretation": "abnormal",
+      "observedAt": "2026-11-20T08:10:00Z",
+      "availableAt": "2026-11-20T08:30:00Z",
+      "evidenceIds": [
+        "obs-rr-1"
+      ]
+    },
+    {
+      "id": "obs-spo2-1",
+      "concept": "oxygen_saturation",
+      "label": "SpO2 (room air)",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "2708-6"
+      },
+      "value": 89,
+      "unit": "%",
+      "interpretation": "abnormal",
+      "observedAt": "2026-11-20T08:10:00Z",
+      "availableAt": "2026-11-20T08:30:00Z",
+      "evidenceIds": [
+        "obs-spo2-1"
+      ]
+    },
+    {
+      "id": "obs-sbp-1",
+      "concept": "systolic_bp",
+      "label": "Systolic BP",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "8480-6"
+      },
+      "value": 108,
+      "unit": "mmHg",
+      "interpretation": "normal",
+      "observedAt": "2026-11-20T08:10:00Z",
+      "availableAt": "2026-11-20T08:30:00Z",
+      "evidenceIds": [
+        "obs-sbp-1"
+      ]
+    },
+    {
+      "id": "obs-dbp-1",
+      "concept": "diastolic_bp",
+      "label": "Diastolic BP",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "8462-4"
+      },
+      "value": 72,
+      "unit": "mmHg",
+      "interpretation": "normal",
+      "observedAt": "2026-11-20T08:10:00Z",
+      "availableAt": "2026-11-20T08:30:00Z",
+      "evidenceIds": [
+        "obs-dbp-1"
+      ]
+    },
+    {
+      "id": "obs-weight-1",
+      "concept": "body_weight",
+      "label": "Body weight",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "29463-7"
+      },
+      "value": 92.4,
+      "unit": "kg",
+      "interpretation": "unknown",
+      "observedAt": "2026-11-20T08:10:00Z",
+      "availableAt": "2026-11-20T08:30:00Z",
+      "evidenceIds": [
+        "obs-weight-1"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "f-dyspnea",
+      "concept": "dyspnea",
+      "label": "Progressive dyspnea with orthopnea",
+      "anatomyIds": [
+        "lung_left",
+        "lung_right"
+      ],
+      "assertion": "present",
+      "evidenceStatus": "documented",
+      "severity": "moderate",
+      "observedAt": "2026-11-20T08:10:00Z",
+      "availableAt": "2026-11-20T08:30:00Z",
+      "evidenceIds": [
+        "note-ed-1"
+      ]
+    },
+    {
+      "id": "f-hypoxemia-1",
+      "concept": "hypoxemia",
+      "label": "Hypoxemia (SpO2 89% on room air)",
+      "anatomyIds": [
+        "lung_left",
+        "lung_right"
+      ],
+      "assertion": "present",
+      "evidenceStatus": "measured",
+      "severity": "moderate",
+      "measurement": {
+        "value": 89,
+        "unit": "%",
+        "label": "SpO2"
+      },
+      "observedAt": "2026-11-20T08:10:00Z",
+      "availableAt": "2026-11-20T08:30:00Z",
+      "evidenceIds": [
+        "obs-spo2-1"
+      ]
+    },
+    {
+      "id": "f-tachycardia",
+      "concept": "tachycardia",
+      "label": "Sinus tachycardia (112/min)",
+      "anatomyIds": [
+        "heart"
+      ],
+      "assertion": "present",
+      "evidenceStatus": "measured",
+      "severity": "mild",
+      "measurement": {
+        "value": 112,
+        "unit": "/min",
+        "label": "Heart rate"
+      },
+      "observedAt": "2026-11-20T08:10:00Z",
+      "availableAt": "2026-11-20T08:30:00Z",
+      "evidenceIds": [
+        "obs-hr-1"
+      ]
+    },
+    {
+      "id": "f-edema-1",
+      "concept": "peripheral_edema",
+      "label": "Bilateral 3+ pitting edema",
+      "anatomyIds": [
+        "lower_extremities"
+      ],
+      "assertion": "present",
+      "evidenceStatus": "documented",
+      "severity": "severe",
+      "observedAt": "2026-11-20T08:10:00Z",
+      "availableAt": "2026-11-20T08:30:00Z",
+      "evidenceIds": [
+        "note-ed-1"
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "id": "prob-hf",
+      "label": "Suspected new-onset heart failure",
+      "status": "suspected",
+      "code": {
+        "system": "http://snomed.info/sct",
+        "code": "84114007",
+        "display": "Heart failure"
+      },
+      "onsetAt": "2026-11-20T08:10:00Z",
+      "availableAt": "2026-11-20T08:30:00Z",
+      "findingIds": [
+        "f-dyspnea",
+        "f-edema-1"
+      ],
+      "evidenceIds": [
+        "note-ed-1"
+      ]
+    }
+  ],
+  "organs": {
+    "body": {
+      "anatomyId": "body",
+      "severity": "severe",
+      "trajectory": "unknown",
+      "assessment": "partially_assessed",
+      "findingIds": [
+        "f-dyspnea",
+        "f-hypoxemia-1",
+        "f-tachycardia",
+        "f-edema-1"
+      ],
+      "unresolvedQuestionIds": [
+        "q-lv-function",
+        "q-valves",
+        "q-etiology",
+        "q-hypoxemia",
+        "q-renal"
+      ]
+    },
+    "thorax": {
+      "anatomyId": "thorax",
+      "severity": "moderate",
+      "trajectory": "unknown",
+      "assessment": "partially_assessed",
+      "findingIds": [
+        "f-dyspnea",
+        "f-hypoxemia-1",
+        "f-tachycardia"
+      ],
+      "unresolvedQuestionIds": [
+        "q-lv-function",
+        "q-valves",
+        "q-etiology",
+        "q-hypoxemia"
+      ]
+    },
+    "heart": {
+      "anatomyId": "heart",
+      "severity": "moderate",
+      "trajectory": "unknown",
+      "assessment": "partially_assessed",
+      "findingIds": [
+        "f-tachycardia"
+      ],
+      "unresolvedQuestionIds": [
+        "q-lv-function",
+        "q-valves",
+        "q-etiology"
+      ]
+    },
+    "heart.left_ventricle": {
+      "anatomyId": "heart.left_ventricle",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "assessment": "not_assessed",
+      "findingIds": [],
+      "unresolvedQuestionIds": [
+        "q-lv-function"
+      ]
+    },
+    "heart.right_ventricle": {
+      "anatomyId": "heart.right_ventricle",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "assessment": "not_assessed",
+      "findingIds": [],
+      "unresolvedQuestionIds": []
+    },
+    "heart.left_atrium": {
+      "anatomyId": "heart.left_atrium",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "assessment": "not_assessed",
+      "findingIds": [],
+      "unresolvedQuestionIds": []
+    },
+    "heart.right_atrium": {
+      "anatomyId": "heart.right_atrium",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "assessment": "not_assessed",
+      "findingIds": [],
+      "unresolvedQuestionIds": []
+    },
+    "heart.mitral_valve": {
+      "anatomyId": "heart.mitral_valve",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "assessment": "not_assessed",
+      "findingIds": [],
+      "unresolvedQuestionIds": [
+        "q-valves"
+      ]
+    },
+    "heart.aortic_valve": {
+      "anatomyId": "heart.aortic_valve",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "assessment": "not_assessed",
+      "findingIds": [],
+      "unresolvedQuestionIds": [
+        "q-valves"
+      ]
+    },
+    "lung_left": {
+      "anatomyId": "lung_left",
+      "severity": "moderate",
+      "trajectory": "unknown",
+      "assessment": "partially_assessed",
+      "findingIds": [
+        "f-dyspnea",
+        "f-hypoxemia-1"
+      ],
+      "unresolvedQuestionIds": [
+        "q-hypoxemia"
+      ]
+    },
+    "lung_right": {
+      "anatomyId": "lung_right",
+      "severity": "moderate",
+      "trajectory": "unknown",
+      "assessment": "partially_assessed",
+      "findingIds": [
+        "f-dyspnea",
+        "f-hypoxemia-1"
+      ],
+      "unresolvedQuestionIds": [
+        "q-hypoxemia"
+      ]
+    },
+    "lung_left.lower_lobe": {
+      "anatomyId": "lung_left.lower_lobe",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "assessment": "not_assessed",
+      "findingIds": [],
+      "unresolvedQuestionIds": []
+    },
+    "lung_right.lower_lobe": {
+      "anatomyId": "lung_right.lower_lobe",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "assessment": "not_assessed",
+      "findingIds": [],
+      "unresolvedQuestionIds": []
+    },
+    "pleural_space_left": {
+      "anatomyId": "pleural_space_left",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "assessment": "not_assessed",
+      "findingIds": [],
+      "unresolvedQuestionIds": [
+        "q-hypoxemia"
+      ]
+    },
+    "pleural_space_right": {
+      "anatomyId": "pleural_space_right",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "assessment": "not_assessed",
+      "findingIds": [],
+      "unresolvedQuestionIds": [
+        "q-hypoxemia"
+      ]
+    },
+    "abdomen": {
+      "anatomyId": "abdomen",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "assessment": "not_assessed",
+      "findingIds": [],
+      "unresolvedQuestionIds": [
+        "q-renal"
+      ]
+    },
+    "kidneys": {
+      "anatomyId": "kidneys",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "assessment": "not_assessed",
+      "findingIds": [],
+      "unresolvedQuestionIds": [
+        "q-renal"
+      ]
+    },
+    "lower_extremities": {
+      "anatomyId": "lower_extremities",
+      "severity": "severe",
+      "trajectory": "unknown",
+      "assessment": "assessed",
+      "findingIds": [
+        "f-edema-1"
+      ],
+      "unresolvedQuestionIds": []
+    }
+  },
+  "imagingStudies": [],
+  "clinicalQuestions": [
+    {
+      "id": "q-lv-function",
+      "question": "What is the left ventricular systolic function?",
+      "anatomyIds": [
+        "heart.left_ventricle"
+      ],
+      "priority": "high",
+      "decisionRelevance": "Determines the heart failure phenotype and which therapies apply.",
+      "missingInformation": [
+        "Left ventricular ejection fraction",
+        "Ventricular size and wall motion"
+      ],
+      "status": "unresolved",
+      "evidenceIds": []
+    },
+    {
+      "id": "q-valves",
+      "question": "Is there significant valvular disease?",
+      "anatomyIds": [
+        "heart.mitral_valve",
+        "heart.aortic_valve"
+      ],
+      "priority": "medium",
+      "decisionRelevance": "Valve disease can cause or worsen heart failure and changes management.",
+      "missingInformation": [
+        "Valve structure and function on echocardiography"
+      ],
+      "status": "unresolved",
+      "evidenceIds": []
+    },
+    {
+      "id": "q-etiology",
+      "question": "What is the underlying cause of the cardiomyopathy?",
+      "anatomyIds": [
+        "heart"
+      ],
+      "priority": "high",
+      "decisionRelevance": "Ischemic and non-ischemic causes are investigated and treated differently.",
+      "missingInformation": [
+        "Cardiac structure and function",
+        "Ischemic evaluation"
+      ],
+      "status": "unresolved",
+      "evidenceIds": []
+    },
+    {
+      "id": "q-hypoxemia",
+      "question": "What explains the hypoxemia?",
+      "anatomyIds": [
+        "lung_left",
+        "lung_right",
+        "pleural_space_left",
+        "pleural_space_right"
+      ],
+      "priority": "high",
+      "decisionRelevance": "Persistent hypoxemia determines oxygen support, discharge readiness and whether another diagnosis is being missed.",
+      "missingInformation": [
+        "Chest imaging"
+      ],
+      "status": "unresolved",
+      "evidenceIds": []
+    },
+    {
+      "id": "q-renal",
+      "question": "Is renal function tolerating diuresis?",
+      "anatomyIds": [
+        "kidneys"
+      ],
+      "priority": "medium",
+      "decisionRelevance": "Guides diuretic dosing.",
+      "missingInformation": [
+        "Serum creatinine and electrolytes trend (not in the available record)"
+      ],
+      "status": "unresolved",
+      "evidenceIds": []
+    }
+  ],
+  "interventions": [
+    {
+      "id": "int-furosemide",
+      "label": "IV furosemide",
+      "kind": "medication",
+      "startedAt": "2026-11-20T10:00:00Z",
+      "availableAt": "2026-11-20T10:00:00Z",
+      "evidenceIds": [
+        "src-int-furosemide"
+      ]
+    },
+    {
+      "id": "int-oxygen",
+      "label": "Supplemental oxygen 2 L/min nasal cannula",
+      "kind": "respiratory_support",
+      "startedAt": "2026-11-20T10:00:00Z",
+      "availableAt": "2026-11-20T10:00:00Z",
+      "evidenceIds": [
+        "src-int-oxygen"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "id": "tl-ev-presentation",
+      "kind": "presentation",
+      "label": "Emergency presentation: progressive dyspnea, orthopnea, leg swelling",
+      "occurredAt": "2026-11-20T08:10:00Z",
+      "availableAt": "2026-11-20T08:30:00Z"
+    },
+    {
+      "id": "tl-ev-labs",
+      "kind": "observation",
+      "label": "NT-proBNP 3,850 pg/mL",
+      "occurredAt": "2026-11-20T08:25:00Z",
+      "availableAt": "2026-11-20T09:10:00Z"
+    },
+    {
+      "id": "tl-ev-treatment-start",
+      "kind": "intervention",
+      "label": "IV loop diuretic and supplemental oxygen started",
+      "occurredAt": "2026-11-20T10:00:00Z",
+      "availableAt": "2026-11-20T10:00:00Z"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "note-ed-1",
+      "kind": "document_span",
+      "label": "ED physician note",
+      "fhir": {
+        "resourceType": "DocumentReference",
+        "id": "p4d-hf-001-note-ed-1"
+      },
+      "span": {
+        "text": "Three weeks of progressive exertional dyspnea, now two-pillow orthopnea. Bilateral 3+ pitting edema to the knees."
+      },
+      "observedAt": "2026-11-20T08:10:00Z",
+      "availableAt": "2026-11-20T08:30:00Z",
+      "synthetic": true
+    },
+    {
+      "id": "obs-hr-1",
+      "kind": "fhir_resource",
+      "label": "Heart rate: 112 /min",
+      "fhir": {
+        "resourceType": "Observation",
+        "id": "p4d-hf-001-obs-hr-1"
+      },
+      "observedAt": "2026-11-20T08:10:00Z",
+      "availableAt": "2026-11-20T08:30:00Z",
+      "synthetic": true
+    },
+    {
+      "id": "obs-rr-1",
+      "kind": "fhir_resource",
+      "label": "Respiratory rate: 28 /min",
+      "fhir": {
+        "resourceType": "Observation",
+        "id": "p4d-hf-001-obs-rr-1"
+      },
+      "observedAt": "2026-11-20T08:10:00Z",
+      "availableAt": "2026-11-20T08:30:00Z",
+      "synthetic": true
+    },
+    {
+      "id": "obs-spo2-1",
+      "kind": "fhir_resource",
+      "label": "SpO2 (room air): 89 %",
+      "fhir": {
+        "resourceType": "Observation",
+        "id": "p4d-hf-001-obs-spo2-1"
+      },
+      "observedAt": "2026-11-20T08:10:00Z",
+      "availableAt": "2026-11-20T08:30:00Z",
+      "synthetic": true
+    },
+    {
+      "id": "obs-sbp-1",
+      "kind": "fhir_resource",
+      "label": "Systolic BP: 108 mmHg",
+      "fhir": {
+        "resourceType": "Observation",
+        "id": "p4d-hf-001-obs-sbp-1"
+      },
+      "observedAt": "2026-11-20T08:10:00Z",
+      "availableAt": "2026-11-20T08:30:00Z",
+      "synthetic": true
+    },
+    {
+      "id": "obs-dbp-1",
+      "kind": "fhir_resource",
+      "label": "Diastolic BP: 72 mmHg",
+      "fhir": {
+        "resourceType": "Observation",
+        "id": "p4d-hf-001-obs-dbp-1"
+      },
+      "observedAt": "2026-11-20T08:10:00Z",
+      "availableAt": "2026-11-20T08:30:00Z",
+      "synthetic": true
+    },
+    {
+      "id": "obs-weight-1",
+      "kind": "fhir_resource",
+      "label": "Body weight: 92.4 kg",
+      "fhir": {
+        "resourceType": "Observation",
+        "id": "p4d-hf-001-obs-weight-1"
+      },
+      "observedAt": "2026-11-20T08:10:00Z",
+      "availableAt": "2026-11-20T08:30:00Z",
+      "synthetic": true
+    },
+    {
+      "id": "obs-bnp-1",
+      "kind": "fhir_resource",
+      "label": "NT-proBNP: 3850 pg/mL",
+      "fhir": {
+        "resourceType": "Observation",
+        "id": "p4d-hf-001-obs-bnp-1"
+      },
+      "observedAt": "2026-11-20T08:25:00Z",
+      "availableAt": "2026-11-20T09:10:00Z",
+      "synthetic": true
+    },
+    {
+      "id": "src-int-furosemide",
+      "kind": "fhir_resource",
+      "label": "IV furosemide",
+      "fhir": {
+        "resourceType": "MedicationRequest",
+        "id": "p4d-hf-001-med-furosemide"
+      },
+      "observedAt": "2026-11-20T10:00:00Z",
+      "availableAt": "2026-11-20T10:00:00Z",
+      "synthetic": true
+    },
+    {
+      "id": "src-int-oxygen",
+      "kind": "fhir_resource",
+      "label": "Supplemental oxygen 2 L/min nasal cannula",
+      "fhir": {
+        "resourceType": "Observation",
+        "id": "p4d-hf-001-obs-o2flow-1"
+      },
+      "observedAt": "2026-11-20T10:00:00Z",
+      "availableAt": "2026-11-20T10:00:00Z",
+      "synthetic": true
+    }
+  ]
+}

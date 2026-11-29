@@ -1,0 +1,1712 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://patient4d.dev/schemas/patient4d.schema.json",
+  "title": "Patient4D shared contracts",
+  "description": "Single source of truth for every payload exchanged between Patient4D modules. TypeScript types are GENERATED from this file (npm run contracts:generate); Python validates against it directly. Change procedure: CONTRIBUTING.md, Contract changes.",
+  "x-schemaVersion": "0.1.0",
+  "type": "object",
+  "$defs": {
+    "AnatomyId": {
+      "description": "Stable anatomical identifier. Must exist in packages/contracts/anatomy/registry.json (checked by validators, not by this pattern).",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+    },
+    "Timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "Severity": {
+      "description": "Clinical severity. 'unknown' means not assessed; it never means normal.",
+      "type": "string",
+      "enum": [
+        "normal",
+        "mild",
+        "moderate",
+        "severe",
+        "unknown"
+      ]
+    },
+    "Trajectory": {
+      "type": "string",
+      "enum": [
+        "improving",
+        "stable",
+        "worsening",
+        "unknown"
+      ]
+    },
+    "Assertion": {
+      "type": "string",
+      "enum": [
+        "present",
+        "absent",
+        "suspected",
+        "unknown"
+      ]
+    },
+    "EvidenceStatus": {
+      "description": "How a finding is known. measured = instrument/lab value; documented = clinician-recorded; imaging_derived = from an imaging study; inferred = derived by a rule from other findings; unknown = provenance not established.",
+      "type": "string",
+      "enum": [
+        "measured",
+        "documented",
+        "imaging_derived",
+        "inferred",
+        "unknown"
+      ]
+    },
+    "Coding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "system",
+        "code"
+      ],
+      "properties": {
+        "system": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "display": {
+          "type": "string"
+        }
+      }
+    },
+    "Measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "code": {
+          "$ref": "#/$defs/Coding"
+        }
+      }
+    },
+    "DicomReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "studyInstanceUid"
+      ],
+      "properties": {
+        "studyInstanceUid": {
+          "description": "Bare OID, no urn:oid: prefix.",
+          "type": "string"
+        },
+        "seriesInstanceUid": {
+          "type": "string"
+        },
+        "sopInstanceUid": {
+          "type": "string"
+        },
+        "frameNumber": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "EvidenceReference": {
+      "description": "Pointer to the source of a finding. Every evidenceId used anywhere in a PatientState resolves to one of these in PatientState.evidence.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "fhir_resource",
+            "diagnostic_report",
+            "document_span",
+            "dicom",
+            "segmentation",
+            "derived_asset",
+            "external"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "fhir": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "resourceType",
+            "id"
+          ],
+          "properties": {
+            "resourceType": {
+              "type": "string"
+            },
+            "id": {
+              "type": "string"
+            }
+          }
+        },
+        "span": {
+          "description": "Quoted span inside a report or document (fhir identifies the document).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "start": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "dicom": {
+          "$ref": "#/$defs/DicomReference"
+        },
+        "studyId": {
+          "description": "Patient4D ImagingStudy.id this evidence belongs to.",
+          "type": "string"
+        },
+        "assetId": {
+          "description": "MeshAssetManifest.assetId or segmentation object id.",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "citation": {
+          "description": "For kind=external: guideline / criteria citation.",
+          "type": "string"
+        },
+        "observedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "availableAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "synthetic": {
+          "description": "True for demonstration data that is not from a real record.",
+          "type": "boolean"
+        }
+      }
+    },
+    "PatientDemographics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "sex"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "sex": {
+          "type": "string",
+          "enum": [
+            "female",
+            "male",
+            "other",
+            "unknown"
+          ]
+        },
+        "birthDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "ageYears": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mrn": {
+          "type": "string"
+        }
+      }
+    },
+    "ClinicalObservation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "concept",
+        "label",
+        "observedAt",
+        "availableAt",
+        "evidenceIds"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "concept": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "code": {
+          "$ref": "#/$defs/Coding"
+        },
+        "value": {
+          "type": "number"
+        },
+        "valueText": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "interpretation": {
+          "type": "string",
+          "enum": [
+            "normal",
+            "abnormal",
+            "critical",
+            "unknown"
+          ]
+        },
+        "observedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "availableAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "evidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ClinicalFinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "concept",
+        "label",
+        "anatomyIds",
+        "assertion",
+        "evidenceStatus",
+        "evidenceIds"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "concept": {
+          "description": "snake_case concept key, e.g. lv_systolic_dysfunction.",
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "anatomyIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AnatomyId"
+          }
+        },
+        "assertion": {
+          "$ref": "#/$defs/Assertion"
+        },
+        "evidenceStatus": {
+          "$ref": "#/$defs/EvidenceStatus"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "trajectory": {
+          "$ref": "#/$defs/Trajectory"
+        },
+        "measurement": {
+          "$ref": "#/$defs/Measurement"
+        },
+        "observedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "availableAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "studyId": {
+          "description": "Set when the finding comes from an imaging study.",
+          "type": "string"
+        },
+        "supersedes": {
+          "description": "Ids of earlier findings this one replaces in the current view (they remain visible at earlier timepoints).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ClinicalProblem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "status",
+        "findingIds",
+        "evidenceIds"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "code": {
+          "$ref": "#/$defs/Coding"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "suspected",
+            "resolved"
+          ]
+        },
+        "onsetAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "availableAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "findingIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "OrganGeometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assetId",
+        "assetUrl",
+        "type"
+      ],
+      "properties": {
+        "assetId": {
+          "type": "string"
+        },
+        "assetUrl": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "generic",
+            "patient_specific"
+          ]
+        },
+        "sourceStudyId": {
+          "type": "string"
+        },
+        "acquisitionTime": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "registeredToAvatar": {
+          "description": "False = must be shown as an isolated reconstruction, never placed inside the generic avatar.",
+          "type": "boolean"
+        },
+        "placeholder": {
+          "description": "True when the mesh is a stand-in shape, not a reconstruction.",
+          "type": "boolean"
+        }
+      }
+    },
+    "OrganState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anatomyId",
+        "severity",
+        "trajectory",
+        "assessment",
+        "findingIds",
+        "unresolvedQuestionIds"
+      ],
+      "properties": {
+        "anatomyId": {
+          "$ref": "#/$defs/AnatomyId"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "trajectory": {
+          "$ref": "#/$defs/Trajectory"
+        },
+        "assessment": {
+          "description": "How much is known about this structure, independent of severity. Drives the uncertainty layer.",
+          "type": "string",
+          "enum": [
+            "assessed",
+            "partially_assessed",
+            "not_assessed"
+          ]
+        },
+        "findingIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unresolvedQuestionIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "geometry": {
+          "$ref": "#/$defs/OrganGeometry"
+        }
+      }
+    },
+    "ImagingStudy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "modality",
+        "description",
+        "performedAt",
+        "availableAt",
+        "status",
+        "evidenceIds",
+        "meshAssetIds"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "modality": {
+          "description": "DICOM modality code (CR, DX, US, CT, MR ...).",
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "performedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "availableAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "available",
+            "processing",
+            "failed"
+          ]
+        },
+        "statusMessage": {
+          "type": "string"
+        },
+        "anatomyIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AnatomyId"
+          }
+        },
+        "fhirImagingStudyId": {
+          "type": "string"
+        },
+        "fhirDiagnosticReportId": {
+          "type": "string"
+        },
+        "dicom": {
+          "$ref": "#/$defs/DicomReference"
+        },
+        "reportText": {
+          "type": "string"
+        },
+        "viewer": {
+          "description": "How the source images can be inspected. static = pre-rendered image URLs; wintehr_dicom = WintEHR /api/dicom proxy; none = report only.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "static",
+                "wintehr_dicom",
+                "none"
+              ]
+            },
+            "imageUrls": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "evidenceIds": {
+          "description": "ImagingEvidence ids produced from this study.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "meshAssetIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "synthetic": {
+          "type": "boolean"
+        }
+      }
+    },
+    "ImagingEvidence": {
+      "description": "Output contract of the imaging engine (semantic pipeline). One structured finding from one study.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "patientId",
+        "studyId",
+        "modality",
+        "anatomyIds",
+        "concept",
+        "label",
+        "assertion",
+        "sourceType",
+        "reviewStatus",
+        "sourceReference"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "patientId": {
+          "type": "string"
+        },
+        "studyId": {
+          "type": "string"
+        },
+        "modality": {
+          "type": "string"
+        },
+        "anatomyIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AnatomyId"
+          }
+        },
+        "concept": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "assertion": {
+          "$ref": "#/$defs/Assertion"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "trajectory": {
+          "description": "Only when the source states a change against a prior study.",
+          "$ref": "#/$defs/Trajectory"
+        },
+        "measurement": {
+          "$ref": "#/$defs/Measurement"
+        },
+        "observedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "availableAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": [
+            "radiology_report",
+            "structured_measurement",
+            "segmentation",
+            "image_analysis"
+          ]
+        },
+        "reviewStatus": {
+          "type": "string",
+          "enum": [
+            "unreviewed",
+            "reviewed",
+            "source_report"
+          ]
+        },
+        "sourceReference": {
+          "$ref": "#/$defs/EvidenceReference"
+        },
+        "meshAssetIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ImagingEvidenceBundle": {
+      "description": "Everything the imaging engine returns for one study: GET /imaging/{studyId}/evidence.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "studyId",
+        "patientId",
+        "evidence",
+        "meshAssets"
+      ],
+      "properties": {
+        "studyId": {
+          "type": "string"
+        },
+        "patientId": {
+          "type": "string"
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ImagingEvidence"
+          }
+        },
+        "meshAssets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MeshAssetManifest"
+          }
+        }
+      }
+    },
+    "MeshAssetManifest": {
+      "description": "Output contract of the geometric imaging pipeline. Describes one mesh file.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assetId",
+        "anatomyId",
+        "label",
+        "geometryType",
+        "format",
+        "url",
+        "coordinateSystem",
+        "units",
+        "scale",
+        "registeredToAvatar",
+        "provenance",
+        "reviewStatus",
+        "placeholder"
+      ],
+      "properties": {
+        "assetId": {
+          "type": "string"
+        },
+        "anatomyId": {
+          "$ref": "#/$defs/AnatomyId"
+        },
+        "label": {
+          "type": "string"
+        },
+        "sourceStudyId": {
+          "type": "string"
+        },
+        "acquisitionTime": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "geometryType": {
+          "type": "string",
+          "enum": [
+            "generic",
+            "patient_specific"
+          ]
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "glb",
+            "gltf"
+          ]
+        },
+        "url": {
+          "description": "Relative to the file root (API: /api/files/, fixture mode: site root) or absolute.",
+          "type": "string"
+        },
+        "coordinateSystem": {
+          "description": "LPS = DICOM patient coordinates; RAS = NIfTI convention; model = arbitrary model space.",
+          "type": "string",
+          "enum": [
+            "LPS",
+            "RAS",
+            "model"
+          ]
+        },
+        "units": {
+          "type": "string",
+          "enum": [
+            "mm",
+            "m",
+            "arbitrary"
+          ]
+        },
+        "upAxis": {
+          "type": "string",
+          "enum": [
+            "x",
+            "y",
+            "z"
+          ]
+        },
+        "scale": {
+          "description": "Multiply vertex coordinates by this to obtain `units`.",
+          "type": "number"
+        },
+        "transform": {
+          "description": "Optional column-major 4x4 from mesh space to coordinateSystem.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 16,
+          "maxItems": 16
+        },
+        "registeredToAvatar": {
+          "type": "boolean"
+        },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "method",
+            "createdAt"
+          ],
+          "properties": {
+            "method": {
+              "type": "string",
+              "enum": [
+                "segmentation_model",
+                "manual_segmentation",
+                "licensed_atlas",
+                "placeholder"
+              ]
+            },
+            "tool": {
+              "type": "string"
+            },
+            "modelVersion": {
+              "type": "string"
+            },
+            "createdAt": {
+              "$ref": "#/$defs/Timestamp"
+            },
+            "license": {
+              "type": "string"
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        },
+        "reviewStatus": {
+          "type": "string",
+          "enum": [
+            "unreviewed",
+            "reviewed",
+            "rejected"
+          ]
+        },
+        "placeholder": {
+          "description": "True when the file is a stand-in shape, not a reconstruction. The UI must label it as such.",
+          "type": "boolean"
+        }
+      }
+    },
+    "SuggestedAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "action",
+        "rationale",
+        "clinicalQuestionIds",
+        "evidenceIds",
+        "requiresClinicianReview"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "action": {
+          "type": "string"
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "clinicalQuestionIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "externalEvidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceReference"
+          }
+        },
+        "expectedInformationGain": {
+          "type": "string"
+        },
+        "requiresClinicianReview": {
+          "description": "Always true. Patient4D never submits orders.",
+          "const": true
+        }
+      }
+    },
+    "ClinicalQuestion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "question",
+        "anatomyIds",
+        "status",
+        "priority",
+        "evidenceIds"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "question": {
+          "type": "string"
+        },
+        "anatomyIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AnatomyId"
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "unresolved",
+            "partially_resolved",
+            "characterized",
+            "not_applicable"
+          ]
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "evidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "missingInformation": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "decisionRelevance": {
+          "type": "string"
+        },
+        "statusRationale": {
+          "description": "Why the status is what it is, in terms of evidence.",
+          "type": "string"
+        },
+        "suggestedActions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedAction"
+          }
+        }
+      }
+    },
+    "ClinicalIntervention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "kind",
+        "startedAt",
+        "availableAt",
+        "evidenceIds"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "medication",
+            "procedure",
+            "respiratory_support",
+            "other"
+          ]
+        },
+        "startedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "endedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "availableAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "evidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ClinicalEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "label",
+        "occurredAt",
+        "availableAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "presentation",
+            "observation",
+            "imaging",
+            "intervention",
+            "assessment"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "occurredAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "availableAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "studyId": {
+          "type": "string"
+        },
+        "refIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "PatientState": {
+      "description": "The one shared patient representation. Avatar, copilot, timeline and imaging panel all read this and nothing else.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "patientId",
+        "asOf",
+        "version",
+        "demographics",
+        "observations",
+        "findings",
+        "problems",
+        "organs",
+        "imagingStudies",
+        "clinicalQuestions",
+        "interventions",
+        "timeline",
+        "evidence"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string"
+        },
+        "patientId": {
+          "type": "string"
+        },
+        "encounterId": {
+          "type": "string"
+        },
+        "asOf": {
+          "description": "Nothing with availableAt later than this is included.",
+          "$ref": "#/$defs/Timestamp"
+        },
+        "version": {
+          "description": "Monotonic per patient. Increases whenever the derived state changes.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "isHistorical": {
+          "description": "True when asOf was requested explicitly and is earlier than the latest state.",
+          "type": "boolean"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "fixture",
+            "wintehr"
+          ]
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "demographics": {
+          "$ref": "#/$defs/PatientDemographics"
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ClinicalObservation"
+          }
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ClinicalFinding"
+          }
+        },
+        "problems": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ClinicalProblem"
+          }
+        },
+        "organs": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/OrganState"
+          }
+        },
+        "imagingStudies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ImagingStudy"
+          }
+        },
+        "clinicalQuestions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ClinicalQuestion"
+          }
+        },
+        "interventions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ClinicalIntervention"
+          }
+        },
+        "timeline": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ClinicalEvent"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceReference"
+          }
+        }
+      }
+    },
+    "VisualLayer": {
+      "type": "string",
+      "enum": [
+        "severity",
+        "trajectory",
+        "uncertainty"
+      ]
+    },
+    "VisualCommand": {
+      "description": "A request to change the view. Interpreted by the workspace after validation; never executed as code.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "action"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "highlight_anatomy",
+            "focus_anatomy",
+            "show_relationships",
+            "open_study",
+            "open_evidence",
+            "set_layer",
+            "set_timepoint",
+            "compare_timepoints",
+            "reset_view"
+          ]
+        },
+        "anatomyIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AnatomyId"
+          },
+          "maxItems": 24
+        },
+        "studyId": {
+          "type": "string"
+        },
+        "evidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 24
+        },
+        "layer": {
+          "$ref": "#/$defs/VisualLayer"
+        },
+        "timepoint": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "comparisonTimepoint": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "enum": [
+                  "highlight_anatomy",
+                  "focus_anatomy",
+                  "show_relationships"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "anatomyIds"
+            ],
+            "properties": {
+              "anatomyIds": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "open_study"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "studyId"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "open_evidence"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "evidenceIds"
+            ],
+            "properties": {
+              "evidenceIds": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "set_layer"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "layer"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "set_timepoint"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "timepoint"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "compare_timepoints"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "timepoint",
+              "comparisonTimepoint"
+            ]
+          }
+        }
+      ]
+    },
+    "AgentClaim": {
+      "description": "One statement in an assessment with its epistemic status. Lets the UI separate established relationships from plausible explanations.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "certainty",
+        "evidenceIds"
+      ],
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "certainty": {
+          "type": "string",
+          "enum": [
+            "established",
+            "plausible",
+            "speculative"
+          ]
+        },
+        "evidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ConversationTurn": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "text"
+      ],
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": [
+            "clinician",
+            "agent"
+          ]
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "AgentRequest": {
+      "description": "POST /agent/chat body.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "patientId",
+        "patientStateVersion",
+        "question"
+      ],
+      "properties": {
+        "patientId": {
+          "type": "string"
+        },
+        "patientStateVersion": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "selectedAnatomyId": {
+          "$ref": "#/$defs/AnatomyId"
+        },
+        "selectedTimepoint": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "conversation": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ConversationTurn"
+          },
+          "maxItems": 40
+        }
+      }
+    },
+    "AgentResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "patientId",
+        "patientStateVersion",
+        "generatedAt",
+        "mode",
+        "assessment",
+        "claims",
+        "evidenceIds",
+        "resolvedQuestions",
+        "remainingQuestions",
+        "suggestedActions",
+        "visualCommands"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "patientId": {
+          "type": "string"
+        },
+        "patientStateVersion": {
+          "description": "The state version the agent reasoned over. The UI flags the response stale when the current version is higher.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "asOf": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "generatedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "mode": {
+          "description": "mock = scripted, not an LLM. The UI shows this.",
+          "type": "string",
+          "enum": [
+            "mock",
+            "llm"
+          ]
+        },
+        "assessment": {
+          "type": "string"
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AgentClaim"
+          }
+        },
+        "evidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "resolvedQuestions": {
+          "description": "ClinicalQuestion ids.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "remainingQuestions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ClinicalQuestion"
+          }
+        },
+        "suggestedActions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedAction"
+          }
+        },
+        "visualCommands": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VisualCommand"
+          },
+          "maxItems": 12
+        },
+        "warnings": {
+          "description": "E.g. commands dropped by server-side validation.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "PatientContext": {
+      "description": "Who and what the workspace is showing. Produced by the EHR adapter (fixture or WintEHR launch).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "patientId",
+        "source"
+      ],
+      "properties": {
+        "patientId": {
+          "type": "string"
+        },
+        "encounterId": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "fixture",
+            "wintehr"
+          ]
+        },
+        "returnUrl": {
+          "description": "Link back to the patient chart in the host EHR.",
+          "type": "string"
+        },
+        "userDisplay": {
+          "type": "string"
+        }
+      }
+    },
+    "IngestRequest": {
+      "description": "POST /imaging/ingest body.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "patientId",
+        "studyId"
+      ],
+      "properties": {
+        "patientId": {
+          "type": "string"
+        },
+        "studyId": {
+          "type": "string"
+        }
+      }
+    },
+    "IngestResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "studyId",
+        "patientStateVersion"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "ingested",
+            "duplicate",
+            "failed"
+          ]
+        },
+        "studyId": {
+          "type": "string"
+        },
+        "patientStateVersion": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "message": {
+          "type": "string"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ApiError": {
+      "description": "Every non-2xx response body.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "error"
+      ],
+      "properties": {
+        "error": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "patient_not_found",
+                "study_not_found",
+                "asset_not_found",
+                "invalid_request",
+                "stale_state",
+                "agent_unavailable",
+                "ehr_unavailable",
+                "imaging_failed",
+                "internal"
+              ]
+            },
+            "message": {
+              "type": "string"
+            },
+            "details": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "AnatomyStructure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/AnatomyId"
+        },
+        "label": {
+          "type": "string"
+        },
+        "parentId": {
+          "$ref": "#/$defs/AnatomyId"
+        },
+        "laterality": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right",
+            "bilateral"
+          ]
+        },
+        "terminology": {
+          "description": "Mappings to standard terminologies. Leave empty until verified against a terminology server; do not guess codes.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Coding"
+          }
+        }
+      }
+    },
+    "AnatomyRegistry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "structures"
+      ],
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "structures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AnatomyStructure"
+          }
+        }
+      }
+    }
+  }
+}

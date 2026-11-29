@@ -1,0 +1,30 @@
+{
+  "name": "patient4d",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Patient4D: imaging-driven longitudinal patient visualization and clinical reasoning (hackathon scaffold)",
+  "workspaces": ["packages/*", "apps/*"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "setup": "npm install && npm run setup:api",
+    "setup:api": "cd services/api && ${PYTHON:-python3} -m venv .venv && .venv/bin/pip install -q -e '.[dev]'",
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "cd services/api && .venv/bin/uvicorn p4d.app:app --reload --port 8010",
+    "dev:web": "npm run dev -w @patient4d/web",
+    "dev:mock": "npm run dev:mock -w @patient4d/web",
+    "contracts:generate": "npm run generate -w @patient4d/contracts",
+    "contracts:check": "npm run check -w @patient4d/contracts",
+    "fixtures": "services/api/.venv/bin/python tools/build_fixtures.py",
+    "fixtures:check": "services/api/.venv/bin/python tools/build_fixtures.py --check",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint -w @patient4d/web && cd services/api && .venv/bin/ruff check p4d tests ../../tools",
+    "test": "npm run test:web && npm run test:api",
+    "test:web": "npm run test --workspaces --if-present",
+    "test:api": "cd services/api && .venv/bin/python -m pytest -q",
+    "check": "npm run contracts:check && npm run fixtures:check && npm run typecheck && npm run lint && npm run test && npm run build",
+    "build": "npm run build -w @patient4d/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "vc-ex-1",
+    "action": "highlight_anatomy",
+    "anatomyIds": [
+      "heart.left_ventricle",
+      "heart.mitral_valve"
+    ]
+  },
+  {
+    "id": "vc-ex-2",
+    "action": "focus_anatomy",
+    "anatomyIds": [
+      "lung_right.lower_lobe"
+    ]
+  },
+  {
+    "id": "vc-ex-3",
+    "action": "show_relationships",
+    "anatomyIds": [
+      "pleural_space_right",
+      "lung_right.lower_lobe"
+    ]
+  },
+  {
+    "id": "vc-ex-4",
+    "action": "open_study",
+    "studyId": "img-ct-1"
+  },
+  {
+    "id": "vc-ex-5",
+    "action": "open_evidence",
+    "evidenceIds": [
+      "src-img-ct-1-e2"
+    ]
+  },
+  {
+    "id": "vc-ex-6",
+    "action": "set_layer",
+    "layer": "uncertainty"
+  },
+  {
+    "id": "vc-ex-7",
+    "action": "set_timepoint",
+    "timepoint": "2026-11-21T12:00:00Z"
+  },
+  {
+    "id": "vc-ex-8",
+    "action": "compare_timepoints",
+    "timepoint": "2026-11-23T15:30:00Z",
+    "comparisonTimepoint": "2026-11-20T10:00:00Z"
+  },
+  {
+    "id": "vc-ex-9",
+    "action": "reset_view"
+  }
+]

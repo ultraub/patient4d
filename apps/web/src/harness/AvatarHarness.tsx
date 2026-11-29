@@ -1,0 +1,61 @@
+import { useState } from 'react';
+import { Alert, Button, Chip, Stack, Typography } from '@mui/material';
+import type { VisualLayer } from '@patient4d/contracts';
+import { PatientAvatar } from '../avatar/PatientAvatar';
+import { initialView, runCommands, type CommandLogEntry } from '../state/visualCommands';
+import { INVALID_COMMANDS, STATE_FIXTURES, VALID_COMMANDS } from './fixtures';
+import { HarnessShell } from './HarnessShell';
+
+/** Workstream 3: the avatar driven only by fixtures and example commands. */
+export function AvatarHarness() {
+  const [fixtureId, setFixtureId] = useState(STATE_FIXTURES[4].id);
+  const [view, setView] = useState(initialView);
+  const [log, setLog] = useState<CommandLogEntry[]>([]);
+  const [evidence, setEvidence] = useState<string[]>([]);
+  const state = STATE_FIXTURES.find((f) => f.id === fixtureId)!.state;
+  const send = (command: unknown) => {
+    const result = runCommands(view, [command], state);
+    setView(result.view);
+    setLog((previous) => [...result.log, ...previous].slice(0, 8));
+  };
+  const last = log.find((entry) => entry.status === 'applied');
+  return (
+    <HarnessShell
+      title="Avatar"
+      fixtureId={fixtureId}
+      onFixtureChange={(id) => { setFixtureId(id); setView(initialView); }}
+      controls={
+        <Stack spacing={0.5}>
+          <Stack direction="row" spacing={0.5} flexWrap="wrap" rowGap={0.5} alignItems="center">
+            <Typography variant="caption">Valid commands:</Typography>
+            {VALID_COMMANDS.map((c) => <Button key={c.id} size="small" variant="outlined" onClick={() => send(c)}>{c.action}</Button>)}
+          </Stack>
+          <Stack direction="row" spacing={0.5} flexWrap="wrap" rowGap={0.5} alignItems="center">
+            <Typography variant="caption">Invalid commands (must be rejected):</Typography>
+            {INVALID_COMMANDS.map((c) => <Button key={c.reason} size="small" color="error" variant="outlined" onClick={() => send(c.command)}>{c.reason}</Button>)}
+          </Stack>
+          {log[0] && <Alert severity={log[0].status === 'applied' ? 'success' : 'error'} sx={{ py: 0 }}>{log[0].status}: {JSON.stringify(log[0].command)} {log[0].reason ?? ''}</Alert>}
+          <Stack direction="row" spacing={0.5} alignItems="center">
+            <Typography variant="caption">View state:</Typography>
+            <Chip size="small" label={`layer ${view.layer}`} />
+            <Chip size="small" label={`selected ${view.selectedAnatomyId ?? 'none'}`} />
+            <Chip size="small" label={`study ${view.activeStudyId ?? 'none'}`} />
+            <Chip size="small" label={`onEvidenceSelect: ${evidence.join(', ') || 'none'}`} />
+          </Stack>
+        </Stack>
+      }
+    >
+      <PatientAvatar
+        patientState={state}
+        selectedAnatomy={view.selectedAnatomyId}
+        visualLayer={view.layer}
+        highlightedAnatomy={view.highlightedAnatomyIds}
+        visualCommand={(last?.command as never) ?? null}
+        onAnatomySelect={(id) => setView({ ...view, selectedAnatomyId: id })}
+        onEvidenceSelect={setEvidence}
+        onLayerChange={(layer: VisualLayer) => setView({ ...view, layer })}
+        resolveAssetUrl={(relative) => `${import.meta.env.BASE_URL}${relative}`}
+      />
+    </HarnessShell>
+  );
+}

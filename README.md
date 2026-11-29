@@ -1,0 +1,57 @@
+# Patient4D
+
+An anatomical, longitudinal view of a patient that changes as imaging arrives,
+with a clinical reasoning copilot that can explain findings, highlight anatomy
+and say what is still unknown. Built for an RSNA hackathon on top of
+[WintEHR](https://github.com/ultraub/WintEHR) as the EHR.
+
+> **Synthetic data only.** The demo patient, reports and timeline are
+> invented. The 3D shapes are schematic diagrams and placeholder meshes, and
+> the copilot in this scaffold is a scripted mock, not an AI model. Never load
+> real patient data: WintEHR is an educational system with demo-grade auth.
+
+## Run it (no WintEHR needed)
+
+Requires Node 20+ and Python 3.11+.
+
+```bash
+npm run setup        # npm install + Python venv (use PYTHON=python3.12 npm run setup if `python3` is older)
+npm run dev          # API on :8010, web on http://localhost:5180
+```
+
+Click **Introduce: …** in the header to add the chest radiograph, the echo,
+the day-3 reassessment and the CT one at a time, and watch the clinical
+questions, the avatar and the copilot's answers change. Then ask
+*"Why is this patient still hypoxic despite diuresis?"*.
+
+| Command | What it does |
+|---|---|
+| `npm run dev:mock` | Web only, driven by committed fixtures. No backend at all. |
+| `npm run check` | Everything CI runs: contracts, fixtures, types, lint, tests, build. |
+| `npm run fixtures` | Regenerate derived fixtures after editing a case or imaging bundle. |
+| `npm run contracts:generate` | Regenerate TypeScript types after editing the schema. |
+
+Standalone harnesses, one per workstream (work with `dev` or `dev:mock`):
+`/harness/avatar`, `/harness/clinical`, `/harness/imaging`, `/harness/copilot`.
+
+## Run it inside WintEHR
+
+See [docs/architecture/03-wintehr-integration-plan.md](docs/architecture/03-wintehr-integration-plan.md).
+In short: load the demo patient with `tools/seed_wintehr.py`, start Patient4D
+with `P4D_EHR_MODE=wintehr P4D_BASE=/patient4d/`, and use the WintEHR branch
+`feat/patient4d-launch-poc`, which adds a Patient4D tab to the patient chart.
+
+## Layout
+
+```
+packages/contracts/     JSON Schema (source of truth), generated TS types, validators, anatomy registry
+fixtures/               synthetic case, imaging bundles, staged patient states, agent answers, error cases
+services/api/p4d/       one FastAPI process: ehr/ clinical_state/ imaging/ agent/ + app.py
+apps/web/src/           workspace/ avatar/ clinical/ imaging/ copilot/ timeline/ state/ data/ harness/
+integrations/           the WintEHR launcher module (vendored by WintEHR's sync-modules.py)
+tools/                  fixture generator, placeholder mesh writer, WintEHR seeder
+docs/                   architecture decisions, five workstream briefs, demo script
+```
+
+Start with [AGENTS.md](AGENTS.md), then your workstream brief in
+[docs/workstreams/](docs/workstreams/).

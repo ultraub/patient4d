@@ -1,0 +1,249 @@
+"""Patient4D API. Thin routes; the logic lives in the workstream packages.
+
+Run:  uvicorn p4d.app:app --reload --port 8010
+Every response body is a shared contract (packages/contracts); every error
+body is an ApiError.
+"""
+
+from __future__ import annotations
+
+import os
+from dataclasses import asdict
+from typing import Any
+
+from fastapi import Body, FastAPI, Query, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+
+from p4d import contracts
+from p4d.agent import Agent, MockAgent, validate_agent_response
+from p4d.anatomy import get_registry
+from p4d.clinical_state import ClinicalStateEngine, FhirStateEngine, ReferenceCaseEngine
+from p4d.ehr import EHRAdapter, FixtureEHRAdapter, WintEHRAdapter
+from p4d.errors import P4DError
+from p4d.imaging import FixtureImagingEngine, ImagingEngine
+from p4d.settings import Settings, get_settings
+from p4d.store import SessionStore
+
+
+class Services:
+    """Composition root. Swap an implementation here (or pass one to create_app) and nothing else changes."""
+
+    def __init__(
+        self,
+        settings: Settings,
+        ehr: EHRAdapter | None = None,
+        imaging: ImagingEngine | None = None,
+        agent: Agent | None = None,
+    ):
+        self.settings = settings
+        self.registry = get_registry()
+        self.store = SessionStore()
+        self.imaging: ImagingEngine = imaging or FixtureImagingEngine(settings.fixtures_dir)
+        if ehr is not None:
+            self.ehr = ehr
+        elif settings.ehr_mode == "wintehr":
+            self.ehr = WintEHRAdapter(settings.fhir_base_url, settings.wintehr_ui_url, settings.fhir_bearer_token)
+        else:
+            self.ehr = FixtureEHRAdapter(settings.fixtures_dir)
+        self.curated = ReferenceCaseEngine(settings.fixtures_dir, self.imaging, self.registry)
+        self.generic = FhirStateEngine(self.ehr, self.registry)
+        # Workstream 1 plugs the LLM agent in here. Until then "llm" has no implementation.
+        self.agent: Agent | None = agent or (MockAgent() if settings.agent_mode == "mock" else None)
+        self.fallback_agent = MockAgent()
+
+    def engine_for(self, patient_id: str) -> ClinicalStateEngine:
+        # A curated case wins in every mode, so the rehearsed demo does not depend on live derivation.
+        return self.curated if self.curated.has_case(patient_id) else self.generic
+
+    async def state(self, patient_id: str, at: str | None = None) -> dict[str, Any]:
+        return await self.engine_for(patient_id).build(patient_id, self.store.released(patient_id), at)
+
+
+def _body(name: str, payload: Any) -> dict[str, Any]:
+    problems = contracts.errors(name, payload)
+    if problems:
+        raise P4DError("invalid_request", f"Request does not match {name}", {"violations": problems[:10]})
+    return payload
+
+
+def create_app(
+    settings: Settings | None = None,
+    *,
+    ehr: EHRAdapter | None = None,
+    imaging: ImagingEngine | None = None,
+    agent: Agent | None = None,
+) -> FastAPI:
+    settings = settings or get_settings()
+    services = Services(settings, ehr, imaging, agent)
+    app = FastAPI(title="Patient4D API", version=contracts.schema_version())
+    app.state.services = services
+    app.add_middleware(
+        CORSMiddleware, allow_origins=list(settings.cors_origins), allow_methods=["*"], allow_headers=["*"]
+    )
+
+    @app.exception_handler(P4DError)
+    async def _p4d_error(_: Request, exc: P4DError) -> JSONResponse:
+        return JSONResponse(exc.body(), status_code=exc.status)
+
+    @app.exception_handler(RequestValidationError)
+    async def _validation_error(_: Request, exc: RequestValidationError) -> JSONResponse:
+        error = P4DError("invalid_request", "Invalid request", {"violations": [str(e["msg"]) for e in exc.errors()]})
+        return JSONResponse(error.body(), status_code=error.status)
+
+    @app.exception_handler(Exception)
+    async def _unexpected(_: Request, exc: Exception) -> JSONResponse:
+        error = P4DError("internal", f"Unexpected error: {type(exc).__name__}")
+        return JSONResponse(error.body(), status_code=error.status)
+
+    @app.get("/api/health")
+    async def health() -> dict[str, Any]:
+        return {
+            "status": "ok",
+            "schemaVersion": contracts.schema_version(),
+            "ehrMode": settings.ehr_mode,
+            "agentMode": services.agent.mode if services.agent else "unconfigured",
+        }
+
+    @app.get("/api/context")
+    async def context(patient: str | None = Query(None), encounter: str | None = Query(None)) -> dict[str, Any]:
+        """Resolve the launch context. With no patient parameter, the default demo patient."""
+        patient_id = patient or settings.default_patient_id
+        if not services.curated.has_case(patient_id):
+            await services.ehr.get_patient(patient_id)  # raises patient_not_found / ehr_unavailable
+        result: dict[str, Any] = {
+            "patientId": patient_id,
+            "source": "wintehr" if settings.ehr_mode == "wintehr" else "fixture",
+        }
+        if encounter:
+            result["encounterId"] = encounter
+        chart = services.ehr.chart_url(patient_id)
+        if chart:
+            result["returnUrl"] = chart
+        return contracts.validate("PatientContext", result)
+
+    @app.get("/api/patients/{patient_id}/state")
+    async def patient_state(patient_id: str, at: str | None = Query(None)) -> dict[str, Any]:
+        return await services.state(patient_id, at)
+
+    @app.get("/api/patients/{patient_id}/timeline")
+    async def timeline(patient_id: str, at: str | None = Query(None)) -> list[dict[str, Any]]:
+        return (await services.state(patient_id, at))["timeline"]
+
+    @app.get("/api/patients/{patient_id}/imaging")
+    async def imaging_studies(patient_id: str, at: str | None = Query(None)) -> list[dict[str, Any]]:
+        return (await services.state(patient_id, at))["imagingStudies"]
+
+    @app.get("/api/imaging/{study_id}/evidence")
+    async def imaging_evidence(study_id: str, patientId: str = Query(...)) -> dict[str, Any]:
+        if study_id not in services.store.released(patientId):
+            raise P4DError("study_not_found", f"Study '{study_id}' has not been introduced for this patient")
+        return services.imaging.evidence_for(patientId, study_id)
+
+    async def _release(patient_id: str, step_id: str) -> dict[str, Any]:
+        engine = services.engine_for(patient_id)
+        step = next((s for s in engine.steps(patient_id) if s.id == step_id), None)
+        if step is None:
+            raise P4DError("study_not_found", f"'{step_id}' is not available for patient '{patient_id}'")
+        result: dict[str, Any] = {"studyId": step_id}
+        if step.kind == "study":
+            try:
+                services.imaging.evidence_for(patient_id, step_id)
+            except P4DError as exc:
+                if exc.code != "imaging_failed":
+                    raise
+                # Processing failed: the state is left untouched and the caller is told why.
+                return contracts.validate(
+                    "IngestResult",
+                    {**result, "status": "failed", "patientStateVersion": services.store.version(patient_id), "message": exc.message},
+                )
+        fresh = services.store.release(patient_id, step_id)
+        result.update(status="ingested" if fresh else "duplicate", patientStateVersion=services.store.version(patient_id))
+        if fresh and step.kind == "study":
+            study = next(s for s in (await services.state(patient_id))["imagingStudies"] if s["id"] == step_id)
+            if study.get("statusMessage"):
+                result["warnings"] = [study["statusMessage"]]
+        return contracts.validate("IngestResult", result)
+
+    @app.post("/api/imaging/ingest")
+    async def ingest(payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
+        """Introduce a new imaging study. Idempotent: a repeat returns status=duplicate and the same version."""
+        request = _body("IngestRequest", payload)
+        return await _release(request["patientId"], request["studyId"])
+
+    @app.get("/api/assets/{asset_id}")
+    async def asset_manifest(asset_id: str) -> dict[str, Any]:
+        return services.imaging.manifest(asset_id)
+
+    @app.get("/api/assets/{asset_id}/file")
+    async def asset_file(asset_id: str) -> FileResponse:
+        return FileResponse(services.imaging.asset_path(asset_id), media_type="model/gltf-binary")
+
+    @app.post("/api/agent/chat")
+    async def agent_chat(payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
+        request = _body("AgentRequest", payload)
+        patient_id = request["patientId"]
+        current = services.store.version(patient_id)
+        if request["patientStateVersion"] != current:
+            raise P4DError(
+                "stale_state",
+                "The patient state changed since this question was asked. Reload the state and ask again.",
+                {"currentVersion": current, "requestVersion": request["patientStateVersion"]},
+            )
+        # The agent only ever sees the state cut to the selected timepoint.
+        state = await services.state(patient_id, request.get("selectedTimepoint"))
+        warnings: list[str] = []
+        try:
+            if services.agent is None:
+                raise P4DError("agent_unavailable", "No LLM agent is configured (P4D_AGENT_MODE=llm has no implementation yet)")
+            response = await services.agent.respond(request, state)
+        except P4DError as exc:
+            if exc.code != "agent_unavailable" or os.getenv("P4D_AGENT_FALLBACK_TO_MOCK", "true").lower() != "true":
+                raise
+            response = await services.fallback_agent.respond(request, state)
+            warnings.append(f"Reasoning service unavailable ({exc.message}). This is a scripted fallback answer.")
+        response = validate_agent_response(response, state)
+        if warnings:
+            response["warnings"] = [*warnings, *response.get("warnings", [])]
+        return response
+
+    @app.get("/api/agent/tools")
+    async def agent_tools() -> list[dict[str, Any]]:
+        from p4d.agent.tools import tool_definitions
+
+        return tool_definitions()
+
+    # ---- demonstration controls (not part of the clinical API) ------------
+    @app.get("/api/demo/steps")
+    async def demo_steps(patientId: str = Query(...)) -> list[dict[str, Any]]:
+        released = set(services.store.released(patientId))
+        return [
+            {**asdict(step), "released": step.id in released}
+            for step in services.engine_for(patientId).steps(patientId)
+        ]
+
+    @app.post("/api/demo/release")
+    async def demo_release(payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
+        """Introduce a non-imaging step (e.g. the day-3 reassessment). Same semantics as ingest."""
+        request = _body("IngestRequest", {"patientId": payload.get("patientId"), "studyId": payload.get("stepId")})
+        return await _release(request["patientId"], request["studyId"])
+
+    @app.post("/api/demo/reset")
+    async def demo_reset(payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
+        patient_id = str(payload.get("patientId", ""))
+        services.store.reset(patient_id)
+        return {"patientId": patient_id, "patientStateVersion": services.store.version(patient_id)}
+
+    @app.get("/api/contracts/schema")
+    async def contract_schema() -> dict[str, Any]:
+        return contracts.schema()
+
+    files = settings.fixtures_dir / "assets"
+    if files.is_dir():
+        app.mount("/api/files", StaticFiles(directory=files), name="files")
+    return app
+
+
+app = create_app()

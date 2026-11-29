@@ -1,0 +1,21 @@
+# Module ownership. Replace the placeholders with GitHub handles.
+# A change under a path needs its owner's review; contracts need two.
+
+/packages/contracts/                 @P5-integration @P2-clinical-state
+/fixtures/cases/                     @P2-clinical-state
+/fixtures/imaging/                   @P4-imaging
+/services/api/p4d/agent/             @P1-agent
+/apps/web/src/copilot/               @P1-agent
+/services/api/p4d/clinical_state/    @P2-clinical-state
+/apps/web/src/clinical/              @P2-clinical-state
+/apps/web/src/timeline/              @P2-clinical-state
+/apps/web/src/avatar/                @P3-avatar
+/services/api/p4d/imaging/           @P4-imaging
+/apps/web/src/imaging/               @P4-imaging
+/apps/web/src/workspace/             @P5-integration
+/apps/web/src/state/                 @P5-integration
+/apps/web/src/data/                  @P5-integration
+/services/api/p4d/ehr/               @P5-integration
+/services/api/p4d/app.py             @P5-integration
+/integrations/                       @P5-integration
+/tools/                              @P5-integration

@@ -1,0 +1,176 @@
+{
+  "studyId": "img-echo-1",
+  "patientId": "p4d-hf-001",
+  "synthetic": true,
+  "evidence": [
+    {
+      "id": "img-echo-1-e1",
+      "patientId": "p4d-hf-001",
+      "studyId": "img-echo-1",
+      "modality": "US",
+      "anatomyIds": [
+        "heart.left_ventricle"
+      ],
+      "concept": "lv_systolic_dysfunction",
+      "label": "Severely reduced LV systolic function (LVEF 28%)",
+      "assertion": "present",
+      "observedAt": "2026-11-21T10:30:00Z",
+      "availableAt": "2026-11-21T11:45:00Z",
+      "sourceType": "structured_measurement",
+      "reviewStatus": "source_report",
+      "sourceReference": {
+        "id": "src-img-echo-1-e1",
+        "kind": "diagnostic_report",
+        "label": "Echocardiogram report",
+        "fhir": {
+          "resourceType": "DiagnosticReport",
+          "id": "p4d-hf-001-rpt-echo-1"
+        },
+        "studyId": "img-echo-1",
+        "synthetic": true,
+        "span": {
+          "text": "LVEF approximately 28% (biplane)."
+        }
+      },
+      "severity": "severe",
+      "measurement": {
+        "value": 28,
+        "unit": "%",
+        "label": "LVEF",
+        "code": {
+          "system": "http://loinc.org",
+          "code": "10230-1"
+        }
+      }
+    },
+    {
+      "id": "img-echo-1-e2",
+      "patientId": "p4d-hf-001",
+      "studyId": "img-echo-1",
+      "modality": "US",
+      "anatomyIds": [
+        "heart.left_ventricle"
+      ],
+      "concept": "lv_dilatation",
+      "label": "Left ventricular dilatation",
+      "assertion": "present",
+      "observedAt": "2026-11-21T10:30:00Z",
+      "availableAt": "2026-11-21T11:45:00Z",
+      "sourceType": "structured_measurement",
+      "reviewStatus": "source_report",
+      "sourceReference": {
+        "id": "src-img-echo-1-e2",
+        "kind": "diagnostic_report",
+        "label": "Echocardiogram report",
+        "fhir": {
+          "resourceType": "DiagnosticReport",
+          "id": "p4d-hf-001-rpt-echo-1"
+        },
+        "studyId": "img-echo-1",
+        "synthetic": true,
+        "span": {
+          "text": "Left ventricle is dilated (LVIDd 64 mm)"
+        }
+      },
+      "severity": "moderate",
+      "measurement": {
+        "value": 64,
+        "unit": "mm",
+        "label": "LVIDd"
+      }
+    },
+    {
+      "id": "img-echo-1-e3",
+      "patientId": "p4d-hf-001",
+      "studyId": "img-echo-1",
+      "modality": "US",
+      "anatomyIds": [
+        "heart.left_ventricle"
+      ],
+      "concept": "global_hypokinesis",
+      "label": "Global hypokinesis",
+      "assertion": "present",
+      "observedAt": "2026-11-21T10:30:00Z",
+      "availableAt": "2026-11-21T11:45:00Z",
+      "sourceType": "radiology_report",
+      "reviewStatus": "source_report",
+      "sourceReference": {
+        "id": "src-img-echo-1-e3",
+        "kind": "diagnostic_report",
+        "label": "Echocardiogram report",
+        "fhir": {
+          "resourceType": "DiagnosticReport",
+          "id": "p4d-hf-001-rpt-echo-1"
+        },
+        "studyId": "img-echo-1",
+        "synthetic": true,
+        "span": {
+          "text": "with global hypokinesis."
+        }
+      },
+      "severity": "severe"
+    },
+    {
+      "id": "img-echo-1-e4",
+      "patientId": "p4d-hf-001",
+      "studyId": "img-echo-1",
+      "modality": "US",
+      "anatomyIds": [
+        "heart.mitral_valve"
+      ],
+      "concept": "mitral_regurgitation",
+      "label": "Moderate mitral regurgitation",
+      "assertion": "present",
+      "observedAt": "2026-11-21T10:30:00Z",
+      "availableAt": "2026-11-21T11:45:00Z",
+      "sourceType": "radiology_report",
+      "reviewStatus": "source_report",
+      "sourceReference": {
+        "id": "src-img-echo-1-e4",
+        "kind": "diagnostic_report",
+        "label": "Echocardiogram report",
+        "fhir": {
+          "resourceType": "DiagnosticReport",
+          "id": "p4d-hf-001-rpt-echo-1"
+        },
+        "studyId": "img-echo-1",
+        "synthetic": true,
+        "span": {
+          "text": "Moderate mitral regurgitation."
+        }
+      },
+      "severity": "moderate"
+    },
+    {
+      "id": "img-echo-1-e5",
+      "patientId": "p4d-hf-001",
+      "studyId": "img-echo-1",
+      "modality": "US",
+      "anatomyIds": [
+        "heart.aortic_valve"
+      ],
+      "concept": "aortic_stenosis",
+      "label": "No significant aortic stenosis",
+      "assertion": "absent",
+      "observedAt": "2026-11-21T10:30:00Z",
+      "availableAt": "2026-11-21T11:45:00Z",
+      "sourceType": "radiology_report",
+      "reviewStatus": "source_report",
+      "sourceReference": {
+        "id": "src-img-echo-1-e5",
+        "kind": "diagnostic_report",
+        "label": "Echocardiogram report",
+        "fhir": {
+          "resourceType": "DiagnosticReport",
+          "id": "p4d-hf-001-rpt-echo-1"
+        },
+        "studyId": "img-echo-1",
+        "synthetic": true,
+        "span": {
+          "text": "Aortic valve opens well, no significant stenosis."
+        }
+      }
+    }
+  ],
+  "meshAssets": []
+}

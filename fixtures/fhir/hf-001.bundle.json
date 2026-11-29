@@ -1,0 +1,1080 @@
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "Patient/p4d-hf-001",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p4d-hf-001",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://patient4d.dev/tags",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://patient4d.dev/mrn",
+            "value": "P4D-DEMO-001"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Ellery",
+            "given": [
+              "Morgan"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1962-03-14"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Patient/p4d-hf-001"
+      }
+    },
+    {
+      "fullUrl": "Encounter/p4d-hf-001-enc-1",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "p4d-hf-001-enc-1",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://patient4d.dev/tags",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "status": "in-progress",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP",
+          "display": "inpatient encounter"
+        },
+        "subject": {
+          "reference": "Patient/p4d-hf-001"
+        },
+        "period": {
+          "start": "2026-11-20T08:10:00Z"
+        },
+        "reasonCode": [
+          {
+            "text": "Dyspnea and leg swelling"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Encounter/p4d-hf-001-enc-1"
+      }
+    },
+    {
+      "fullUrl": "Observation/p4d-hf-001-obs-hr-1",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "p4d-hf-001-obs-hr-1",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://patient4d.dev/tags",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Heart rate",
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8867-4"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p4d-hf-001"
+        },
+        "encounter": {
+          "reference": "Encounter/p4d-hf-001-enc-1"
+        },
+        "effectiveDateTime": "2026-11-20T08:10:00Z",
+        "issued": "2026-11-20T08:30:00Z",
+        "valueQuantity": {
+          "value": 112,
+          "unit": "/min"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/p4d-hf-001-obs-hr-1"
+      }
+    },
+    {
+      "fullUrl": "Observation/p4d-hf-001-obs-rr-1",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "p4d-hf-001-obs-rr-1",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://patient4d.dev/tags",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Respiratory rate",
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "9279-1"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p4d-hf-001"
+        },
+        "encounter": {
+          "reference": "Encounter/p4d-hf-001-enc-1"
+        },
+        "effectiveDateTime": "2026-11-20T08:10:00Z",
+        "issued": "2026-11-20T08:30:00Z",
+        "valueQuantity": {
+          "value": 28,
+          "unit": "/min"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/p4d-hf-001-obs-rr-1"
+      }
+    },
+    {
+      "fullUrl": "Observation/p4d-hf-001-obs-spo2-1",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "p4d-hf-001-obs-spo2-1",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://patient4d.dev/tags",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "SpO2 (room air)",
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2708-6"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p4d-hf-001"
+        },
+        "encounter": {
+          "reference": "Encounter/p4d-hf-001-enc-1"
+        },
+        "effectiveDateTime": "2026-11-20T08:10:00Z",
+        "issued": "2026-11-20T08:30:00Z",
+        "valueQuantity": {
+          "value": 89,
+          "unit": "%"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/p4d-hf-001-obs-spo2-1"
+      }
+    },
+    {
+      "fullUrl": "Observation/p4d-hf-001-obs-weight-1",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "p4d-hf-001-obs-weight-1",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://patient4d.dev/tags",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Body weight",
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "29463-7"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p4d-hf-001"
+        },
+        "encounter": {
+          "reference": "Encounter/p4d-hf-001-enc-1"
+        },
+        "effectiveDateTime": "2026-11-20T08:10:00Z",
+        "issued": "2026-11-20T08:30:00Z",
+        "valueQuantity": {
+          "value": 92.4,
+          "unit": "kg"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/p4d-hf-001-obs-weight-1"
+      }
+    },
+    {
+      "fullUrl": "Observation/p4d-hf-001-obs-bp-ev-presentation",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "p4d-hf-001-obs-bp-ev-presentation",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://patient4d.dev/tags",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "85354-9"
+            }
+          ],
+          "text": "Blood pressure panel"
+        },
+        "subject": {
+          "reference": "Patient/p4d-hf-001"
+        },
+        "encounter": {
+          "reference": "Encounter/p4d-hf-001-enc-1"
+        },
+        "effectiveDateTime": "2026-11-20T08:10:00Z",
+        "issued": "2026-11-20T08:30:00Z",
+        "component": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8480-6"
+                }
+              ],
+              "text": "Systolic BP"
+            },
+            "valueQuantity": {
+              "value": 108,
+              "unit": "mmHg"
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8462-4"
+                }
+              ],
+              "text": "Diastolic BP"
+            },
+            "valueQuantity": {
+              "value": 72,
+              "unit": "mmHg"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/p4d-hf-001-obs-bp-ev-presentation"
+      }
+    },
+    {
+      "fullUrl": "Condition/p4d-hf-001-prob-hf",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "p4d-hf-001-prob-hf",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://patient4d.dev/tags",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "provisional"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "84114007",
+              "display": "Heart failure"
+            }
+          ],
+          "text": "Suspected new-onset heart failure"
+        },
+        "subject": {
+          "reference": "Patient/p4d-hf-001"
+        },
+        "encounter": {
+          "reference": "Encounter/p4d-hf-001-enc-1"
+        },
+        "recordedDate": "2026-11-20T08:30:00Z"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/p4d-hf-001-prob-hf"
+      }
+    },
+    {
+      "fullUrl": "DocumentReference/p4d-hf-001-note-ed-1",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "p4d-hf-001-note-ed-1",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://patient4d.dev/tags",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "status": "current",
+        "type": {
+          "text": "ED physician note"
+        },
+        "subject": {
+          "reference": "Patient/p4d-hf-001"
+        },
+        "date": "2026-11-20T08:30:00Z",
+        "context": {
+          "encounter": [
+            {
+              "reference": "Encounter/p4d-hf-001-enc-1"
+            }
+          ]
+        },
+        "content": [
+          {
+            "attachment": {
+              "contentType": "text/plain",
+              "data": "U1lOVEhFVElDIE5PVEUuIFRocmVlIHdlZWtzIG9mIHByb2dyZXNzaXZlIGV4ZXJ0aW9uYWwgZHlzcG5lYSwgbm93IHR3by1waWxsb3cgb3J0aG9wbmVhLiBCaWxhdGVyYWwgMysgcGl0dGluZyBlZGVtYSB0byB0aGUga25lZXMu"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "DocumentReference/p4d-hf-001-note-ed-1"
+      }
+    },
+    {
+      "fullUrl": "Observation/p4d-hf-001-obs-bnp-1",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "p4d-hf-001-obs-bnp-1",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://patient4d.dev/tags",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "NT-proBNP",
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "33762-6"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p4d-hf-001"
+        },
+        "encounter": {
+          "reference": "Encounter/p4d-hf-001-enc-1"
+        },
+        "effectiveDateTime": "2026-11-20T08:25:00Z",
+        "issued": "2026-11-20T09:10:00Z",
+        "valueQuantity": {
+          "value": 3850,
+          "unit": "pg/mL"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/p4d-hf-001-obs-bnp-1"
+      }
+    },
+    {
+      "fullUrl": "MedicationRequest/p4d-hf-001-med-furosemide",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "p4d-hf-001-med-furosemide",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://patient4d.dev/tags",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "Furosemide (intravenous)"
+        },
+        "subject": {
+          "reference": "Patient/p4d-hf-001"
+        },
+        "encounter": {
+          "reference": "Encounter/p4d-hf-001-enc-1"
+        },
+        "authoredOn": "2026-11-20T10:00:00Z"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "MedicationRequest/p4d-hf-001-med-furosemide"
+      }
+    },
+    {
+      "fullUrl": "Observation/p4d-hf-001-obs-o2flow-1",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "p4d-hf-001-obs-o2flow-1",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://patient4d.dev/tags",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "status": "final",
+        "code": {
+          "text": "Oxygen flow rate"
+        },
+        "subject": {
+          "reference": "Patient/p4d-hf-001"
+        },
+        "encounter": {
+          "reference": "Encounter/p4d-hf-001-enc-1"
+        },
+        "effectiveDateTime": "2026-11-20T10:00:00Z",
+        "issued": "2026-11-20T10:00:00Z",
+        "valueQuantity": {
+          "value": 2,
+          "unit": "L/min"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/p4d-hf-001-obs-o2flow-1"
+      }
+    },
+    {
+      "fullUrl": "Observation/p4d-hf-001-obs-weight-2",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "p4d-hf-001-obs-weight-2",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://patient4d.dev/tags",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Body weight",
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "29463-7"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p4d-hf-001"
+        },
+        "encounter": {
+          "reference": "Encounter/p4d-hf-001-enc-1"
+        },
+        "effectiveDateTime": "2026-11-23T07:40:00Z",
+        "issued": "2026-11-23T08:00:00Z",
+        "valueQuantity": {
+          "value": 88.1,
+          "unit": "kg"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/p4d-hf-001-obs-weight-2"
+      }
+    },
+    {
+      "fullUrl": "Observation/p4d-hf-001-obs-spo2-2",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "p4d-hf-001-obs-spo2-2",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://patient4d.dev/tags",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "SpO2 (4 L/min O2)",
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2708-6"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p4d-hf-001"
+        },
+        "encounter": {
+          "reference": "Encounter/p4d-hf-001-enc-1"
+        },
+        "effectiveDateTime": "2026-11-23T07:40:00Z",
+        "issued": "2026-11-23T08:00:00Z",
+        "valueQuantity": {
+          "value": 90,
+          "unit": "%"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/p4d-hf-001-obs-spo2-2"
+      }
+    },
+    {
+      "fullUrl": "Observation/p4d-hf-001-obs-o2flow-2",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "p4d-hf-001-obs-o2flow-2",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://patient4d.dev/tags",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Oxygen flow"
+        },
+        "subject": {
+          "reference": "Patient/p4d-hf-001"
+        },
+        "encounter": {
+          "reference": "Encounter/p4d-hf-001-enc-1"
+        },
+        "effectiveDateTime": "2026-11-23T07:40:00Z",
+        "issued": "2026-11-23T08:00:00Z",
+        "valueQuantity": {
+          "value": 4,
+          "unit": "L/min"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/p4d-hf-001-obs-o2flow-2"
+      }
+    },
+    {
+      "fullUrl": "DocumentReference/p4d-hf-001-note-day3",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "p4d-hf-001-note-day3",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://patient4d.dev/tags",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "status": "current",
+        "type": {
+          "text": "Day 3 progress note"
+        },
+        "subject": {
+          "reference": "Patient/p4d-hf-001"
+        },
+        "date": "2026-11-23T08:00:00Z",
+        "context": {
+          "encounter": [
+            {
+              "reference": "Encounter/p4d-hf-001-enc-1"
+            }
+          ]
+        },
+        "content": [
+          {
+            "attachment": {
+              "contentType": "text/plain",
+              "data": "U1lOVEhFVElDIE5PVEUuIE5ldCBuZWdhdGl2ZSB3aXRoIHdlaWdodCBkb3duIDQuMyBrZy4gTGVnIGVkZW1hIG5vdyAxKy4gU3RpbGwgcmVxdWlyaW5nIG94eWdlbiwgaW5jcmVhc2VkIHRvIDQgTC9taW4gb3Zlcm5pZ2h0Lg=="
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "DocumentReference/p4d-hf-001-note-day3"
+      }
+    },
+    {
+      "fullUrl": "ImagingStudy/p4d-hf-001-img-cxr-1",
+      "resource": {
+        "resourceType": "ImagingStudy",
+        "id": "p4d-hf-001-img-cxr-1",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://patient4d.dev/tags",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "use": "official",
+            "system": "urn:dicom:uid",
+            "value": "urn:oid:2.25.1199300295117561114309562972042178774"
+          }
+        ],
+        "status": "available",
+        "subject": {
+          "reference": "Patient/p4d-hf-001"
+        },
+        "encounter": {
+          "reference": "Encounter/p4d-hf-001-enc-1"
+        },
+        "started": "2026-11-20T09:05:00Z",
+        "description": "Chest radiograph, PA and lateral",
+        "numberOfSeries": 1,
+        "series": [
+          {
+            "uid": "2.25.102877840625229323255708450379345956",
+            "modality": {
+              "system": "http://dicom.nema.org/resources/ontology/DCM",
+              "code": "CR"
+            },
+            "description": "Chest radiograph, PA and lateral"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "ImagingStudy/p4d-hf-001-img-cxr-1"
+      }
+    },
+    {
+      "fullUrl": "DiagnosticReport/p4d-hf-001-rpt-cxr-1",
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "id": "p4d-hf-001-rpt-cxr-1",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://patient4d.dev/tags",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+                "code": "RAD"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Chest radiograph, PA and lateral"
+        },
+        "subject": {
+          "reference": "Patient/p4d-hf-001"
+        },
+        "encounter": {
+          "reference": "Encounter/p4d-hf-001-enc-1"
+        },
+        "effectiveDateTime": "2026-11-20T09:05:00Z",
+        "issued": "2026-11-20T09:40:00Z",
+        "imagingStudy": [
+          {
+            "reference": "ImagingStudy/p4d-hf-001-img-cxr-1"
+          }
+        ],
+        "conclusion": "SYNTHETIC REPORT. Chest radiograph, PA and lateral. The cardiac silhouette is enlarged. Bilateral interstitial opacities with septal lines. Small bilateral pleural effusions. No pneumothorax. Impression: cardiomegaly with interstitial opacities and small bilateral effusions.",
+        "presentedForm": [
+          {
+            "contentType": "text/plain",
+            "data": "U1lOVEhFVElDIFJFUE9SVC4gQ2hlc3QgcmFkaW9ncmFwaCwgUEEgYW5kIGxhdGVyYWwuIFRoZSBjYXJkaWFjIHNpbGhvdWV0dGUgaXMgZW5sYXJnZWQuIEJpbGF0ZXJhbCBpbnRlcnN0aXRpYWwgb3BhY2l0aWVzIHdpdGggc2VwdGFsIGxpbmVzLiBTbWFsbCBiaWxhdGVyYWwgcGxldXJhbCBlZmZ1c2lvbnMuIE5vIHBuZXVtb3Rob3JheC4gSW1wcmVzc2lvbjogY2FyZGlvbWVnYWx5IHdpdGggaW50ZXJzdGl0aWFsIG9wYWNpdGllcyBhbmQgc21hbGwgYmlsYXRlcmFsIGVmZnVzaW9ucy4="
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "DiagnosticReport/p4d-hf-001-rpt-cxr-1"
+      }
+    },
+    {
+      "fullUrl": "ImagingStudy/p4d-hf-001-img-echo-1",
+      "resource": {
+        "resourceType": "ImagingStudy",
+        "id": "p4d-hf-001-img-echo-1",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://patient4d.dev/tags",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "use": "official",
+            "system": "urn:dicom:uid",
+            "value": "urn:oid:2.25.1300740287411067133951603429900595046"
+          }
+        ],
+        "status": "available",
+        "subject": {
+          "reference": "Patient/p4d-hf-001"
+        },
+        "encounter": {
+          "reference": "Encounter/p4d-hf-001-enc-1"
+        },
+        "started": "2026-11-21T10:30:00Z",
+        "description": "Transthoracic echocardiogram",
+        "numberOfSeries": 1,
+        "series": [
+          {
+            "uid": "2.25.789326338980784534791659429640521806",
+            "modality": {
+              "system": "http://dicom.nema.org/resources/ontology/DCM",
+              "code": "US"
+            },
+            "description": "Transthoracic echocardiogram"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "ImagingStudy/p4d-hf-001-img-echo-1"
+      }
+    },
+    {
+      "fullUrl": "DiagnosticReport/p4d-hf-001-rpt-echo-1",
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "id": "p4d-hf-001-rpt-echo-1",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://patient4d.dev/tags",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+                "code": "RAD"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Transthoracic echocardiogram"
+        },
+        "subject": {
+          "reference": "Patient/p4d-hf-001"
+        },
+        "encounter": {
+          "reference": "Encounter/p4d-hf-001-enc-1"
+        },
+        "effectiveDateTime": "2026-11-21T10:30:00Z",
+        "issued": "2026-11-21T11:45:00Z",
+        "imagingStudy": [
+          {
+            "reference": "ImagingStudy/p4d-hf-001-img-echo-1"
+          }
+        ],
+        "conclusion": "SYNTHETIC REPORT. Transthoracic echocardiogram. Left ventricle is dilated (LVIDd 64 mm) with global hypokinesis. LVEF approximately 28% (biplane). Moderate mitral regurgitation. Aortic valve opens well, no significant stenosis. Right ventricular size and function not well seen.",
+        "presentedForm": [
+          {
+            "contentType": "text/plain",
+            "data": "U1lOVEhFVElDIFJFUE9SVC4gVHJhbnN0aG9yYWNpYyBlY2hvY2FyZGlvZ3JhbS4gTGVmdCB2ZW50cmljbGUgaXMgZGlsYXRlZCAoTFZJRGQgNjQgbW0pIHdpdGggZ2xvYmFsIGh5cG9raW5lc2lzLiBMVkVGIGFwcHJveGltYXRlbHkgMjglIChiaXBsYW5lKS4gTW9kZXJhdGUgbWl0cmFsIHJlZ3VyZ2l0YXRpb24uIEFvcnRpYyB2YWx2ZSBvcGVucyB3ZWxsLCBubyBzaWduaWZpY2FudCBzdGVub3Npcy4gUmlnaHQgdmVudHJpY3VsYXIgc2l6ZSBhbmQgZnVuY3Rpb24gbm90IHdlbGwgc2Vlbi4="
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "DiagnosticReport/p4d-hf-001-rpt-echo-1"
+      }
+    },
+    {
+      "fullUrl": "ImagingStudy/p4d-hf-001-img-ct-1",
+      "resource": {
+        "resourceType": "ImagingStudy",
+        "id": "p4d-hf-001-img-ct-1",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://patient4d.dev/tags",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "use": "official",
+            "system": "urn:dicom:uid",
+            "value": "urn:oid:2.25.1096151433530735974822056092561660944"
+          }
+        ],
+        "status": "available",
+        "subject": {
+          "reference": "Patient/p4d-hf-001"
+        },
+        "encounter": {
+          "reference": "Encounter/p4d-hf-001-enc-1"
+        },
+        "started": "2026-11-23T14:20:00Z",
+        "description": "CT chest without contrast",
+        "numberOfSeries": 1,
+        "series": [
+          {
+            "uid": "2.25.857939014601869744908740630182210529",
+            "modality": {
+              "system": "http://dicom.nema.org/resources/ontology/DCM",
+              "code": "CT"
+            },
+            "description": "CT chest without contrast"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "ImagingStudy/p4d-hf-001-img-ct-1"
+      }
+    },
+    {
+      "fullUrl": "DiagnosticReport/p4d-hf-001-rpt-ct-1",
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "id": "p4d-hf-001-rpt-ct-1",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://patient4d.dev/tags",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+                "code": "RAD"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "CT chest without contrast"
+        },
+        "subject": {
+          "reference": "Patient/p4d-hf-001"
+        },
+        "encounter": {
+          "reference": "Encounter/p4d-hf-001-enc-1"
+        },
+        "effectiveDateTime": "2026-11-23T14:20:00Z",
+        "issued": "2026-11-23T15:30:00Z",
+        "imagingStudy": [
+          {
+            "reference": "ImagingStudy/p4d-hf-001-img-ct-1"
+          }
+        ],
+        "conclusion": "SYNTHETIC REPORT. CT chest without contrast. Residual small-to-moderate bilateral pleural effusions, right larger than left. Compressive atelectasis of both lower lobes adjacent to the effusions. Interstitial thickening has improved compared with the admission radiograph. No consolidation. Non-contrast technique: pulmonary arteries not assessed.",
+        "presentedForm": [
+          {
+            "contentType": "text/plain",
+            "data": "U1lOVEhFVElDIFJFUE9SVC4gQ1QgY2hlc3Qgd2l0aG91dCBjb250cmFzdC4gUmVzaWR1YWwgc21hbGwtdG8tbW9kZXJhdGUgYmlsYXRlcmFsIHBsZXVyYWwgZWZmdXNpb25zLCByaWdodCBsYXJnZXIgdGhhbiBsZWZ0LiBDb21wcmVzc2l2ZSBhdGVsZWN0YXNpcyBvZiBib3RoIGxvd2VyIGxvYmVzIGFkamFjZW50IHRvIHRoZSBlZmZ1c2lvbnMuIEludGVyc3RpdGlhbCB0aGlja2VuaW5nIGhhcyBpbXByb3ZlZCBjb21wYXJlZCB3aXRoIHRoZSBhZG1pc3Npb24gcmFkaW9ncmFwaC4gTm8gY29uc29saWRhdGlvbi4gTm9uLWNvbnRyYXN0IHRlY2huaXF1ZTogcHVsbW9uYXJ5IGFydGVyaWVzIG5vdCBhc3Nlc3NlZC4="
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "DiagnosticReport/p4d-hf-001-rpt-ct-1"
+      }
+    }
+  ]
+}

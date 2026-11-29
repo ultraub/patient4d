@@ -1,0 +1,71 @@
+{
+  "note": "Scripted mock-agent output (mode=mock). Not LLM output.",
+  "responses": [
+    {
+      "stage": 1,
+      "intent": "summary",
+      "question": "Summarize the patient's current condition.",
+      "file": "stage-1.summary.json"
+    },
+    {
+      "stage": 2,
+      "intent": "summary",
+      "question": "Summarize the patient's current condition.",
+      "file": "stage-2.summary.json"
+    },
+    {
+      "stage": 2,
+      "intent": "latest_study",
+      "question": "What does the latest imaging study contribute?",
+      "file": "stage-2.latest_study.json"
+    },
+    {
+      "stage": 3,
+      "intent": "summary",
+      "question": "Summarize the patient's current condition.",
+      "file": "stage-3.summary.json"
+    },
+    {
+      "stage": 3,
+      "intent": "latest_study",
+      "question": "What does the latest imaging study contribute?",
+      "file": "stage-3.latest_study.json"
+    },
+    {
+      "stage": 4,
+      "intent": "summary",
+      "question": "Summarize the patient's current condition.",
+      "file": "stage-4.summary.json"
+    },
+    {
+      "stage": 4,
+      "intent": "latest_study",
+      "question": "What does the latest imaging study contribute?",
+      "file": "stage-4.latest_study.json"
+    },
+    {
+      "stage": 4,
+      "intent": "hypoxemia",
+      "question": "Why is this patient still hypoxic despite diuresis?",
+      "file": "stage-4.hypoxemia.json"
+    },
+    {
+      "stage": 5,
+      "intent": "summary",
+      "question": "Summarize the patient's current condition.",
+      "file": "stage-5.summary.json"
+    },
+    {
+      "stage": 5,
+      "intent": "latest_study",
+      "question": "What does the latest imaging study contribute?",
+      "file": "stage-5.latest_study.json"
+    },
+    {
+      "stage": 5,
+      "intent": "hypoxemia",
+      "question": "Why is this patient still hypoxic despite diuresis?",
+      "file": "stage-5.hypoxemia.json"
+    }
+  ]
+}

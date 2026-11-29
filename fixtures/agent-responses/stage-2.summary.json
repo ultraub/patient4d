@@ -1,0 +1,178 @@
+{
+  "id": "ar-fixture-s2-summary",
+  "patientId": "p4d-hf-001",
+  "patientStateVersion": 2,
+  "asOf": "2026-11-20T10:00:00Z",
+  "generatedAt": "2026-11-20T10:00:00Z",
+  "mode": "mock",
+  "assessment": "Key findings: Bilateral 3+ pitting edema; Progressive dyspnea with orthopnea; Hypoxemia (SpO2 89% on room air); Elevated NT-proBNP (3,850 pg/mL); Cardiomegaly; Bilateral interstitial opacities. 5 clinical question(s) remain open.",
+  "claims": [
+    {
+      "text": "Bilateral 3+ pitting edema.",
+      "certainty": "established",
+      "evidenceIds": [
+        "note-ed-1"
+      ]
+    },
+    {
+      "text": "Progressive dyspnea with orthopnea.",
+      "certainty": "established",
+      "evidenceIds": [
+        "note-ed-1"
+      ]
+    },
+    {
+      "text": "Hypoxemia (SpO2 89% on room air).",
+      "certainty": "established",
+      "evidenceIds": [
+        "obs-spo2-1"
+      ]
+    },
+    {
+      "text": "Elevated NT-proBNP (3,850 pg/mL).",
+      "certainty": "established",
+      "evidenceIds": [
+        "obs-bnp-1"
+      ]
+    },
+    {
+      "text": "Cardiomegaly.",
+      "certainty": "established",
+      "evidenceIds": [
+        "src-img-cxr-1-e1"
+      ]
+    },
+    {
+      "text": "Bilateral interstitial opacities.",
+      "certainty": "established",
+      "evidenceIds": [
+        "src-img-cxr-1-e2"
+      ]
+    }
+  ],
+  "evidenceIds": [
+    "note-ed-1",
+    "obs-spo2-1",
+    "obs-bnp-1",
+    "src-img-cxr-1-e1",
+    "src-img-cxr-1-e2"
+  ],
+  "resolvedQuestions": [],
+  "remainingQuestions": [
+    {
+      "id": "q-lv-function",
+      "question": "What is the left ventricular systolic function?",
+      "anatomyIds": [
+        "heart.left_ventricle"
+      ],
+      "priority": "high",
+      "decisionRelevance": "Determines the heart failure phenotype and which therapies apply.",
+      "missingInformation": [
+        "Left ventricular ejection fraction",
+        "Ventricular size and wall motion"
+      ],
+      "status": "unresolved",
+      "evidenceIds": []
+    },
+    {
+      "id": "q-valves",
+      "question": "Is there significant valvular disease?",
+      "anatomyIds": [
+        "heart.mitral_valve",
+        "heart.aortic_valve"
+      ],
+      "priority": "medium",
+      "decisionRelevance": "Valve disease can cause or worsen heart failure and changes management.",
+      "missingInformation": [
+        "Valve structure and function on echocardiography"
+      ],
+      "status": "unresolved",
+      "evidenceIds": []
+    },
+    {
+      "id": "q-etiology",
+      "question": "What is the underlying cause of the cardiomyopathy?",
+      "anatomyIds": [
+        "heart"
+      ],
+      "priority": "high",
+      "decisionRelevance": "Ischemic and non-ischemic causes are investigated and treated differently.",
+      "missingInformation": [
+        "Cardiac structure and function",
+        "Ischemic evaluation"
+      ],
+      "status": "unresolved",
+      "evidenceIds": []
+    },
+    {
+      "id": "q-hypoxemia",
+      "question": "What explains the hypoxemia?",
+      "anatomyIds": [
+        "lung_left",
+        "lung_right",
+        "pleural_space_left",
+        "pleural_space_right"
+      ],
+      "priority": "high",
+      "decisionRelevance": "Persistent hypoxemia determines oxygen support, discharge readiness and whether another diagnosis is being missed.",
+      "missingInformation": [
+        "Response of oxygenation to decongestion"
+      ],
+      "status": "partially_resolved",
+      "evidenceIds": [
+        "src-img-cxr-1-e2"
+      ],
+      "statusRationale": "Radiograph findings support pulmonary congestion as a contributor."
+    },
+    {
+      "id": "q-renal",
+      "question": "Is renal function tolerating diuresis?",
+      "anatomyIds": [
+        "kidneys"
+      ],
+      "priority": "medium",
+      "decisionRelevance": "Guides diuretic dosing.",
+      "missingInformation": [
+        "Serum creatinine and electrolytes trend (not in the available record)"
+      ],
+      "status": "unresolved",
+      "evidenceIds": []
+    }
+  ],
+  "suggestedActions": [
+    {
+      "id": "sa-1",
+      "action": "Consider transthoracic echocardiography",
+      "rationale": "Ventricular function is not characterized in the record.",
+      "clinicalQuestionIds": [
+        "q-lv-function",
+        "q-valves"
+      ],
+      "evidenceIds": [],
+      "requiresClinicianReview": true,
+      "expectedInformationGain": "Ejection fraction, chamber size and valve function."
+    },
+    {
+      "id": "sa-2",
+      "action": "Check whether creatinine and electrolytes are already in the record before ordering",
+      "rationale": "Renal function during diuresis is not present in the available data.",
+      "clinicalQuestionIds": [
+        "q-renal"
+      ],
+      "evidenceIds": [],
+      "requiresClinicianReview": true
+    }
+  ],
+  "visualCommands": [
+    {
+      "id": "vc-1",
+      "action": "highlight_anatomy",
+      "anatomyIds": [
+        "lower_extremities",
+        "lung_left",
+        "lung_right",
+        "heart"
+      ]
+    }
+  ]
+}

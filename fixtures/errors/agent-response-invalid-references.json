@@ -1,0 +1,46 @@
+{
+  "_comment": "An agent response that cites evidence, anatomy and a study that do not exist. Server and client validation must drop the bad references and keep the rest.",
+  "id": "ar-fixture-invalid",
+  "patientId": "p4d-hf-001",
+  "patientStateVersion": 5,
+  "generatedAt": "2026-11-23T15:30:00Z",
+  "mode": "mock",
+  "assessment": "Deliberately malformed fixture.",
+  "claims": [
+    {
+      "text": "Claim citing invented evidence.",
+      "certainty": "established",
+      "evidenceIds": [
+        "made-up-evidence"
+      ]
+    }
+  ],
+  "evidenceIds": [
+    "made-up-evidence",
+    "src-img-ct-1-e2"
+  ],
+  "resolvedQuestions": [],
+  "remainingQuestions": [],
+  "suggestedActions": [],
+  "visualCommands": [
+    {
+      "id": "vc-1",
+      "action": "highlight_anatomy",
+      "anatomyIds": [
+        "spleen"
+      ]
+    },
+    {
+      "id": "vc-2",
+      "action": "open_study",
+      "studyId": "img-mri-9"
+    },
+    {
+      "id": "vc-3",
+      "action": "highlight_anatomy",
+      "anatomyIds": [
+        "lung_right.lower_lobe"
+      ]
+    }
+  ]
+}

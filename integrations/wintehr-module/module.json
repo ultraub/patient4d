@@ -1,0 +1,5 @@
+{
+  "key": "patient4d",
+  "label": "Patient4D",
+  "description": "Launches the Patient4D workspace for the current patient from the WintEHR chart. Frontend only: Patient4D reads FHIR itself, so this module ships no backend routers."
+}

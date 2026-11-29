@@ -1,0 +1,23 @@
+{
+  "version": "0.1.0",
+  "structures": [
+    { "id": "body", "label": "Whole body" },
+    { "id": "thorax", "label": "Thorax", "parentId": "body" },
+    { "id": "heart", "label": "Heart", "parentId": "thorax" },
+    { "id": "heart.left_ventricle", "label": "Left ventricle", "parentId": "heart", "laterality": "left" },
+    { "id": "heart.right_ventricle", "label": "Right ventricle", "parentId": "heart", "laterality": "right" },
+    { "id": "heart.left_atrium", "label": "Left atrium", "parentId": "heart", "laterality": "left" },
+    { "id": "heart.right_atrium", "label": "Right atrium", "parentId": "heart", "laterality": "right" },
+    { "id": "heart.mitral_valve", "label": "Mitral valve", "parentId": "heart" },
+    { "id": "heart.aortic_valve", "label": "Aortic valve", "parentId": "heart" },
+    { "id": "lung_left", "label": "Left lung", "parentId": "thorax", "laterality": "left" },
+    { "id": "lung_right", "label": "Right lung", "parentId": "thorax", "laterality": "right" },
+    { "id": "lung_left.lower_lobe", "label": "Left lower lobe", "parentId": "lung_left", "laterality": "left" },
+    { "id": "lung_right.lower_lobe", "label": "Right lower lobe", "parentId": "lung_right", "laterality": "right" },
+    { "id": "pleural_space_left", "label": "Left pleural space", "parentId": "thorax", "laterality": "left" },
+    { "id": "pleural_space_right", "label": "Right pleural space", "parentId": "thorax", "laterality": "right" },
+    { "id": "abdomen", "label": "Abdomen", "parentId": "body" },
+    { "id": "kidneys", "label": "Kidneys", "parentId": "abdomen", "laterality": "bilateral" },
+    { "id": "lower_extremities", "label": "Lower extremities", "parentId": "body", "laterality": "bilateral" }
+  ]
+}

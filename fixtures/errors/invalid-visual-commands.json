@@ -1,0 +1,63 @@
+[
+  {
+    "reason": "unknown action",
+    "command": {
+      "id": "vc-bad-1",
+      "action": "run_script",
+      "anatomyIds": [
+        "heart"
+      ]
+    }
+  },
+  {
+    "reason": "anatomy id not in the registry",
+    "command": {
+      "id": "vc-bad-2",
+      "action": "highlight_anatomy",
+      "anatomyIds": [
+        "heart.left_ventrical"
+      ]
+    }
+  },
+  {
+    "reason": "missing required anatomyIds",
+    "command": {
+      "id": "vc-bad-3",
+      "action": "focus_anatomy"
+    }
+  },
+  {
+    "reason": "study not in the patient state",
+    "command": {
+      "id": "vc-bad-4",
+      "action": "open_study",
+      "studyId": "img-mri-9"
+    }
+  },
+  {
+    "reason": "evidence not in the patient state",
+    "command": {
+      "id": "vc-bad-5",
+      "action": "open_evidence",
+      "evidenceIds": [
+        "made-up-evidence"
+      ]
+    }
+  },
+  {
+    "reason": "extra property (code injection attempt)",
+    "command": {
+      "id": "vc-bad-6",
+      "action": "reset_view",
+      "script": "alert(1)"
+    }
+  },
+  {
+    "reason": "invalid layer",
+    "command": {
+      "id": "vc-bad-7",
+      "action": "set_layer",
+      "layer": "xray_vision"
+    }
+  }
+]

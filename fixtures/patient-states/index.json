@@ -1,0 +1,70 @@
+{
+  "patientId": "p4d-hf-001",
+  "synthetic": true,
+  "stages": [
+    {
+      "stage": 1,
+      "id": "stage-1-presentation",
+      "label": "1. Clinical presentation",
+      "file": "stage-1-presentation.json",
+      "introduces": null,
+      "released": [],
+      "version": 1,
+      "asOf": "2026-11-20T10:00:00Z"
+    },
+    {
+      "stage": 2,
+      "id": "stage-2-chest-radiograph",
+      "label": "2. After chest radiograph",
+      "file": "stage-2-chest-radiograph.json",
+      "introduces": "img-cxr-1",
+      "released": [
+        "img-cxr-1"
+      ],
+      "version": 2,
+      "asOf": "2026-11-20T10:00:00Z"
+    },
+    {
+      "stage": 3,
+      "id": "stage-3-echocardiography",
+      "label": "3. After echocardiography",
+      "file": "stage-3-echocardiography.json",
+      "introduces": "img-echo-1",
+      "released": [
+        "img-cxr-1",
+        "img-echo-1"
+      ],
+      "version": 3,
+      "asOf": "2026-11-21T11:45:00Z"
+    },
+    {
+      "stage": 4,
+      "id": "stage-4-after-diuresis",
+      "label": "4. After diuresis",
+      "file": "stage-4-after-diuresis.json",
+      "introduces": "ev-diuresis-response",
+      "released": [
+        "img-cxr-1",
+        "img-echo-1",
+        "ev-diuresis-response"
+      ],
+      "version": 4,
+      "asOf": "2026-11-23T08:00:00Z"
+    },
+    {
+      "stage": 5,
+      "id": "stage-5-chest-ct",
+      "label": "5. After chest CT",
+      "file": "stage-5-chest-ct.json",
+      "introduces": "img-ct-1",
+      "released": [
+        "img-cxr-1",
+        "img-echo-1",
+        "ev-diuresis-response",
+        "img-ct-1"
+      ],
+      "version": 5,
+      "asOf": "2026-11-23T15:30:00Z"
+    }
+  ]
+}

@@ -1,0 +1,638 @@
+{
+  "_comment": "SYNTHETIC demonstration case. Not a real patient. Clinical content is a first draft for the cardiology lead (workstream 2) to validate and correct. Consumed by services/api/p4d/clinical_state/reference_engine.py; snapshots in fixtures/patient-states/ are generated from it (make fixtures).",
+  "synthetic": true,
+  "patientId": "p4d-hf-001",
+  "encounterId": "p4d-hf-001-enc-1",
+  "demographics": {
+    "name": "Morgan Ellery (SYNTHETIC)",
+    "sex": "male",
+    "birthDate": "1962-03-14",
+    "ageYears": 64,
+    "mrn": "P4D-DEMO-001"
+  },
+  "events": [
+    {
+      "id": "ev-presentation",
+      "release": "initial",
+      "kind": "presentation",
+      "label": "Emergency presentation: progressive dyspnea, orthopnea, leg swelling",
+      "occurredAt": "2026-11-20T08:10:00Z",
+      "availableAt": "2026-11-20T08:30:00Z",
+      "observations": [
+        {
+          "id": "obs-hr-1",
+          "concept": "heart_rate",
+          "label": "Heart rate",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8867-4"
+          },
+          "value": 112,
+          "unit": "/min",
+          "interpretation": "abnormal"
+        },
+        {
+          "id": "obs-rr-1",
+          "concept": "respiratory_rate",
+          "label": "Respiratory rate",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "9279-1"
+          },
+          "value": 28,
+          "unit": "/min",
+          "interpretation": "abnormal"
+        },
+        {
+          "id": "obs-spo2-1",
+          "concept": "oxygen_saturation",
+          "label": "SpO2 (room air)",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "2708-6"
+          },
+          "value": 89,
+          "unit": "%",
+          "interpretation": "abnormal"
+        },
+        {
+          "id": "obs-sbp-1",
+          "concept": "systolic_bp",
+          "label": "Systolic BP",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8480-6"
+          },
+          "value": 108,
+          "unit": "mmHg",
+          "interpretation": "normal"
+        },
+        {
+          "id": "obs-dbp-1",
+          "concept": "diastolic_bp",
+          "label": "Diastolic BP",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8462-4"
+          },
+          "value": 72,
+          "unit": "mmHg",
+          "interpretation": "normal"
+        },
+        {
+          "id": "obs-weight-1",
+          "concept": "body_weight",
+          "label": "Body weight",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "29463-7"
+          },
+          "value": 92.4,
+          "unit": "kg",
+          "interpretation": "unknown"
+        }
+      ],
+      "findings": [
+        {
+          "id": "f-dyspnea",
+          "concept": "dyspnea",
+          "label": "Progressive dyspnea with orthopnea",
+          "anatomyIds": [
+            "lung_left",
+            "lung_right"
+          ],
+          "assertion": "present",
+          "evidenceStatus": "documented",
+          "severity": "moderate",
+          "evidence": [
+            "note-ed-1"
+          ]
+        },
+        {
+          "id": "f-hypoxemia-1",
+          "concept": "hypoxemia",
+          "label": "Hypoxemia (SpO2 89% on room air)",
+          "anatomyIds": [
+            "lung_left",
+            "lung_right"
+          ],
+          "assertion": "present",
+          "evidenceStatus": "measured",
+          "severity": "moderate",
+          "measurement": {
+            "value": 89,
+            "unit": "%",
+            "label": "SpO2"
+          },
+          "evidence": [
+            "obs-spo2-1"
+          ]
+        },
+        {
+          "id": "f-tachycardia",
+          "concept": "tachycardia",
+          "label": "Sinus tachycardia (112/min)",
+          "anatomyIds": [
+            "heart"
+          ],
+          "assertion": "present",
+          "evidenceStatus": "measured",
+          "severity": "mild",
+          "measurement": {
+            "value": 112,
+            "unit": "/min",
+            "label": "Heart rate"
+          },
+          "evidence": [
+            "obs-hr-1"
+          ]
+        },
+        {
+          "id": "f-edema-1",
+          "concept": "peripheral_edema",
+          "label": "Bilateral 3+ pitting edema",
+          "anatomyIds": [
+            "lower_extremities"
+          ],
+          "assertion": "present",
+          "evidenceStatus": "documented",
+          "severity": "severe",
+          "evidence": [
+            "note-ed-1"
+          ]
+        }
+      ],
+      "problems": [
+        {
+          "id": "prob-hf",
+          "label": "Suspected new-onset heart failure",
+          "status": "suspected",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "84114007",
+            "display": "Heart failure"
+          },
+          "findingConcepts": [
+            "dyspnea",
+            "peripheral_edema",
+            "elevated_nt_probnp"
+          ],
+          "evidence": [
+            "note-ed-1"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "note-ed-1",
+          "kind": "document_span",
+          "label": "ED physician note",
+          "fhir": {
+            "resourceType": "DocumentReference",
+            "id": "p4d-hf-001-note-ed-1"
+          },
+          "span": {
+            "text": "Three weeks of progressive exertional dyspnea, now two-pillow orthopnea. Bilateral 3+ pitting edema to the knees."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ev-labs",
+      "release": "initial",
+      "kind": "observation",
+      "label": "NT-proBNP 3,850 pg/mL",
+      "occurredAt": "2026-11-20T08:25:00Z",
+      "availableAt": "2026-11-20T09:10:00Z",
+      "observations": [
+        {
+          "id": "obs-bnp-1",
+          "concept": "nt_probnp",
+          "label": "NT-proBNP",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "33762-6"
+          },
+          "value": 3850,
+          "unit": "pg/mL",
+          "interpretation": "abnormal"
+        }
+      ],
+      "findings": [
+        {
+          "id": "f-bnp",
+          "concept": "elevated_nt_probnp",
+          "label": "Elevated NT-proBNP (3,850 pg/mL)",
+          "anatomyIds": [
+            "heart"
+          ],
+          "assertion": "present",
+          "evidenceStatus": "measured",
+          "severity": "moderate",
+          "measurement": {
+            "value": 3850,
+            "unit": "pg/mL",
+            "label": "NT-proBNP"
+          },
+          "evidence": [
+            "obs-bnp-1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ev-treatment-start",
+      "release": "initial",
+      "kind": "intervention",
+      "label": "IV loop diuretic and supplemental oxygen started",
+      "occurredAt": "2026-11-20T10:00:00Z",
+      "availableAt": "2026-11-20T10:00:00Z",
+      "interventions": [
+        {
+          "id": "int-furosemide",
+          "label": "IV furosemide",
+          "kind": "medication",
+          "fhir": {
+            "resourceType": "MedicationRequest",
+            "id": "p4d-hf-001-med-furosemide"
+          }
+        },
+        {
+          "id": "int-oxygen",
+          "label": "Supplemental oxygen 2 L/min nasal cannula",
+          "kind": "respiratory_support",
+          "fhir": {
+            "resourceType": "Observation",
+            "id": "p4d-hf-001-obs-o2flow-1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ev-diuresis-response",
+      "release": "manual",
+      "kind": "assessment",
+      "label": "Day 3 reassessment after diuresis",
+      "occurredAt": "2026-11-23T07:40:00Z",
+      "availableAt": "2026-11-23T08:00:00Z",
+      "observations": [
+        {
+          "id": "obs-weight-2",
+          "concept": "body_weight",
+          "label": "Body weight",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "29463-7"
+          },
+          "value": 88.1,
+          "unit": "kg",
+          "interpretation": "unknown"
+        },
+        {
+          "id": "obs-spo2-2",
+          "concept": "oxygen_saturation",
+          "label": "SpO2 (4 L/min O2)",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "2708-6"
+          },
+          "value": 90,
+          "unit": "%",
+          "interpretation": "abnormal"
+        },
+        {
+          "id": "obs-o2flow-2",
+          "concept": "oxygen_flow",
+          "label": "Oxygen flow",
+          "value": 4,
+          "unit": "L/min",
+          "interpretation": "abnormal"
+        }
+      ],
+      "findings": [
+        {
+          "id": "f-edema-2",
+          "concept": "peripheral_edema",
+          "label": "Edema improved to 1+",
+          "anatomyIds": [
+            "lower_extremities"
+          ],
+          "assertion": "present",
+          "evidenceStatus": "documented",
+          "severity": "mild",
+          "trajectory": "improving",
+          "evidence": [
+            "note-day3"
+          ]
+        },
+        {
+          "id": "f-weight-loss",
+          "concept": "weight_decrease",
+          "label": "Weight down 4.3 kg since admission",
+          "anatomyIds": [
+            "body"
+          ],
+          "assertion": "present",
+          "evidenceStatus": "measured",
+          "trajectory": "improving",
+          "measurement": {
+            "value": -4.3,
+            "unit": "kg",
+            "label": "Weight change"
+          },
+          "evidence": [
+            "obs-weight-1",
+            "obs-weight-2"
+          ]
+        },
+        {
+          "id": "f-hypoxemia-2",
+          "concept": "hypoxemia",
+          "label": "Persistent hypoxemia; oxygen requirement up from 2 to 4 L/min",
+          "anatomyIds": [
+            "lung_left",
+            "lung_right"
+          ],
+          "assertion": "present",
+          "evidenceStatus": "measured",
+          "severity": "moderate",
+          "trajectory": "worsening",
+          "measurement": {
+            "value": 90,
+            "unit": "%",
+            "label": "SpO2 on 4 L/min"
+          },
+          "evidence": [
+            "obs-spo2-2",
+            "obs-o2flow-2"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "note-day3",
+          "kind": "document_span",
+          "label": "Day 3 progress note",
+          "fhir": {
+            "resourceType": "DocumentReference",
+            "id": "p4d-hf-001-note-day3"
+          },
+          "span": {
+            "text": "Net negative with weight down 4.3 kg. Leg edema now 1+. Still requiring oxygen, increased to 4 L/min overnight."
+          }
+        }
+      ]
+    }
+  ],
+  "studies": [
+    {
+      "id": "img-cxr-1",
+      "modality": "CR",
+      "description": "Chest radiograph, PA and lateral",
+      "performedAt": "2026-11-20T09:05:00Z",
+      "availableAt": "2026-11-20T09:40:00Z",
+      "anatomyIds": [
+        "thorax"
+      ],
+      "fhirImagingStudyId": "p4d-hf-001-img-cxr-1",
+      "fhirDiagnosticReportId": "p4d-hf-001-rpt-cxr-1",
+      "reportText": "SYNTHETIC REPORT. Chest radiograph, PA and lateral. The cardiac silhouette is enlarged. Bilateral interstitial opacities with septal lines. Small bilateral pleural effusions. No pneumothorax. Impression: cardiomegaly with interstitial opacities and small bilateral effusions.",
+      "viewer": {
+        "kind": "static",
+        "imageUrls": [
+          "placeholder-images/img-cxr-1.svg"
+        ],
+        "note": "Placeholder graphic, not a radiograph."
+      }
+    },
+    {
+      "id": "img-echo-1",
+      "modality": "US",
+      "description": "Transthoracic echocardiogram",
+      "performedAt": "2026-11-21T10:30:00Z",
+      "availableAt": "2026-11-21T11:45:00Z",
+      "anatomyIds": [
+        "heart"
+      ],
+      "fhirImagingStudyId": "p4d-hf-001-img-echo-1",
+      "fhirDiagnosticReportId": "p4d-hf-001-rpt-echo-1",
+      "reportText": "SYNTHETIC REPORT. Transthoracic echocardiogram. Left ventricle is dilated (LVIDd 64 mm) with global hypokinesis. LVEF approximately 28% (biplane). Moderate mitral regurgitation. Aortic valve opens well, no significant stenosis. Right ventricular size and function not well seen.",
+      "viewer": {
+        "kind": "static",
+        "imageUrls": [
+          "placeholder-images/img-echo-1.svg"
+        ],
+        "note": "Placeholder graphic, not an echo loop."
+      }
+    },
+    {
+      "id": "img-ct-1",
+      "modality": "CT",
+      "description": "CT chest without contrast",
+      "performedAt": "2026-11-23T14:20:00Z",
+      "availableAt": "2026-11-23T15:30:00Z",
+      "anatomyIds": [
+        "thorax"
+      ],
+      "fhirImagingStudyId": "p4d-hf-001-img-ct-1",
+      "fhirDiagnosticReportId": "p4d-hf-001-rpt-ct-1",
+      "reportText": "SYNTHETIC REPORT. CT chest without contrast. Residual small-to-moderate bilateral pleural effusions, right larger than left. Compressive atelectasis of both lower lobes adjacent to the effusions. Interstitial thickening has improved compared with the admission radiograph. No consolidation. Non-contrast technique: pulmonary arteries not assessed.",
+      "viewer": {
+        "kind": "static",
+        "imageUrls": [
+          "placeholder-images/img-ct-1.svg"
+        ],
+        "note": "Placeholder graphic, not a CT slice."
+      }
+    }
+  ],
+  "inferences": [
+    {
+      "id": "f-inf-congestion",
+      "whenAll": [
+        "pulmonary_interstitial_opacities",
+        "elevated_nt_probnp"
+      ],
+      "finding": {
+        "concept": "pulmonary_congestion",
+        "label": "Pulmonary congestion (supported by interstitial opacities and elevated NT-proBNP)",
+        "anatomyIds": [
+          "lung_left",
+          "lung_right"
+        ],
+        "assertion": "present"
+      },
+      "severityFrom": "pulmonary_interstitial_opacities"
+    },
+    {
+      "id": "f-inf-discordance",
+      "whenAll": [
+        "weight_decrease",
+        "hypoxemia"
+      ],
+      "finding": {
+        "concept": "decongestion_hypoxemia_discordance",
+        "label": "Hypoxemia persists while systemic congestion improves",
+        "anatomyIds": [
+          "lung_left",
+          "lung_right"
+        ],
+        "assertion": "present",
+        "trajectory": "worsening"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-lv-function",
+      "question": "What is the left ventricular systolic function?",
+      "anatomyIds": [
+        "heart.left_ventricle"
+      ],
+      "priority": "high",
+      "decisionRelevance": "Determines the heart failure phenotype and which therapies apply.",
+      "missingInformation": [
+        "Left ventricular ejection fraction",
+        "Ventricular size and wall motion"
+      ],
+      "rules": [
+        {
+          "whenAll": [
+            "lv_systolic_dysfunction"
+          ],
+          "set": {
+            "status": "characterized",
+            "missingInformation": [],
+            "statusRationale": "Echocardiography reports a measured ejection fraction."
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-valves",
+      "question": "Is there significant valvular disease?",
+      "anatomyIds": [
+        "heart.mitral_valve",
+        "heart.aortic_valve"
+      ],
+      "priority": "medium",
+      "decisionRelevance": "Valve disease can cause or worsen heart failure and changes management.",
+      "missingInformation": [
+        "Valve structure and function on echocardiography"
+      ],
+      "rules": [
+        {
+          "whenAll": [
+            "mitral_regurgitation"
+          ],
+          "set": {
+            "status": "partially_resolved",
+            "missingInformation": [
+              "Mechanism of mitral regurgitation (functional versus primary)"
+            ],
+            "statusRationale": "Echocardiography grades the mitral regurgitation and excludes significant aortic stenosis; the mechanism is not stated."
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-etiology",
+      "question": "What is the underlying cause of the cardiomyopathy?",
+      "anatomyIds": [
+        "heart"
+      ],
+      "priority": "high",
+      "decisionRelevance": "Ischemic and non-ischemic causes are investigated and treated differently.",
+      "missingInformation": [
+        "Cardiac structure and function",
+        "Ischemic evaluation"
+      ],
+      "rules": [
+        {
+          "whenAll": [
+            "lv_systolic_dysfunction",
+            "global_hypokinesis"
+          ],
+          "set": {
+            "status": "unresolved",
+            "missingInformation": [
+              "Ischemic evaluation",
+              "Myocardial tissue characterization"
+            ],
+            "statusRationale": "The phenotype (dilated ventricle, global hypokinesis) is characterized; that does not establish the cause."
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-hypoxemia",
+      "question": "What explains the hypoxemia?",
+      "anatomyIds": [
+        "lung_left",
+        "lung_right",
+        "pleural_space_left",
+        "pleural_space_right"
+      ],
+      "priority": "high",
+      "decisionRelevance": "Persistent hypoxemia determines oxygen support, discharge readiness and whether another diagnosis is being missed.",
+      "missingInformation": [
+        "Chest imaging"
+      ],
+      "rules": [
+        {
+          "whenAll": [
+            "pulmonary_interstitial_opacities"
+          ],
+          "set": {
+            "status": "partially_resolved",
+            "missingInformation": [
+              "Response of oxygenation to decongestion"
+            ],
+            "statusRationale": "Radiograph findings support pulmonary congestion as a contributor."
+          }
+        },
+        {
+          "whenAll": [
+            "decongestion_hypoxemia_discordance"
+          ],
+          "set": {
+            "status": "partially_resolved",
+            "priority": "high",
+            "missingInformation": [
+              "Why oxygenation has not improved with decongestion",
+              "Cross-sectional characterization of lungs and pleura"
+            ],
+            "statusRationale": "Congestion is improving but the oxygen requirement is not; congestion alone no longer accounts for the hypoxemia."
+          }
+        },
+        {
+          "whenAll": [
+            "decongestion_hypoxemia_discordance",
+            "compressive_atelectasis"
+          ],
+          "set": {
+            "status": "partially_resolved",
+            "missingInformation": [
+              "Relative contribution of atelectasis and effusions to the hypoxemia",
+              "Pulmonary vasculature (not assessed on non-contrast CT)"
+            ],
+            "statusRationale": "CT shows residual effusions with compressive lower-lobe atelectasis, a plausible contributor. Causation is not established and the pulmonary arteries were not assessed."
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-renal",
+      "question": "Is renal function tolerating diuresis?",
+      "anatomyIds": [
+        "kidneys"
+      ],
+      "priority": "medium",
+      "decisionRelevance": "Guides diuretic dosing.",
+      "missingInformation": [
+        "Serum creatinine and electrolytes trend (not in the available record)"
+      ],
+      "rules": []
+    }
+  ]
+}
