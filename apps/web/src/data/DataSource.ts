@@ -1,0 +1,48 @@
+import type {
+  AgentRequest,
+  AgentResponse,
+  ImagingEvidenceBundle,
+  IngestResult,
+  PatientContext,
+  PatientState,
+} from '@patient4d/contracts';
+
+/** One piece of evidence the demo can introduce (a study or a clinical event). */
+export interface DemoStep {
+  id: string;
+  kind: 'study' | 'event';
+  label: string;
+  available_at: string;
+  released: boolean;
+}
+
+/** Error carrying an ApiError code so the UI can react to specific failures. */
+export class DataError extends Error {
+  constructor(
+    public code: string,
+    message: string,
+    public details: Record<string, unknown> = {},
+  ) {
+    super(message);
+  }
+}
+
+/**
+ * Everything the workspace needs from "the backend". Two implementations with
+ * identical behaviour as far as the UI can tell:
+ *  - ApiDataSource: the Patient4D API (which itself runs in fixture or WintEHR mode)
+ *  - FixtureDataSource: committed fixtures, entirely in the browser
+ */
+export interface DataSource {
+  readonly kind: 'api' | 'fixtures';
+  getContext(params: { patient?: string | null; encounter?: string | null }): Promise<PatientContext>;
+  getState(patientId: string, at?: string | null): Promise<PatientState>;
+  getSteps(patientId: string): Promise<DemoStep[]>;
+  /** Introduce a study or event. Idempotent. */
+  release(patientId: string, step: DemoStep): Promise<IngestResult>;
+  reset(patientId: string): Promise<void>;
+  getImagingEvidence(patientId: string, studyId: string): Promise<ImagingEvidenceBundle>;
+  ask(request: AgentRequest): Promise<AgentResponse>;
+  /** Resolve a relative asset path (mesh, image) from a contract to a URL the browser can load. */
+  fileUrl(relative: string): string;
+}
