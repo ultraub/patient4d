@@ -15,9 +15,5 @@
     "ajv": "^8.17.1",
     "ajv-formats": "^3.0.1"
   },
-  "devDependencies": {
-    "json-schema-to-typescript": "^15.0.2",
-    "typescript": "^5.6.3",
-    "vitest": "^2.1.4"
-  }
+  "description": "Patient4D shared contracts. Runtime dependencies only: this package is also linked into a WintEHR build as part of the Patient4D module, and npm installs a linked package's devDependencies too, so tooling lives in the repository root."
 }

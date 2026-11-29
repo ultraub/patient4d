@@ -12,7 +12,7 @@ WintEHR. You do not implement clinical, imaging, 3D or reasoning logic.
 - Shared contracts mechanics (schema tooling, generation, validation, change process).
 - Workspace layout and shared frontend state.
 - API routing and error handling.
-- EHR adapters and the WintEHR launcher module.
+- EHR adapters and the WintEHR module.
 - Integration testing, deployment, demo reliability.
 
 ## You own
@@ -21,7 +21,8 @@ WintEHR. You do not implement clinical, imaging, 3D or reasoning logic.
 - `services/api/p4d/app.py`, `ehr/`, `settings.py`, `store.py`, `errors.py`
 - `apps/web/src/workspace/`, `state/`, `data/`, `harness/` shell
 - `integrations/wintehr-module/`, `tools/`, `.github/`, root config and docs
-- The WintEHR branch `feat/patient4d-launch-poc`
+- The WintEHR branch `feat/module-dependencies` (platform support for modules that
+  declare their own packages; no Patient4D content)
 
 ## What already works (verified)
 
@@ -29,12 +30,15 @@ WintEHR. You do not implement clinical, imaging, 3D or reasoning logic.
 - `npm run dev:mock`: the same UI with no backend.
 - `npm run check`: contracts, fixtures, types, lint boundaries, 70 tests, build.
 - The whole demo sequence in a browser, including view commands and evidence.
-- Patient4D served under `/patient4d/` through the WintEHR dev proxy.
-- The launcher module inside WintEHR's own test suite and lint.
+- Patient4D composed into WintEHR as a native module: WintEHR's production
+  build, full test suites and module checks pass with it in the tree, and
+  WintEHR's `git status` shows none of it.
+- The workspace rendering in a browser from WintEHR's own dev server.
 
 Not yet verified, because no WintEHR stack was running: the tab inside a
-logged-in chart, the seed bundle against real HAPI, `FhirStateEngine` on
-real Synthea data. **These are your first tasks.**
+logged-in chart, the module's backend proxy end to end, the seed bundle
+against real HAPI, `FhirStateEngine` on real Synthea data, and the changed
+Docker build steps. **These are your first tasks.**
 
 ## Interfaces you hold steady
 
@@ -46,7 +50,8 @@ real Synthea data. **These are your first tasks.**
 | `DataSource` (API and fixture implementations) | `apps/web/src/data/` |
 | Workspace store and `ViewState` | `apps/web/src/state/` |
 | Visual command interpreter | `apps/web/src/state/visualCommands.ts` |
-| Launch contract `?patient=&encounter=` | `integrations/wintehr-module/frontend/launchUrl.js` |
+| `WorkspacePage` props (`patient`, `encounter`, `height`, `embedded`) | `apps/web/src/workspace/WorkspacePage.tsx` |
+| Module package declaration | `integrations/wintehr-module/frontend/package.json` |
 
 ## Tasks
 
@@ -56,8 +61,10 @@ real Synthea data. **These are your first tasks.**
 2. Bring up WintEHR and complete the live verification in
    `docs/architecture/03-wintehr-integration-plan.md`. Fix the seed bundle
    for anything real HAPI rejects.
-3. Push the WintEHR branch and open a pull request there once the tab is
-   verified in a chart (WintEHR's `verifying-live-endpoints` procedure applies).
+3. Push the WintEHR branch `feat/module-dependencies` and open a pull
+   request there once the tab is verified in a chart (WintEHR's
+   `verifying-live-endpoints` procedure applies). It contains platform
+   changes only.
 4. Swap in each workstream's real implementation as it lands, one at a time:
    imaging engine, state engine, avatar, agent. Each swap is one line.
 5. Integration smoke test that runs the demo sequence against the real
@@ -67,8 +74,8 @@ real Synthea data. **These are your first tasks.**
 7. Encounter context: today it is carried and displayed; decide with
    workstream 2 whether the state is filtered by encounter.
 8. Demo deployment: decide laptop dev servers versus a deployed WintEHR. If
-   deployed: a two-service compose file for Patient4D and the nginx
-   `/patient4d/` location (snippet in the integration plan).
+   deployed: a compose file for the Patient4D API, and its address in the
+   `module.patient4d.api_url` setting.
 9. Rehearse the fallbacks in `docs/demo/demo-script.md` on the demo machine.
 10. Stretch: SMART on FHIR launch (ADR migration steps).
 
@@ -76,8 +83,8 @@ real Synthea data. **These are your first tasks.**
 
 - A new developer gets a running workspace from the README in under ten minutes.
 - `npm run check` is green on `integration` at every checkpoint.
-- From the WintEHR chart of the demo patient, the Patient4D tab opens the
-  workspace for that patient, and "Back to WintEHR chart" returns.
+- From the WintEHR chart of the demo patient, the Patient4D tab shows the
+  workspace for that patient, natively in the chart.
 - Switching patients in WintEHR shows the new patient with no leftover state.
 - Each workstream's module was swapped in without edits to another
   workstream's directory.
@@ -88,28 +95,23 @@ real Synthea data. **These are your first tasks.**
 A general plugin framework for WintEHR; module federation; a database for
 derived state; message brokers; multi-user sessions; production auth.
 
-## Publishing the repository
+## Composing from the published repository
 
-The scaffold is a local git repository with no remote and no commits pushed.
-Creating a remote needs the team's decision on owner, name and visibility:
+The repository is published (private) with `main` and `integration`. A
+WintEHR deployment can compose the module straight from it:
 
-```bash
-cd patient4d
-git add -A && git commit -m "Patient4D scaffold"
-gh repo create <owner>/patient4d --private --source . --push
-git checkout -b integration && git push -u origin integration
+```json
+{ "modules": [ { "key": "patient4d",
+    "source": "git+https://github.com/<owner>/patient4d@<tag>#subdirectory=integrations/wintehr-module" } ] }
 ```
 
-Then change the source in WintEHR's `wintehr.modules.json` from the local
-path to `git+https://github.com/<owner>/patient4d@<tag>`. Note that
-`sync-modules.py` expects `module.json` at the root of the cloned source, so
-either publish `integrations/wintehr-module/` as its own small repository or
-keep composing from a local checkout during the hackathon.
+Use a local path while developing, so changes show up on the next sync.
 
-## WintEHR rules that bind the launcher module
+## WintEHR rules that bind the module
 
 - Platform imports only from `../sdk` (lint-enforced in WintEHR).
-- No hardcoded hosts: the embedded URL is relative by default.
-- A new environment variable must be forwarded in WintEHR's compose file and
-  documented in its `docs/CONFIGURATION.md` (done on the branch).
-- Edit the launcher here; re-run WintEHR's `scripts/sync-modules.py` to vendor it.
+- No hardcoded hosts: the tab calls the relative `/api/patient4d`.
+- Packages go in the module's `package.json`; host-owned libraries are peers.
+  `npm run lint:modules` in WintEHR checks the result.
+- Configuration is a module setting, not a new WintEHR environment variable.
+- Edit the module here; re-run WintEHR's `scripts/sync-modules.py` to compose it.
