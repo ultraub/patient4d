@@ -32,7 +32,9 @@ const Patient4DTab = ({ patientId, currentPatient }) => {
     <WorkspacePage
       patient={effectivePatientId}
       encounter={currentEncounter?.id ?? null}
-      height="max(640px, calc(100vh - 230px))"
+      // Tall enough for the 3D view to be usable on a laptop screen; the chart
+      // page scrolls when the window is shorter than this.
+      height="max(900px, calc(100vh - 200px))"
       embedded
     />
   );
