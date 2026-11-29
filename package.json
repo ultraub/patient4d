@@ -3,8 +3,13 @@
   "private": true,
   "version": "0.1.0",
   "description": "Patient4D: imaging-driven longitudinal patient visualization and clinical reasoning (hackathon scaffold)",
-  "workspaces": ["packages/*", "apps/*"],
-  "engines": { "node": ">=20" },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "setup": "npm install && npm run setup:api",
     "setup:api": "cd services/api && ${PYTHON:-python3} -m venv .venv && .venv/bin/pip install -q -e '.[dev]'",
@@ -25,6 +30,9 @@
     "build": "npm run build -w @patient4d/web"
   },
   "devDependencies": {
-    "concurrently": "^9.0.1"
+    "concurrently": "^9.0.1",
+    "json-schema-to-typescript": "^15.0.2",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.4"
   }
 }

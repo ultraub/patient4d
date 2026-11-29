@@ -1,77 +1,42 @@
 /**
- * Patient4DTab: embeds the Patient4D workspace for the chart's patient.
+ * Patient4DTab: the Patient4D workspace as a native WintEHR chart tab.
  *
- * States: no patient / checking / unavailable (with what to start) / embedded.
- * The embedded app is a separate deployment; this tab passes it the patient
- * and encounter ids in the URL and nothing else.
+ * The workspace is rendered in WintEHR's own React tree and theme. Its data
+ * comes from the module's backend half at /api/patient4d (a thin proxy to
+ * the Patient4D API), so the browser only ever talks to the WintEHR origin.
  */
 
-import React, { useCallback, useEffect, useState } from 'react';
-import { Alert, Box, Button, CircularProgress, Stack, Typography } from '@mui/material';
-import { OpenInNew as OpenInNewIcon, Refresh as RefreshIcon } from '@mui/icons-material';
+import React from 'react';
+import { Alert } from '@mui/material';
 import { useFHIRResource } from '../sdk';
-import { buildLaunchUrl, patient4dBase } from './launchUrl';
+import { WorkspacePage } from './app/workspace/WorkspacePage';
+import { setDataSource } from './app/data';
+import { ApiDataSource } from './app/data/ApiDataSource';
+
+// Relative by default (host-agnostic). REACT_APP_PATIENT4D_API_URL points a
+// build straight at a Patient4D API instead, e.g. for a frontend-only setup.
+export const patient4dApiBase = () =>
+  (import.meta.env.REACT_APP_PATIENT4D_API_URL || '/api/patient4d').replace(/\/$/, '');
+
+setDataSource(new ApiDataSource(patient4dApiBase()));
 
 const Patient4DTab = ({ patientId, currentPatient }) => {
   const effectivePatientId = patientId || currentPatient?.id;
   const { currentEncounter } = useFHIRResource() || {};
-  const [status, setStatus] = useState('checking'); // checking | ready | unavailable
-
-  const check = useCallback(async () => {
-    setStatus('checking');
-    try {
-      const response = await fetch(`${patient4dBase()}api/health`, { headers: { Accept: 'application/json' } });
-      const body = response.ok ? await response.json() : null;
-      setStatus(body?.status === 'ok' ? 'ready' : 'unavailable');
-    } catch {
-      setStatus('unavailable');
-    }
-  }, []);
-
-  useEffect(() => {
-    check();
-  }, [check]);
 
   if (!effectivePatientId) {
     return <Alert severity="info" sx={{ m: 2 }}>Pick a patient.</Alert>;
   }
-  const launchUrl = buildLaunchUrl(effectivePatientId, currentEncounter?.id);
-
-  if (status === 'checking') {
-    return (
-      <Stack alignItems="center" sx={{ p: 4 }} spacing={1}>
-        <CircularProgress size={24} />
-        <Typography variant="body2" color="text.secondary">Connecting to Patient4D…</Typography>
-      </Stack>
-    );
-  }
-  if (status === 'unavailable') {
-    return (
-      <Alert
-        severity="warning"
-        sx={{ m: 2 }}
-        action={<Button color="inherit" size="small" startIcon={<RefreshIcon />} onClick={check}>Retry</Button>}
-      >
-        Patient4D is not reachable at <code>{patient4dBase()}</code>. It is a separate application: start it
-        (see the patient4d repository README) and retry.
-      </Alert>
-    );
-  }
+  // Loading, error (with retry) and empty states are the workspace's own.
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 220px)', minHeight: 560 }}>
-      <Stack direction="row" justifyContent="flex-end" sx={{ px: 1, py: 0.5 }}>
-        <Button size="small" href={launchUrl} target="_blank" rel="noopener" endIcon={<OpenInNewIcon />}>
-          Open in a new window
-        </Button>
-      </Stack>
-      <Box
-        component="iframe"
-        key={launchUrl}
-        src={launchUrl}
-        title="Patient4D"
-        sx={{ flex: 1, width: '100%', border: 0 }}
-      />
-    </Box>
+    <WorkspacePage
+      patient={effectivePatientId}
+      encounter={currentEncounter?.id ?? null}
+      // Tall enough for the 3D view to be usable on a laptop screen; the chart
+      // page scrolls when the window is shorter than this.
+      height="max(900px, calc(100vh - 200px))"
+      embedded
+    />
   );
 };
 

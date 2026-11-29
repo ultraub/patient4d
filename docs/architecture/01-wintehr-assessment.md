@@ -140,15 +140,13 @@ Not reused, with the reason:
 
 ## 8. Limitations and open items
 
-- **Not verified against a running WintEHR.** Docker was not running during
-  this review. Verified by test or in a browser: Patient4D standalone, the
-  launcher module inside WintEHR's own test suite, and Patient4D served
-  through the WintEHR dev proxy at `/patient4d/`. Still to verify on a live
-  stack: the tab inside a logged-in chart, `tools/seed_wintehr.py` against
-  real HAPI (it may reject a field), and `FhirStateEngine` on Synthea data.
+- **Checked against a running WintEHR after this review was written.** The
+  review itself was done from the code. On 2026-11-29 the integration was
+  run on a WintEHR development server; results are in
+  `03-wintehr-integration-plan.md`.
 - A stock WintEHR has no patient matching the demo scenario; the seed bundle
   creates one.
 - If WintEHR is run with `JWT_ENABLED=true`, SMART enforcement turns on and
   Patient4D needs a token (`P4D_FHIR_BEARER_TOKEN` today; a SMART launch later).
-- WintEHR's production nginx has no `/patient4d/` route yet; see the
-  integration plan.
+- No WintEHR route is needed for Patient4D: the module's backend half serves
+  `/api/patient4d` (ADR 002).

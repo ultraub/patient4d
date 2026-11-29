@@ -1,5 +1,19 @@
 {
   "key": "patient4d",
   "label": "Patient4D",
-  "description": "Launches the Patient4D workspace for the current patient from the WintEHR chart. Frontend only: Patient4D reads FHIR itself, so this module ships no backend routers."
+  "description": "Anatomical, longitudinal patient view with imaging evidence and a reasoning copilot. The source of truth is the patient4d repository; WintEHR composes this directory.",
+  "backendTarget": "api/patient4d",
+  "routers": [
+    { "name": "Patient4D", "module": "router", "attr": "router", "tags": ["Patient4D"] }
+  ],
+  "exclude": [
+    "*.test.ts",
+    "*.test.tsx",
+    "FixtureDataSource.ts",
+    "standalone.ts",
+    "scripts",
+    "tsconfig.json",
+    "node_modules",
+    "__pycache__"
+  ]
 }

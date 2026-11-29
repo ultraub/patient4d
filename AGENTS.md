@@ -1,6 +1,8 @@
 # Patient4D: context for coding agents and developers
 
-Read this first, then the brief for your workstream in `docs/workstreams/`.
+Read this first, then `docs/TEAM-PLAN.md` (who does what) and the brief for
+your workstream in `docs/workstreams/`. `docs/TESTING.md` shows how to test
+your part without WintEHR.
 
 ## What we are building
 
@@ -15,9 +17,12 @@ CT. The demo script is `docs/demo/demo-script.md`; every workstream targets it.
 
 ## Architecture decisions (details in `docs/architecture/`)
 
-1. **Separate repository, standalone app.** Patient4D has its own frontend
-   and backend. WintEHR gets only a small launcher tab (ADR:
-   `02-adr-extension-architecture.md`).
+1. **Separate repository, two hosts.** Patient4D lives here and runs as a
+   standalone app for development. A WintEHR deployment includes it as a
+   native module composed from `integrations/wintehr-module/`; nothing is
+   committed to WintEHR (ADR 002: `05-adr-native-module.md`). The workspace
+   must stay host-agnostic: no router imports, data only through the
+   registered `DataSource`.
 2. **WintEHR is the record of truth.** Patient4D reads FHIR from it and never
    writes clinical data back. The patient state is derived and recomputed.
 3. **One shared patient state.** `PatientState` is the only representation of
@@ -47,7 +52,7 @@ CT. The demo script is `docs/demo/demo-script.md`; every workstream targets it.
 | `services/api/p4d/clinical_state/` + `apps/web/src/clinical/`, `timeline/` | P2 | state engine, clinical panel, timeline |
 | `apps/web/src/avatar/` | P3 | 3D avatar and reconstruction view |
 | `services/api/p4d/imaging/` + `apps/web/src/imaging/` | P4 | imaging engine, imaging panel, image viewer |
-| `services/api/p4d/ehr/`, `app.py`, `apps/web/src/workspace/`, `state/`, `data/`, `integrations/`, `tools/` | P5 | adapters, API, shell, shared state, WintEHR module |
+| `services/api/p4d/ehr/`, `app.py`, `apps/web/src/workspace/`, `state/`, `data/`, `integrations/`, `tools/` | P5 | adapters, API, shell, shared state, WintEHR module (frontend tab + backend proxy) |
 
 ## The interfaces between modules
 
@@ -89,6 +94,9 @@ npm run test:web       # vitest only
   shared store, React Three Fiber 8 for 3D. Give every MUI `Box` an explicit
   `component` prop: with React Three Fiber's JSX types loaded, a bare `Box`
   exceeds TypeScript's union limit (error TS2590).
+- A new npm package for the workspace is added in two places:
+  `apps/web/package.json` and `integrations/wintehr-module/frontend/package.json`
+  (React, MUI and Emotion only ever as `peerDependencies` there).
 - Every surface handles loading, error, empty and success.
 - User-facing text is plain and clinical. No marketing language.
 

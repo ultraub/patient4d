@@ -36,10 +36,11 @@ Standalone harnesses, one per workstream (work with `dev` or `dev:mock`):
 
 ## Run it inside WintEHR
 
-See [docs/architecture/03-wintehr-integration-plan.md](docs/architecture/03-wintehr-integration-plan.md).
-In short: load the demo patient with `tools/seed_wintehr.py`, start Patient4D
-with `P4D_EHR_MODE=wintehr P4D_BASE=/patient4d/`, and use the WintEHR branch
-`feat/patient4d-launch-poc`, which adds a Patient4D tab to the patient chart.
+Patient4D is also a WintEHR module. A WintEHR deployment opts in by listing
+`integrations/wintehr-module` in its own `wintehr.modules.json`; the workspace
+then appears as a native "Patient4D" tab in the patient chart, and nothing
+from this repository is committed to WintEHR. Steps:
+[docs/architecture/03-wintehr-integration-plan.md](docs/architecture/03-wintehr-integration-plan.md).
 
 ## Layout
 
@@ -48,10 +49,17 @@ packages/contracts/     JSON Schema (source of truth), generated TS types, valid
 fixtures/               synthetic case, imaging bundles, staged patient states, agent answers, error cases
 services/api/p4d/       one FastAPI process: ehr/ clinical_state/ imaging/ agent/ + app.py
 apps/web/src/           workspace/ avatar/ clinical/ imaging/ copilot/ timeline/ state/ data/ harness/
-integrations/           the WintEHR launcher module (vendored by WintEHR's sync-modules.py)
+integrations/           Patient4D as a WintEHR module (composed by WintEHR's sync-modules.py)
 tools/                  fixture generator, placeholder mesh writer, WintEHR seeder
 docs/                   architecture decisions, five workstream briefs, demo script
 ```
 
-Start with [AGENTS.md](AGENTS.md), then your workstream brief in
-[docs/workstreams/](docs/workstreams/).
+## Where to start
+
+| You want | Read |
+|---|---|
+| Who does what, and what to do first | [docs/TEAM-PLAN.md](docs/TEAM-PLAN.md) |
+| How to test your part with no WintEHR | [docs/TESTING.md](docs/TESTING.md) |
+| Rules and conventions for people and coding agents | [AGENTS.md](AGENTS.md) |
+| Your full brief | [docs/workstreams/](docs/workstreams/) |
+| Running inside WintEHR | [docs/architecture/03-wintehr-integration-plan.md](docs/architecture/03-wintehr-integration-plan.md) |

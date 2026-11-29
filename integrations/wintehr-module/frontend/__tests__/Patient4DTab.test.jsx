@@ -1,6 +1,7 @@
 /**
- * Patient4D launcher tab: launch URL contract and the four UI states.
- * Runs inside WintEHR's vitest after scripts/sync-modules.py vendors the module.
+ * Patient4D tab inside WintEHR: renders the real workspace (not a mock of it)
+ * against a stubbed API, in WintEHR's Vitest after scripts/sync-modules.py
+ * composes the module. The 3D canvas is replaced: jsdom has no WebGL.
  */
 
 import React from 'react';
@@ -8,12 +9,32 @@ import { render, screen, waitFor } from '@testing-library/react';
 import { vi } from 'vitest';
 
 vi.mock('../../sdk', () => ({ useFHIRResource: vi.fn() }));
+vi.mock('@react-three/fiber', async (importOriginal) => ({
+  ...(await importOriginal()),
+  Canvas: () => <div data-testid="canvas" />,
+}));
 
 import { useFHIRResource } from '../../sdk';
-import Patient4DTab from '../Patient4DTab';
-import { buildLaunchUrl } from '../launchUrl';
+import Patient4DTab, { patient4dApiBase } from '../Patient4DTab';
 
-const health = (ok) => vi.fn().mockResolvedValue({ ok, json: async () => ({ status: 'ok' }) });
+const organ = (id) => ({ anatomyId: id, severity: 'unknown', trajectory: 'unknown', assessment: 'not_assessed', findingIds: [], unresolvedQuestionIds: [] });
+const STATE = {
+  schemaVersion: '0.1.0', patientId: 'pat-1', asOf: '2026-11-20T10:00:00Z', version: 1, source: 'wintehr',
+  demographics: { name: 'Test Patient', sex: 'female', ageYears: 50 },
+  observations: [], findings: [], problems: [], imagingStudies: [], clinicalQuestions: [], interventions: [], timeline: [], evidence: [],
+  organs: Object.fromEntries(['heart', 'lung_left', 'lung_right'].map((id) => [id, organ(id)])),
+};
+
+const stubApi = (handlers) =>
+  vi.stubGlobal('fetch', vi.fn(async (url) => {
+    const path = String(url).replace(patient4dApiBase(), '').split('?')[0];
+    const match = Object.entries(handlers).find(([prefix]) => path.startsWith(prefix));
+    if (!match) return { ok: false, status: 404, json: async () => ({ error: { code: 'internal', message: `no stub for ${path}` } }) };
+    const [, body] = match;
+    return body instanceof Error
+      ? { ok: false, status: 502, json: async () => ({ error: { code: 'ehr_unavailable', message: body.message } }) }
+      : { ok: true, status: 200, json: async () => body };
+  }));
 
 beforeEach(() => {
   useFHIRResource.mockReturnValue({ currentEncounter: { id: 'enc-9' } });
@@ -22,38 +43,35 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-it('builds a relative, id-only launch URL', () => {
-  expect(buildLaunchUrl('pat-1', 'enc-9')).toBe('/patient4d/?patient=pat-1&encounter=enc-9');
-  expect(buildLaunchUrl('pat-1', undefined)).toBe('/patient4d/?patient=pat-1');
-  expect(buildLaunchUrl('a b', null, 'http://localhost:5180/')).toBe('http://localhost:5180/?patient=a+b');
+it('talks to the WintEHR origin by default', () => {
+  expect(patient4dApiBase()).toBe('/api/patient4d');
 });
 
 it('asks for a patient when there is none', () => {
-  vi.stubGlobal('fetch', health(true));
+  stubApi({});
   render(<Patient4DTab />);
   expect(screen.getByText('Pick a patient.')).toBeInTheDocument();
 });
 
-it('embeds Patient4D with the patient and encounter once it is reachable', async () => {
-  vi.stubGlobal('fetch', health(true));
+it('renders the workspace for the chart patient and encounter', async () => {
+  stubApi({
+    '/context': { patientId: 'pat-1', encounterId: 'enc-9', source: 'wintehr' },
+    '/patients/pat-1/state': STATE,
+    '/demo/steps': [],
+  });
   render(<Patient4DTab patientId="pat-1" />);
-  expect(screen.getByText(/Connecting to Patient4D/)).toBeInTheDocument();
-  const frame = await screen.findByTitle('Patient4D');
-  expect(frame).toHaveAttribute('src', '/patient4d/?patient=pat-1&encounter=enc-9');
-  expect(fetch).toHaveBeenCalledWith('/patient4d/api/health', expect.anything());
+  expect(await screen.findByText('Test Patient')).toBeInTheDocument();
+  expect(screen.getByText(/No clinical questions have been derived/)).toBeInTheDocument();
+  expect(screen.getByText(/No imaging is available/)).toBeInTheDocument();
+  const contextCall = fetch.mock.calls.map(([url]) => String(url)).find((url) => url.includes('/context'));
+  expect(contextCall).toBe('/api/patient4d/context?patient=pat-1&encounter=enc-9');
+  // Inside the chart there is no "back to chart" link.
+  expect(screen.queryByText(/Back to WintEHR chart/)).not.toBeInTheDocument();
 });
 
-it('explains what to do when Patient4D is not running, and does not render the frame', async () => {
-  vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('refused')));
+it('shows the failure and a retry when the Patient4D API cannot be reached', async () => {
+  stubApi({ '/context': new Error('Patient4D API is not reachable') });
   render(<Patient4DTab currentPatient={{ id: 'pat-1' }} />);
-  await waitFor(() => expect(screen.getByText(/not reachable/)).toBeInTheDocument());
-  expect(screen.queryByTitle('Patient4D')).not.toBeInTheDocument();
+  await waitFor(() => expect(screen.getByText(/could not load this patient/)).toBeInTheDocument());
   expect(screen.getByRole('button', { name: /retry/i })).toBeInTheDocument();
-});
-
-it('treats a non-Patient4D response on that path as unavailable', async () => {
-  // e.g. the SPA fallback answering 200 with HTML because no proxy route exists
-  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => { throw new Error('not json'); } }));
-  render(<Patient4DTab patientId="pat-1" />);
-  await waitFor(() => expect(screen.getByText(/not reachable/)).toBeInTheDocument());
 });
