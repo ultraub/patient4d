@@ -1,24 +1,32 @@
-# WintEHR launcher module for Patient4D
+# Patient4D as a WintEHR module
 
-A WintEHR external module (WintEHR `docs/MODULES.md`, "External modules").
-It adds a **Patient4D** tab to the patient chart that embeds the Patient4D
-app with `?patient=<id>&encounter=<id>`.
+This directory is a WintEHR external module (WintEHR `docs/MODULES.md`,
+"External modules"). A WintEHR deployment that wants Patient4D lists this
+directory in its untracked `wintehr.modules.json`; nothing here is committed
+to WintEHR.
 
-Compose it into a WintEHR checkout:
-
-```bash
-# in the WintEHR repo
-cat > wintehr.modules.json <<'JSON'
-{ "modules": [ { "key": "patient4d", "source": "../patient4d/integrations/wintehr-module" } ] }
-JSON
-python3 scripts/sync-modules.py
+```
+module.json              key, backend routers, files to leave out when composing
+frontend/
+  index.js               manifest: one chart tab, own accent, declared packages
+  Patient4DTab.jsx       renders the Patient4D workspace for the chart patient
+  package.json           every npm package this module adds to a WintEHR build
+  app/      -> links to  apps/web/src/{workspace,avatar,clinical,copilot,imaging,timeline,state,data}
+  contracts -> link to   packages/contracts
+  __tests__/             runs in WintEHR's Vitest after composition
+backend/
+  router.py              /api/patient4d/* -> the Patient4D API process
+  settings.py            module.patient4d.api_url (Command Center setting)
+  tests/                 runs in WintEHR's pytest after composition
 ```
 
-WintEHR needs two small edits of its own (both on the proof-of-concept branch
-`feat/patient4d-launch-poc`): the `patient4d` accent in
-`frontend/src/themes/categoricalAccents.js`, and a `/patient4d` route to the
-Patient4D app in `frontend/vite.config.js`. See
-`docs/architecture/03-wintehr-integration-plan.md` in this repository.
+How to compose and run it: `docs/architecture/03-wintehr-integration-plan.md`.
 
-Rules this module follows: platform imports only from `../sdk`; no hardcoded
-hosts (relative `/patient4d/` by default); four UI states.
+Rules this module follows:
+
+- Platform imports only from `../sdk`.
+- Packages it adds are under `dependencies` in `frontend/package.json`;
+  React, MUI and Emotion are `peerDependencies` (WintEHR refuses otherwise).
+- `app/` and `contracts` are links, so the workspace has one source. Do not
+  replace them with copies.
+- No hardcoded hosts: the tab calls the relative `/api/patient4d`.

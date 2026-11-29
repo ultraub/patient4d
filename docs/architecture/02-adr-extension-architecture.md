@@ -1,6 +1,9 @@
 # ADR 001: How Patient4D extends WintEHR
 
-Status: accepted for the hackathon, 2026-11-29. Evidence for every WintEHR
+Status: accepted 2026-11-29; **launch mechanism superseded the same day by
+ADR 002** (`05-adr-native-module.md`): Patient4D is now a native WintEHR
+module rather than an iframe launcher. The option analysis below still
+stands, as does keeping Patient4D in its own repository. Evidence for every WintEHR
 claim is in `01-wintehr-assessment.md`.
 
 ## Decision

@@ -3,7 +3,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { CssBaseline, ThemeProvider, createTheme, useMediaQuery } from '@mui/material';
 import { AvatarHarness } from './harness/AvatarHarness';
 import { ClinicalHarness, CopilotHarness, ImagingHarness } from './harness/PanelHarnesses';
-import { WorkspacePage } from './workspace/WorkspacePage';
+import { StandaloneWorkspaceRoute } from './StandaloneWorkspaceRoute';
 
 export function App() {
   const dark = useMediaQuery('(prefers-color-scheme: dark)');
@@ -22,12 +22,12 @@ export function App() {
       {/* basename follows the Vite base, so the app also works under /patient4d/ behind WintEHR. */}
       <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
         <Routes>
-          <Route path="/" element={<WorkspacePage />} />
+          <Route path="/" element={<StandaloneWorkspaceRoute />} />
           <Route path="/harness/avatar" element={<AvatarHarness />} />
           <Route path="/harness/clinical" element={<ClinicalHarness />} />
           <Route path="/harness/imaging" element={<ImagingHarness />} />
           <Route path="/harness/copilot" element={<CopilotHarness />} />
-          <Route path="*" element={<WorkspacePage />} />
+          <Route path="*" element={<StandaloneWorkspaceRoute />} />
         </Routes>
       </BrowserRouter>
     </ThemeProvider>

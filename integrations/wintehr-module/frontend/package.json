@@ -1,0 +1,21 @@
+{
+  "name": "@wintehr-module/patient4d",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Patient4D as a WintEHR module. Lists every package this module adds to a WintEHR build.",
+  "dependencies": {
+    "@patient4d/contracts": "file:./contracts",
+    "@react-three/drei": "^9.117.0",
+    "@react-three/fiber": "^8.17.10",
+    "three": "^0.170.0",
+    "zustand": "^4.5.5"
+  },
+  "peerDependencies": {
+    "@emotion/react": "^11.0.0",
+    "@emotion/styled": "^11.0.0",
+    "@mui/icons-material": "^5.15.0",
+    "@mui/material": "^5.15.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  }
+}

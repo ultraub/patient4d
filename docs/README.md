@@ -3,7 +3,8 @@
 | Read this | For |
 |---|---|
 | [architecture/01-wintehr-assessment.md](architecture/01-wintehr-assessment.md) | what WintEHR actually provides, with file references |
-| [architecture/02-adr-extension-architecture.md](architecture/02-adr-extension-architecture.md) | why Patient4D is a standalone app with a launcher module; options compared |
+| [architecture/02-adr-extension-architecture.md](architecture/02-adr-extension-architecture.md) | the first decision and the options compared (launch mechanism superseded by ADR 002) |
+| [architecture/05-adr-native-module.md](architecture/05-adr-native-module.md) | the current decision: Patient4D as a native WintEHR module composed from this repository |
 | [architecture/03-wintehr-integration-plan.md](architecture/03-wintehr-integration-plan.md) | how to run inside WintEHR; what is verified; remaining work |
 | [architecture/04-integration-roadmap.md](architecture/04-integration-roadmap.md) | update workflow, dependencies, handoffs, checkpoints, risks |
 | [workstreams/](workstreams/) | one brief per developer |

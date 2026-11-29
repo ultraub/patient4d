@@ -1,5 +1,4 @@
 import { useEffect, useMemo } from 'react';
-import { useSearchParams } from 'react-router-dom';
 import { Alert, Box, Button, Chip, CircularProgress, Paper, Stack, Tooltip, Typography } from '@mui/material';
 import { anatomy, type VisualCommand } from '@patient4d/contracts';
 import { PatientAvatar } from '../avatar/PatientAvatar';
@@ -19,11 +18,20 @@ const when = (iso: string) => new Date(iso).toLocaleString(undefined, { dateStyl
  * The integrated workspace (workstream 5). It owns layout and wiring only:
  * each panel is one workstream's component, fed from the shared store and
  * talking back through callbacks. Replacing a panel means changing one import.
+ *
+ * It takes the launch context as props and knows nothing about routing, so the
+ * same component is the standalone page and the WintEHR chart tab.
  */
-export function WorkspacePage() {
-  const [params] = useSearchParams();
-  const patient = params.get('patient');
-  const encounter = params.get('encounter');
+export interface WorkspacePageProps {
+  patient?: string | null;
+  encounter?: string | null;
+  /** CSS height of the workspace. A host that embeds it passes the space it has. */
+  height?: string;
+  /** True inside a host EHR's chart: the link back to the chart is redundant there. */
+  embedded?: boolean;
+}
+
+export function WorkspacePage({ patient = null, encounter = null, height = '100vh', embedded = false }: WorkspacePageProps) {
   const ws = useWorkspace();
   const data = getDataSource();
   const { init, refresh } = ws;
@@ -53,7 +61,7 @@ export function WorkspacePage() {
     );
   }
   if (!ws.state || !ws.context) {
-    return <Stack alignItems="center" justifyContent="center" sx={{ height: '100vh' }}><CircularProgress /></Stack>;
+    return <Stack alignItems="center" justifyContent="center" sx={{ height }}><CircularProgress /></Stack>;
   }
 
   const state = ws.state;
@@ -61,7 +69,7 @@ export function WorkspacePage() {
   const highlight = (anatomyIds: string[]) => ws.runCommands([{ id: `ui-${Date.now()}`, action: 'highlight_anatomy', anatomyIds }]);
 
   return (
-    <Box component="div" sx={{ display: 'grid', height: '100vh', gridTemplateRows: 'auto 1fr 132px', gridTemplateColumns: '300px minmax(0, 1fr) 380px', gap: 1, p: 1, bgcolor: 'background.default' }}>
+    <Box component="div" sx={{ display: 'grid', height, gridTemplateRows: 'auto 1fr 132px', gridTemplateColumns: '300px minmax(0, 1fr) 380px', gap: 1, p: 1, bgcolor: 'background.default' }}>
       {/* Header */}
       <Paper variant="outlined" sx={{ gridColumn: '1 / -1', px: 1.5, py: 0.75 }}>
         <Stack direction="row" spacing={1.5} alignItems="center" flexWrap="wrap" rowGap={0.5}>
@@ -84,7 +92,7 @@ export function WorkspacePage() {
             <Chip size="small" label="All demo evidence introduced" />
           ) : null}
           {ws.steps.some((step) => step.released) && <Button size="small" onClick={() => void ws.resetDemo()}>Reset demo</Button>}
-          {ws.context.returnUrl && <Button size="small" href={ws.context.returnUrl} target="_top">Back to WintEHR chart</Button>}
+          {ws.context.returnUrl && !embedded && <Button size="small" href={ws.context.returnUrl} target="_top">Back to WintEHR chart</Button>}
         </Stack>
         {ws.notice && <Alert severity="warning" onClose={ws.dismissNotice} sx={{ mt: 0.5, py: 0 }}>{ws.notice}</Alert>}
         {rejected && <Alert severity="info" sx={{ mt: 0.5, py: 0 }}>A view command was ignored: {rejected.reason}</Alert>}
