@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 from dataclasses import asdict
+from datetime import UTC, datetime
 from typing import Any
 
 from fastapi import Body, FastAPI, Query, Request
@@ -59,7 +60,29 @@ class Services:
         return self.curated if self.curated.has_case(patient_id) else self.generic
 
     async def state(self, patient_id: str, at: str | None = None) -> dict[str, Any]:
-        return await self.engine_for(patient_id).build(patient_id, self.store.released(patient_id), at)
+        state = await self.engine_for(patient_id).build(patient_id, self.store.released(patient_id), _timepoint(at))
+        # The session store owns the version: it only ever increases, so a version
+        # number never names two different states (see SessionStore).
+        state["version"] = self.store.version(patient_id)
+        return state
+
+
+def _timepoint(value: str | None, field: str = "at") -> str | None:
+    """Reject a timepoint the engines cannot compare (unparseable, or without a UTC offset) and normalise the rest."""
+    if value is None:
+        return None
+    try:
+        parsed = datetime.fromisoformat(value)
+    except ValueError:
+        parsed = None
+    if parsed is None or parsed.tzinfo is None:
+        raise P4DError(
+            "invalid_request",
+            f"'{field}' must be an ISO 8601 timestamp with a UTC offset, e.g. 2026-11-23T09:00:00Z",
+            {"violations": [f"{field}: {value!r}"]},
+        )
+    # One canonical form (UTC, "Z"), so whatever ISO variant was sent comes back as a valid contract Timestamp.
+    return parsed.astimezone(UTC).isoformat().replace("+00:00", "Z")
 
 
 def _body(name: str, payload: Any) -> dict[str, Any]:
@@ -193,7 +216,7 @@ def create_app(
                 {"currentVersion": current, "requestVersion": request["patientStateVersion"]},
             )
         # The agent only ever sees the state cut to the selected timepoint.
-        state = await services.state(patient_id, request.get("selectedTimepoint"))
+        state = await services.state(patient_id, _timepoint(request.get("selectedTimepoint"), "selectedTimepoint"))
         warnings: list[str] = []
         try:
             if services.agent is None:
