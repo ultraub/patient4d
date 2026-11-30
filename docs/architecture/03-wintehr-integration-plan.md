@@ -96,27 +96,40 @@ never rerun `deploy.sh`. Hosts and credentials are not written here.
 #    Extract over the existing directory on later updates; do not delete it
 #    while the API container below is running (it is mounted from there).
 
-# 2. Run the Patient4D API on WintEHR's Docker network
+# 2. Agent settings, in a root-only file outside the mounted repository.
+#    P4D_AGENT_MODE=mock needs nothing else. For the LLM agent use llm and a key.
+printf 'P4D_AGENT_MODE=mock\n' > ~/patient4d-agent.env && chmod 600 ~/patient4d-agent.env
+#    For the LLM agent, edit the file to read:
+#      P4D_AGENT_MODE=llm
+#      ANTHROPIC_API_KEY=<key>
+#      CLAUDE_MODEL=claude-sonnet-5-5      (optional, this is the default)
+#      CLAUDE_EFFORT=low                   (optional, this is the default)
+
+# 3. Run the Patient4D API on WintEHR's Docker network. Dependencies are read
+#    from services/api/pyproject.toml at every start, so the list cannot drift.
+#    (Only the dependencies are installed: the mount is read-only, and p4d is
+#    imported from the working directory.)
 docker run -d --name patient4d-api --restart unless-stopped \
   --network wintehr_emr-network \
   -v $HOME/patient4d:/app:ro -w /app/services/api \
   -e P4D_EHR_MODE=wintehr -e P4D_FHIR_BASE_URL=http://hapi-fhir:8080/fhir \
   -e P4D_WINTEHR_UI_URL=<the URL people open WintEHR at> \
-  python:3.12-slim sh -c "pip install -q --no-cache-dir 'fastapi>=0.115' \
-    'uvicorn[standard]>=0.30' 'httpx>=0.27' 'jsonschema>=4.23' 'pydantic>=2.8' \
+  --env-file $HOME/patient4d-agent.env \
+  python:3.12-slim sh -c "python -c \"import tomllib; print('\\n'.join(tomllib.load(open('pyproject.toml', 'rb'))['project']['dependencies']))\" > /tmp/requirements.txt \
+    && pip install -q --no-cache-dir -r /tmp/requirements.txt \
     && exec uvicorn p4d.app:app --host 0.0.0.0 --port 8010"
 
-# 3. Compose the module into WintEHR and rebuild the two app images
+# 4. Compose the module into WintEHR and rebuild the two app images
 cd ~/WintEHR
 printf '{ "modules": [ { "key": "patient4d", "source": "../patient4d/integrations/wintehr-module" } ] }\n' > wintehr.modules.json
 python3 scripts/sync-modules.py
 docker compose --profile prod build backend-prod frontend-prod
 docker compose --profile prod up -d --no-deps backend-prod frontend-prod
 
-# 4. Tell the module where the API is: Command Center, Settings,
+# 5. Tell the module where the API is: Command Center, Settings,
 #    "Patient4D API address" = http://patient4d-api:8010   (admin only)
 
-# 5. Load the synthetic demo patient
+# 6. Load the synthetic demo patient
 docker exec patient4d-api python /app/tools/seed_wintehr.py \
   --fhir-base http://hapi-fhir:8080/fhir --apply
 ```
@@ -125,9 +138,17 @@ Check it: `curl <wintehr>/api/patient4d/health` returns Patient4D's health
 JSON; then open `/patients/p4d-hf-001/clinical` and the Patient4D tab.
 
 To update after a change here: extract the new archive over `~/patient4d`,
-`docker restart patient4d-api` if Python changed, re-run
-`scripts/sync-modules.py`, and rebuild `frontend-prod` (and `backend-prod`
-if the module's `backend/` changed).
+`docker restart patient4d-api` if Python changed (a restart re-reads
+`pyproject.toml` and reinstalls), re-run `scripts/sync-modules.py`, and
+rebuild `frontend-prod` (and `backend-prod` if the module's `backend/`
+changed).
+
+To change the agent settings (turn the LLM agent on or off, rotate the key):
+edit `~/patient4d-agent.env`, then `docker rm -f patient4d-api` and run the
+step 3 command again. `docker restart` keeps the old environment. Nothing in
+WintEHR needs rebuilding. Check with `curl <wintehr>/api/patient4d/health`:
+`agentMode` is `llm` or `mock`. If the LLM agent cannot reach the model, the
+copilot answers with the labelled mock instead of failing.
 
 To remove it: `python3 scripts/sync-modules.py --reset`, rebuild the two
 images, `docker rm -f patient4d-api`, and

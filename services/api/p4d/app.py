@@ -19,7 +19,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from p4d import contracts
-from p4d.agent import Agent, LLMAgent, MockAgent, validate_agent_response
+from p4d.agent import Agent, MockAgent, validate_agent_response
 from p4d.anatomy import get_registry
 from p4d.clinical_state import ClinicalStateEngine, FhirStateEngine, ReferenceCaseEngine
 from p4d.ehr import EHRAdapter, FixtureEHRAdapter, WintEHRAdapter
@@ -52,7 +52,7 @@ class Services:
         self.curated = ReferenceCaseEngine(settings.fixtures_dir, self.imaging, self.registry)
         self.generic = FhirStateEngine(self.ehr, self.registry)
         # Workstream 1: P4D_AGENT_MODE=llm selects the Claude agent (p4d/agent/llm_agent.py).
-        self.agent: Agent | None = agent or (MockAgent() if settings.agent_mode == "mock" else LLMAgent() if settings.agent_mode == "llm" else None)
+        self.agent: Agent | None = agent or _configured_agent(settings.agent_mode)
         self.fallback_agent = MockAgent()
 
     def engine_for(self, patient_id: str) -> ClinicalStateEngine:
@@ -65,6 +65,22 @@ class Services:
         # number never names two different states (see SessionStore).
         state["version"] = self.store.version(patient_id)
         return state
+
+
+def _configured_agent(mode: str) -> Agent | None:
+    """mock -> MockAgent; llm -> LLMAgent, imported only here so mock mode needs no LLM SDK."""
+    if mode == "mock":
+        return MockAgent()
+    if mode == "llm":
+        try:
+            from p4d.agent.llm_agent import LLMAgent
+        except ImportError as exc:
+            raise RuntimeError(
+                f"P4D_AGENT_MODE=llm needs the LLM agent's dependencies ({exc.name} is missing). "
+                "Install services/api from pyproject.toml."
+            ) from exc
+        return LLMAgent()
+    return None
 
 
 def _timepoint(value: str | None, field: str = "at") -> str | None:
