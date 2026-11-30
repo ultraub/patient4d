@@ -72,3 +72,27 @@ async def test_fixture_and_wintehr_adapters_agree(adapter):
         live = {r["id"] for r in await getattr(adapter, method)(PATIENT)}
         local = {r["id"] for r in await getattr(fixture, method)(PATIENT)}
         assert live == local and live, method
+
+
+async def test_paging_links_with_an_internal_host_are_rebased():
+    """HAPI behind Docker without server_address set returns next links on its
+    internal host (seen on wintehrdev: http://hapi-fhir:8080/fhir?_getpages=...)."""
+    seen: list[str] = []
+
+    def paged_hapi(request: httpx.Request) -> httpx.Response:
+        seen.append(str(request.url))
+        if request.url.host != "wintehr.test":
+            raise httpx.ConnectError("nodename nor servname provided")
+        if "_getpages" in request.url.params:
+            return httpx.Response(200, json={"resourceType": "Bundle", "entry": [
+                {"resource": {"resourceType": "Observation", "id": "o2"}}]})
+        return httpx.Response(200, json={
+            "resourceType": "Bundle",
+            "entry": [{"resource": {"resourceType": "Observation", "id": "o1"}}],
+            "link": [{"relation": "next",
+                      "url": "http://hapi-fhir:8080/fhir?_getpages=abc&_getpagesoffset=200&_count=200"}],
+        })
+
+    adapter = WintEHRAdapter("http://wintehr.test/fhir", "http://wintehr.test", transport=httpx.MockTransport(paged_hapi))
+    assert [o["id"] for o in await adapter.get_observations(PATIENT)] == ["o1", "o2"]
+    assert seen[1] == "http://wintehr.test/fhir?_getpages=abc&_getpagesoffset=200&_count=200"

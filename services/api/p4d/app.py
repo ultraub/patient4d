@@ -19,7 +19,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from p4d import contracts
-from p4d.agent import Agent, MockAgent, validate_agent_response
+from p4d.agent import Agent, LLMAgent, MockAgent, validate_agent_response
 from p4d.anatomy import get_registry
 from p4d.clinical_state import ClinicalStateEngine, FhirStateEngine, ReferenceCaseEngine
 from p4d.ehr import EHRAdapter, FixtureEHRAdapter, WintEHRAdapter
@@ -51,8 +51,8 @@ class Services:
             self.ehr = FixtureEHRAdapter(settings.fixtures_dir)
         self.curated = ReferenceCaseEngine(settings.fixtures_dir, self.imaging, self.registry)
         self.generic = FhirStateEngine(self.ehr, self.registry)
-        # Workstream 1 plugs the LLM agent in here. Until then "llm" has no implementation.
-        self.agent: Agent | None = agent or (MockAgent() if settings.agent_mode == "mock" else None)
+        # Workstream 1: P4D_AGENT_MODE=llm selects the Claude agent (p4d/agent/llm_agent.py).
+        self.agent: Agent | None = agent or (MockAgent() if settings.agent_mode == "mock" else LLMAgent() if settings.agent_mode == "llm" else None)
         self.fallback_agent = MockAgent()
 
     def engine_for(self, patient_id: str) -> ClinicalStateEngine:
