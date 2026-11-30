@@ -1,11 +1,15 @@
-import { useMemo, useRef } from 'react';
+import { Component, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
-import { OrbitControls } from '@react-three/drei';
+import { OrbitControls, useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import type { PatientState, VisualLayer } from '@patient4d/contracts';
-import { organStyle } from './colors';
-import { SCHEMATIC_PARTS, centroid, drawnIds, type SchematicPart } from './schematicLayout';
+import { heartOutlineStyle, INK_COLOR, NOT_ASSESSED_COLOR, organStyle } from './colors';
+import { buildAnatomyModel, ENVELOPE_IDS, focusFadedIds, isLungId, pickAnatomy, type AnatomyModel, type AnatomyPart } from './anatomyModel';
+import { createOutlineUniforms, OutlineMaterial, RENDER_ORDER, STENCIL, stencilMaskMaterial } from './outline';
+import { HATCH_MATERIAL_PROPS, PATTERN_UNIFORMS, STIPPLE_MATERIAL_PROPS } from './patterns';
+import { InfoGapLayer } from './InfoGapBadges';
+import modelUrl from './assets/hra-male-avatar.glb?url';
 
 interface SceneProps {
   patientState: PatientState;
@@ -14,65 +18,217 @@ interface SceneProps {
   highlightedAnatomyIds: string[];
   focusAnatomyIds: string[];
   onAnatomySelect: (anatomyId: string | null) => void;
+  onModelReady: (model: AnatomyModel) => void;
+  /** A DOM element over the canvas, shown at the canvas edge when the selected structure is off screen. */
+  edgeCue: RefObject<HTMLDivElement>;
+  /** A DOM layer over the canvas for the information-gap badges and trajectory tags. */
+  markers: RefObject<HTMLDivElement>;
 }
 
-const HOME_TARGET = new THREE.Vector3(0, 0.05, 0);
-const HOME_DISTANCE = 3.1;
+export const CAMERA_FOV = 40;
+/** Starting camera before the model is placed; also fixes the home viewing direction (anterior, slightly above). */
+export const HOME_CAMERA_POSITION: [number, number, number] = [0, 0.1, 3.3];
+const HOME_DIRECTION = new THREE.Vector3(...HOME_CAMERA_POSITION).normalize();
+/** Home view frames the clinically relevant region; the legs may fall partly out of frame. */
+const HOME_REGION = ['thorax', 'abdomen'];
+const HOME_MARGIN = 1.35;
+const FOCUS_MARGIN = 1.15;
+const NEUTRAL = '#9aa5b4';
+/** Opacity factor for structures outside an active focus. */
+const FOCUS_FADE = 0.27;
+/** Outline widths in CSS pixels. */
+const HEART_OUTLINE_PX = 3;
+const SELECTED_OUTLINE_PX = 4.5;
+const HIGHLIGHT_OUTLINE_PX = 6;
+const HIGHLIGHT_CORE_PX = 3.5;
+/** Pleura rim edge: thinner and lower contrast than the selection outline, so it never reads as selected. */
+const PLEURA_EDGE_PX = 1.25;
+const PLEURA_EDGE_COLOR = '#5b6275';
+const EDGE_CUE_INSET = 28;
+/** Lungs, their lobes and the pleural envelopes: faded together on hover. */
+const isLungRegion = (id: string) => /^(lung_(left|right)|pleural_space_(left|right))(\.|$)/.test(id);
 
-function Part({ part, style, selected, highlighted, onSelect }: {
-  part: SchematicPart;
+/** Catches a failed model load inside the canvas so the rest of the avatar keeps working. */
+export class ModelBoundary extends Component<{ children: ReactNode; onError: () => void }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch() {
+    this.props.onError();
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
+type PleuraMode = 'rim' | 'full' | null;
+
+function Part({ part, style, seeThrough, focusFaded, pleura }: {
+  part: AnatomyPart;
   style: ReturnType<typeof organStyle>;
-  selected: boolean;
-  highlighted: boolean;
-  onSelect: (id: string) => void;
+  /** See-through while the pointer is over the lungs, so the heart behind them is visible. */
+  seeThrough: boolean;
+  /** Outside an active focus: drawn at about a quarter of its opacity. */
+  focusFaded: boolean;
+  /**
+   * Pleural spaces only. 'rim': drawn only outside the lungs' silhouette (stencil), so the envelope
+   * shows as a rim around each lung and never over it. 'full': the whole envelope, translucent
+   * (when the pleura is selected or highlighted).
+   */
+  pleura: PleuraMode;
 }) {
-  const material = useRef<THREE.MeshStandardMaterial>(null);
-  useFrame(({ clock }) => {
-    if (!material.current) return;
-    // Highlight = slow pulse of emissive light; selection = steady glow.
-    const pulse = highlighted ? 0.35 + 0.3 * Math.sin(clock.elapsedTime * 4) : 0;
-    material.current.emissiveIntensity = selected ? 0.55 : pulse;
-  });
-  const click = (event: ThreeEvent<MouseEvent>) => {
-    event.stopPropagation();
-    onSelect(part.anatomyId);
-  };
-  const geometry =
-    part.shape === 'capsule' ? <capsuleGeometry args={[part.size[0], part.size[1], 8, 20]} />
-    : part.shape === 'torus' ? <torusGeometry args={[part.size[0], part.size[1], 12, 32]} />
-    : <sphereGeometry args={[1, 32, 24]} />;
+  let opacity = pleura === 'rim' ? Math.min(style.opacity, 0.5) : pleura === 'full' ? Math.min(style.opacity, 0.3) : style.opacity;
+  if (seeThrough) opacity = Math.min(opacity, 0.12);
+  if (focusFaded) opacity *= FOCUS_FADE;
   return (
     <mesh
+      geometry={part.geometry}
       position={part.position}
-      rotation={part.rotation}
-      scale={part.shape === 'ellipsoid' ? part.size : 1}
-      onClick={click}
-      onPointerOver={(e) => { e.stopPropagation(); document.body.style.cursor = 'pointer'; }}
-      onPointerOut={() => { document.body.style.cursor = ''; }}
+      quaternion={part.quaternion}
+      scale={part.scale}
+      userData={{ anatomyId: part.anatomyId }}
+      renderOrder={pleura ? RENDER_ORDER.pleura : RENDER_ORDER.part}
     >
-      {geometry}
       <meshStandardMaterial
-        ref={material}
+        // A new material only when the pattern changes (layer or state change), never per frame.
+        // Opacity, depth writes and the stencil test are plain properties: changing them does not recompile.
+        key={style.pattern}
         color={style.color}
-        emissive={selected ? '#ffffff' : '#ffd166'}
-        emissiveIntensity={0}
         transparent
-        opacity={part.shell ? Math.min(style.opacity, 0.22) : style.opacity}
-        depthWrite={!part.shell}
-        wireframe={!style.solid}
+        opacity={opacity}
+        depthWrite={!pleura && !seeThrough && !focusFaded}
+        wireframe={style.pattern === 'wireframe'}
+        side={pleura ? THREE.DoubleSide : THREE.FrontSide}
         roughness={0.65}
+        stencilWrite={pleura === 'rim'}
+        stencilRef={STENCIL.lungs}
+        stencilFunc={THREE.NotEqualStencilFunc}
+        {...(style.pattern === 'hatched' ? HATCH_MATERIAL_PROPS : style.pattern === 'stippled' ? STIPPLE_MATERIAL_PROPS : {})}
       />
     </mesh>
   );
 }
 
-function CameraRig({ focusAnatomyIds }: { focusAnatomyIds: string[] }) {
+const noRaycast = () => null;
+
+/** A copy of a part drawn with a shared mask or outline material; never picked by clicks. */
+function Overlay({ part, material, renderOrder }: { part: AnatomyPart; material: THREE.Material; renderOrder: number }) {
+  return (
+    <mesh
+      geometry={part.geometry}
+      position={part.position}
+      quaternion={part.quaternion}
+      scale={part.scale}
+      material={material}
+      renderOrder={renderOrder}
+      raycast={noRaycast}
+    />
+  );
+}
+
+/** Skin and supporting heart structures: neutral, translucent, never selectable (no handlers, outside the clickable group). */
+function ContextPart({ part }: { part: AnatomyPart }) {
+  const skin = part.sourceNode.includes('VH_M_skin');
+  return (
+    <mesh geometry={part.geometry} position={part.position} quaternion={part.quaternion} scale={part.scale} renderOrder={skin ? RENDER_ORDER.skin : RENDER_ORDER.context} raycast={noRaycast}>
+      <meshStandardMaterial color={NEUTRAL} transparent opacity={skin ? 0.1 : 0.25} depthWrite={false} roughness={0.8} />
+    </mesh>
+  );
+}
+
+/** Masks and outline materials, created once per scene and disposed with it. */
+function useOutlineKit() {
+  const kit = useMemo(() => {
+    const uniforms = createOutlineUniforms();
+    return {
+      uniforms,
+      masks: {
+        lungs: stencilMaskMaterial(STENCIL.lungs),
+        heart: stencilMaskMaterial(STENCIL.heart),
+        selected: stencilMaskMaterial(STENCIL.selected),
+        highlighted: stencilMaskMaterial(STENCIL.highlighted),
+      },
+      pleuraMask: stencilMaskMaterial(STENCIL.pleura),
+      pleuraEdge: new OutlineMaterial(uniforms, { color: PLEURA_EDGE_COLOR, widthPx: PLEURA_EDGE_PX, stencilRef: STENCIL.pleura, depthTest: true }),
+      heart: new OutlineMaterial(uniforms, { color: NOT_ASSESSED_COLOR, widthPx: HEART_OUTLINE_PX, stencilRef: STENCIL.heart }),
+      selected: new OutlineMaterial(uniforms, { color: INK_COLOR, widthPx: SELECTED_OUTLINE_PX, stencilRef: STENCIL.selected }),
+      highlightInk: new OutlineMaterial(uniforms, { color: INK_COLOR, widthPx: HIGHLIGHT_OUTLINE_PX, stencilRef: STENCIL.highlighted, pulsing: true }),
+      highlightCore: new OutlineMaterial(uniforms, { color: '#ffffff', widthPx: HIGHLIGHT_CORE_PX, stencilRef: STENCIL.highlighted, pulsing: true }),
+    };
+  }, []);
+  useEffect(() => () => {
+    for (const material of [...Object.values(kit.masks), kit.pleuraMask, kit.pleuraEdge, kit.heart, kit.selected, kit.highlightInk, kit.highlightCore]) material.dispose();
+  }, [kit]);
+  return kit;
+}
+
+/**
+ * When the selected structure is entirely out of view (its bounds outside the camera frustum),
+ * pins the cue element to the canvas edge in the direction of its centre and points it there.
+ * Writes the element's style directly, only when it changes: no React render per frame.
+ */
+function EdgeCue({ target, cue }: { target: THREE.Box3 | null; cue: RefObject<HTMLDivElement> }) {
+  const { camera, size } = useThree();
+  const last = useRef('');
+  const scratch = useMemo(() => ({ projected: new THREE.Vector3(), frustum: new THREE.Frustum(), matrix: new THREE.Matrix4() }), []);
+  useFrame(() => {
+    const el = cue.current;
+    if (!el) return;
+    let next = 'none';
+    const { projected, frustum, matrix } = scratch;
+    if (target && !frustum.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)).intersectsBox(target)) {
+      target.getCenter(projected).project(camera);
+      const behind = projected.z > 1;
+      const dx = behind ? -projected.x : projected.x;
+      const dy = behind ? -projected.y : projected.y;
+      const m = Math.max(Math.abs(dx), Math.abs(dy), 1e-6);
+      const x = THREE.MathUtils.clamp(((dx / m + 1) / 2) * size.width, EDGE_CUE_INSET, size.width - EDGE_CUE_INSET);
+      const y = THREE.MathUtils.clamp(((1 - dy / m) / 2) * size.height, EDGE_CUE_INSET, size.height - EDGE_CUE_INSET);
+      next = `${x.toFixed(0)},${y.toFixed(0)},${Math.atan2(-dy, dx).toFixed(2)}`;
+    }
+    if (next === last.current) return;
+    last.current = next;
+    if (next === 'none') {
+      el.style.display = 'none';
+      return;
+    }
+    const [x, y, angle] = next.split(',').map(Number);
+    el.style.display = 'flex';
+    el.style.left = `${x}px`;
+    el.style.top = `${y}px`;
+    // Anchor the label inside the edge it is pinned to (left edge: its left side; right edge: its right side).
+    const tx = -100 * (x - EDGE_CUE_INSET) / Math.max(1, size.width - 2 * EDGE_CUE_INSET);
+    const ty = -100 * (y - EDGE_CUE_INSET) / Math.max(1, size.height - 2 * EDGE_CUE_INSET);
+    el.style.transform = `translate(${tx.toFixed(0)}%, ${ty.toFixed(0)}%)`;
+    el.style.setProperty('--p4d-cue-angle', `${angle}rad`);
+  });
+  return null;
+}
+
+/** Camera distance at which a box's bounding sphere fits the narrower of the two fields of view. */
+function fitDistance(box: THREE.Box3, aspect: number): number {
+  const radius = box.getSize(new THREE.Vector3()).length() / 2;
+  const halfVertical = THREE.MathUtils.degToRad(CAMERA_FOV / 2);
+  const halfHorizontal = Math.atan(Math.tan(halfVertical) * aspect);
+  return radius / Math.sin(Math.min(halfVertical, halfHorizontal));
+}
+
+/**
+ * Home = the thorax and abdomen framed from the front (from the model's bounding boxes);
+ * focus = the focused structures framed. reset_view (no focus) returns home.
+ */
+function CameraRig({ model, focusAnatomyIds }: { model: AnatomyModel; focusAnatomyIds: string[] }) {
   const controls = useRef<OrbitControlsImpl>(null);
-  const { camera } = useThree();
+  const { camera, get } = useThree();
   const goal = useMemo(() => {
-    const target = centroid(focusAnatomyIds);
-    return target ? { target: new THREE.Vector3(...target), distance: 1.15 } : { target: HOME_TARGET, distance: HOME_DISTANCE };
-  }, [focusAnatomyIds]);
+    const { width, height } = get().size;
+    const home = focusAnatomyIds.length === 0;
+    const box = (home ? null : model.box(focusAnatomyIds)) ?? model.box(HOME_REGION) ?? model.box(['body'])!;
+    const distance = THREE.MathUtils.clamp(fitDistance(box, width / Math.max(1, height)) * (home ? HOME_MARGIN : FOCUS_MARGIN), 0.45, 6);
+    return { target: box.getCenter(new THREE.Vector3()), distance, home };
+  }, [model, focusAnatomyIds, get]);
+  const placed = useRef(false);
   const settled = useRef(true);
   const lastGoal = useRef(goal);
   if (lastGoal.current !== goal) {
@@ -80,49 +236,156 @@ function CameraRig({ focusAnatomyIds }: { focusAnatomyIds: string[] }) {
     settled.current = false;
   }
   useFrame(() => {
-    if (settled.current || !controls.current) return;
     const orbit = controls.current;
+    if (!orbit) return;
+    if (!placed.current) {
+      // First frame with the model: jump straight to the goal (no animation from the starting camera).
+      orbit.target.copy(goal.target);
+      camera.position.copy(goal.target).addScaledVector(HOME_DIRECTION, goal.distance);
+      orbit.update();
+      placed.current = true;
+      settled.current = true;
+      return;
+    }
+    if (settled.current) return;
     orbit.target.lerp(goal.target, 0.12);
+    if (goal.home) {
+      // Home is a fixed framing: ease the camera back to the anterior viewing direction too.
+      const homePosition = goal.target.clone().addScaledVector(HOME_DIRECTION, goal.distance);
+      camera.position.lerp(homePosition, 0.12);
+      orbit.update();
+      if (orbit.target.distanceTo(goal.target) < 0.004 && camera.position.distanceTo(homePosition) < 0.01) settled.current = true;
+      return;
+    }
+    // Focus keeps the user's current viewing direction and moves target and distance.
     const offset = camera.position.clone().sub(orbit.target);
     offset.setLength(THREE.MathUtils.lerp(offset.length(), goal.distance, 0.12));
     camera.position.copy(orbit.target).add(offset);
     orbit.update();
     if (orbit.target.distanceTo(goal.target) < 0.004 && Math.abs(offset.length() - goal.distance) < 0.01) settled.current = true;
   });
-  return <OrbitControls ref={controls} makeDefault enablePan minDistance={0.5} maxDistance={6} target={HOME_TARGET.toArray()} onStart={() => { settled.current = true; }} />;
+  // The target is set imperatively above; passing it as a prop would reset it on every re-render.
+  return <OrbitControls ref={controls} makeDefault enablePan minDistance={0.3} maxDistance={6} onStart={() => { settled.current = true; }} />;
 }
 
-export function AvatarScene({ patientState, layer, selectedAnatomyId, highlightedAnatomyIds, focusAnatomyIds, onAnatomySelect }: SceneProps) {
-  const highlighted = useMemo(() => new Set(highlightedAnatomyIds.flatMap(drawnIds)), [highlightedAnatomyIds]);
-  const selected = useMemo(() => new Set(selectedAnatomyId ? drawnIds(selectedAnatomyId) : []), [selectedAnatomyId]);
+/**
+ * The anatomical model (generic reference anatomy; see assets/MODEL_LICENCE.md).
+ * Suspends while the GLB loads; meshopt is decoded locally, Draco is off, so no
+ * decoder is fetched from a CDN.
+ */
+export function AvatarScene({ patientState, layer, selectedAnatomyId, highlightedAnatomyIds, focusAnatomyIds, onAnatomySelect, onModelReady, edgeCue, markers }: SceneProps) {
+  const { scene } = useGLTF(modelUrl, false, true);
+  const model = useMemo(() => buildAnatomyModel(scene), [scene]);
+  useEffect(() => onModelReady(model), [model, onModelReady]);
+  const gl = useThree((s) => s.gl);
+  const camera = useThree((s) => s.camera);
+  const size = useThree((s) => s.size);
+  const dpr = useThree((s) => s.viewport.dpr);
+  useEffect(() => {
+    // DEVELOPMENT ONLY: lets test scripts read renderer.info (draw calls, triangles) and the live camera
+    // (for the click test). Absent from production builds.
+    if (import.meta.env.DEV) Object.assign(window, { __p4dRenderer: gl, __p4dCamera: camera });
+  }, [gl, camera]);
+
+  const kit = useOutlineKit();
+  // Pattern period and outline width follow the canvas size and pixel ratio (uniforms: no recompile).
+  useEffect(() => {
+    PATTERN_UNIFORMS.p4dDpr.value = dpr;
+    kit.uniforms.p4dDpr.value = dpr;
+    kit.uniforms.p4dResolution.value.set(size.width, size.height);
+  }, [kit, dpr, size.width, size.height]);
+
+  const highlighted = useMemo(() => new Set(highlightedAnatomyIds.flatMap(model.resolve)), [model, highlightedAnatomyIds]);
+  const selected = useMemo(() => new Set(selectedAnatomyId ? model.resolve(selectedAnatomyId) : []), [model, selectedAnatomyId]);
+  const faded = useMemo(() => focusFadedIds(model, focusAnatomyIds), [model, focusAnatomyIds]);
+  const selectedBox = useMemo(() => (selectedAnatomyId ? model.box([selectedAnatomyId]) : null), [model, selectedAnatomyId]);
+
+  // The pulse: one shared uniform, updated once per frame.
+  useFrame(({ clock }) => {
+    kit.uniforms.p4dPulse.value = 0.5 + 0.5 * Math.sin(clock.elapsedTime * 4);
+  });
+
+  // Whole-heart state: a thin x-ray outline around the heart's silhouette. Never paints a chamber.
+  const heartOutline = heartOutlineStyle(patientState.organs.heart, layer);
+  useEffect(() => {
+    if (!heartOutline) return;
+    kit.heart.setColor(heartOutline.color);
+    kit.heart.setHatched(heartOutline.hatched);
+  }, [kit, heartOutline?.color, heartOutline?.hatched]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const lungParts = useMemo(() => model.anatomyParts.filter((part) => isLungId(part.anatomyId!)), [model]);
+  const heartParts = useMemo(() => model.partsFor(['heart']), [model]);
+  // Pleura rim edge: a thin ink line on the rim's outer border, so it separates from a same-coloured
+  // lung. Only for a drawn rim (not a wireframe, not selected, highlighted or faded by a focus).
+  const pleuraEdgeParts = model.anatomyParts.filter((part) => {
+    const id = part.anatomyId!;
+    return ENVELOPE_IDS.has(id) && !selected.has(id) && !highlighted.has(id) && !faded.has(id)
+      && organStyle(patientState.organs[id], layer).pattern !== 'wireframe';
+  });
+  const selectedParts = useMemo(() => model.anatomyParts.filter((part) => selected.has(part.anatomyId!)), [model, selected]);
+  const highlightedParts = useMemo(() => model.anatomyParts.filter((part) => highlighted.has(part.anatomyId!)), [model, highlighted]);
+
+  // Hovering a lung (or its pleural envelope) makes the lungs and pleura see-through.
+  const [seeThrough, setSeeThrough] = useState(false);
+  const overLung = (event: ThreeEvent<PointerEvent>) => {
+    const first = event.intersections.map((hit) => hit.object.userData.anatomyId).find((id): id is string => typeof id === 'string');
+    const over = !!first && isLungRegion(first);
+    if (over !== seeThrough) setSeeThrough(over);
+  };
+
+  // One handler for every anatomy mesh: R3F hands it all hits along the ray, nearest first,
+  // and pickAnatomy applies the documented rule (envelopes pass through; chambers yield to valves).
+  const click = (event: ThreeEvent<MouseEvent>) => {
+    event.stopPropagation();
+    const ids = event.intersections.map((hit) => hit.object.userData.anatomyId).filter((id): id is string => typeof id === 'string');
+    const id = pickAnatomy(ids);
+    if (id) onAnatomySelect(id);
+  };
+
   return (
     <>
       <ambientLight intensity={0.75} />
       <directionalLight position={[2, 3, 4]} intensity={1.1} />
       <directionalLight position={[-3, 1, -2]} intensity={0.35} />
-      {/* Head and arms: body outline only, not addressable anatomy. */}
-      <mesh position={[0, 0.98, 0]}><sphereGeometry args={[0.14, 24, 18]} /><meshStandardMaterial color="#9aa5b4" transparent opacity={0.16} /></mesh>
-      {[-0.46, 0.46].map((x) => (
-        <mesh key={x} position={[x, 0.2, 0]} rotation={[0, 0, x > 0 ? 0.12 : -0.12]}><capsuleGeometry args={[0.06, 0.75, 6, 14]} /><meshStandardMaterial color="#9aa5b4" transparent opacity={0.16} /></mesh>
-      ))}
-      {SCHEMATIC_PARTS.map((part, index) =>
-        part.container ? (
-          <mesh key={index} position={part.position} scale={part.size} onClick={(e) => { e.stopPropagation(); onAnatomySelect(part.anatomyId); }}>
-            <sphereGeometry args={[1, 32, 24]} />
-            <meshStandardMaterial color="#9aa5b4" transparent opacity={selected.has(part.anatomyId) ? 0.28 : 0.12} depthWrite={false} />
-          </mesh>
-        ) : (
-          <Part
-            key={index}
-            part={part}
-            style={organStyle(patientState.organs[part.anatomyId], layer)}
-            selected={selected.has(part.anatomyId)}
-            highlighted={highlighted.has(part.anatomyId)}
-            onSelect={onAnatomySelect}
-          />
-        ),
-      )}
-      <CameraRig focusAnatomyIds={focusAnatomyIds} />
+      <group>
+        {model.contextParts.map((part) => <ContextPart key={part.name} part={part} />)}
+      </group>
+      <group
+        onClick={click}
+        onPointerOver={(e) => { e.stopPropagation(); document.body.style.cursor = 'pointer'; }}
+        onPointerMove={overLung}
+        onPointerOut={() => { document.body.style.cursor = ''; setSeeThrough(false); }}
+      >
+        {model.anatomyParts.map((part) => {
+          const id = part.anatomyId!;
+          return (
+            <Part
+              key={part.name}
+              part={part}
+              style={organStyle(patientState.organs[id], layer)}
+              seeThrough={seeThrough && isLungRegion(id)}
+              focusFaded={faded.has(id)}
+              pleura={ENVELOPE_IDS.has(id) ? (selected.has(id) || highlighted.has(id) ? 'full' : 'rim') : null}
+            />
+          );
+        })}
+      </group>
+      {/* Stencil masks and outlines: outside the clickable group, never raycast. */}
+      <group>
+        {lungParts.map((part) => <Overlay key={`lung-mask-${part.name}`} part={part} material={kit.masks.lungs} renderOrder={RENDER_ORDER.lungMask} />)}
+        {pleuraEdgeParts.map((part) => <Overlay key={`pleura-mask-${part.name}`} part={part} material={kit.pleuraMask} renderOrder={RENDER_ORDER.pleuraMask} />)}
+        {pleuraEdgeParts.map((part) => <Overlay key={`pleura-edge-${part.name}`} part={part} material={kit.pleuraEdge} renderOrder={RENDER_ORDER.pleuraEdge} />)}
+        {heartOutline && heartParts.map((part) => <Overlay key={`heart-mask-${part.name}`} part={part} material={kit.masks.heart} renderOrder={RENDER_ORDER.heartMask} />)}
+        {heartOutline && heartParts.map((part) => <Overlay key={`heart-outline-${part.name}`} part={part} material={kit.heart} renderOrder={RENDER_ORDER.heartOutline} />)}
+        {selectedParts.map((part) => <Overlay key={`sel-mask-${part.name}`} part={part} material={kit.masks.selected} renderOrder={RENDER_ORDER.selectedMask} />)}
+        {selectedParts.map((part) => <Overlay key={`sel-outline-${part.name}`} part={part} material={kit.selected} renderOrder={RENDER_ORDER.selectedOutline} />)}
+        {highlightedParts.map((part) => <Overlay key={`hl-mask-${part.name}`} part={part} material={kit.masks.highlighted} renderOrder={RENDER_ORDER.highlightMask} />)}
+        {highlightedParts.map((part) => <Overlay key={`hl-ink-${part.name}`} part={part} material={kit.highlightInk} renderOrder={RENDER_ORDER.highlightOutlineInk} />)}
+        {highlightedParts.map((part) => <Overlay key={`hl-core-${part.name}`} part={part} material={kit.highlightCore} renderOrder={RENDER_ORDER.highlightOutlineCore} />)}
+      </group>
+      <CameraRig model={model} focusAnatomyIds={focusAnatomyIds} />
+      <EdgeCue target={selectedBox} cue={edgeCue} />
+      <InfoGapLayer model={model} organs={patientState.organs} layer={layer} focusAnatomyIds={focusAnatomyIds} container={markers} onAnatomySelect={onAnatomySelect} />
     </>
   );
 }
