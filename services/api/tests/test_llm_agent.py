@@ -6,6 +6,9 @@ the app, and every path that must end in the labelled mock fallback.
 
 from __future__ import annotations
 
+import subprocess
+import sys
+from pathlib import Path
 from types import SimpleNamespace
 
 import anthropic
@@ -189,3 +192,32 @@ def test_llm_agent_end_to_end_through_the_api():
     response = client.post("/api/agent/chat", json={"patientId": PATIENT, "patientStateVersion": 1,
                                                      "question": "Summarize"}).json()
     assert response["mode"] == "llm" and response["evidenceIds"] == ["obs-bnp-1"]
+
+
+# ---- startup without the LLM SDK -----------------------------------------
+# The documented container installs from pyproject.toml, but a deployment that
+# missed the new dependencies must still start in mock mode (it did not, once).
+
+_BLOCK_LLM_SDK = (
+    "import sys; sys.modules['anthropic'] = None; sys.modules['dotenv'] = None\n"
+)
+
+
+def _run_without_llm_sdk(code: str, mode: str) -> subprocess.CompletedProcess:
+    import os
+
+    env = {**os.environ, "P4D_AGENT_MODE": mode}
+    return subprocess.run([sys.executable, "-c", _BLOCK_LLM_SDK + code], env=env,
+                          capture_output=True, text=True, cwd=Path(__file__).resolve().parents[1])
+
+
+def test_mock_mode_starts_without_the_llm_sdk():
+    result = _run_without_llm_sdk("import p4d.app as a; print(a.app.state.services.agent.mode)", "mock")
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.strip() == "mock"
+
+
+def test_llm_mode_without_the_sdk_fails_with_a_clear_message():
+    result = _run_without_llm_sdk("import p4d.app", "llm")
+    assert result.returncode != 0
+    assert "P4D_AGENT_MODE=llm needs the LLM agent's dependencies" in result.stderr
