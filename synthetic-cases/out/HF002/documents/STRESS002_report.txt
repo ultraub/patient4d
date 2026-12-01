@@ -1,0 +1,29 @@
+EXAM: DIASTOLIC STRESS ECHOCARDIOGRAM - SEMI-SUPINE BICYCLE ERGOMETRY
+
+INDICATION: Exertional dyspnea with LVEF 60% and concentric LVH; resting LA pressure normal; intermediate HFpEF probability (H2FPEF 5, HFA-PEFF 4). Assess exercise diastolic function and inducible ischemia.
+
+PROTOCOL: Semi-supine bicycle starting at 25 W, increasing 25 W every 3 minutes. Total exercise time 6 minutes, peak workload 50 W. Stopped for dyspnea (Borg 7/10) that reproduced her usual symptom. No chest pain, arrhythmia or ST changes.
+Medications: usual; no beta-blocker.
+
+HEMODYNAMICS            Rest         Peak (50 W)    Recovery 3 min
+Heart rate (bpm)        76           118            90
+Blood pressure (mmHg)   140/82       186/90         150/84
+SpO2 (%)                97           95             97
+
+DIASTOLIC DOPPLER       Rest         Peak (50 W)
+Mitral E (cm/s)         85           120
+Septal e' (cm/s)        7            6
+Lateral e' (cm/s)       10           8
+Average E/e'            10           17.1
+TR peak velocity (m/s)  2.6          3.4
+Estimated PASP (mmHg)   30           51 (assumed RA 5)
+
+WALL MOTION: Normal at rest. With exercise, all segments became hyperdynamic with a decrease in LV cavity size. No inducible regional wall-motion abnormality.
+
+CONCLUSIONS:
+1. Abnormal diastolic stress test. Dyspnea reproduced at a low workload (50 W) with a rise in average E/e' from 10 to 17.1 (>= 15) and failure of e' to augment, indicating exercise-induced elevation of LV filling pressure.
+2. Exercise TR velocity 3.4 m/s (borderline for the 3.4 m/s threshold); estimated PASP 51 mmHg at peak.
+3. No inducible wall-motion abnormality at the workload achieved (submaximal for ischemia: 77% of age-predicted maximum heart rate).
+4. Together with the resting echo (HFA-PEFF 4 + 2 stress points = 6), findings support HFpEF. Given obesity and the borderline TR velocity, invasive exercise hemodynamics would confirm the diagnosis and define the pulmonary hemodynamic phenotype if management depends on it.
+
+Electronically signed by: Samuel Okafor, MD - Echocardiography - 09/03/2026 10:30 EDT

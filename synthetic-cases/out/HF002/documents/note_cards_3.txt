@@ -1,0 +1,27 @@
+CARDIOLOGY - HFpEF CLINIC FOLLOW-UP
+Date: 11/19/2026 10:00 EST | Provider: Priya Raman, MD
+
+INTERVAL HISTORY
+Two months after HFpEF diagnosis. Now climbs two flights of stairs before stopping (previously one) and walks her dog for 30 minutes. No orthopnea, PND or edema. Semaglutide 0.5 mg weekly since 10/15, tolerated. Empagliflozin tolerated. Adherent to CPAP.
+
+MEDICATIONS: Empagliflozin 10 mg daily; semaglutide 0.5 mg SC weekly; losartan 100 mg daily; amlodipine 5 mg daily; atorvastatin 40 mg daily; metformin 1000 mg BID; CPAP.
+
+EXAMINATION: BP 128/76 | HR 72 | RR 15 | SpO2 98% | T 36.6 C | Wt 90.8 kg (-2.6 kg since 08/10) | BMI 34.2. JVP not raised. Lungs clear. No edema.
+
+DATA (today): NT-proBNP 132 pg/mL (168 in August). Na 140, K 4.4, Cl 103, CO2 25, BUN 19, Cr 1.04 (eGFR 59; expected early SGLT2-inhibitor change from 64), glucose 118, Mg 2.0. Hgb 13.3. A1c 6.8%. LDL 64 mg/dL. ALT 31, AST 25, albumin 4.2. UACR 24 mg/g (38 in March).
+
+ASSESSMENT
+1. HFpEF, obesity phenotype: improved, NYHA I-II. Weight -2.6 kg; NT-proBNP and albuminuria lower; euvolemic.
+2. Hypertension at goal.
+3. Type 2 diabetes improved (A1c 7.1 -> 6.8%).
+4. Non-obstructive CAD: LDL 64, at goal.
+5. Hepatic steatosis: transaminases normalizing with weight loss.
+
+PLAN
+1. START spironolactone 12.5 mg PO daily (HFpEF; K 4.4, eGFR 59). BMP at 1 and 4 weeks; hold if K > 5.5 or Cr rises > 30%.
+2. Continue empagliflozin 10 mg and semaglutide; increase semaglutide to 1 mg weekly in December if tolerated, then continue escalation toward 2.4 mg.
+3. Continue losartan, amlodipine, atorvastatin 40 mg, metformin, CPAP. If BP falls below 115 systolic on spironolactone, stop amlodipine first.
+4. Referral to a 12-week supervised exercise training program.
+5. Return in 3 months.
+
+Priya Raman, MD - Heart Failure Cardiology

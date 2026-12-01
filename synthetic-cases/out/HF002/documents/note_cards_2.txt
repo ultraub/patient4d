@@ -1,0 +1,22 @@
+CARDIOLOGY - HFpEF CLINIC FOLLOW-UP
+Date: 09/03/2026 11:00 EDT | Provider: Priya Raman, MD
+
+INTERVAL HISTORY: Symptoms unchanged (NYHA II). Tolerated the CT and stress test well.
+
+RESULTS
+Coronary CTA 08/27: CAC 42 (LAD), mild partially calcified proximal LAD plaque 25-49%, CAD-RADS 2, no high-risk features. Concentric LV thickening, LA enlargement, no effusion, PA 2.6 cm. Diffuse hepatic steatosis.
+Diastolic stress echo today: dyspnea reproduced at 50 W; average E/e' 10 -> 17.1; e' failed to augment (septal 7 -> 6, lateral 10 -> 8 cm/s); TR 2.6 -> 3.4 m/s (est. PASP 51); no inducible wall-motion abnormality. BP 140/82 -> 186/90 (hypertensive response).
+
+ASSESSMENT
+1. Exertional dyspnea explained by exercise-induced elevation of LV filling pressure: diastolic stress echo is positive (HFA-PEFF 4 + 2 = 6). HFpEF is very likely. Because she is obese (which alone can cause exertional dyspnea), the exercise TR velocity is only borderline and treatment choices (particularly whether a diuretic or pulmonary vasodilator would ever be considered) depend on the hemodynamic phenotype, I recommend confirmation with invasive exercise hemodynamics. She agrees.
+2. Non-obstructive CAD (CAD-RADS 2) with diabetes: obstructive CAD does not explain her symptoms. Intensify lipid lowering: increase atorvastatin to 40 mg daily (target LDL < 70 mg/dL). Aspirin for primary prevention discussed; not started given bleeding risk vs. benefit at her age.
+3. Hypertensive exercise BP response; resting BP at goal on two agents.
+4. Hepatic steatosis on CT with ALT 48, AST 36 (03/10). FIB-4 = 1.37 (low risk for age > 65 threshold 2.0). PCP to follow; weight loss is the main treatment.
+
+PLAN
+1. Right heart catheterization with supine bicycle exercise (scheduled 09/17).
+2. STOP atorvastatin 20 mg; START atorvastatin 40 mg daily.
+3. Continue losartan, amlodipine, metformin, CPAP.
+4. Follow-up on the day of the catheterization.
+
+Priya Raman, MD - Heart Failure Cardiology

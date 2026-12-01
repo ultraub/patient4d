@@ -1,0 +1,77 @@
+{
+  "question": "Does she have HFpEF, and what should we start?",
+  "response": {
+    "assessment": "Yes. Resting studies were non-diagnostic (LVEF 60%, concentric LVH, LAVI 38, grade I diastolic dysfunction, NT-proBNP 168 with BMI 35; H2FPEF 5, HFA-PEFF 4). Diastolic stress echo was abnormal (peak E/e' 17.1) and exercise RHC confirms HFpEF: PCWP 14 -> 29 mmHg at 50 W, PCWP/CO slope 5.4, with normal resting PVR (1.3 WU). Coronary CTA shows only mild non-obstructive CAD and stress echo had no ischemia. She is euvolemic at rest (RA 6), so no loop diuretic is needed.",
+    "evidence_ids": [
+      "echo_lvef",
+      "echo_lvh",
+      "echo_la",
+      "lab_ntprobnp_v1",
+      "stress_ee_peak",
+      "rhc_pcwp_rest",
+      "rhc_pcwp_peak",
+      "rhc_pcwp_co_slope",
+      "rhc_pvr",
+      "rhc_ra_rest",
+      "ct_lad_plaque",
+      "stress_no_wma"
+    ],
+    "resolved_questions": [
+      "q_dyspnea",
+      "q_filling",
+      "q_ph",
+      "q_cad"
+    ],
+    "remaining_questions": [
+      {
+        "question_id": "q_treatment",
+        "question": "Will SGLT2i + GLP-1 RA improve symptoms and weight; when to add an MRA?",
+        "priority": "high"
+      },
+      {
+        "question_id": "q_liver",
+        "question": "Follow-up of hepatic steatosis",
+        "priority": "low"
+      }
+    ],
+    "suggested_actions": [
+      {
+        "action": "Start empagliflozin 10 mg daily",
+        "rationale": "HFpEF (EMPEROR-Preserved); T2DM with albuminuria",
+        "requires_clinician_review": true
+      },
+      {
+        "action": "Start semaglutide 0.25 mg weekly with monthly escalation",
+        "rationale": "Obesity-phenotype HFpEF with T2DM (STEP-HFpEF DM)",
+        "requires_clinician_review": true
+      },
+      {
+        "action": "Supervised exercise training; reinforce CPAP adherence",
+        "rationale": "Exercise-induced hemodynamic phenotype; OSA",
+        "requires_clinician_review": true
+      }
+    ],
+    "visual_commands": [
+      {
+        "action": "set_timepoint",
+        "timepoint": "2026-09-17T17:00:00Z"
+      },
+      {
+        "action": "show_relationships",
+        "anatomyIds": [
+          "heart.left_ventricle",
+          "heart.left_atrium",
+          "pulmonary_arteries"
+        ]
+      },
+      {
+        "action": "open_study",
+        "studyId": "CT002",
+        "evidenceIds": [
+          "ct_lvh",
+          "ct_la"
+        ]
+      }
+    ]
+  }
+}

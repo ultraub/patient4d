@@ -1,0 +1,57 @@
+EXAM: TRANSTHORACIC ECHOCARDIOGRAM, COMPLETE (2D, M-mode, spectral and color Doppler, tissue Doppler, strain)
+
+INDICATION: Progressive exertional dyspnea; ECG with LVH by voltage; NT-proBNP 168 pg/mL; CXR with mild cardiomegaly and no edema. Assess LV structure and function, diastolic function and filling pressures.
+
+PATIENT DATA: Height 163 cm | Weight 93.4 kg | BMI 35.2 kg/m2 | BSA 2.06 m2 | BP 136/80 mmHg | HR 76 bpm | Rhythm: sinus
+IMAGE QUALITY: Fair (body habitus). No ultrasound enhancing agent required.
+
+MEASUREMENTS                      Value        Reference (female)
+LV end-diastolic diameter (LVIDd) 4.4 cm       3.8-5.2
+LV end-systolic diameter (LVIDs)  2.8 cm       2.2-3.5
+Interventricular septum (IVSd)    1.3 cm       0.6-0.9
+Posterior wall (LVPWd)            1.2 cm       0.6-0.9
+Relative wall thickness           0.55         <= 0.42
+LV mass (linear)                  203 g        67-162
+LV mass index                     99 g/m2      43-95
+LV EDV (biplane)                  98 mL        46-106
+LV ESV (biplane)                  39 mL        14-42
+LVEF (biplane method of disks)    60 %         54-74
+Global longitudinal strain        -17 %        more negative than -18
+LA volume index (biplane)         38 mL/m2     16-34
+Aortic root (sinus)               3.1 cm       2.7-3.3
+TAPSE                             21 mm        >= 17
+RV basal diameter                 3.4 cm       2.5-4.1
+
+DOPPLER                           Value
+Mitral E velocity                 85 cm/s
+Mitral A velocity                 95 cm/s
+E/A ratio                         0.89
+E deceleration time               228 ms
+Septal e'                         7 cm/s
+Lateral e'                        10 cm/s
+Average E/e'                      10
+TR peak velocity                  2.6 m/s
+Estimated RA pressure             3 mmHg
+Estimated RVSP                    30 mmHg
+
+FINDINGS:
+Left ventricle: Normal cavity size with concentric hypertrophy (IVSd 1.3 cm, LVPWd 1.2 cm, RWT 0.55, LV mass index 99 g/m2). Normal systolic function, LVEF 60% by biplane method of disks; GLS -17% (mildly reduced). No regional wall-motion abnormality. No LV thrombus.
+Diastolic function: Grade I (impaired relaxation). E/A 0.89, DT 228 ms, septal e' 7 cm/s, lateral e' 10 cm/s, average E/e' 10. Of the three supportive criteria for elevated LA pressure (average E/e' > 14, TR velocity > 2.8 m/s, LAVI > 34 mL/m2) only LAVI is abnormal: resting LA pressure is not elevated.
+Atria: Left atrium mildly to moderately dilated (LAVI 38 mL/m2). Right atrium normal.
+Right ventricle: Normal size and systolic function (TAPSE 21 mm).
+Mitral valve: Mild annular calcification. Trace mitral regurgitation. No stenosis.
+Aortic valve: Trileaflet, mildly thickened. No stenosis or regurgitation.
+Tricuspid valve: Trace tricuspid regurgitation; TR velocity 2.6 m/s, estimated RVSP 30 mmHg.
+Pulmonic valve: Normal.
+Pericardium: No pericardial effusion.
+Aorta: Normal root and ascending aorta.
+Venous: IVC 1.6 cm with > 50% inspiratory collapse (estimated RA pressure 3 mmHg).
+
+CONCLUSIONS:
+1. Normal LV size with concentric LV hypertrophy; normal systolic function, LVEF 60%.
+2. Grade I diastolic dysfunction with mild-to-moderate LA enlargement; resting filling pressures not elevated.
+3. Normal RV size and function; no echocardiographic evidence of pulmonary hypertension at rest.
+4. No significant valvular disease.
+5. Structural findings consistent with hypertensive heart disease. HFpEF probability is intermediate (H2FPEF 5; HFA-PEFF 4); resting echo cannot confirm or exclude HFpEF. A diastolic (exercise) stress echocardiogram is suggested.
+
+Electronically signed by: Samuel Okafor, MD - Echocardiography - 08/20/2026 10:00 EDT

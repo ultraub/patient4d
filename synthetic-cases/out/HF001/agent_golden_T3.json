@@ -1,0 +1,67 @@
+{
+  "question": "Why is this patient still hypoxic despite diuresis?",
+  "response": {
+    "assessment": "Systemic congestion is improving (weight -3.8 kg, edema 3+ to 1+, NT-proBNP 6840 to 3920) but resting SpO2 fell 93% to 91% and desaturates to 86% ambulating. CTPA excludes PE and shows moderate bilateral effusions with compressive lower-lobe atelectasis, the most likely explanation; interstitial edema has improved.",
+    "evidence_ids": [
+      "vital_weight_v3",
+      "exam_edema_v3",
+      "lab_ntprobnp_v3",
+      "vital_spo2_v3",
+      "vital_spo2_amb_v3",
+      "ct_no_pe",
+      "ct_eff_r",
+      "ct_eff_l",
+      "ct_atelectasis",
+      "ct_edema"
+    ],
+    "resolved_questions": [
+      "q_pe"
+    ],
+    "remaining_questions": [
+      {
+        "question_id": "q_hypoxemia",
+        "question": "Will drainage of the effusions correct the hypoxemia?",
+        "priority": "high"
+      },
+      {
+        "question_id": "q_etiology",
+        "question": "Is the cardiomyopathy ischemic given coronary calcification?",
+        "priority": "high"
+      }
+    ],
+    "suggested_actions": [
+      {
+        "action": "US-guided right therapeutic thoracentesis with fluid analysis",
+        "rationale": "Moderate effusion, compressive atelectasis, exertional desaturation",
+        "requires_clinician_review": true
+      },
+      {
+        "action": "Plan ischemic evaluation",
+        "rationale": "New HFrEF with moderate LAD/RCA calcification",
+        "requires_clinician_review": true
+      }
+    ],
+    "visual_commands": [
+      {
+        "action": "set_timepoint",
+        "timepoint": "2026-11-16T20:30:00Z"
+      },
+      {
+        "action": "show_relationships",
+        "anatomyIds": [
+          "pleural_space_right",
+          "pleural_space_left",
+          "lung_right.lower_lobe",
+          "lung_left.lower_lobe"
+        ]
+      },
+      {
+        "action": "open_study",
+        "studyId": "CT001",
+        "evidenceIds": [
+          "ct_eff_r"
+        ]
+      }
+    ]
+  }
+}

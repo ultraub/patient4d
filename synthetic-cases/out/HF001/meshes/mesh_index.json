@@ -1,0 +1,78 @@
+{
+  "coordinate_system": "glTF meters; X=patient left, Y=superior, Z=anterior; origin = CT isocentre (DICOM LPS 0,0,0)",
+  "source": "DICOM CT001 AX_CTA, FrameOfReference 2.25.298412781364141570520250795081750096436",
+  "meshes": [
+    {
+      "asset_id": "HF001_CT001_lung_left_v1",
+      "anatomy": "lung_left",
+      "label": "lung_left",
+      "file": "meshes/HF001_CT001_lung_left_v1.glb",
+      "faces": 60872,
+      "volume_mL": 1422.6
+    },
+    {
+      "asset_id": "HF001_CT001_lung_right_v1",
+      "anatomy": "lung_right",
+      "label": "lung_right",
+      "file": "meshes/HF001_CT001_lung_right_v1.glb",
+      "faces": 57064,
+      "volume_mL": 1374.1
+    },
+    {
+      "asset_id": "HF001_CT001_rul_v1",
+      "anatomy": "lung_right.upper_lobe",
+      "label": "lung_right.upper_lobe",
+      "file": "meshes/HF001_CT001_rul_v1.glb",
+      "faces": 37308,
+      "volume_mL": 881.1
+    },
+    {
+      "asset_id": "HF001_CT001_rll_v1",
+      "anatomy": "lung_right.lower_lobe",
+      "label": "lung_right.lower_lobe",
+      "file": "meshes/HF001_CT001_rll_v1.glb",
+      "faces": 15900,
+      "volume_mL": 104.5
+    },
+    {
+      "asset_id": "HF001_CT001_lll_v1",
+      "anatomy": "lung_left.lower_lobe",
+      "label": "lung_left.lower_lobe",
+      "file": "meshes/HF001_CT001_lll_v1.glb",
+      "faces": 21500,
+      "volume_mL": 262.8
+    },
+    {
+      "asset_id": "HF001_CT001_heart_v1",
+      "anatomy": "heart",
+      "label": "heart",
+      "file": "meshes/HF001_CT001_heart_v1.glb",
+      "faces": 35348,
+      "volume_mL": 748.1
+    },
+    {
+      "asset_id": "HF001_CT001_effusion_right_v1",
+      "anatomy": "pleural_space_right",
+      "label": "pleural_space_right",
+      "file": "meshes/HF001_CT001_effusion_right_v1.glb",
+      "faces": 39768,
+      "volume_mL": 641.0
+    },
+    {
+      "asset_id": "HF001_CT001_effusion_left_v1",
+      "anatomy": "pleural_space_left",
+      "label": "pleural_space_left",
+      "file": "meshes/HF001_CT001_effusion_left_v1.glb",
+      "faces": 30322,
+      "volume_mL": 403.6
+    },
+    {
+      "asset_id": "HF001_CT001_atelectasis_v1",
+      "anatomy": "lung_right.lower_lobe",
+      "label": "atelectasis",
+      "file": "meshes/HF001_CT001_atelectasis_v1.glb",
+      "faces": 22744,
+      "volume_mL": 133.8
+    }
+  ]
+}

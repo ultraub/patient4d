@@ -1,0 +1,65 @@
+EXAM: TRANSTHORACIC ECHOCARDIOGRAM, COMPLETE (2D, M-mode, spectral and color Doppler)
+
+INDICATION: New heart failure symptoms; NT-proBNP 6840 pg/mL; CXR with cardiomegaly and interstitial edema. Assess LV/RV function, valves and filling pressures.
+
+PATIENT DATA: Height 178 cm | Weight 87.6 kg | BSA 2.08 m2 | BP 138/86 mmHg | HR 100 bpm | Rhythm: sinus tachycardia
+IMAGE QUALITY: Adequate. No ultrasound enhancing agent used.
+
+MEASUREMENTS                      Value        Reference (male)
+LV end-diastolic diameter (LVIDd) 6.4 cm       4.2-5.8
+LV end-systolic diameter (LVIDs)  5.7 cm       2.5-4.0
+Interventricular septum (IVSd)    0.9 cm       0.6-1.0
+Posterior wall (LVPWd)            0.9 cm       0.6-1.0
+LV EDV (biplane)                  210 mL       62-150
+LV ESV (biplane)                  151 mL       21-61
+LV EDV index                      101 mL/m2    34-74
+LVEF (biplane method of disks)    28 %         52-72
+Global longitudinal strain        -8.5 %       more negative than -18
+LV mass index                     118 g/m2     49-115
+LA volume index (biplane)         48 mL/m2     16-34
+Aortic root (sinus)               3.4 cm       3.1-3.7
+Ascending aorta                   3.3 cm       < 3.8
+TAPSE                             15 mm        >= 17
+RV S' (tissue Doppler)            8.5 cm/s     >= 9.5
+RV basal diameter                 4.0 cm       2.5-4.1
+
+DOPPLER                           Value
+Mitral E velocity                 110 cm/s
+Mitral A velocity                 48 cm/s
+E/A ratio                         2.3
+E deceleration time               130 ms
+Septal e'                         5.0 cm/s
+Lateral e'                        7.2 cm/s
+Average E/e'                      18
+TR peak velocity                  2.88 m/s
+Estimated RA pressure             15 mmHg
+Estimated RVSP                    48 mmHg
+MR vena contracta                 0.45 cm
+MR EROA (PISA)                    0.25 cm2
+MR regurgitant volume             38 mL
+LVOT VTI                          12 cm
+
+FINDINGS:
+Left ventricle: Moderately dilated with normal wall thickness. Severely reduced systolic function, LVEF 28% by biplane method of disks. Global hypokinesis without a clear regional (coronary-territory) pattern; no akinetic or aneurysmal segments. No LV thrombus seen. Global longitudinal strain -8.5%.
+Diastolic function: Grade III (restrictive) diastolic dysfunction with elevated LV filling pressure (E/A 2.3, DT 130 ms, average E/e' 18, LAVI 48 mL/m2).
+Right ventricle: Normal size. Mildly reduced systolic function (TAPSE 15 mm, RV S' 8.5 cm/s).
+Atria: Left atrium severely dilated (LAVI 48 mL/m2). Right atrium mildly dilated.
+Mitral valve: Structurally normal leaflets with apical tethering. Moderate functional (secondary) mitral regurgitation, central jet (VC 0.45 cm, EROA 0.25 cm2, RVol 38 mL).
+Aortic valve: Trileaflet, mildly thickened. No aortic stenosis. No aortic regurgitation.
+Tricuspid valve: Normal structure. Mild tricuspid regurgitation.
+Pulmonic valve: Trace pulmonic regurgitation.
+Pericardium: No pericardial effusion.
+Aorta: Normal aortic root and ascending aorta dimensions.
+Venous: IVC dilated at 2.4 cm with less than 50% inspiratory collapse, consistent with elevated RA pressure (estimated 15 mmHg).
+Extracardiac: Small left pleural effusion incidentally noted.
+
+CONCLUSIONS:
+1. Moderately dilated left ventricle with severely reduced systolic function, LVEF 28%, global hypokinesis. Pattern does not localize to a coronary territory; ischemic etiology is not excluded.
+2. Grade III diastolic dysfunction with elevated LV filling pressures; severe left atrial enlargement.
+3. Moderate functional (secondary) mitral regurgitation.
+4. Mildly reduced RV systolic function; estimated RVSP 48 mmHg with elevated RA pressure.
+5. No prior study for comparison.
+
+Critical/new finding (new LVEF <= 35%) communicated to Dr. Whitfield and to the Heart Failure Clinic (Dr. Raman) at 10:35 EST; HF clinic appointment arranged for 11/06/2026.
+
+Electronically signed by: Samuel Okafor, MD - Echocardiography - 11/05/2026 10:30 EST

@@ -1,0 +1,2751 @@
+{
+  "_comment": "OMOP CDM v5.4 + OHDSI Medical Imaging extension (image_occurrence, image_feature). *_concept_id null = resolve from Athena vocabulary via '_resolve*' hints (drop '_' fields on load). 8507=MALE, 9202=Outpatient Visit, 32838=EHR prescription.",
+  "person": [
+    {
+      "person_id": 1001,
+      "gender_concept_id": 8507,
+      "gender_source_value": "M",
+      "year_of_birth": 1962,
+      "month_of_birth": 3,
+      "day_of_birth": 14,
+      "person_source_value": "p4d-hf-001"
+    }
+  ],
+  "visit_occurrence": [
+    {
+      "visit_occurrence_id": 5001,
+      "person_id": 1001,
+      "visit_concept_id": 9202,
+      "visit_start_datetime": "2026-03-10T14:00:00Z",
+      "visit_end_datetime": "2026-03-10T14:40:00Z",
+      "visit_source_value": "Primary care annual visit"
+    },
+    {
+      "visit_occurrence_id": 5002,
+      "person_id": 1001,
+      "visit_concept_id": 9202,
+      "visit_start_datetime": "2026-11-02T15:00:00Z",
+      "visit_end_datetime": "2026-11-02T18:30:00Z",
+      "visit_source_value": "Primary care same-day visit"
+    },
+    {
+      "visit_occurrence_id": 5003,
+      "person_id": 1001,
+      "visit_concept_id": 9202,
+      "visit_start_datetime": "2026-11-04T15:00:00Z",
+      "visit_end_datetime": "2026-11-04T15:10:00Z",
+      "visit_source_value": "Nurse telephone follow-up"
+    },
+    {
+      "visit_occurrence_id": 5004,
+      "person_id": 1001,
+      "visit_concept_id": 9202,
+      "visit_start_datetime": "2026-11-05T14:30:00Z",
+      "visit_end_datetime": "2026-11-05T15:30:00Z",
+      "visit_source_value": "Outpatient echocardiography"
+    },
+    {
+      "visit_occurrence_id": 5005,
+      "person_id": 1001,
+      "visit_concept_id": 9202,
+      "visit_start_datetime": "2026-11-06T15:00:00Z",
+      "visit_end_datetime": "2026-11-06T17:30:00Z",
+      "visit_source_value": "Heart failure clinic new patient"
+    },
+    {
+      "visit_occurrence_id": 5006,
+      "person_id": 1001,
+      "visit_concept_id": 9202,
+      "visit_start_datetime": "2026-11-16T14:00:00Z",
+      "visit_end_datetime": "2026-11-16T20:30:00Z",
+      "visit_source_value": "Heart failure clinic follow-up"
+    }
+  ],
+  "condition_occurrence": [
+    {
+      "condition_occurrence_id": 7001,
+      "person_id": 1001,
+      "condition_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": "38341003"
+      },
+      "condition_start_datetime": "2012-05-01",
+      "condition_source_value": "Hypertensive disorder",
+      "visit_occurrence_id": null
+    },
+    {
+      "condition_occurrence_id": 7002,
+      "person_id": 1001,
+      "condition_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": "44054006"
+      },
+      "condition_start_datetime": "2016-09-01",
+      "condition_source_value": "Diabetes mellitus type 2",
+      "visit_occurrence_id": null
+    },
+    {
+      "condition_occurrence_id": 7003,
+      "person_id": 1001,
+      "condition_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": "55822004"
+      },
+      "condition_start_datetime": "2016-09-01",
+      "condition_source_value": "Hyperlipidemia",
+      "visit_occurrence_id": null
+    },
+    {
+      "condition_occurrence_id": 7004,
+      "person_id": 1001,
+      "condition_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": "703272007"
+      },
+      "condition_start_datetime": "2026-11-05T15:30:00Z",
+      "condition_source_value": "Heart failure with reduced ejection fraction",
+      "visit_occurrence_id": 5004
+    },
+    {
+      "condition_occurrence_id": 7005,
+      "person_id": 1001,
+      "condition_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": "389087006"
+      },
+      "condition_start_datetime": "2026-11-02T15:20:00Z",
+      "condition_source_value": "Hypoxemia",
+      "visit_occurrence_id": 5002
+    },
+    {
+      "condition_occurrence_id": 7006,
+      "person_id": 1001,
+      "condition_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": "60046008"
+      },
+      "condition_start_datetime": "2026-11-02T17:30:00Z",
+      "condition_source_value": "Pleural effusion",
+      "visit_occurrence_id": 5002
+    },
+    {
+      "condition_occurrence_id": 7007,
+      "person_id": 1001,
+      "condition_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": "35240004"
+      },
+      "condition_start_datetime": "2026-11-06T16:00:00Z",
+      "condition_source_value": "Iron deficiency",
+      "visit_occurrence_id": 5005
+    },
+    {
+      "condition_occurrence_id": 7008,
+      "person_id": 1001,
+      "condition_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": "427359005"
+      },
+      "condition_start_datetime": "2026-11-16T19:30:00Z",
+      "condition_source_value": "Solitary nodule of lung",
+      "visit_occurrence_id": 5006
+    }
+  ],
+  "measurement": [
+    {
+      "measurement_id": 8001,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "8867-4"
+      },
+      "measurement_datetime": "2026-03-10T14:05:00Z",
+      "value_as_number": 78,
+      "unit_source_value": "beats/min",
+      "visit_occurrence_id": 5001,
+      "measurement_source_value": "vital_hr_annual"
+    },
+    {
+      "measurement_id": 8002,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "9279-1"
+      },
+      "measurement_datetime": "2026-03-10T14:05:00Z",
+      "value_as_number": 14,
+      "unit_source_value": "breaths/min",
+      "visit_occurrence_id": 5001,
+      "measurement_source_value": "vital_rr_annual"
+    },
+    {
+      "measurement_id": 8003,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "59408-5"
+      },
+      "measurement_datetime": "2026-03-10T14:05:00Z",
+      "value_as_number": 97,
+      "unit_source_value": "%",
+      "visit_occurrence_id": 5001,
+      "measurement_source_value": "vital_spo2_annual"
+    },
+    {
+      "measurement_id": 8004,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "8310-5"
+      },
+      "measurement_datetime": "2026-03-10T14:05:00Z",
+      "value_as_number": 36.7,
+      "unit_source_value": "Cel",
+      "visit_occurrence_id": 5001,
+      "measurement_source_value": "vital_temp_annual"
+    },
+    {
+      "measurement_id": 8005,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "29463-7"
+      },
+      "measurement_datetime": "2026-03-10T14:05:00Z",
+      "value_as_number": 83.4,
+      "unit_source_value": "kg",
+      "visit_occurrence_id": 5001,
+      "measurement_source_value": "vital_weight_annual"
+    },
+    {
+      "measurement_id": 8006,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "8302-2"
+      },
+      "measurement_datetime": "2026-03-10T14:05:00Z",
+      "value_as_number": 178,
+      "unit_source_value": "cm",
+      "visit_occurrence_id": 5001,
+      "measurement_source_value": "vital_height_annual"
+    },
+    {
+      "measurement_id": 8007,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "39156-5"
+      },
+      "measurement_datetime": "2026-03-10T14:05:00Z",
+      "value_as_number": 26.3,
+      "unit_source_value": "kg/m2",
+      "visit_occurrence_id": 5001,
+      "measurement_source_value": "vital_bmi_annual"
+    },
+    {
+      "measurement_id": 8008,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "8867-4"
+      },
+      "measurement_datetime": "2026-11-02T15:10:00Z",
+      "value_as_number": 104,
+      "unit_source_value": "beats/min",
+      "visit_occurrence_id": 5002,
+      "measurement_source_value": "vital_hr_v1"
+    },
+    {
+      "measurement_id": 8009,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "9279-1"
+      },
+      "measurement_datetime": "2026-11-02T15:10:00Z",
+      "value_as_number": 22,
+      "unit_source_value": "breaths/min",
+      "visit_occurrence_id": 5002,
+      "measurement_source_value": "vital_rr_v1"
+    },
+    {
+      "measurement_id": 8010,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "59408-5"
+      },
+      "measurement_datetime": "2026-11-02T15:10:00Z",
+      "value_as_number": 93,
+      "unit_source_value": "%",
+      "visit_occurrence_id": 5002,
+      "measurement_source_value": "vital_spo2_v1"
+    },
+    {
+      "measurement_id": 8011,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "8310-5"
+      },
+      "measurement_datetime": "2026-11-02T15:10:00Z",
+      "value_as_number": 36.9,
+      "unit_source_value": "Cel",
+      "visit_occurrence_id": 5002,
+      "measurement_source_value": "vital_temp_v1"
+    },
+    {
+      "measurement_id": 8012,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "29463-7"
+      },
+      "measurement_datetime": "2026-11-02T15:10:00Z",
+      "value_as_number": 88.2,
+      "unit_source_value": "kg",
+      "visit_occurrence_id": 5002,
+      "measurement_source_value": "vital_weight_v1"
+    },
+    {
+      "measurement_id": 8013,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "8302-2"
+      },
+      "measurement_datetime": "2026-11-02T15:10:00Z",
+      "value_as_number": 178,
+      "unit_source_value": "cm",
+      "visit_occurrence_id": 5002,
+      "measurement_source_value": "vital_height_v1"
+    },
+    {
+      "measurement_id": 8014,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "39156-5"
+      },
+      "measurement_datetime": "2026-11-02T15:10:00Z",
+      "value_as_number": 27.8,
+      "unit_source_value": "kg/m2",
+      "visit_occurrence_id": 5002,
+      "measurement_source_value": "vital_bmi_v1"
+    },
+    {
+      "measurement_id": 8015,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "8867-4"
+      },
+      "measurement_datetime": "2026-11-05T14:35:00Z",
+      "value_as_number": 100,
+      "unit_source_value": "beats/min",
+      "visit_occurrence_id": 5004,
+      "measurement_source_value": "vital_hr_echo"
+    },
+    {
+      "measurement_id": 8016,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "29463-7"
+      },
+      "measurement_datetime": "2026-11-05T14:35:00Z",
+      "value_as_number": 87.6,
+      "unit_source_value": "kg",
+      "visit_occurrence_id": 5004,
+      "measurement_source_value": "vital_weight_echo"
+    },
+    {
+      "measurement_id": 8017,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "8867-4"
+      },
+      "measurement_datetime": "2026-11-06T15:10:00Z",
+      "value_as_number": 98,
+      "unit_source_value": "beats/min",
+      "visit_occurrence_id": 5005,
+      "measurement_source_value": "vital_hr_v2"
+    },
+    {
+      "measurement_id": 8018,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "9279-1"
+      },
+      "measurement_datetime": "2026-11-06T15:10:00Z",
+      "value_as_number": 20,
+      "unit_source_value": "breaths/min",
+      "visit_occurrence_id": 5005,
+      "measurement_source_value": "vital_rr_v2"
+    },
+    {
+      "measurement_id": 8019,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "59408-5"
+      },
+      "measurement_datetime": "2026-11-06T15:10:00Z",
+      "value_as_number": 94,
+      "unit_source_value": "%",
+      "visit_occurrence_id": 5005,
+      "measurement_source_value": "vital_spo2_v2"
+    },
+    {
+      "measurement_id": 8020,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "8310-5"
+      },
+      "measurement_datetime": "2026-11-06T15:10:00Z",
+      "value_as_number": 36.8,
+      "unit_source_value": "Cel",
+      "visit_occurrence_id": 5005,
+      "measurement_source_value": "vital_temp_v2"
+    },
+    {
+      "measurement_id": 8021,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "29463-7"
+      },
+      "measurement_datetime": "2026-11-06T15:10:00Z",
+      "value_as_number": 87.0,
+      "unit_source_value": "kg",
+      "visit_occurrence_id": 5005,
+      "measurement_source_value": "vital_weight_v2"
+    },
+    {
+      "measurement_id": 8022,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "8302-2"
+      },
+      "measurement_datetime": "2026-11-06T15:10:00Z",
+      "value_as_number": 178,
+      "unit_source_value": "cm",
+      "visit_occurrence_id": 5005,
+      "measurement_source_value": "vital_height_v2"
+    },
+    {
+      "measurement_id": 8023,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "39156-5"
+      },
+      "measurement_datetime": "2026-11-06T15:10:00Z",
+      "value_as_number": 27.5,
+      "unit_source_value": "kg/m2",
+      "visit_occurrence_id": 5005,
+      "measurement_source_value": "vital_bmi_v2"
+    },
+    {
+      "measurement_id": 8024,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "8867-4"
+      },
+      "measurement_datetime": "2026-11-16T14:10:00Z",
+      "value_as_number": 88,
+      "unit_source_value": "beats/min",
+      "visit_occurrence_id": 5006,
+      "measurement_source_value": "vital_hr_v3"
+    },
+    {
+      "measurement_id": 8025,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "9279-1"
+      },
+      "measurement_datetime": "2026-11-16T14:10:00Z",
+      "value_as_number": 22,
+      "unit_source_value": "breaths/min",
+      "visit_occurrence_id": 5006,
+      "measurement_source_value": "vital_rr_v3"
+    },
+    {
+      "measurement_id": 8026,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "59408-5"
+      },
+      "measurement_datetime": "2026-11-16T14:10:00Z",
+      "value_as_number": 91,
+      "unit_source_value": "%",
+      "visit_occurrence_id": 5006,
+      "measurement_source_value": "vital_spo2_v3"
+    },
+    {
+      "measurement_id": 8027,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "59408-5"
+      },
+      "measurement_datetime": "2026-11-16T14:10:00Z",
+      "value_as_number": 86,
+      "unit_source_value": "%",
+      "visit_occurrence_id": 5006,
+      "measurement_source_value": "vital_spo2_amb_v3"
+    },
+    {
+      "measurement_id": 8028,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "8310-5"
+      },
+      "measurement_datetime": "2026-11-16T14:10:00Z",
+      "value_as_number": 37.0,
+      "unit_source_value": "Cel",
+      "visit_occurrence_id": 5006,
+      "measurement_source_value": "vital_temp_v3"
+    },
+    {
+      "measurement_id": 8029,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "29463-7"
+      },
+      "measurement_datetime": "2026-11-16T14:10:00Z",
+      "value_as_number": 84.4,
+      "unit_source_value": "kg",
+      "visit_occurrence_id": 5006,
+      "measurement_source_value": "vital_weight_v3"
+    },
+    {
+      "measurement_id": 8030,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "8302-2"
+      },
+      "measurement_datetime": "2026-11-16T14:10:00Z",
+      "value_as_number": 178,
+      "unit_source_value": "cm",
+      "visit_occurrence_id": 5006,
+      "measurement_source_value": "vital_height_v3"
+    },
+    {
+      "measurement_id": 8031,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "39156-5"
+      },
+      "measurement_datetime": "2026-11-16T14:10:00Z",
+      "value_as_number": 26.6,
+      "unit_source_value": "kg/m2",
+      "visit_occurrence_id": 5006,
+      "measurement_source_value": "vital_bmi_v3"
+    },
+    {
+      "measurement_id": 8032,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "2951-2"
+      },
+      "measurement_datetime": "2026-03-10T14:30:00Z",
+      "value_as_number": 139,
+      "unit_source_value": "mmol/L",
+      "visit_occurrence_id": 5001,
+      "measurement_source_value": "lab_na_annual"
+    },
+    {
+      "measurement_id": 8033,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "2823-3"
+      },
+      "measurement_datetime": "2026-03-10T14:30:00Z",
+      "value_as_number": 4.3,
+      "unit_source_value": "mmol/L",
+      "visit_occurrence_id": 5001,
+      "measurement_source_value": "lab_k_annual"
+    },
+    {
+      "measurement_id": 8034,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "2075-0"
+      },
+      "measurement_datetime": "2026-03-10T14:30:00Z",
+      "value_as_number": 102,
+      "unit_source_value": "mmol/L",
+      "visit_occurrence_id": 5001,
+      "measurement_source_value": "lab_cl_annual"
+    },
+    {
+      "measurement_id": 8035,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "2028-9"
+      },
+      "measurement_datetime": "2026-03-10T14:30:00Z",
+      "value_as_number": 26,
+      "unit_source_value": "mmol/L",
+      "visit_occurrence_id": 5001,
+      "measurement_source_value": "lab_co2_annual"
+    },
+    {
+      "measurement_id": 8036,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "3094-0"
+      },
+      "measurement_datetime": "2026-03-10T14:30:00Z",
+      "value_as_number": 16,
+      "unit_source_value": "mg/dL",
+      "visit_occurrence_id": 5001,
+      "measurement_source_value": "lab_bun_annual"
+    },
+    {
+      "measurement_id": 8037,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "2160-0"
+      },
+      "measurement_datetime": "2026-03-10T14:30:00Z",
+      "value_as_number": 1.0,
+      "unit_source_value": "mg/dL",
+      "visit_occurrence_id": 5001,
+      "measurement_source_value": "lab_creat_annual"
+    },
+    {
+      "measurement_id": 8038,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "2345-7"
+      },
+      "measurement_datetime": "2026-03-10T14:30:00Z",
+      "value_as_number": 148,
+      "unit_source_value": "mg/dL",
+      "visit_occurrence_id": 5001,
+      "measurement_source_value": "lab_glucose_annual"
+    },
+    {
+      "measurement_id": 8039,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "718-7"
+      },
+      "measurement_datetime": "2026-03-10T14:30:00Z",
+      "value_as_number": 14.1,
+      "unit_source_value": "g/dL",
+      "visit_occurrence_id": 5001,
+      "measurement_source_value": "lab_hgb_annual"
+    },
+    {
+      "measurement_id": 8040,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "6690-2"
+      },
+      "measurement_datetime": "2026-03-10T14:30:00Z",
+      "value_as_number": 7.2,
+      "unit_source_value": "10*3/uL",
+      "visit_occurrence_id": 5001,
+      "measurement_source_value": "lab_wbc_annual"
+    },
+    {
+      "measurement_id": 8041,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "777-3"
+      },
+      "measurement_datetime": "2026-03-10T14:30:00Z",
+      "value_as_number": 241,
+      "unit_source_value": "10*3/uL",
+      "visit_occurrence_id": 5001,
+      "measurement_source_value": "lab_plt_annual"
+    },
+    {
+      "measurement_id": 8042,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "4548-4"
+      },
+      "measurement_datetime": "2026-03-10T14:30:00Z",
+      "value_as_number": 7.2,
+      "unit_source_value": "%",
+      "visit_occurrence_id": 5001,
+      "measurement_source_value": "lab_a1c_annual"
+    },
+    {
+      "measurement_id": 8043,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "13457-7"
+      },
+      "measurement_datetime": "2026-03-10T14:30:00Z",
+      "value_as_number": 96,
+      "unit_source_value": "mg/dL",
+      "visit_occurrence_id": 5001,
+      "measurement_source_value": "lab_ldl_annual"
+    },
+    {
+      "measurement_id": 8044,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "1742-6"
+      },
+      "measurement_datetime": "2026-03-10T14:30:00Z",
+      "value_as_number": 28,
+      "unit_source_value": "U/L",
+      "visit_occurrence_id": 5001,
+      "measurement_source_value": "lab_alt_annual"
+    },
+    {
+      "measurement_id": 8045,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "1920-8"
+      },
+      "measurement_datetime": "2026-03-10T14:30:00Z",
+      "value_as_number": 24,
+      "unit_source_value": "U/L",
+      "visit_occurrence_id": 5001,
+      "measurement_source_value": "lab_ast_annual"
+    },
+    {
+      "measurement_id": 8046,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "1751-7"
+      },
+      "measurement_datetime": "2026-03-10T14:30:00Z",
+      "value_as_number": 4.2,
+      "unit_source_value": "g/dL",
+      "visit_occurrence_id": 5001,
+      "measurement_source_value": "lab_alb_annual"
+    },
+    {
+      "measurement_id": 8047,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "9318-7"
+      },
+      "measurement_datetime": "2026-03-10T14:30:00Z",
+      "value_as_number": 42,
+      "unit_source_value": "mg/g",
+      "visit_occurrence_id": 5001,
+      "measurement_source_value": "lab_uacr_annual"
+    },
+    {
+      "measurement_id": 8048,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "98979-8"
+      },
+      "measurement_datetime": "2026-03-10T14:30:00Z",
+      "value_as_number": 85,
+      "unit_source_value": "mL/min/1.73m2",
+      "visit_occurrence_id": 5001,
+      "measurement_source_value": "lab_egfr_annual"
+    },
+    {
+      "measurement_id": 8049,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "33762-6"
+      },
+      "measurement_datetime": "2026-11-02T16:00:00Z",
+      "value_as_number": 6840,
+      "unit_source_value": "pg/mL",
+      "visit_occurrence_id": 5002,
+      "measurement_source_value": "lab_ntprobnp_v1"
+    },
+    {
+      "measurement_id": 8050,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "89579-7"
+      },
+      "measurement_datetime": "2026-11-02T16:00:00Z",
+      "value_as_number": 26,
+      "unit_source_value": "ng/L",
+      "visit_occurrence_id": 5002,
+      "measurement_source_value": "lab_hstni_v1"
+    },
+    {
+      "measurement_id": 8051,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "2951-2"
+      },
+      "measurement_datetime": "2026-11-02T16:00:00Z",
+      "value_as_number": 135,
+      "unit_source_value": "mmol/L",
+      "visit_occurrence_id": 5002,
+      "measurement_source_value": "lab_na_v1"
+    },
+    {
+      "measurement_id": 8052,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "2823-3"
+      },
+      "measurement_datetime": "2026-11-02T16:00:00Z",
+      "value_as_number": 4.4,
+      "unit_source_value": "mmol/L",
+      "visit_occurrence_id": 5002,
+      "measurement_source_value": "lab_k_v1"
+    },
+    {
+      "measurement_id": 8053,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "2075-0"
+      },
+      "measurement_datetime": "2026-11-02T16:00:00Z",
+      "value_as_number": 100,
+      "unit_source_value": "mmol/L",
+      "visit_occurrence_id": 5002,
+      "measurement_source_value": "lab_cl_v1"
+    },
+    {
+      "measurement_id": 8054,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "2028-9"
+      },
+      "measurement_datetime": "2026-11-02T16:00:00Z",
+      "value_as_number": 25,
+      "unit_source_value": "mmol/L",
+      "visit_occurrence_id": 5002,
+      "measurement_source_value": "lab_co2_v1"
+    },
+    {
+      "measurement_id": 8055,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "3094-0"
+      },
+      "measurement_datetime": "2026-11-02T16:00:00Z",
+      "value_as_number": 28,
+      "unit_source_value": "mg/dL",
+      "visit_occurrence_id": 5002,
+      "measurement_source_value": "lab_bun_v1"
+    },
+    {
+      "measurement_id": 8056,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "2160-0"
+      },
+      "measurement_datetime": "2026-11-02T16:00:00Z",
+      "value_as_number": 1.3,
+      "unit_source_value": "mg/dL",
+      "visit_occurrence_id": 5002,
+      "measurement_source_value": "lab_creat_v1"
+    },
+    {
+      "measurement_id": 8057,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "2345-7"
+      },
+      "measurement_datetime": "2026-11-02T16:00:00Z",
+      "value_as_number": 162,
+      "unit_source_value": "mg/dL",
+      "visit_occurrence_id": 5002,
+      "measurement_source_value": "lab_glucose_v1"
+    },
+    {
+      "measurement_id": 8058,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "19123-9"
+      },
+      "measurement_datetime": "2026-11-02T16:00:00Z",
+      "value_as_number": 2.0,
+      "unit_source_value": "mg/dL",
+      "visit_occurrence_id": 5002,
+      "measurement_source_value": "lab_mg_v1"
+    },
+    {
+      "measurement_id": 8059,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "718-7"
+      },
+      "measurement_datetime": "2026-11-02T16:00:00Z",
+      "value_as_number": 12.8,
+      "unit_source_value": "g/dL",
+      "visit_occurrence_id": 5002,
+      "measurement_source_value": "lab_hgb_v1"
+    },
+    {
+      "measurement_id": 8060,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "6690-2"
+      },
+      "measurement_datetime": "2026-11-02T16:00:00Z",
+      "value_as_number": 7.9,
+      "unit_source_value": "10*3/uL",
+      "visit_occurrence_id": 5002,
+      "measurement_source_value": "lab_wbc_v1"
+    },
+    {
+      "measurement_id": 8061,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "777-3"
+      },
+      "measurement_datetime": "2026-11-02T16:00:00Z",
+      "value_as_number": 228,
+      "unit_source_value": "10*3/uL",
+      "visit_occurrence_id": 5002,
+      "measurement_source_value": "lab_plt_v1"
+    },
+    {
+      "measurement_id": 8062,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "3016-3"
+      },
+      "measurement_datetime": "2026-11-02T16:00:00Z",
+      "value_as_number": 2.1,
+      "unit_source_value": "m[IU]/L",
+      "visit_occurrence_id": 5002,
+      "measurement_source_value": "lab_tsh_v1"
+    },
+    {
+      "measurement_id": 8063,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "1742-6"
+      },
+      "measurement_datetime": "2026-11-02T16:00:00Z",
+      "value_as_number": 44,
+      "unit_source_value": "U/L",
+      "visit_occurrence_id": 5002,
+      "measurement_source_value": "lab_alt_v1"
+    },
+    {
+      "measurement_id": 8064,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "1920-8"
+      },
+      "measurement_datetime": "2026-11-02T16:00:00Z",
+      "value_as_number": 39,
+      "unit_source_value": "U/L",
+      "visit_occurrence_id": 5002,
+      "measurement_source_value": "lab_ast_v1"
+    },
+    {
+      "measurement_id": 8065,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "1751-7"
+      },
+      "measurement_datetime": "2026-11-02T16:00:00Z",
+      "value_as_number": 3.7,
+      "unit_source_value": "g/dL",
+      "visit_occurrence_id": 5002,
+      "measurement_source_value": "lab_alb_v1"
+    },
+    {
+      "measurement_id": 8066,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "98979-8"
+      },
+      "measurement_datetime": "2026-11-02T16:00:00Z",
+      "value_as_number": 61,
+      "unit_source_value": "mL/min/1.73m2",
+      "visit_occurrence_id": 5002,
+      "measurement_source_value": "lab_egfr_v1"
+    },
+    {
+      "measurement_id": 8067,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "2951-2"
+      },
+      "measurement_datetime": "2026-11-06T15:30:00Z",
+      "value_as_number": 136,
+      "unit_source_value": "mmol/L",
+      "visit_occurrence_id": 5005,
+      "measurement_source_value": "lab_na_v2"
+    },
+    {
+      "measurement_id": 8068,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "2823-3"
+      },
+      "measurement_datetime": "2026-11-06T15:30:00Z",
+      "value_as_number": 4.2,
+      "unit_source_value": "mmol/L",
+      "visit_occurrence_id": 5005,
+      "measurement_source_value": "lab_k_v2"
+    },
+    {
+      "measurement_id": 8069,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "2075-0"
+      },
+      "measurement_datetime": "2026-11-06T15:30:00Z",
+      "value_as_number": 99,
+      "unit_source_value": "mmol/L",
+      "visit_occurrence_id": 5005,
+      "measurement_source_value": "lab_cl_v2"
+    },
+    {
+      "measurement_id": 8070,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "2028-9"
+      },
+      "measurement_datetime": "2026-11-06T15:30:00Z",
+      "value_as_number": 27,
+      "unit_source_value": "mmol/L",
+      "visit_occurrence_id": 5005,
+      "measurement_source_value": "lab_co2_v2"
+    },
+    {
+      "measurement_id": 8071,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "3094-0"
+      },
+      "measurement_datetime": "2026-11-06T15:30:00Z",
+      "value_as_number": 30,
+      "unit_source_value": "mg/dL",
+      "visit_occurrence_id": 5005,
+      "measurement_source_value": "lab_bun_v2"
+    },
+    {
+      "measurement_id": 8072,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "2160-0"
+      },
+      "measurement_datetime": "2026-11-06T15:30:00Z",
+      "value_as_number": 1.35,
+      "unit_source_value": "mg/dL",
+      "visit_occurrence_id": 5005,
+      "measurement_source_value": "lab_creat_v2"
+    },
+    {
+      "measurement_id": 8073,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "2345-7"
+      },
+      "measurement_datetime": "2026-11-06T15:30:00Z",
+      "value_as_number": 151,
+      "unit_source_value": "mg/dL",
+      "visit_occurrence_id": 5005,
+      "measurement_source_value": "lab_glucose_v2"
+    },
+    {
+      "measurement_id": 8074,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "19123-9"
+      },
+      "measurement_datetime": "2026-11-06T15:30:00Z",
+      "value_as_number": 1.9,
+      "unit_source_value": "mg/dL",
+      "visit_occurrence_id": 5005,
+      "measurement_source_value": "lab_mg_v2"
+    },
+    {
+      "measurement_id": 8075,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "2276-4"
+      },
+      "measurement_datetime": "2026-11-06T15:30:00Z",
+      "value_as_number": 62,
+      "unit_source_value": "ng/mL",
+      "visit_occurrence_id": 5005,
+      "measurement_source_value": "lab_ferritin_v2"
+    },
+    {
+      "measurement_id": 8076,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "2502-3"
+      },
+      "measurement_datetime": "2026-11-06T15:30:00Z",
+      "value_as_number": 14,
+      "unit_source_value": "%",
+      "visit_occurrence_id": 5005,
+      "measurement_source_value": "lab_tsat_v2"
+    },
+    {
+      "measurement_id": 8077,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "4548-4"
+      },
+      "measurement_datetime": "2026-11-06T15:30:00Z",
+      "value_as_number": 7.6,
+      "unit_source_value": "%",
+      "visit_occurrence_id": 5005,
+      "measurement_source_value": "lab_a1c_v2"
+    },
+    {
+      "measurement_id": 8078,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "98979-8"
+      },
+      "measurement_datetime": "2026-11-06T15:30:00Z",
+      "value_as_number": 59,
+      "unit_source_value": "mL/min/1.73m2",
+      "visit_occurrence_id": 5005,
+      "measurement_source_value": "lab_egfr_v2"
+    },
+    {
+      "measurement_id": 8079,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "33762-6"
+      },
+      "measurement_datetime": "2026-11-16T14:30:00Z",
+      "value_as_number": 3920,
+      "unit_source_value": "pg/mL",
+      "visit_occurrence_id": 5006,
+      "measurement_source_value": "lab_ntprobnp_v3"
+    },
+    {
+      "measurement_id": 8080,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "2951-2"
+      },
+      "measurement_datetime": "2026-11-16T14:30:00Z",
+      "value_as_number": 136,
+      "unit_source_value": "mmol/L",
+      "visit_occurrence_id": 5006,
+      "measurement_source_value": "lab_na_v3"
+    },
+    {
+      "measurement_id": 8081,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "2823-3"
+      },
+      "measurement_datetime": "2026-11-16T14:30:00Z",
+      "value_as_number": 4.7,
+      "unit_source_value": "mmol/L",
+      "visit_occurrence_id": 5006,
+      "measurement_source_value": "lab_k_v3"
+    },
+    {
+      "measurement_id": 8082,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "2075-0"
+      },
+      "measurement_datetime": "2026-11-16T14:30:00Z",
+      "value_as_number": 98,
+      "unit_source_value": "mmol/L",
+      "visit_occurrence_id": 5006,
+      "measurement_source_value": "lab_cl_v3"
+    },
+    {
+      "measurement_id": 8083,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "2028-9"
+      },
+      "measurement_datetime": "2026-11-16T14:30:00Z",
+      "value_as_number": 29,
+      "unit_source_value": "mmol/L",
+      "visit_occurrence_id": 5006,
+      "measurement_source_value": "lab_co2_v3"
+    },
+    {
+      "measurement_id": 8084,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "3094-0"
+      },
+      "measurement_datetime": "2026-11-16T14:30:00Z",
+      "value_as_number": 34,
+      "unit_source_value": "mg/dL",
+      "visit_occurrence_id": 5006,
+      "measurement_source_value": "lab_bun_v3"
+    },
+    {
+      "measurement_id": 8085,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "2160-0"
+      },
+      "measurement_datetime": "2026-11-16T14:30:00Z",
+      "value_as_number": 1.42,
+      "unit_source_value": "mg/dL",
+      "visit_occurrence_id": 5006,
+      "measurement_source_value": "lab_creat_v3"
+    },
+    {
+      "measurement_id": 8086,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "2345-7"
+      },
+      "measurement_datetime": "2026-11-16T14:30:00Z",
+      "value_as_number": 139,
+      "unit_source_value": "mg/dL",
+      "visit_occurrence_id": 5006,
+      "measurement_source_value": "lab_glucose_v3"
+    },
+    {
+      "measurement_id": 8087,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "19123-9"
+      },
+      "measurement_datetime": "2026-11-16T14:30:00Z",
+      "value_as_number": 1.9,
+      "unit_source_value": "mg/dL",
+      "visit_occurrence_id": 5006,
+      "measurement_source_value": "lab_mg_v3"
+    },
+    {
+      "measurement_id": 8088,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "718-7"
+      },
+      "measurement_datetime": "2026-11-16T14:30:00Z",
+      "value_as_number": 12.9,
+      "unit_source_value": "g/dL",
+      "visit_occurrence_id": 5006,
+      "measurement_source_value": "lab_hgb_v3"
+    },
+    {
+      "measurement_id": 8089,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "6690-2"
+      },
+      "measurement_datetime": "2026-11-16T14:30:00Z",
+      "value_as_number": 8.1,
+      "unit_source_value": "10*3/uL",
+      "visit_occurrence_id": 5006,
+      "measurement_source_value": "lab_wbc_v3"
+    },
+    {
+      "measurement_id": 8090,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "777-3"
+      },
+      "measurement_datetime": "2026-11-16T14:30:00Z",
+      "value_as_number": 236,
+      "unit_source_value": "10*3/uL",
+      "visit_occurrence_id": 5006,
+      "measurement_source_value": "lab_plt_v3"
+    },
+    {
+      "measurement_id": 8091,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "98979-8"
+      },
+      "measurement_datetime": "2026-11-16T14:30:00Z",
+      "value_as_number": 55,
+      "unit_source_value": "mL/min/1.73m2",
+      "visit_occurrence_id": 5006,
+      "measurement_source_value": "lab_egfr_v3"
+    },
+    {
+      "measurement_id": 8092,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "18043-0"
+      },
+      "measurement_datetime": "2026-11-05T14:30:00Z",
+      "value_as_number": 28,
+      "unit_source_value": "%",
+      "visit_occurrence_id": 5004,
+      "measurement_source_value": "echo_lvef"
+    },
+    {
+      "measurement_id": 8093,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOCAL",
+        "concept_code": "lv_dilation"
+      },
+      "measurement_datetime": "2026-11-05T14:30:00Z",
+      "value_as_number": 6.4,
+      "unit_source_value": "cm",
+      "visit_occurrence_id": 5004,
+      "measurement_source_value": "echo_lv_dilation"
+    },
+    {
+      "measurement_id": 8094,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOCAL",
+        "concept_code": "pleural_effusion"
+      },
+      "measurement_datetime": "2026-11-16T18:30:00Z",
+      "value_as_number": 650,
+      "unit_source_value": "mL",
+      "visit_occurrence_id": 5006,
+      "measurement_source_value": "ct_eff_r"
+    },
+    {
+      "measurement_id": 8095,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOCAL",
+        "concept_code": "pleural_effusion"
+      },
+      "measurement_datetime": "2026-11-16T18:30:00Z",
+      "value_as_number": 410,
+      "unit_source_value": "mL",
+      "visit_occurrence_id": 5006,
+      "measurement_source_value": "ct_eff_l"
+    },
+    {
+      "measurement_id": 8096,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOCAL",
+        "concept_code": "dilated_main_pulmonary_artery"
+      },
+      "measurement_datetime": "2026-11-16T18:30:00Z",
+      "value_as_number": 3.2,
+      "unit_source_value": "cm",
+      "visit_occurrence_id": 5006,
+      "measurement_source_value": "ct_pa_dilated"
+    },
+    {
+      "measurement_id": 8097,
+      "person_id": 1001,
+      "measurement_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOCAL",
+        "concept_code": "pulmonary_nodule"
+      },
+      "measurement_datetime": "2026-11-16T18:30:00Z",
+      "value_as_number": 4,
+      "unit_source_value": "mm",
+      "visit_occurrence_id": 5006,
+      "measurement_source_value": "ct_nodule"
+    }
+  ],
+  "observation": [
+    {
+      "observation_id": 9001,
+      "person_id": 1001,
+      "observation_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": "8186001"
+      },
+      "observation_datetime": "2026-11-02T16:45:00Z",
+      "value_as_string": "present",
+      "qualifier_source_value": "mild",
+      "visit_occurrence_id": 5002,
+      "observation_source_value": "cxr_cardiomegaly"
+    },
+    {
+      "observation_id": 9002,
+      "person_id": 1001,
+      "observation_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": "19242006"
+      },
+      "observation_datetime": "2026-11-02T16:45:00Z",
+      "value_as_string": "present",
+      "qualifier_source_value": "moderate",
+      "visit_occurrence_id": 5002,
+      "observation_source_value": "cxr_edema"
+    },
+    {
+      "observation_id": 9003,
+      "person_id": 1001,
+      "observation_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "RadLex",
+        "concept_code": "RID4863"
+      },
+      "observation_datetime": "2026-11-02T16:45:00Z",
+      "value_as_string": "present",
+      "qualifier_source_value": "moderate",
+      "visit_occurrence_id": 5002,
+      "observation_source_value": "cxr_congestion"
+    },
+    {
+      "observation_id": 9004,
+      "person_id": 1001,
+      "observation_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": "60046008"
+      },
+      "observation_datetime": "2026-11-02T16:45:00Z",
+      "value_as_string": "present",
+      "qualifier_source_value": "mild",
+      "visit_occurrence_id": 5002,
+      "observation_source_value": "cxr_effusion"
+    },
+    {
+      "observation_id": 9005,
+      "person_id": 1001,
+      "observation_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "RadLex",
+        "concept_code": "RID5352"
+      },
+      "observation_datetime": "2026-11-02T16:45:00Z",
+      "value_as_string": "absent",
+      "qualifier_source_value": "normal",
+      "visit_occurrence_id": 5002,
+      "observation_source_value": "cxr_no_ptx"
+    },
+    {
+      "observation_id": 9006,
+      "person_id": 1001,
+      "observation_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOCAL",
+        "concept_code": "consolidation"
+      },
+      "observation_datetime": "2026-11-02T16:45:00Z",
+      "value_as_string": "absent",
+      "qualifier_source_value": "normal",
+      "visit_occurrence_id": 5002,
+      "observation_source_value": "cxr_no_consol"
+    },
+    {
+      "observation_id": 9007,
+      "person_id": 1001,
+      "observation_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOCAL",
+        "concept_code": "global_hypokinesis"
+      },
+      "observation_datetime": "2026-11-05T14:30:00Z",
+      "value_as_string": "present",
+      "qualifier_source_value": "severe",
+      "visit_occurrence_id": 5004,
+      "observation_source_value": "echo_global_hk"
+    },
+    {
+      "observation_id": 9008,
+      "person_id": 1001,
+      "observation_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOCAL",
+        "concept_code": "elevated_lv_filling_pressure"
+      },
+      "observation_datetime": "2026-11-05T14:30:00Z",
+      "value_as_string": "present",
+      "qualifier_source_value": "severe",
+      "visit_occurrence_id": 5004,
+      "observation_source_value": "echo_filling"
+    },
+    {
+      "observation_id": 9009,
+      "person_id": 1001,
+      "observation_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": "48724000"
+      },
+      "observation_datetime": "2026-11-05T14:30:00Z",
+      "value_as_string": "present",
+      "qualifier_source_value": "moderate",
+      "visit_occurrence_id": 5004,
+      "observation_source_value": "echo_mr"
+    },
+    {
+      "observation_id": 9010,
+      "person_id": 1001,
+      "observation_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOCAL",
+        "concept_code": "rv_systolic_dysfunction"
+      },
+      "observation_datetime": "2026-11-05T14:30:00Z",
+      "value_as_string": "present",
+      "qualifier_source_value": "mild",
+      "visit_occurrence_id": 5004,
+      "observation_source_value": "echo_rv"
+    },
+    {
+      "observation_id": 9011,
+      "person_id": 1001,
+      "observation_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOCAL",
+        "concept_code": "ivc_plethora"
+      },
+      "observation_datetime": "2026-11-05T14:30:00Z",
+      "value_as_string": "present",
+      "qualifier_source_value": "moderate",
+      "visit_occurrence_id": 5004,
+      "observation_source_value": "echo_ivc"
+    },
+    {
+      "observation_id": 9012,
+      "person_id": 1001,
+      "observation_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "RadLex",
+        "concept_code": "RID4834"
+      },
+      "observation_datetime": "2026-11-16T18:30:00Z",
+      "value_as_string": "absent",
+      "qualifier_source_value": "normal",
+      "visit_occurrence_id": 5006,
+      "observation_source_value": "ct_no_pe"
+    },
+    {
+      "observation_id": 9013,
+      "person_id": 1001,
+      "observation_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": "46621007"
+      },
+      "observation_datetime": "2026-11-16T18:30:00Z",
+      "value_as_string": "present",
+      "qualifier_source_value": "moderate",
+      "visit_occurrence_id": 5006,
+      "observation_source_value": "ct_atelectasis"
+    },
+    {
+      "observation_id": 9014,
+      "person_id": 1001,
+      "observation_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": "19242006"
+      },
+      "observation_datetime": "2026-11-16T18:30:00Z",
+      "value_as_string": "present",
+      "qualifier_source_value": "mild",
+      "visit_occurrence_id": 5006,
+      "observation_source_value": "ct_edema"
+    },
+    {
+      "observation_id": 9015,
+      "person_id": 1001,
+      "observation_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOCAL",
+        "concept_code": "coronary_artery_calcification"
+      },
+      "observation_datetime": "2026-11-16T18:30:00Z",
+      "value_as_string": "present",
+      "qualifier_source_value": "moderate",
+      "visit_occurrence_id": 5006,
+      "observation_source_value": "ct_cac"
+    },
+    {
+      "observation_id": 9016,
+      "person_id": 1001,
+      "observation_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": "8186001"
+      },
+      "observation_datetime": "2026-11-16T18:30:00Z",
+      "value_as_string": "present",
+      "qualifier_source_value": "moderate",
+      "visit_occurrence_id": 5006,
+      "observation_source_value": "ct_cardiomegaly"
+    }
+  ],
+  "drug_exposure": [
+    {
+      "drug_exposure_id": 4001,
+      "person_id": 1001,
+      "drug_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "RxNorm",
+        "concept_code": "29046",
+        "label": "lisinopril"
+      },
+      "drug_exposure_start_datetime": "2014-06-01",
+      "drug_exposure_end_datetime": "2026-11-06T16:30:00Z",
+      "sig": "20 mg PO once daily",
+      "drug_type_concept_id": 32838,
+      "_drug_type": "EHR prescription",
+      "visit_occurrence_id": 5001,
+      "drug_source_value": "lisinopril"
+    },
+    {
+      "drug_exposure_id": 4002,
+      "person_id": 1001,
+      "drug_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "RxNorm",
+        "concept_code": "6809",
+        "label": "metformin"
+      },
+      "drug_exposure_start_datetime": "2016-09-15",
+      "drug_exposure_end_datetime": null,
+      "sig": "1000 mg PO twice daily",
+      "drug_type_concept_id": 32838,
+      "_drug_type": "EHR prescription",
+      "visit_occurrence_id": 5001,
+      "drug_source_value": "metformin"
+    },
+    {
+      "drug_exposure_id": 4003,
+      "person_id": 1001,
+      "drug_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "RxNorm",
+        "concept_code": "83367",
+        "label": "atorvastatin"
+      },
+      "drug_exposure_start_datetime": "2016-09-15",
+      "drug_exposure_end_datetime": "2026-11-16T20:00:00Z",
+      "sig": "20 mg PO once daily",
+      "drug_type_concept_id": 32838,
+      "_drug_type": "EHR prescription",
+      "visit_occurrence_id": 5001,
+      "drug_source_value": "atorvastatin"
+    },
+    {
+      "drug_exposure_id": 4004,
+      "person_id": 1001,
+      "drug_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "RxNorm",
+        "concept_code": "4603",
+        "label": "furosemide"
+      },
+      "drug_exposure_start_datetime": "2026-11-02T18:00:00Z",
+      "drug_exposure_end_datetime": "2026-11-06T16:30:00Z",
+      "sig": "40 mg PO once daily",
+      "drug_type_concept_id": 32838,
+      "_drug_type": "EHR prescription",
+      "visit_occurrence_id": 5002,
+      "drug_source_value": "furosemide"
+    },
+    {
+      "drug_exposure_id": 4005,
+      "person_id": 1001,
+      "drug_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "RxNorm",
+        "concept_code": "4603",
+        "label": "furosemide"
+      },
+      "drug_exposure_start_datetime": "2026-11-06T16:30:00Z",
+      "drug_exposure_end_datetime": null,
+      "sig": "40 mg PO twice daily",
+      "drug_type_concept_id": 32838,
+      "_drug_type": "EHR prescription",
+      "visit_occurrence_id": 5005,
+      "drug_source_value": "furosemide"
+    },
+    {
+      "drug_exposure_id": 4006,
+      "person_id": 1001,
+      "drug_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "RxNorm",
+        "concept_code": null,
+        "label": "sacubitril 24 mg / valsartan 26 mg"
+      },
+      "drug_exposure_start_datetime": "2026-11-08T17:00:00Z",
+      "drug_exposure_end_datetime": null,
+      "sig": "24/26 mg PO twice daily",
+      "drug_type_concept_id": 32838,
+      "_drug_type": "EHR prescription",
+      "visit_occurrence_id": 5005,
+      "drug_source_value": "sacubitril 24 mg / valsartan 26 mg"
+    },
+    {
+      "drug_exposure_id": 4007,
+      "person_id": 1001,
+      "drug_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "RxNorm",
+        "concept_code": "6918",
+        "label": "metoprolol"
+      },
+      "drug_exposure_start_datetime": "2026-11-06T16:30:00Z",
+      "drug_exposure_end_datetime": null,
+      "sig": "metoprolol succinate ER 25 mg PO once daily",
+      "drug_type_concept_id": 32838,
+      "_drug_type": "EHR prescription",
+      "visit_occurrence_id": 5005,
+      "drug_source_value": "metoprolol"
+    },
+    {
+      "drug_exposure_id": 4008,
+      "person_id": 1001,
+      "drug_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "RxNorm",
+        "concept_code": "1488564",
+        "label": "dapagliflozin"
+      },
+      "drug_exposure_start_datetime": "2026-11-06T16:30:00Z",
+      "drug_exposure_end_datetime": null,
+      "sig": "10 mg PO once daily",
+      "drug_type_concept_id": 32838,
+      "_drug_type": "EHR prescription",
+      "visit_occurrence_id": 5005,
+      "drug_source_value": "dapagliflozin"
+    },
+    {
+      "drug_exposure_id": 4009,
+      "person_id": 1001,
+      "drug_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "RxNorm",
+        "concept_code": "9997",
+        "label": "spironolactone"
+      },
+      "drug_exposure_start_datetime": "2026-11-16T20:00:00Z",
+      "drug_exposure_end_datetime": null,
+      "sig": "12.5 mg PO once daily",
+      "drug_type_concept_id": 32838,
+      "_drug_type": "EHR prescription",
+      "visit_occurrence_id": 5006,
+      "drug_source_value": "spironolactone"
+    },
+    {
+      "drug_exposure_id": 4010,
+      "person_id": 1001,
+      "drug_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "RxNorm",
+        "concept_code": "83367",
+        "label": "atorvastatin"
+      },
+      "drug_exposure_start_datetime": "2026-11-16T20:00:00Z",
+      "drug_exposure_end_datetime": null,
+      "sig": "40 mg PO once daily",
+      "drug_type_concept_id": 32838,
+      "_drug_type": "EHR prescription",
+      "visit_occurrence_id": 5006,
+      "drug_source_value": "atorvastatin"
+    }
+  ],
+  "procedure_occurrence": [
+    {
+      "procedure_occurrence_id": 6001,
+      "person_id": 1001,
+      "procedure_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "36643-5"
+      },
+      "procedure_datetime": "2026-11-02T16:45:00Z",
+      "procedure_source_value": "XR Chest 2 Views",
+      "visit_occurrence_id": 5002
+    },
+    {
+      "procedure_occurrence_id": 6002,
+      "person_id": 1001,
+      "procedure_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": "433236007"
+      },
+      "procedure_datetime": "2026-11-05T14:30:00Z",
+      "procedure_source_value": "Transthoracic echocardiography",
+      "visit_occurrence_id": 5004
+    },
+    {
+      "procedure_occurrence_id": 6003,
+      "person_id": 1001,
+      "procedure_concept_id": null,
+      "_resolve": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "79077-4"
+      },
+      "procedure_datetime": "2026-11-16T18:30:00Z",
+      "procedure_source_value": "CTA Pulmonary arteries for pulmonary embolus W contrast IV",
+      "visit_occurrence_id": 5006
+    }
+  ],
+  "image_occurrence": [
+    {
+      "image_occurrence_id": 20001,
+      "person_id": 1001,
+      "procedure_occurrence_id": 6001,
+      "visit_occurrence_id": 5002,
+      "anatomic_site_concept_id": null,
+      "_resolve_anatomic_site": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": "51185008"
+      },
+      "wadors_uri": "<DICOMWEB_BASE>/studies/2.25.338725228270995725707351491804998856755/series/2.25.64866832958767648191740545460508825348",
+      "local_path": "dicom/CXR001/PA/",
+      "image_occurrence_date": "2026-11-02",
+      "image_study_uid": "2.25.338725228270995725707351491804998856755",
+      "image_series_uid": "2.25.64866832958767648191740545460508825348",
+      "modality_concept_id": null,
+      "_resolve_modality": {
+        "vocabulary_id": "DICOM",
+        "concept_code": "DX"
+      }
+    },
+    {
+      "image_occurrence_id": 20002,
+      "person_id": 1001,
+      "procedure_occurrence_id": 6001,
+      "visit_occurrence_id": 5002,
+      "anatomic_site_concept_id": null,
+      "_resolve_anatomic_site": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": "51185008"
+      },
+      "wadors_uri": "<DICOMWEB_BASE>/studies/2.25.338725228270995725707351491804998856755/series/2.25.21405447388281580063436221727604516022",
+      "local_path": "dicom/CXR001/LAT/",
+      "image_occurrence_date": "2026-11-02",
+      "image_study_uid": "2.25.338725228270995725707351491804998856755",
+      "image_series_uid": "2.25.21405447388281580063436221727604516022",
+      "modality_concept_id": null,
+      "_resolve_modality": {
+        "vocabulary_id": "DICOM",
+        "concept_code": "DX"
+      }
+    },
+    {
+      "image_occurrence_id": 20003,
+      "person_id": 1001,
+      "procedure_occurrence_id": 6002,
+      "visit_occurrence_id": 5004,
+      "anatomic_site_concept_id": null,
+      "_resolve_anatomic_site": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": "80891009"
+      },
+      "wadors_uri": "<DICOMWEB_BASE>/studies/2.25.194327094982938368776531961443803310496/series/2.25.126702889322439947006048411651426602846",
+      "local_path": "dicom/ECHO001/PLAX/",
+      "image_occurrence_date": "2026-11-05",
+      "image_study_uid": "2.25.194327094982938368776531961443803310496",
+      "image_series_uid": "2.25.126702889322439947006048411651426602846",
+      "modality_concept_id": null,
+      "_resolve_modality": {
+        "vocabulary_id": "DICOM",
+        "concept_code": "US"
+      }
+    },
+    {
+      "image_occurrence_id": 20004,
+      "person_id": 1001,
+      "procedure_occurrence_id": 6002,
+      "visit_occurrence_id": 5004,
+      "anatomic_site_concept_id": null,
+      "_resolve_anatomic_site": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": "80891009"
+      },
+      "wadors_uri": "<DICOMWEB_BASE>/studies/2.25.194327094982938368776531961443803310496/series/2.25.71646842297703222911926425502327509901",
+      "local_path": "dicom/ECHO001/PSAX/",
+      "image_occurrence_date": "2026-11-05",
+      "image_study_uid": "2.25.194327094982938368776531961443803310496",
+      "image_series_uid": "2.25.71646842297703222911926425502327509901",
+      "modality_concept_id": null,
+      "_resolve_modality": {
+        "vocabulary_id": "DICOM",
+        "concept_code": "US"
+      }
+    },
+    {
+      "image_occurrence_id": 20005,
+      "person_id": 1001,
+      "procedure_occurrence_id": 6002,
+      "visit_occurrence_id": 5004,
+      "anatomic_site_concept_id": null,
+      "_resolve_anatomic_site": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": "80891009"
+      },
+      "wadors_uri": "<DICOMWEB_BASE>/studies/2.25.194327094982938368776531961443803310496/series/2.25.291817068343618824178490974584429904002",
+      "local_path": "dicom/ECHO001/A4C/",
+      "image_occurrence_date": "2026-11-05",
+      "image_study_uid": "2.25.194327094982938368776531961443803310496",
+      "image_series_uid": "2.25.291817068343618824178490974584429904002",
+      "modality_concept_id": null,
+      "_resolve_modality": {
+        "vocabulary_id": "DICOM",
+        "concept_code": "US"
+      }
+    },
+    {
+      "image_occurrence_id": 20006,
+      "person_id": 1001,
+      "procedure_occurrence_id": 6002,
+      "visit_occurrence_id": 5004,
+      "anatomic_site_concept_id": null,
+      "_resolve_anatomic_site": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": "80891009"
+      },
+      "wadors_uri": "<DICOMWEB_BASE>/studies/2.25.194327094982938368776531961443803310496/series/2.25.242392962324810059919548075768688561199",
+      "local_path": "dicom/ECHO001/A2C/",
+      "image_occurrence_date": "2026-11-05",
+      "image_study_uid": "2.25.194327094982938368776531961443803310496",
+      "image_series_uid": "2.25.242392962324810059919548075768688561199",
+      "modality_concept_id": null,
+      "_resolve_modality": {
+        "vocabulary_id": "DICOM",
+        "concept_code": "US"
+      }
+    },
+    {
+      "image_occurrence_id": 20007,
+      "person_id": 1001,
+      "procedure_occurrence_id": 6002,
+      "visit_occurrence_id": 5004,
+      "anatomic_site_concept_id": null,
+      "_resolve_anatomic_site": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": "80891009"
+      },
+      "wadors_uri": "<DICOMWEB_BASE>/studies/2.25.194327094982938368776531961443803310496/series/2.25.227537988410709442054029812375879762011",
+      "local_path": "dicom/ECHO001/A4C_CFD/",
+      "image_occurrence_date": "2026-11-05",
+      "image_study_uid": "2.25.194327094982938368776531961443803310496",
+      "image_series_uid": "2.25.227537988410709442054029812375879762011",
+      "modality_concept_id": null,
+      "_resolve_modality": {
+        "vocabulary_id": "DICOM",
+        "concept_code": "US"
+      }
+    },
+    {
+      "image_occurrence_id": 20008,
+      "person_id": 1001,
+      "procedure_occurrence_id": 6002,
+      "visit_occurrence_id": 5004,
+      "anatomic_site_concept_id": null,
+      "_resolve_anatomic_site": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": "80891009"
+      },
+      "wadors_uri": "<DICOMWEB_BASE>/studies/2.25.194327094982938368776531961443803310496/series/2.25.57117137988791496037449541401836377707",
+      "local_path": "dicom/ECHO001/SC_IVC/",
+      "image_occurrence_date": "2026-11-05",
+      "image_study_uid": "2.25.194327094982938368776531961443803310496",
+      "image_series_uid": "2.25.57117137988791496037449541401836377707",
+      "modality_concept_id": null,
+      "_resolve_modality": {
+        "vocabulary_id": "DICOM",
+        "concept_code": "US"
+      }
+    },
+    {
+      "image_occurrence_id": 20009,
+      "person_id": 1001,
+      "procedure_occurrence_id": 6003,
+      "visit_occurrence_id": 5006,
+      "anatomic_site_concept_id": null,
+      "_resolve_anatomic_site": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": "51185008"
+      },
+      "wadors_uri": "<DICOMWEB_BASE>/studies/2.25.263587180179137609554413403573087238685/series/2.25.29200848888553801863723519753635800647",
+      "local_path": "dicom/CT001/AX_CTA/",
+      "image_occurrence_date": "2026-11-16",
+      "image_study_uid": "2.25.263587180179137609554413403573087238685",
+      "image_series_uid": "2.25.29200848888553801863723519753635800647",
+      "modality_concept_id": null,
+      "_resolve_modality": {
+        "vocabulary_id": "DICOM",
+        "concept_code": "CT"
+      }
+    },
+    {
+      "image_occurrence_id": 20010,
+      "person_id": 1001,
+      "procedure_occurrence_id": 6003,
+      "visit_occurrence_id": 5006,
+      "anatomic_site_concept_id": null,
+      "_resolve_anatomic_site": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": "51185008"
+      },
+      "wadors_uri": "<DICOMWEB_BASE>/studies/2.25.263587180179137609554413403573087238685/series/2.25.97039171050005186923615648685055456756",
+      "local_path": "dicom/CT001/AX_LUNG/",
+      "image_occurrence_date": "2026-11-16",
+      "image_study_uid": "2.25.263587180179137609554413403573087238685",
+      "image_series_uid": "2.25.97039171050005186923615648685055456756",
+      "modality_concept_id": null,
+      "_resolve_modality": {
+        "vocabulary_id": "DICOM",
+        "concept_code": "CT"
+      }
+    },
+    {
+      "image_occurrence_id": 20011,
+      "person_id": 1001,
+      "procedure_occurrence_id": 6003,
+      "visit_occurrence_id": 5006,
+      "anatomic_site_concept_id": null,
+      "_resolve_anatomic_site": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": "51185008"
+      },
+      "wadors_uri": "<DICOMWEB_BASE>/studies/2.25.263587180179137609554413403573087238685/series/2.25.253294947715625665786725251511362699863",
+      "local_path": "dicom/CT001/SEG_AI/",
+      "image_occurrence_date": "2026-11-16",
+      "image_study_uid": "2.25.263587180179137609554413403573087238685",
+      "image_series_uid": "2.25.253294947715625665786725251511362699863",
+      "modality_concept_id": null,
+      "_resolve_modality": {
+        "vocabulary_id": "DICOM",
+        "concept_code": "SEG"
+      }
+    }
+  ],
+  "image_feature": [
+    {
+      "image_feature_id": 30001,
+      "person_id": 1001,
+      "image_occurrence_id": 20001,
+      "image_feature_event_field_concept_id": null,
+      "_event_table": "observation",
+      "image_feature_event_id": 9001,
+      "image_feature_concept_id": null,
+      "_resolve_feature": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": "8186001",
+        "label": "cardiomegaly"
+      },
+      "image_feature_type_concept_id": null,
+      "_feature_type": "Radiology/echo report",
+      "image_finding_concept_id": null,
+      "image_finding_id": null,
+      "anatomic_site_concept_id": null,
+      "_anatomy_ids": [
+        "heart"
+      ],
+      "alg_system": null,
+      "alg_datetime": null,
+      "_p4d_evidence_id": "cxr_cardiomegaly"
+    },
+    {
+      "image_feature_id": 30002,
+      "person_id": 1001,
+      "image_occurrence_id": 20001,
+      "image_feature_event_field_concept_id": null,
+      "_event_table": "observation",
+      "image_feature_event_id": 9002,
+      "image_feature_concept_id": null,
+      "_resolve_feature": {
+        "vocabulary_id": "RadLex",
+        "concept_code": "RID4867",
+        "label": "interstitial_pulmonary_edema"
+      },
+      "image_feature_type_concept_id": null,
+      "_feature_type": "Radiology/echo report",
+      "image_finding_concept_id": null,
+      "image_finding_id": null,
+      "anatomic_site_concept_id": null,
+      "_anatomy_ids": [
+        "lung_left",
+        "lung_right"
+      ],
+      "alg_system": null,
+      "alg_datetime": null,
+      "_p4d_evidence_id": "cxr_edema"
+    },
+    {
+      "image_feature_id": 30003,
+      "person_id": 1001,
+      "image_occurrence_id": 20001,
+      "image_feature_event_field_concept_id": null,
+      "_event_table": "observation",
+      "image_feature_event_id": 9003,
+      "image_feature_concept_id": null,
+      "_resolve_feature": {
+        "vocabulary_id": "RadLex",
+        "concept_code": "RID4863",
+        "label": "pulmonary_venous_congestion"
+      },
+      "image_feature_type_concept_id": null,
+      "_feature_type": "Radiology/echo report",
+      "image_finding_concept_id": null,
+      "image_finding_id": null,
+      "anatomic_site_concept_id": null,
+      "_anatomy_ids": [
+        "lung_left",
+        "lung_right"
+      ],
+      "alg_system": null,
+      "alg_datetime": null,
+      "_p4d_evidence_id": "cxr_congestion"
+    },
+    {
+      "image_feature_id": 30004,
+      "person_id": 1001,
+      "image_occurrence_id": 20002,
+      "image_feature_event_field_concept_id": null,
+      "_event_table": "observation",
+      "image_feature_event_id": 9004,
+      "image_feature_concept_id": null,
+      "_resolve_feature": {
+        "vocabulary_id": "RadLex",
+        "concept_code": "RID34539",
+        "label": "pleural_effusion"
+      },
+      "image_feature_type_concept_id": null,
+      "_feature_type": "Radiology/echo report",
+      "image_finding_concept_id": null,
+      "image_finding_id": null,
+      "anatomic_site_concept_id": null,
+      "_anatomy_ids": [
+        "pleural_space_right",
+        "pleural_space_left"
+      ],
+      "alg_system": null,
+      "alg_datetime": null,
+      "_p4d_evidence_id": "cxr_effusion"
+    },
+    {
+      "image_feature_id": 30005,
+      "person_id": 1001,
+      "image_occurrence_id": 20001,
+      "image_feature_event_field_concept_id": null,
+      "_event_table": "observation",
+      "image_feature_event_id": 9005,
+      "image_feature_concept_id": null,
+      "_resolve_feature": {
+        "vocabulary_id": "RadLex",
+        "concept_code": "RID5352",
+        "label": "pneumothorax"
+      },
+      "image_feature_type_concept_id": null,
+      "_feature_type": "Radiology/echo report",
+      "image_finding_concept_id": null,
+      "image_finding_id": null,
+      "anatomic_site_concept_id": null,
+      "_anatomy_ids": [
+        "pleural_space_right",
+        "pleural_space_left"
+      ],
+      "alg_system": null,
+      "alg_datetime": null,
+      "_p4d_evidence_id": "cxr_no_ptx"
+    },
+    {
+      "image_feature_id": 30006,
+      "person_id": 1001,
+      "image_occurrence_id": 20001,
+      "image_feature_event_field_concept_id": null,
+      "_event_table": "observation",
+      "image_feature_event_id": 9006,
+      "image_feature_concept_id": null,
+      "_resolve_feature": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": null,
+        "label": "consolidation"
+      },
+      "image_feature_type_concept_id": null,
+      "_feature_type": "Radiology/echo report",
+      "image_finding_concept_id": null,
+      "image_finding_id": null,
+      "anatomic_site_concept_id": null,
+      "_anatomy_ids": [
+        "lung_left",
+        "lung_right"
+      ],
+      "alg_system": null,
+      "alg_datetime": null,
+      "_p4d_evidence_id": "cxr_no_consol"
+    },
+    {
+      "image_feature_id": 30007,
+      "person_id": 1001,
+      "image_occurrence_id": 20005,
+      "image_feature_event_field_concept_id": null,
+      "_event_table": "measurement",
+      "image_feature_event_id": 8092,
+      "image_feature_concept_id": null,
+      "_resolve_feature": {
+        "vocabulary_id": "LOINC",
+        "concept_code": "18043-0",
+        "label": "lv_ejection_fraction"
+      },
+      "image_feature_type_concept_id": null,
+      "_feature_type": "Radiology/echo report",
+      "image_finding_concept_id": null,
+      "image_finding_id": null,
+      "anatomic_site_concept_id": null,
+      "_anatomy_ids": [
+        "heart.left_ventricle"
+      ],
+      "alg_system": null,
+      "alg_datetime": null,
+      "_p4d_evidence_id": "echo_lvef"
+    },
+    {
+      "image_feature_id": 30008,
+      "person_id": 1001,
+      "image_occurrence_id": 20003,
+      "image_feature_event_field_concept_id": null,
+      "_event_table": "measurement",
+      "image_feature_event_id": 8093,
+      "image_feature_concept_id": null,
+      "_resolve_feature": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": null,
+        "label": "lv_dilation"
+      },
+      "image_feature_type_concept_id": null,
+      "_feature_type": "Radiology/echo report",
+      "image_finding_concept_id": null,
+      "image_finding_id": null,
+      "anatomic_site_concept_id": null,
+      "_anatomy_ids": [
+        "heart.left_ventricle"
+      ],
+      "alg_system": null,
+      "alg_datetime": null,
+      "_p4d_evidence_id": "echo_lv_dilation"
+    },
+    {
+      "image_feature_id": 30009,
+      "person_id": 1001,
+      "image_occurrence_id": 20005,
+      "image_feature_event_field_concept_id": null,
+      "_event_table": "observation",
+      "image_feature_event_id": 9007,
+      "image_feature_concept_id": null,
+      "_resolve_feature": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": null,
+        "label": "global_hypokinesis"
+      },
+      "image_feature_type_concept_id": null,
+      "_feature_type": "Radiology/echo report",
+      "image_finding_concept_id": null,
+      "image_finding_id": null,
+      "anatomic_site_concept_id": null,
+      "_anatomy_ids": [
+        "heart.left_ventricle"
+      ],
+      "alg_system": null,
+      "alg_datetime": null,
+      "_p4d_evidence_id": "echo_global_hk"
+    },
+    {
+      "image_feature_id": 30010,
+      "person_id": 1001,
+      "image_occurrence_id": 20005,
+      "image_feature_event_field_concept_id": null,
+      "_event_table": "observation",
+      "image_feature_event_id": 9008,
+      "image_feature_concept_id": null,
+      "_resolve_feature": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": null,
+        "label": "elevated_lv_filling_pressure"
+      },
+      "image_feature_type_concept_id": null,
+      "_feature_type": "Radiology/echo report",
+      "image_finding_concept_id": null,
+      "image_finding_id": null,
+      "anatomic_site_concept_id": null,
+      "_anatomy_ids": [
+        "heart.left_ventricle",
+        "heart.left_atrium"
+      ],
+      "alg_system": null,
+      "alg_datetime": null,
+      "_p4d_evidence_id": "echo_filling"
+    },
+    {
+      "image_feature_id": 30011,
+      "person_id": 1001,
+      "image_occurrence_id": 20007,
+      "image_feature_event_field_concept_id": null,
+      "_event_table": "observation",
+      "image_feature_event_id": 9009,
+      "image_feature_concept_id": null,
+      "_resolve_feature": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": "48724000",
+        "label": "mitral_regurgitation"
+      },
+      "image_feature_type_concept_id": null,
+      "_feature_type": "Radiology/echo report",
+      "image_finding_concept_id": null,
+      "image_finding_id": null,
+      "anatomic_site_concept_id": null,
+      "_anatomy_ids": [
+        "heart.mitral_valve"
+      ],
+      "alg_system": null,
+      "alg_datetime": null,
+      "_p4d_evidence_id": "echo_mr"
+    },
+    {
+      "image_feature_id": 30012,
+      "person_id": 1001,
+      "image_occurrence_id": 20005,
+      "image_feature_event_field_concept_id": null,
+      "_event_table": "observation",
+      "image_feature_event_id": 9010,
+      "image_feature_concept_id": null,
+      "_resolve_feature": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": null,
+        "label": "rv_systolic_dysfunction"
+      },
+      "image_feature_type_concept_id": null,
+      "_feature_type": "Radiology/echo report",
+      "image_finding_concept_id": null,
+      "image_finding_id": null,
+      "anatomic_site_concept_id": null,
+      "_anatomy_ids": [
+        "heart.right_ventricle"
+      ],
+      "alg_system": null,
+      "alg_datetime": null,
+      "_p4d_evidence_id": "echo_rv"
+    },
+    {
+      "image_feature_id": 30013,
+      "person_id": 1001,
+      "image_occurrence_id": 20008,
+      "image_feature_event_field_concept_id": null,
+      "_event_table": "observation",
+      "image_feature_event_id": 9011,
+      "image_feature_concept_id": null,
+      "_resolve_feature": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": null,
+        "label": "ivc_plethora"
+      },
+      "image_feature_type_concept_id": null,
+      "_feature_type": "Radiology/echo report",
+      "image_finding_concept_id": null,
+      "image_finding_id": null,
+      "anatomic_site_concept_id": null,
+      "_anatomy_ids": [
+        "heart.right_atrium"
+      ],
+      "alg_system": null,
+      "alg_datetime": null,
+      "_p4d_evidence_id": "echo_ivc"
+    },
+    {
+      "image_feature_id": 30014,
+      "person_id": 1001,
+      "image_occurrence_id": 20009,
+      "image_feature_event_field_concept_id": null,
+      "_event_table": "observation",
+      "image_feature_event_id": 9012,
+      "image_feature_concept_id": null,
+      "_resolve_feature": {
+        "vocabulary_id": "RadLex",
+        "concept_code": "RID4834",
+        "label": "pulmonary_embolism"
+      },
+      "image_feature_type_concept_id": null,
+      "_feature_type": "Radiology/echo report",
+      "image_finding_concept_id": null,
+      "image_finding_id": null,
+      "anatomic_site_concept_id": null,
+      "_anatomy_ids": [
+        "pulmonary_arteries"
+      ],
+      "alg_system": null,
+      "alg_datetime": null,
+      "_p4d_evidence_id": "ct_no_pe"
+    },
+    {
+      "image_feature_id": 30015,
+      "person_id": 1001,
+      "image_occurrence_id": 20009,
+      "image_feature_event_field_concept_id": null,
+      "_event_table": "measurement",
+      "image_feature_event_id": 8094,
+      "image_feature_concept_id": null,
+      "_resolve_feature": {
+        "vocabulary_id": "RadLex",
+        "concept_code": "RID34539",
+        "label": "pleural_effusion"
+      },
+      "image_feature_type_concept_id": null,
+      "_feature_type": "Image algorithm",
+      "image_finding_concept_id": null,
+      "image_finding_id": null,
+      "anatomic_site_concept_id": null,
+      "_anatomy_ids": [
+        "pleural_space_right"
+      ],
+      "alg_system": "p4d://phantom-segmentation@1.0",
+      "alg_datetime": "2026-11-16T19:30:00Z",
+      "_p4d_evidence_id": "ct_eff_r"
+    },
+    {
+      "image_feature_id": 30016,
+      "person_id": 1001,
+      "image_occurrence_id": 20009,
+      "image_feature_event_field_concept_id": null,
+      "_event_table": "measurement",
+      "image_feature_event_id": 8095,
+      "image_feature_concept_id": null,
+      "_resolve_feature": {
+        "vocabulary_id": "RadLex",
+        "concept_code": "RID34539",
+        "label": "pleural_effusion"
+      },
+      "image_feature_type_concept_id": null,
+      "_feature_type": "Image algorithm",
+      "image_finding_concept_id": null,
+      "image_finding_id": null,
+      "anatomic_site_concept_id": null,
+      "_anatomy_ids": [
+        "pleural_space_left"
+      ],
+      "alg_system": "p4d://phantom-segmentation@1.0",
+      "alg_datetime": "2026-11-16T19:30:00Z",
+      "_p4d_evidence_id": "ct_eff_l"
+    },
+    {
+      "image_feature_id": 30017,
+      "person_id": 1001,
+      "image_occurrence_id": 20010,
+      "image_feature_event_field_concept_id": null,
+      "_event_table": "observation",
+      "image_feature_event_id": 9013,
+      "image_feature_concept_id": null,
+      "_resolve_feature": {
+        "vocabulary_id": "RadLex",
+        "concept_code": "RID28493",
+        "label": "compressive_atelectasis"
+      },
+      "image_feature_type_concept_id": null,
+      "_feature_type": "Radiology/echo report",
+      "image_finding_concept_id": null,
+      "image_finding_id": null,
+      "anatomic_site_concept_id": null,
+      "_anatomy_ids": [
+        "lung_right.lower_lobe",
+        "lung_left.lower_lobe"
+      ],
+      "alg_system": null,
+      "alg_datetime": null,
+      "_p4d_evidence_id": "ct_atelectasis"
+    },
+    {
+      "image_feature_id": 30018,
+      "person_id": 1001,
+      "image_occurrence_id": 20010,
+      "image_feature_event_field_concept_id": null,
+      "_event_table": "observation",
+      "image_feature_event_id": 9014,
+      "image_feature_concept_id": null,
+      "_resolve_feature": {
+        "vocabulary_id": "RadLex",
+        "concept_code": "RID4867",
+        "label": "interstitial_pulmonary_edema"
+      },
+      "image_feature_type_concept_id": null,
+      "_feature_type": "Radiology/echo report",
+      "image_finding_concept_id": null,
+      "image_finding_id": null,
+      "anatomic_site_concept_id": null,
+      "_anatomy_ids": [
+        "lung_left",
+        "lung_right"
+      ],
+      "alg_system": null,
+      "alg_datetime": null,
+      "_p4d_evidence_id": "ct_edema"
+    },
+    {
+      "image_feature_id": 30019,
+      "person_id": 1001,
+      "image_occurrence_id": 20009,
+      "image_feature_event_field_concept_id": null,
+      "_event_table": "measurement",
+      "image_feature_event_id": 8096,
+      "image_feature_concept_id": null,
+      "_resolve_feature": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": null,
+        "label": "dilated_main_pulmonary_artery"
+      },
+      "image_feature_type_concept_id": null,
+      "_feature_type": "Radiology/echo report",
+      "image_finding_concept_id": null,
+      "image_finding_id": null,
+      "anatomic_site_concept_id": null,
+      "_anatomy_ids": [
+        "pulmonary_arteries"
+      ],
+      "alg_system": null,
+      "alg_datetime": null,
+      "_p4d_evidence_id": "ct_pa_dilated"
+    },
+    {
+      "image_feature_id": 30020,
+      "person_id": 1001,
+      "image_occurrence_id": 20009,
+      "image_feature_event_field_concept_id": null,
+      "_event_table": "observation",
+      "image_feature_event_id": 9015,
+      "image_feature_concept_id": null,
+      "_resolve_feature": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": null,
+        "label": "coronary_artery_calcification"
+      },
+      "image_feature_type_concept_id": null,
+      "_feature_type": "Radiology/echo report",
+      "image_finding_concept_id": null,
+      "image_finding_id": null,
+      "anatomic_site_concept_id": null,
+      "_anatomy_ids": [
+        "coronary_arteries"
+      ],
+      "alg_system": null,
+      "alg_datetime": null,
+      "_p4d_evidence_id": "ct_cac"
+    },
+    {
+      "image_feature_id": 30021,
+      "person_id": 1001,
+      "image_occurrence_id": 20009,
+      "image_feature_event_field_concept_id": null,
+      "_event_table": "observation",
+      "image_feature_event_id": 9016,
+      "image_feature_concept_id": null,
+      "_resolve_feature": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": "8186001",
+        "label": "cardiomegaly"
+      },
+      "image_feature_type_concept_id": null,
+      "_feature_type": "Radiology/echo report",
+      "image_finding_concept_id": null,
+      "image_finding_id": null,
+      "anatomic_site_concept_id": null,
+      "_anatomy_ids": [
+        "heart"
+      ],
+      "alg_system": null,
+      "alg_datetime": null,
+      "_p4d_evidence_id": "ct_cardiomegaly"
+    },
+    {
+      "image_feature_id": 30022,
+      "person_id": 1001,
+      "image_occurrence_id": 20010,
+      "image_feature_event_field_concept_id": null,
+      "_event_table": "measurement",
+      "image_feature_event_id": 8097,
+      "image_feature_concept_id": null,
+      "_resolve_feature": {
+        "vocabulary_id": "SNOMED",
+        "concept_code": null,
+        "label": "pulmonary_nodule"
+      },
+      "image_feature_type_concept_id": null,
+      "_feature_type": "Radiology/echo report",
+      "image_finding_concept_id": null,
+      "image_finding_id": null,
+      "anatomic_site_concept_id": null,
+      "_anatomy_ids": [
+        "lung_right.upper_lobe"
+      ],
+      "alg_system": null,
+      "alg_datetime": null,
+      "_p4d_evidence_id": "ct_nodule"
+    }
+  ]
+}

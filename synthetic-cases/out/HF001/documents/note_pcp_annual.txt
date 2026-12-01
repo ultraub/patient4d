@@ -1,0 +1,26 @@
+PRIMARY CARE - ANNUAL VISIT
+Date: 03/10/2026 09:00 EST | Provider: Dana Whitfield, MD
+
+SUBJECTIVE
+64-year-old man for annual follow-up of hypertension, type 2 diabetes and hyperlipidemia. Feels well. Walks 20-30 minutes most days without dyspnea or chest pain. No orthopnea or edema. Home BP readings 135-145/85-90. Adherent to medications. Diet "could be better". Alcohol 2-3 beers/week. Former smoker, 20 pack-years, quit 2014.
+
+MEDICATIONS
+- Lisinopril 20 mg PO daily
+- Metformin 1000 mg PO twice daily
+- Atorvastatin 20 mg PO daily
+Allergies: No known drug allergies.
+
+OBJECTIVE
+BP 142/88 | HR 78 | RR 14 | SpO2 97% RA | T 36.7 C | Wt 83.4 kg | Ht 178 cm | BMI 26.3
+General: well appearing. Neck: no JVD. Heart: regular, no murmur or gallop. Lungs: clear. Extremities: no edema. Feet: monofilament intact, pulses palpable.
+Labs (today): Na 139, K 4.3, Cl 102, CO2 26, BUN 16, Cr 1.00 (eGFR 85), glucose 148, A1c 7.2%, LDL 96, ALT 28, AST 24, albumin 4.2, Hgb 14.1, WBC 7.2, Plt 241, urine albumin/creatinine 42 mg/g.
+
+ASSESSMENT AND PLAN
+1. Hypertension, not at goal (<130/80). Discussed sodium restriction and activity; will reassess home readings in 3 months and uptitrate if persistently above goal.
+2. Type 2 diabetes, A1c 7.2%, with moderately increased albuminuria (UACR 42). Continue metformin. Discussed SGLT2 inhibitor for renal/cardiovascular protection; patient prefers to revisit at next visit.
+3. Hyperlipidemia. LDL 96 on atorvastatin 20; continue, recheck 6 months.
+4. Former smoker, 20 pack-years, quit 12 years ago: meets USPSTF criteria for lung cancer screening (age 50-80, >=20 pack-years, quit within 15 years). Low-dose CT discussed; patient will consider.
+5. Health maintenance: influenza vaccine given today.
+Return in 6 months or sooner as needed.
+
+Dana Whitfield, MD - Internal Medicine
