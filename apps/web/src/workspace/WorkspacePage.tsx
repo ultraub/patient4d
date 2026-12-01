@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
-import { Alert, Box, Button, Chip, CircularProgress, Fab, IconButton, Paper, Stack, Tooltip, Typography } from '@mui/material';
+import { Alert, Box, Button, Chip, CircularProgress, Fab, IconButton, Paper, Stack, ThemeProvider, Tooltip, Typography } from '@mui/material';
 import ChatIcon from '@mui/icons-material/Chat';
+import PersonOutlineIcon from '@mui/icons-material/PersonOutline';
+import ForumOutlinedIcon from '@mui/icons-material/ForumOutlined';
 import CloseIcon from '@mui/icons-material/Close';
 import { anatomy, type VisualCommand } from '@patient4d/contracts';
 import { PatientAvatar } from '../avatar/PatientAvatar';
@@ -12,6 +14,8 @@ import { diffStates, useWorkspace } from '../state/workspaceStore';
 // import { TimelinePanel } from '../timeline/TimelinePanel'; // timeline hidden for now
 import { EvidenceDialog } from './EvidenceDialog';
 import { Splitter } from './Splitter';
+import { SectionIconTile } from '../ui/SectionHeader';
+import { cardSx, withWorkspaceStyle } from '../ui/theme';
 
 const SUGGESTIONS = ['Summarize the patient\'s current condition.', 'What does the latest imaging study contribute?', 'Why is this patient still hypoxic despite diuresis?'];
 const POLL_MS = 5000;
@@ -21,7 +25,7 @@ const LAYOUT_KEY = 'p4d.workspace.layout';
 const LAYOUT_DEFAULTS = { left: 300, imaging: 480, copilotWidth: 400, copilotHeight: 560 };
 const LIMITS = { left: [220, 520], imaging: [280, 900], copilotWidth: [300, 720], copilotHeight: [280, 900] } as const;
 const MIN_AVATAR = 320;
-const GUTTER = 10;
+const GUTTER = 16;
 type Layout = typeof LAYOUT_DEFAULTS;
 function loadLayout(): Layout {
   try {
@@ -53,7 +57,12 @@ export interface WorkspacePageProps {
   embedded?: boolean;
 }
 
-export function WorkspacePage({ patient = null, encounter = null, height = '100vh', embedded = false }: WorkspacePageProps) {
+export function WorkspacePage(props: WorkspacePageProps) {
+  // Workspace styling layered over the host's theme, so it looks the same standalone and inside WintEHR.
+  return <ThemeProvider theme={withWorkspaceStyle}><Workspace {...props} /></ThemeProvider>;
+}
+
+function Workspace({ patient = null, encounter = null, height = '100vh', embedded = false }: WorkspacePageProps) {
   const ws = useWorkspace();
   // The copilot is a floating, toggleable panel for now; its final placement is still to be decided.
   const [copilotOpen, setCopilotOpen] = useState(false);
@@ -138,21 +147,24 @@ export function WorkspacePage({ patient = null, encounter = null, height = '100v
         gridTemplateRows: 'auto minmax(0, 1fr)' /* was 'auto 1fr 132px' with a full-width header and the timeline row */,
         // clinical | handle | avatar | handle | imaging
         gridTemplateColumns: `${leftWidth}px ${GUTTER}px minmax(${MIN_AVATAR}px, 1fr) ${GUTTER}px ${imagingWidth}px`,
-        rowGap: 1,
-        p: 1,
+        rowGap: 2,
+        p: 2,
         bgcolor: 'background.default',
       }}
     >
       {/* Header: patient, status tags and demo controls, stacked in the left column so the avatar can run full height */}
-      <Paper variant="outlined" sx={{ gridColumn: '1', gridRow: '1', px: 1.5, py: 1, maxHeight: '45vh', overflow: 'auto' }}>
-        <Stack spacing={0.75}>
-          <Stack direction="row" spacing={1} alignItems="baseline" flexWrap="wrap">
-            <Typography variant="h6" sx={{ fontWeight: 700 }}>Patient4D</Typography>
-            <Typography variant="subtitle1">{state.demographics.name}</Typography>
-          </Stack>
+      <Paper elevation={0} sx={(t) => ({ ...cardSx(t), gridColumn: '1', gridRow: '1', px: 2, py: 1.5, maxHeight: '45vh', overflow: 'auto' })}>
+        <Stack spacing={1}>
+          <Typography variant="overline" color="primary" sx={{ lineHeight: 1 }}>Patient4D</Typography>
+          <Stack direction="row" spacing={1.5} alignItems="center">
+            <SectionIconTile><PersonOutlineIcon /></SectionIconTile>
+            <Box component="div" sx={{ minWidth: 0 }}>
+            <Typography component="h1" sx={{ fontWeight: 700, fontSize: '1.125rem', letterSpacing: '-0.01em', lineHeight: 1.3 }}>{state.demographics.name}</Typography>
           <Typography variant="body2" color="text.secondary">
             {[state.demographics.ageYears != null ? `${state.demographics.ageYears} y` : null, state.demographics.sex, state.demographics.mrn].filter(Boolean).join(' · ')}
           </Typography>
+            </Box>
+          </Stack>
           <Stack direction="row" flexWrap="wrap" gap={0.5}>
             {state.encounterId && <Chip size="small" variant="outlined" label={`Encounter ${state.encounterId}`} />}
             {state.synthetic && <Chip size="small" color="warning" label="Synthetic patient" />}
@@ -160,7 +172,7 @@ export function WorkspacePage({ patient = null, encounter = null, height = '100v
             <Tooltip title="Increases every time the derived patient state changes"><Chip size="small" variant="outlined" label={`State v${state.version}`} /></Tooltip>
             <Chip size="small" variant="outlined" label={data.kind === 'fixtures' ? 'Fixture mode (no backend)' : `Source: ${state.source ?? 'api'}`} />
           </Stack>
-          <Stack direction="row" flexWrap="wrap" gap={0.5} alignItems="center">
+          <Stack direction="row" flexWrap="wrap" gap={0.75} alignItems="center" sx={{ pt: 1, borderTop: 1, borderColor: 'divider' }}>
             {nextStep ? (
               <Button size="small" variant="contained" disabled={ws.busy} onClick={() => void ws.release(nextStep)}>
                 {ws.busy ? 'Processing…' : `Introduce: ${nextStep.label}`}
@@ -172,10 +184,10 @@ export function WorkspacePage({ patient = null, encounter = null, height = '100v
             {ws.context.returnUrl && !embedded && <Button size="small" href={ws.context.returnUrl} target="_top">Back to WintEHR chart</Button>}
           </Stack>
         </Stack>
-        {ws.notice && <Alert severity="warning" onClose={ws.dismissNotice} sx={{ mt: 0.5, py: 0 }}>{ws.notice}</Alert>}
-        {rejected && <Alert severity="info" sx={{ mt: 0.5, py: 0 }}>A view command was ignored: {rejected.reason}</Alert>}
+        {ws.notice && <Alert severity="warning" onClose={ws.dismissNotice} sx={{ mt: 1, py: 0 }}>{ws.notice}</Alert>}
+        {rejected && <Alert severity="info" sx={{ mt: 1, py: 0 }}>A view command was ignored: {rejected.reason}</Alert>}
         {diff && (
-          <Alert severity="info" sx={{ mt: 0.5, py: 0 }}>
+          <Alert severity="info" sx={{ mt: 1, py: 0 }}>
             Changes since the comparison timepoint:{' '}
             {[
               ...diff.studies.map((s) => `new study ${s.description}`),
@@ -187,14 +199,16 @@ export function WorkspacePage({ patient = null, encounter = null, height = '100v
       </Paper>
 
       {/* Left: clinical state, below the header */}
-      <Box component="div" sx={{ gridColumn: '1', gridRow: '2', minHeight: 0, overflow: 'hidden' }}>
+      {/* overflow stays visible so the cards' shadows are not clipped square at the corners;
+          the lists inside scroll on their own. */}
+      <Box component="div" sx={{ gridColumn: '1', gridRow: '2', minHeight: 0 }}>
         <ClinicalPanel patientState={state} selectedAnatomy={ws.view.selectedAnatomyId} onAnatomySelect={ws.selectAnatomy} onEvidenceSelect={ws.openEvidence} onHighlight={highlight} />
       </Box>
 
       <Splitter gridColumn="2" label="Resize clinical column" value={leftWidth} min={LIMITS.left[0]} max={leftMax} direction={1} onChange={(left) => setLayout({ left })} onReset={() => setLayout({ left: LAYOUT_DEFAULTS.left })} />
 
       {/* Centre: avatar, full height */}
-      <Paper variant="outlined" sx={{ gridColumn: '3', gridRow: '1 / -1', minHeight: 0, overflow: 'hidden' }}>
+      <Paper elevation={0} sx={(t) => ({ ...cardSx(t), gridColumn: '3', gridRow: '1 / -1', minHeight: 0, overflow: 'hidden' })}>
         <PatientAvatar
           patientState={state}
           selectedAnatomy={ws.view.selectedAnatomyId}
@@ -211,15 +225,15 @@ export function WorkspacePage({ patient = null, encounter = null, height = '100v
       <Splitter gridColumn="4" label="Resize imaging column" value={imagingWidth} min={LIMITS.imaging[0]} max={imagingMax} direction={-1} onChange={(imaging) => setLayout({ imaging })} onReset={() => setLayout({ imaging: LAYOUT_DEFAULTS.imaging })} />
 
       {/* Right: imaging, full height */}
-      <Paper variant="outlined" sx={{ gridColumn: '5', gridRow: '1 / -1', minHeight: 0, overflow: 'hidden' }}>
+      <Paper elevation={0} sx={(t) => ({ ...cardSx(t), gridColumn: '5', gridRow: '1 / -1', minHeight: 0, overflow: 'hidden' })}>
         <ImagingPanel patientState={state} activeStudyId={ws.view.activeStudyId} onStudySelect={ws.openStudy} onEvidenceSelect={ws.openEvidence} onHighlight={highlight} resolveAssetUrl={(relative) => data.fileUrl(relative)} />
       </Paper>
 
       {/* Copilot: floating panel toggled by the button in the bottom-right corner.
           Kept mounted while closed so a half-typed question survives. */}
       <Paper
-        elevation={8}
-        sx={{ display: copilotOpen ? 'flex' : 'none', flexDirection: 'column', position: 'absolute', right: 16, bottom: 80, width: layout.copilotWidth, height: layout.copilotHeight, maxWidth: 'calc(100% - 32px)', maxHeight: 'calc(100% - 96px)', zIndex: 10, overflow: 'hidden' }}
+        elevation={0}
+        sx={{ border: 1, borderColor: 'divider', borderRadius: 2.25, boxShadow: 8, display: copilotOpen ? 'flex' : 'none', flexDirection: 'column', position: 'absolute', right: 16, bottom: 80, width: layout.copilotWidth, height: layout.copilotHeight, maxWidth: 'calc(100% - 32px)', maxHeight: 'calc(100% - 96px)', zIndex: 10, overflow: 'hidden' }}
       >
         <Box
           component="div"
@@ -230,8 +244,9 @@ export function WorkspacePage({ patient = null, encounter = null, height = '100v
           onDoubleClick={() => setLayout({ copilotWidth: LAYOUT_DEFAULTS.copilotWidth, copilotHeight: LAYOUT_DEFAULTS.copilotHeight })}
           sx={{ position: 'absolute', top: 0, left: 0, width: 16, height: 16, cursor: 'nwse-resize', touchAction: 'none', zIndex: 1, borderTop: 3, borderLeft: 3, borderColor: 'divider', borderTopLeftRadius: 4, '&:hover': { borderColor: 'primary.main' } }}
         />
-        <Stack direction="row" alignItems="center" sx={{ px: 1.5, py: 0.5, borderBottom: 1, borderColor: 'divider' }}>
-          <Typography variant="subtitle2" sx={{ flex: 1 }}>Copilot</Typography>
+        <Stack direction="row" alignItems="center" spacing={1.5} sx={{ pl: 2.5, pr: 1.5, py: 1.5, borderBottom: 1, borderColor: 'divider' }}>
+          <SectionIconTile size={32}><ForumOutlinedIcon /></SectionIconTile>
+          <Typography component="h2" sx={{ flex: 1, fontWeight: 700, fontSize: '1rem', letterSpacing: '-0.01em' }}>Copilot</Typography>
           <IconButton size="small" aria-label="Close copilot" onClick={() => setCopilotOpen(false)}><CloseIcon fontSize="small" /></IconButton>
         </Stack>
         <Box component="div" sx={{ flex: 1, minHeight: 0, overflow: 'hidden' }}>

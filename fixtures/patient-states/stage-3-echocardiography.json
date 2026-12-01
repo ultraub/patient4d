@@ -385,6 +385,66 @@
       ]
     },
     {
+      "id": "f-img-echo-1-e6",
+      "concept": "la_dilatation",
+      "label": "Left atrial dilatation",
+      "anatomyIds": [
+        "heart.left_atrium"
+      ],
+      "assertion": "present",
+      "evidenceStatus": "imaging_derived",
+      "observedAt": "2026-11-21T10:30:00Z",
+      "availableAt": "2026-11-21T11:45:00Z",
+      "studyId": "img-echo-1",
+      "evidenceIds": [
+        "src-img-echo-1-e6"
+      ],
+      "severity": "moderate",
+      "measurement": {
+        "value": 46,
+        "unit": "mL/m2",
+        "label": "LAVI"
+      }
+    },
+    {
+      "id": "f-img-echo-1-e7",
+      "concept": "rv_systolic_dysfunction",
+      "label": "Mildly reduced RV systolic function (TAPSE 15 mm)",
+      "anatomyIds": [
+        "heart.right_ventricle"
+      ],
+      "assertion": "present",
+      "evidenceStatus": "imaging_derived",
+      "observedAt": "2026-11-21T10:30:00Z",
+      "availableAt": "2026-11-21T11:45:00Z",
+      "studyId": "img-echo-1",
+      "evidenceIds": [
+        "src-img-echo-1-e7"
+      ],
+      "severity": "mild",
+      "measurement": {
+        "value": 15,
+        "unit": "mm",
+        "label": "TAPSE"
+      }
+    },
+    {
+      "id": "f-img-echo-1-e8",
+      "concept": "ra_dilatation",
+      "label": "No right atrial enlargement",
+      "anatomyIds": [
+        "heart.right_atrium"
+      ],
+      "assertion": "absent",
+      "evidenceStatus": "imaging_derived",
+      "observedAt": "2026-11-21T10:30:00Z",
+      "availableAt": "2026-11-21T11:45:00Z",
+      "studyId": "img-echo-1",
+      "evidenceIds": [
+        "src-img-echo-1-e8"
+      ]
+    },
+    {
       "id": "f-inf-congestion",
       "concept": "pulmonary_congestion",
       "label": "Pulmonary congestion (supported by interstitial opacities and elevated NT-proBNP)",
@@ -445,6 +505,9 @@
         "f-img-echo-1-e3",
         "f-img-echo-1-e4",
         "f-img-echo-1-e5",
+        "f-img-echo-1-e6",
+        "f-img-echo-1-e7",
+        "f-img-echo-1-e8",
         "f-inf-congestion"
       ],
       "unresolvedQuestionIds": [
@@ -453,6 +516,30 @@
         "q-hypoxemia",
         "q-renal"
       ]
+    },
+    "head": {
+      "anatomyId": "head",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "assessment": "not_assessed",
+      "findingIds": [],
+      "unresolvedQuestionIds": []
+    },
+    "brain": {
+      "anatomyId": "brain",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "assessment": "not_assessed",
+      "findingIds": [],
+      "unresolvedQuestionIds": []
+    },
+    "eyes": {
+      "anatomyId": "eyes",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "assessment": "not_assessed",
+      "findingIds": [],
+      "unresolvedQuestionIds": []
     },
     "thorax": {
       "anatomyId": "thorax",
@@ -472,6 +559,9 @@
         "f-img-echo-1-e3",
         "f-img-echo-1-e4",
         "f-img-echo-1-e5",
+        "f-img-echo-1-e6",
+        "f-img-echo-1-e7",
+        "f-img-echo-1-e8",
         "f-inf-congestion"
       ],
       "unresolvedQuestionIds": [
@@ -493,7 +583,10 @@
         "f-img-echo-1-e2",
         "f-img-echo-1-e3",
         "f-img-echo-1-e4",
-        "f-img-echo-1-e5"
+        "f-img-echo-1-e5",
+        "f-img-echo-1-e6",
+        "f-img-echo-1-e7",
+        "f-img-echo-1-e8"
       ],
       "unresolvedQuestionIds": [
         "q-valves",
@@ -514,26 +607,32 @@
     },
     "heart.right_ventricle": {
       "anatomyId": "heart.right_ventricle",
-      "severity": "unknown",
+      "severity": "mild",
       "trajectory": "unknown",
-      "assessment": "not_assessed",
-      "findingIds": [],
+      "assessment": "assessed",
+      "findingIds": [
+        "f-img-echo-1-e7"
+      ],
       "unresolvedQuestionIds": []
     },
     "heart.left_atrium": {
       "anatomyId": "heart.left_atrium",
-      "severity": "unknown",
+      "severity": "moderate",
       "trajectory": "unknown",
-      "assessment": "not_assessed",
-      "findingIds": [],
+      "assessment": "assessed",
+      "findingIds": [
+        "f-img-echo-1-e6"
+      ],
       "unresolvedQuestionIds": []
     },
     "heart.right_atrium": {
       "anatomyId": "heart.right_atrium",
-      "severity": "unknown",
+      "severity": "normal",
       "trajectory": "unknown",
-      "assessment": "not_assessed",
-      "findingIds": [],
+      "assessment": "assessed",
+      "findingIds": [
+        "f-img-echo-1-e8"
+      ],
       "unresolvedQuestionIds": []
     },
     "heart.mitral_valve": {
@@ -630,6 +729,14 @@
         "q-hypoxemia"
       ]
     },
+    "esophagus": {
+      "anatomyId": "esophagus",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "assessment": "not_assessed",
+      "findingIds": [],
+      "unresolvedQuestionIds": []
+    },
     "abdomen": {
       "anatomyId": "abdomen",
       "severity": "unknown",
@@ -701,7 +808,7 @@
       ],
       "fhirImagingStudyId": "p4d-hf-001-img-echo-1",
       "fhirDiagnosticReportId": "p4d-hf-001-rpt-echo-1",
-      "reportText": "SYNTHETIC REPORT. Transthoracic echocardiogram. Left ventricle is dilated (LVIDd 64 mm) with global hypokinesis. LVEF approximately 28% (biplane). Moderate mitral regurgitation. Aortic valve opens well, no significant stenosis. Right ventricular size and function not well seen.",
+      "reportText": "SYNTHETIC REPORT. Transthoracic echocardiogram. Left ventricle is dilated (LVIDd 64 mm) with global hypokinesis. LVEF approximately 28% (biplane). Moderate mitral regurgitation. Aortic valve opens well, no significant stenosis. Left atrium is moderately dilated (LAVI 46 mL/m2). Right ventricle is normal in size with mildly reduced systolic function (TAPSE 15 mm). Right atrium is normal in size.",
       "viewer": {
         "kind": "static",
         "imageUrls": [
@@ -715,7 +822,10 @@
         "img-echo-1-e2",
         "img-echo-1-e3",
         "img-echo-1-e4",
-        "img-echo-1-e5"
+        "img-echo-1-e5",
+        "img-echo-1-e6",
+        "img-echo-1-e7",
+        "img-echo-1-e8"
       ],
       "meshAssetIds": [],
       "synthetic": true
@@ -1118,6 +1228,54 @@
       "synthetic": true,
       "span": {
         "text": "Aortic valve opens well, no significant stenosis."
+      },
+      "observedAt": "2026-11-21T10:30:00Z",
+      "availableAt": "2026-11-21T11:45:00Z"
+    },
+    {
+      "id": "src-img-echo-1-e6",
+      "kind": "diagnostic_report",
+      "label": "Echocardiogram report",
+      "fhir": {
+        "resourceType": "DiagnosticReport",
+        "id": "p4d-hf-001-rpt-echo-1"
+      },
+      "studyId": "img-echo-1",
+      "synthetic": true,
+      "span": {
+        "text": "Left atrium is moderately dilated (LAVI 46 mL/m2)."
+      },
+      "observedAt": "2026-11-21T10:30:00Z",
+      "availableAt": "2026-11-21T11:45:00Z"
+    },
+    {
+      "id": "src-img-echo-1-e7",
+      "kind": "diagnostic_report",
+      "label": "Echocardiogram report",
+      "fhir": {
+        "resourceType": "DiagnosticReport",
+        "id": "p4d-hf-001-rpt-echo-1"
+      },
+      "studyId": "img-echo-1",
+      "synthetic": true,
+      "span": {
+        "text": "Right ventricle is normal in size with mildly reduced systolic function (TAPSE 15 mm)."
+      },
+      "observedAt": "2026-11-21T10:30:00Z",
+      "availableAt": "2026-11-21T11:45:00Z"
+    },
+    {
+      "id": "src-img-echo-1-e8",
+      "kind": "diagnostic_report",
+      "label": "Echocardiogram report",
+      "fhir": {
+        "resourceType": "DiagnosticReport",
+        "id": "p4d-hf-001-rpt-echo-1"
+      },
+      "studyId": "img-echo-1",
+      "synthetic": true,
+      "span": {
+        "text": "Right atrium is normal in size."
       },
       "observedAt": "2026-11-21T10:30:00Z",
       "availableAt": "2026-11-21T11:45:00Z"

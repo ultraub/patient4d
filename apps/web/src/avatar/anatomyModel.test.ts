@@ -29,6 +29,7 @@ describe('anatomy model (hra-male-avatar.glb)', () => {
   it('only uses registry ids, and indexes by userData.anatomyId', () => {
     for (const id of model.drawnIds) expect(anatomy.has(id), id).toBe(true);
     expect(model.drawnIds.sort()).toEqual([
+      'brain', 'esophagus', 'eyes',
       'heart.aortic_valve', 'heart.left_atrium', 'heart.left_ventricle', 'heart.mitral_valve', 'heart.right_atrium', 'heart.right_ventricle',
       'kidneys', 'lower_extremities', 'lung_left', 'lung_left.lower_lobe', 'lung_right', 'lung_right.lower_lobe',
       'pleural_space_left', 'pleural_space_right',
@@ -38,15 +39,27 @@ describe('anatomy model (hra-male-avatar.glb)', () => {
   it('expands groups without a mesh of their own', () => {
     expect(model.resolve('heart').sort()).toEqual(['heart.aortic_valve', 'heart.left_atrium', 'heart.left_ventricle', 'heart.mitral_valve', 'heart.right_atrium', 'heart.right_ventricle']);
     expect(model.resolve('abdomen')).toEqual(['kidneys']);
+    expect(model.resolve('head').sort()).toEqual(['brain', 'eyes']);
+    expect(model.partsFor(['eyes'])).toHaveLength(2);
     expect(model.resolve('thorax')).toContain('pleural_space_right');
     expect(model.resolve('body')).toHaveLength(model.drawnIds.length);
   });
 
   it('keeps context parts unaddressable and marks derived geometry', () => {
-    expect(model.contextParts.length).toBe(5); // skin, septum, tricuspid and pulmonary valves, papillary muscles
+    expect(model.contextParts.length).toBe(7); // skin, septum, tricuspid and pulmonary valves, papillary muscles, irises (L, R)
+    expect(model.contextParts.filter((p) => /^VH_M_iris_[LR]$/.test(p.sourceNode[0])).length).toBe(2);
     expect(model.anatomyParts.every((p) => p.anatomyId !== null)).toBe(true);
-    expect(model.derivedNotes(['pleural_space_left', 'lower_extremities', 'heart']).map((n) => n.anatomyId).sort())
-      .toEqual(['lower_extremities', 'pleural_space_left']);
+    expect(model.derivedNotes(['pleural_space_left', 'lower_extremities', 'heart', 'head']).map((n) => n.anatomyId).sort())
+      .toEqual(['brain', 'lower_extremities', 'pleural_space_left']);
+    expect(model.derivedNotes(['esophagus'])[0].derivation).toMatch(/^Generic geometry/);
+  });
+
+  it('runs the esophagus behind the trachea and left atrium, in front of the spinal cord, down to the liver', () => {
+    const eso = model.box(['esophagus'])!, la = model.box(['heart.left_atrium'])!;
+    expect(eso.max.y).toBeLessThan(0.64); // starts at the cricoid, below the larynx
+    expect(eso.min.y).toBeGreaterThan(0.37); // ends at the gastroesophageal junction, above the kidneys
+    expect(eso.min.z).toBeLessThan(la.min.z); // passes behind the left atrium
+    expect(eso.min.z).toBeGreaterThan(-0.04); // in front of the vertebral column (cord at about -0.07 m)
   });
 
   it('gives the legs one combined derivation note without per-side text', () => {
@@ -56,6 +69,17 @@ describe('anatomy model (hra-male-avatar.glb)', () => {
     expect(notes[0].derivation).not.toMatch(/this is the (left|right) leg/);
   });
 
+  it('puts each eye in the skin eye socket, level with it and just behind the skin', () => {
+    const [left, right] = ['L', 'R'].map((side) => model.anatomyParts.find((p) => p.anatomyId === 'eyes' && p.sourceNode.includes(`VH_M_sclera_${side}`))!.box);
+    expect(left.min.x + left.max.x).toBeGreaterThan(0); // patient left is +X
+    expect(right.min.x + right.max.x).toBeLessThan(0);
+    for (const box of [left, right]) {
+      expect((box.min.y + box.max.y) / 2).toBeGreaterThan(0.78);
+      expect((box.min.y + box.max.y) / 2).toBeLessThan(0.795); // the sockets of VH_M_skin are at 0.786-0.789 m
+      expect(box.max.z).toBeLessThan(0.104); // the skin in front of the cornea is at 0.104 m
+    }
+  });
+
   it('places the left-sided structures on +X (patient left) and gives each a focus box', () => {
     expect(model.centroid(['lung_left'])!.x).toBeGreaterThan(0);
     expect(model.centroid(['lung_right'])!.x).toBeLessThan(0);
@@ -63,7 +87,11 @@ describe('anatomy model (hra-male-avatar.glb)', () => {
   });
 
   it('lists every registry id except the whole-region groups', () => {
-    expect(LISTED_IDS).toHaveLength(15);
+    expect(LISTED_IDS).toHaveLength(18);
+    expect(LISTED_IDS).toContain('brain');
+    expect(LISTED_IDS).toContain('esophagus');
+    expect(LISTED_IDS).toContain('eyes');
+    expect(LISTED_IDS).not.toContain('head');
   });
 });
 

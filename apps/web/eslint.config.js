@@ -3,7 +3,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import tseslint from 'typescript-eslint';
 
 // Module boundaries: a workstream directory may import the shared contracts,
-// the shared state and the data layer, but never another workstream's directory.
+// the shared state, the data layer and the shared look (src/ui), but never another workstream's directory.
 const WORKSTREAM_DIRS = ['avatar', 'clinical', 'copilot', 'imaging', 'timeline'];
 const boundary = (dir) => ({
   files: [`src/${dir}/**/*.{ts,tsx}`],

@@ -1,4 +1,4 @@
-import { Component, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Component, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Canvas } from '@react-three/fiber';
 import CenterFocusStrongIcon from '@mui/icons-material/CenterFocusStrong';
 import { Alert, Chip, CircularProgress, IconButton, Stack, ToggleButton, ToggleButtonGroup, Tooltip, Typography, useTheme } from '@mui/material';
@@ -7,6 +7,7 @@ import { AvatarScene, CAMERA_FOV, HOME_CAMERA_POSITION, ModelBoundary } from './
 import { LISTED_IDS, type AnatomyModel } from './anatomyModel';
 import { heartOutlineStyle, INK_COLOR, LEGENDS, markerLegend, organStyle, outlineLegend, swatchStyle } from './colors';
 import { ReconstructionView } from './ReconstructionView';
+import { SNAP_ITEM, SNAP_LIST, useSnapLists } from '../ui/useSnapToItems';
 
 export interface PatientAvatarProps {
   patientState: PatientState;
@@ -21,27 +22,6 @@ export interface PatientAvatarProps {
   onLayerChange?: (layer: VisualLayer) => void;
   /** Turns a relative asset path from the contract into a loadable URL. */
   resolveAssetUrl?: (relative: string) => string;
-}
-
-/**
- * DEVELOPMENT ONLY: invented severities and trajectories for the heart's parts, to see how the
- * colour encoding looks. Never patient data; the toggle does not exist in a production build.
- */
-const PREVIEW_HEART: Record<string, Pick<PatientState['organs'][string], 'severity' | 'trajectory' | 'assessment'>> = {
-  'heart.left_ventricle': { severity: 'severe', trajectory: 'worsening', assessment: 'assessed' },
-  'heart.right_ventricle': { severity: 'mild', trajectory: 'stable', assessment: 'partially_assessed' },
-  'heart.left_atrium': { severity: 'moderate', trajectory: 'worsening', assessment: 'partially_assessed' },
-  'heart.right_atrium': { severity: 'normal', trajectory: 'stable', assessment: 'assessed' },
-  'heart.mitral_valve': { severity: 'moderate', trajectory: 'improving', assessment: 'partially_assessed' },
-  'heart.aortic_valve': { severity: 'unknown', trajectory: 'unknown', assessment: 'partially_assessed' },
-};
-function withPreviewHeart(state: PatientState): PatientState {
-  const organs = { ...state.organs };
-  for (const [id, preview] of Object.entries(PREVIEW_HEART)) {
-    const base = organs[id] ?? { anatomyId: id, findingIds: [], unresolvedQuestionIds: [], severity: 'unknown', trajectory: 'unknown', assessment: 'not_assessed' };
-    organs[id] = { ...base, ...preview, findingIds: base.findingIds.length ? base.findingIds : ['colour-preview'] };
-  }
-  return { ...state, organs };
 }
 
 class WebGLBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
@@ -61,6 +41,18 @@ class WebGLBoundary extends Component<{ children: ReactNode }, { failed: boolean
  * The avatar. A pure view: patient state and selection in, callbacks out. It
  * never fetches data and never calls the agent (lint-enforced).
  */
+const LEGEND_ROW = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: 18, rowGap: 6 } as const;
+
+/** One legend item: the swatch centred in a fixed-width slot, then its label. */
+function LegendEntry({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap' }}>
+      <span style={{ display: 'inline-flex', justifyContent: 'center', minWidth: 14 }}>{children}</span>
+      <Typography variant="caption" color="text.secondary" sx={{ lineHeight: 1.2 }}>{label}</Typography>
+    </span>
+  );
+}
+
 /** Fades the last rows of a scrollable list to show that more are below. */
 const FADE_BOTTOM = 'linear-gradient(to bottom, #000 calc(100% - 28px), transparent)';
 
@@ -78,6 +70,7 @@ export function PatientAvatar({
   // Plain divs, not MUI Box, in this file: Box's polymorphic props combined with
   // react-three-fiber's JSX element types exceed TypeScript's union limit.
   const theme = useTheme();
+  const panel = useSnapLists<HTMLDivElement>();
   const [mode, setMode] = useState<'avatar' | 'reconstruction'>('avatar');
   const [focus, setFocus] = useState<string[]>([]);
   const [resetToken, setResetToken] = useState(0);
@@ -88,13 +81,12 @@ export function PatientAvatar({
     const el = findingsList.current;
     setMoreBelow(!!el && el.scrollHeight - el.scrollTop - el.clientHeight > 2);
   }, []);
-  const resetView = useCallback(() => { setFocus([]); setResetToken((n) => n + 1); }, []);
+  // The reset button returns to a clean front view: it also clears the selection, which closes the findings popup.
+  const resetView = useCallback(() => { setFocus([]); setResetToken((n) => n + 1); onAnatomySelect(null); }, [onAnatomySelect]);
   const [model, setModel] = useState<AnatomyModel | null>(null);
   const [modelFailed, setModelFailed] = useState(false);
-  const [colourPreview, setColourPreview] = useState(false);
   const edgeCue = useRef<HTMLDivElement>(null);
   const markers = useRef<HTMLDivElement>(null);
-  const shownState = useMemo(() => (import.meta.env.DEV && colourPreview ? withPreviewHeart(patientState) : patientState), [colourPreview, patientState]);
   const onModelReady = useCallback((loaded: AnatomyModel) => setModel(loaded), []);
   const onModelError = useCallback(() => setModelFailed(true), []);
   // Badges and tags float over the canvas as HTML. A wheel or pinch over one would otherwise scroll or
@@ -133,8 +125,8 @@ export function PatientAvatar({
   }, [selectedAnatomy, selectedFindings.length, updateMoreBelow]);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
-      <Stack direction="row" spacing={1} alignItems="center" sx={{ px: 1.5, py: 1.5, flexWrap: 'wrap', rowGap: 1 }}>
+    <div ref={panel} style={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
+      <Stack direction="row" spacing={1} alignItems="center" sx={{ px: 2.5, py: 1.5, flexWrap: 'wrap', rowGap: 1 }}>
         <ToggleButtonGroup size="small" exclusive value={mode} onChange={(_, v) => v && setMode(v)}>
           <ToggleButton value="avatar">Avatar</ToggleButton>
           <ToggleButton value="reconstruction" disabled={!meshCount}>Imaging-derived ({meshCount})</ToggleButton>
@@ -146,33 +138,30 @@ export function PatientAvatar({
             <ToggleButton value="uncertainty">Uncertainty</ToggleButton>
           </ToggleButtonGroup>
         )}
-        {import.meta.env.DEV && mode === 'avatar' && (
-          <Tooltip title="Development only: paints the heart's parts with invented values to preview the colours">
-            <ToggleButton size="small" value="preview" selected={colourPreview} color="warning" onChange={() => setColourPreview((on) => !on)}>
-              Colour preview
-            </ToggleButton>
-          </Tooltip>
-        )}
-        {mode === 'avatar' && (
-          <Stack direction="row" spacing={1} sx={{ ml: 'auto', flexWrap: 'wrap', rowGap: 0 }}>
-            {LEGENDS[visualLayer].map((item) => (
-              <Stack key={item.label} direction="row" spacing={0.5} alignItems="center">
-                <span aria-hidden style={swatchStyle(item.color, item.pattern)} />
-                <Typography variant="caption">{item.label}</Typography>
-              </Stack>
-            ))}
-            {[...outlineLegend(heartOutlineStyle(shownState.organs.heart, visualLayer)), ...markerLegend(visualLayer)].map((item) => (
-              <Stack key={item.label} direction="row" spacing={0.5} alignItems="center">
-                <span aria-hidden style={item.swatch}>{item.text}</span>
-                <Typography variant="caption">{item.label}</Typography>
-              </Stack>
-            ))}
-          </Stack>
-        )}
       </Stack>
 
+      {/* Legend: its own row under the toolbar. Fills first, then outlines and markers, aligned on one baseline. */}
+      {mode === 'avatar' && (
+        <div aria-label="legend" style={{ display: 'flex', flexDirection: 'column', gap: 6, padding: '10px 20px 12px', borderTop: `1px solid ${theme.palette.divider}` }}>
+          <div style={LEGEND_ROW}>
+            {LEGENDS[visualLayer].map((item) => (
+              <LegendEntry key={item.label} label={item.label}>
+                <span aria-hidden style={swatchStyle(item.color, item.pattern)} />
+              </LegendEntry>
+            ))}
+          </div>
+          <div style={LEGEND_ROW}>
+            {[...outlineLegend(heartOutlineStyle(patientState.organs.heart, visualLayer)), ...markerLegend(visualLayer)].map((item) => (
+              <LegendEntry key={item.label} label={item.label}>
+                <span aria-hidden style={item.swatch}>{item.text}</span>
+              </LegendEntry>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Canvas and structure list side by side, so the 3D view gets the panel's full height. */}
-      <div style={{ flex: 1, minHeight: 0, display: 'flex', borderTop: `1px solid ${theme.palette.divider}` }}>
+      <div style={{ flex: 1, minHeight: 0, display: 'flex', borderTop: mode === 'avatar' ? `1px solid ${theme.palette.divider}` : undefined }}>
       <div style={{ flex: 1, minWidth: 0, minHeight: 0, position: 'relative' }}>
         <WebGLBoundary>
           {mode === 'avatar' ? (
@@ -181,7 +170,7 @@ export function PatientAvatar({
                 <ModelBoundary onError={onModelError}>
                   <Suspense fallback={null}>
                     <AvatarScene
-                      patientState={shownState}
+                      patientState={patientState}
                       layer={visualLayer}
                       selectedAnatomyId={selectedAnatomy}
                       highlightedAnatomyIds={highlightedAnatomy}
@@ -224,11 +213,6 @@ export function PatientAvatar({
                   <Typography variant="body2" color="text.secondary">Loading anatomy model…</Typography>
                 </Stack>
               )}
-              {import.meta.env.DEV && colourPreview && (
-                <Alert severity="warning" sx={{ position: 'absolute', bottom: 8, left: 8, right: 8, py: 0, pointerEvents: 'none' }}>
-                  Colour preview: heart colours are invented, not patient data.
-                </Alert>
-              )}
               {modelFailed && (
                 <Alert severity="error" sx={{ position: 'absolute', top: 8, left: 8, right: 8 }}>
                   Could not load the anatomy model. Use the structure list on the right.
@@ -266,13 +250,14 @@ export function PatientAvatar({
       </div>
 
       {/* Structure list: keyboard-accessible selection and the fallback when WebGL is unavailable. */}
-      <Stack spacing={0.5} alignItems="flex-start" sx={{ width: 170, flexShrink: 0, overflowY: 'auto', px: 1, pt: 0.5, pb: 1.5, borderLeft: 1, borderColor: 'divider' }} aria-label="anatomical structures">
+      <Stack {...SNAP_LIST} spacing={0.5} alignItems="flex-start" sx={{ width: 170, flexShrink: 0, overflowY: 'auto', px: 1, pt: 0.5, pb: 1.5, borderLeft: 1, borderColor: 'divider' }} aria-label="anatomical structures">
         {LISTED_IDS.map((id) => {
-          const style = organStyle(shownState.organs[id], visualLayer);
-          const questions = shownState.organs[id]?.unresolvedQuestionIds.length ?? 0;
+          const style = organStyle(patientState.organs[id], visualLayer);
+          const questions = patientState.organs[id]?.unresolvedQuestionIds.length ?? 0;
           return (
             <Tooltip key={id} title={`${style.label}${questions ? `, ${questions} open question(s)` : ''}`}>
               <Chip
+                {...SNAP_ITEM}
                 size="small"
                 label={`${anatomy.label(id)}${questions ? ' ?' : ''}`}
                 variant={selectedAnatomy === id ? 'filled' : 'outlined'}
@@ -285,7 +270,7 @@ export function PatientAvatar({
         })}
         {/* The generic-anatomy label sits here, out of the 3D view, so it never covers the model. */}
         {mode === 'avatar' && (
-          <Typography variant="caption" color="text.secondary" sx={{ mt: 'auto !important', pt: 1, lineHeight: 1.3 }}>
+          <Typography {...SNAP_ITEM} variant="caption" color="text.secondary" sx={{ mt: 'auto !important', pt: 1, lineHeight: 1.3 }}>
             Generic reference anatomy, not this patient&apos;s. Anatomy: HRA 3D Reference Object Library (male v1.9), CC BY 4.0, modified. Viewer&apos;s right is the patient&apos;s left.
           </Typography>
         )}

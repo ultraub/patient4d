@@ -42,7 +42,7 @@ export interface AnatomyModel {
   drawnIds: string[];
   /**
    * The drawn ids an id stands for: itself and its registry descendants that
-   * have meshes (body, thorax, abdomen, heart expand to their contents); if
+   * have meshes (body, head, thorax, abdomen, heart expand to their contents); if
    * none of those is drawn, the nearest ancestor that resolves.
    */
   resolve: (anatomyId: string) => string[];
@@ -175,7 +175,7 @@ function pickCandidates(hitIds: string[]): string[] {
 }
 
 /** Structures in the keyboard-accessible chip list: everything except the whole-region groups. */
-export const LISTED_IDS = anatomy.ids().filter((id) => !['body', 'thorax', 'abdomen'].includes(id));
+export const LISTED_IDS = anatomy.ids().filter((id) => !['body', 'head', 'thorax', 'abdomen'].includes(id));
 
 /** Lungs and their lobes (both sides): the silhouette the pleura is drawn around. */
 export const isLungId = (id: string) => /^lung_(left|right)(\.|$)/.test(id);

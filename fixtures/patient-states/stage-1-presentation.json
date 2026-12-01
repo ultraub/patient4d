@@ -277,6 +277,30 @@
         "q-renal"
       ]
     },
+    "head": {
+      "anatomyId": "head",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "assessment": "not_assessed",
+      "findingIds": [],
+      "unresolvedQuestionIds": []
+    },
+    "brain": {
+      "anatomyId": "brain",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "assessment": "not_assessed",
+      "findingIds": [],
+      "unresolvedQuestionIds": []
+    },
+    "eyes": {
+      "anatomyId": "eyes",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "assessment": "not_assessed",
+      "findingIds": [],
+      "unresolvedQuestionIds": []
+    },
     "thorax": {
       "anatomyId": "thorax",
       "severity": "moderate",
@@ -425,6 +449,14 @@
       "unresolvedQuestionIds": [
         "q-hypoxemia"
       ]
+    },
+    "esophagus": {
+      "anatomyId": "esophagus",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "assessment": "not_assessed",
+      "findingIds": [],
+      "unresolvedQuestionIds": []
     },
     "abdomen": {
       "anatomyId": "abdomen",

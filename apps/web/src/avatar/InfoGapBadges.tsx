@@ -19,6 +19,8 @@ import { anatomy, type PatientState, type VisualLayer } from '@patient4d/contrac
 import { clusterBadges, gapAnchors, placeOnCanvas, tagAnchors, type AnatomyModel } from './anatomyModel';
 import { gapBadgeColors, INK_COLOR, trajectoryTag } from './colors';
 
+/** Rendered badge height (CSS pixels): 16px line, 1px padding and 1.5px border top and bottom. Badges sit this far above their anchor. */
+export const BADGE_HEIGHT_PX = 21;
 /** Badges whose centres are closer than this (CSS pixels) merge into one. */
 export const BADGE_CLUSTER_PX = 34;
 /** Gap between a tag and its anchor point, and between stacked markers (CSS pixels). */

@@ -416,7 +416,7 @@
       ],
       "fhirImagingStudyId": "p4d-hf-001-img-echo-1",
       "fhirDiagnosticReportId": "p4d-hf-001-rpt-echo-1",
-      "reportText": "SYNTHETIC REPORT. Transthoracic echocardiogram. Left ventricle is dilated (LVIDd 64 mm) with global hypokinesis. LVEF approximately 28% (biplane). Moderate mitral regurgitation. Aortic valve opens well, no significant stenosis. Right ventricular size and function not well seen.",
+      "reportText": "SYNTHETIC REPORT. Transthoracic echocardiogram. Left ventricle is dilated (LVIDd 64 mm) with global hypokinesis. LVEF approximately 28% (biplane). Moderate mitral regurgitation. Aortic valve opens well, no significant stenosis. Left atrium is moderately dilated (LAVI 46 mL/m2). Right ventricle is normal in size with mildly reduced systolic function (TAPSE 15 mm). Right atrium is normal in size.",
       "viewer": {
         "kind": "static",
         "imageUrls": [

@@ -5,10 +5,10 @@ import * as THREE from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import type { PatientState, VisualLayer } from '@patient4d/contracts';
 import { heartOutlineStyle, INK_COLOR, NOT_ASSESSED_COLOR, organStyle, SELECTED_COLOR } from './colors';
-import { buildAnatomyModel, ENVELOPE_IDS, focusFadedIds, isLungId, pickAnatomy, type AnatomyModel, type AnatomyPart } from './anatomyModel';
+import { buildAnatomyModel, ENVELOPE_IDS, focusFadedIds, gapAnchors, isLungId, pickAnatomy, type AnatomyModel, type AnatomyPart } from './anatomyModel';
 import { createOutlineUniforms, OutlineMaterial, RENDER_ORDER, STENCIL, stencilMaskMaterial } from './outline';
 import { HATCH_MATERIAL_PROPS, PATTERN_UNIFORMS, STIPPLE_MATERIAL_PROPS } from './patterns';
-import { InfoGapLayer } from './InfoGapBadges';
+import { BADGE_HEIGHT_PX, InfoGapLayer } from './InfoGapBadges';
 import modelUrl from './assets/hra-male-avatar.glb?url';
 
 interface SceneProps {
@@ -28,6 +28,8 @@ interface SceneProps {
 }
 
 export const CAMERA_FOV = 40;
+/** How far past the whole-body (home) framing the user may zoom out, as a multiple of its distance. */
+const MAX_ZOOM_OUT = 1.25;
 /** Starting camera before the model is placed; also fixes the home viewing direction (anterior, slightly above). */
 export const HOME_CAMERA_POSITION: [number, number, number] = [0, 0.1, 3.3];
 const HOME_DIRECTION = new THREE.Vector3(...HOME_CAMERA_POSITION).normalize();
@@ -35,7 +37,11 @@ const HOME_DIRECTION = new THREE.Vector3(...HOME_CAMERA_POSITION).normalize();
 /** Breathing room around the whole body in the home view (fitBoxDistance is a tight fit). */
 const HOME_MARGIN = 1.08;
 const FOCUS_MARGIN = 1.15;
+/** Space kept above the top badge in the home view (CSS pixels), on top of HOME_MARGIN. */
+const BADGE_GAP_PX = 2;
 const NEUTRAL = '#9aa5b4';
+/** Iris (orientation only): dark, outside the clinical colour scales. The eye globes are the selectable structure 'eyes'. */
+const EYE_IRIS = '#2b3140';
 /** Opacity factor for structures outside an active focus. */
 const FOCUS_FADE = 0.27;
 /** Outline widths in CSS pixels. */
@@ -132,9 +138,11 @@ function Overlay({ part, material, renderOrder }: { part: AnatomyPart; material:
 /** Skin and supporting heart structures: neutral, translucent, never selectable (no handlers, outside the clickable group). */
 function ContextPart({ part }: { part: AnatomyPart }) {
   const skin = part.sourceNode.includes('VH_M_skin');
+  const look = part.sourceNode.some((n) => n.startsWith('VH_M_iris_')) ? { color: EYE_IRIS, opacity: 0.7 }
+    : { color: NEUTRAL, opacity: skin ? 0.1 : 0.25 };
   return (
     <mesh geometry={part.geometry} position={part.position} quaternion={part.quaternion} scale={part.scale} renderOrder={skin ? RENDER_ORDER.skin : RENDER_ORDER.context} raycast={noRaycast}>
-      <meshStandardMaterial color={NEUTRAL} transparent opacity={skin ? 0.1 : 0.25} depthWrite={false} roughness={0.8} />
+      <meshStandardMaterial color={look.color} transparent opacity={look.opacity} depthWrite={false} roughness={0.8} />
     </mesh>
   );
 }
@@ -217,6 +225,25 @@ function fitBoxDistance(box: THREE.Box3, aspect: number): number {
   return Math.max(size.y / 2 / tanHalfVertical, size.x / 2 / tanHalfHorizontal) + size.z / 2;
 }
 
+/**
+ * Home framing that counts the question badges as part of the picture: the box is extended upward
+ * to the top of the highest badge, then centred. Badges are a fixed pixel height, so their height in
+ * world units depends on the distance being solved for; a few passes converge.
+ */
+function fitHome(box: THREE.Box3, aspect: number, heightPx: number, badgeTopY: number | null): { target: THREE.Vector3; distance: number } {
+  const framed = box.clone();
+  let distance = fitBoxDistance(framed, aspect) * HOME_MARGIN;
+  if (badgeTopY !== null && heightPx > 0) {
+    const tanHalfVertical = Math.tan(THREE.MathUtils.degToRad(CAMERA_FOV / 2));
+    for (let i = 0; i < 4; i++) {
+      const worldPerPx = (2 * distance * tanHalfVertical) / heightPx;
+      framed.max.y = Math.max(box.max.y, badgeTopY + (BADGE_HEIGHT_PX + BADGE_GAP_PX) * worldPerPx);
+      distance = fitBoxDistance(framed, aspect) * HOME_MARGIN;
+    }
+  }
+  return { target: framed.getCenter(new THREE.Vector3()), distance };
+}
+
 function fitDistance(box: THREE.Box3, aspect: number): number {
   const radius = box.getSize(new THREE.Vector3()).length() / 2;
   const halfVertical = THREE.MathUtils.degToRad(CAMERA_FOV / 2);
@@ -228,9 +255,11 @@ function fitDistance(box: THREE.Box3, aspect: number): number {
  * Home = the whole body framed from the front (from the model's bounding boxes);
  * focus = the focused structures framed. reset_view (no focus) returns home.
  */
-function CameraRig({ model, focusAnatomyIds, resetToken }: { model: AnatomyModel; focusAnatomyIds: string[]; resetToken: number }) {
+function CameraRig({ model, focusAnatomyIds, resetToken, badgeTopY }: { model: AnatomyModel; focusAnatomyIds: string[]; resetToken: number; badgeTopY: number | null }) {
   const controls = useRef<OrbitControlsImpl>(null);
   const { camera, get } = useThree();
+  // Only the home framing uses the badges; outside home this stays null so badge changes do not move a focused camera.
+  const homeBadgeTopY = focusAnatomyIds.length === 0 ? badgeTopY : null;
   const goal = useMemo(() => {
     const { width, height } = get().size;
     const home = focusAnatomyIds.length === 0;
@@ -238,10 +267,17 @@ function CameraRig({ model, focusAnatomyIds, resetToken }: { model: AnatomyModel
     const wholeModel = model.parts.reduce((acc, part) => acc.union(part.box), new THREE.Box3());
     const box = (home ? null : model.box(focusAnatomyIds)) ?? wholeModel;
     const aspect = width / Math.max(1, height);
-    const distance = THREE.MathUtils.clamp(home ? fitBoxDistance(box, aspect) * HOME_MARGIN : fitDistance(box, aspect) * FOCUS_MARGIN, 0.45, 6);
-    return { target: box.getCenter(new THREE.Vector3()), distance, home };
+    // Zooming out stops a little past the whole-body framing: further out only shrinks the body.
+    const maxDistance = fitHome(wholeModel, aspect, height, null).distance * MAX_ZOOM_OUT;
+    if (home) {
+      const fit = fitHome(box, aspect, height, homeBadgeTopY);
+      const distance = THREE.MathUtils.clamp(fit.distance, 0.45, 6);
+      return { target: fit.target, distance, home, maxDistance: Math.max(maxDistance, distance * MAX_ZOOM_OUT) };
+    }
+    const distance = THREE.MathUtils.clamp(fitDistance(box, aspect) * FOCUS_MARGIN, 0.45, 6);
+    return { target: box.getCenter(new THREE.Vector3()), distance, home, maxDistance: Math.max(maxDistance, distance) };
     // resetToken: a new goal object restarts the animation home after the user has moved the camera.
-  }, [model, focusAnatomyIds, get, resetToken]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [model, focusAnatomyIds, get, resetToken, homeBadgeTopY]); // eslint-disable-line react-hooks/exhaustive-deps
   const placed = useRef(false);
   const settled = useRef(true);
   const lastGoal = useRef(goal);
@@ -279,7 +315,7 @@ function CameraRig({ model, focusAnatomyIds, resetToken }: { model: AnatomyModel
     if (orbit.target.distanceTo(goal.target) < 0.004 && Math.abs(offset.length() - goal.distance) < 0.01) settled.current = true;
   });
   // The target is set imperatively above; passing it as a prop would reset it on every re-render.
-  return <OrbitControls ref={controls} makeDefault enablePan minDistance={0.3} maxDistance={6} onStart={() => { settled.current = true; }} />;
+  return <OrbitControls ref={controls} makeDefault enablePan minDistance={0.3} maxDistance={goal.maxDistance} onStart={() => { settled.current = true; }} />;
 }
 
 /**
@@ -313,6 +349,11 @@ export function AvatarScene({ patientState, layer, selectedAnatomyId, highlighte
   const selected = useMemo(() => new Set(selectedAnatomyId ? model.resolve(selectedAnatomyId) : []), [model, selectedAnatomyId]);
   const faded = useMemo(() => focusFadedIds(model, focusAnatomyIds), [model, focusAnatomyIds]);
   const selectedBox = useMemo(() => (selectedAnatomyId ? model.box([selectedAnatomyId]) : null), [model, selectedAnatomyId]);
+  // Height of the highest question-badge anchor in the home view (a number, so a state reload with the same badges keeps the camera still).
+  const badgeTopY = useMemo(() => {
+    const ys = gapAnchors(model, patientState.organs).map((a) => a.point.y);
+    return ys.length ? Math.max(...ys) : null;
+  }, [model, patientState.organs]);
 
   // The pulse: one shared uniform, updated once per frame.
   useFrame(({ clock }) => {
@@ -398,7 +439,7 @@ export function AvatarScene({ patientState, layer, selectedAnatomyId, highlighte
         {highlightedParts.map((part) => <Overlay key={`hl-ink-${part.name}`} part={part} material={kit.highlightInk} renderOrder={RENDER_ORDER.highlightOutlineInk} />)}
         {highlightedParts.map((part) => <Overlay key={`hl-core-${part.name}`} part={part} material={kit.highlightCore} renderOrder={RENDER_ORDER.highlightOutlineCore} />)}
       </group>
-      <CameraRig model={model} focusAnatomyIds={focusAnatomyIds} resetToken={resetToken} />
+      <CameraRig model={model} focusAnatomyIds={focusAnatomyIds} resetToken={resetToken} badgeTopY={badgeTopY} />
       <EdgeCue target={selectedBox} cue={edgeCue} />
       <InfoGapLayer model={model} organs={patientState.organs} layer={layer} focusAnatomyIds={focusAnatomyIds} container={markers} onAnatomySelect={onAnatomySelect} />
     </>

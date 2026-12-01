@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Alert, Box, Button, Chip, CircularProgress, Paper, Stack, TextField, Typography } from '@mui/material';
+import { Alert, Box, Button, Chip, CircularProgress, Paper, Stack, TextField, Typography, alpha } from '@mui/material';
 import type { AgentClaim, AgentResponse } from '@patient4d/contracts';
 
 export interface CopilotMessage {
@@ -34,7 +34,7 @@ function Answer({ response, stale, onEvidenceSelect, onRunCommands }: { response
       {response.mode === 'mock' && <Chip size="small" color="warning" variant="outlined" label="Scripted mock answer, not an AI model" sx={{ alignSelf: 'flex-start' }} />}
       {stale && <Alert severity="warning" sx={{ py: 0 }}>The record has changed since this answer (it used version {response.patientStateVersion}). Ask again for an updated assessment.</Alert>}
       {response.warnings?.map((warning) => <Alert key={warning} severity="info" sx={{ py: 0 }}>{warning}</Alert>)}
-      <Typography variant="body2">{response.assessment}</Typography>
+      <Typography variant="body2" sx={{ lineHeight: 1.6 }}>{response.assessment}</Typography>
       {response.claims.map((claim, index) => (
         <Stack key={index} direction="row" spacing={0.75} alignItems="flex-start">
           <Chip size="small" color={CERTAINTY[claim.certainty].color} label={CERTAINTY[claim.certainty].label} sx={{ minWidth: 88 }} />
@@ -46,7 +46,7 @@ function Answer({ response, stale, onEvidenceSelect, onRunCommands }: { response
         <Box component="div">
           <Typography variant="overline">For clinician review</Typography>
           {response.suggestedActions.map((action) => (
-            <Paper key={action.id} variant="outlined" sx={{ p: 0.75, mb: 0.5 }}>
+            <Paper key={action.id} variant="outlined" sx={{ px: 1.25, py: 1, mb: 0.75, boxShadow: 'none', borderLeft: 3, borderLeftColor: 'primary.main' }}>
               <Typography variant="body2" sx={{ fontWeight: 600 }}>{action.action}</Typography>
               <Typography variant="caption" display="block">{action.rationale}</Typography>
               {action.expectedInformationGain && <Typography variant="caption" color="text.secondary">Would clarify: {action.expectedInformationGain}</Typography>}
@@ -77,13 +77,13 @@ export function CopilotPanel({ messages, currentVersion, asking, disabled, sugge
   };
   return (
     <Box component="div" sx={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
-      <Box component="div" sx={{ flex: 1, overflow: 'auto', p: 1.5 }}>
+      <Box component="div" sx={{ flex: 1, overflow: 'auto', p: 2 }}>
         {messages.length === 0 && (
           <Typography variant="body2" color="text.secondary">Ask about this patient. Answers cite the record and separate what is established from what is plausible.</Typography>
         )}
-        <Stack spacing={1}>
+        <Stack spacing={1.25}>
           {messages.map((message) => (
-            <Paper key={message.id} variant="outlined" sx={{ p: 1, alignSelf: message.role === 'clinician' ? 'flex-end' : 'stretch', bgcolor: message.role === 'clinician' ? 'action.hover' : 'background.paper', maxWidth: message.role === 'clinician' ? '90%' : '100%' }}>
+            <Paper key={message.id} variant="outlined" sx={{ px: 1.5, py: 1.25, borderRadius: 2.5, boxShadow: 'none', alignSelf: message.role === 'clinician' ? 'flex-end' : 'stretch', bgcolor: message.role === 'clinician' ? (t) => alpha(t.palette.primary.main, t.palette.mode === 'dark' ? 0.18 : 0.08) : 'background.paper', borderColor: message.role === 'clinician' ? 'transparent' : 'divider', borderBottomRightRadius: message.role === 'clinician' ? 6 : undefined, maxWidth: message.role === 'clinician' ? '90%' : '100%' }}>
               {message.response ? (
                 <Answer response={message.response} stale={message.version < currentVersion} onEvidenceSelect={onEvidenceSelect} onRunCommands={onRunCommands} />
               ) : (
@@ -95,7 +95,7 @@ export function CopilotPanel({ messages, currentVersion, asking, disabled, sugge
         </Stack>
         <div ref={end} />
       </Box>
-      <Stack spacing={0.5} sx={{ p: 1, borderTop: 1, borderColor: 'divider' }}>
+      <Stack spacing={1} sx={{ p: 1.5, borderTop: 1, borderColor: 'divider' }}>
         <Stack direction="row" spacing={0.5} flexWrap="wrap" rowGap={0.5}>
           {suggestions.map((s) => <Chip key={s} size="small" variant="outlined" label={s} onClick={() => submit(s)} disabled={asking || disabled} />)}
         </Stack>
