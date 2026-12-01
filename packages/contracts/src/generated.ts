@@ -87,6 +87,9 @@ export interface Patient4DContractsRoot {}
  * via the `definition` "Coding".
  */
 export interface Coding {
+  /**
+   * Code system URI. The systems Patient4D uses are listed in packages/contracts/terminology/code-systems.json.
+   */
   system: string;
   code: string;
   display?: string;
@@ -203,6 +206,10 @@ export interface ClinicalFinding {
    */
   concept: string;
   label: string;
+  /**
+   * Standard codes for the concept, taken from packages/contracts/terminology/concept-map.csv: SNOMED CT first (primary), then RadLex, RadElement and LOINC when mapped. Absent while the concept has no reviewed mapping.
+   */
+  codes?: Coding[];
   anatomyIds: AnatomyId[];
   assertion: Assertion;
   evidenceStatus: EvidenceStatus;
@@ -739,4 +746,175 @@ export interface AnatomyStructure {
 export interface AnatomyRegistry {
   version: string;
   structures: AnatomyStructure[];
+}
+/**
+ * Input to report extraction: one radiology report.
+ *
+ * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema
+ * via the `definition` "RadiologyReport".
+ */
+export interface RadiologyReport {
+  id: string;
+  patientId: string;
+  studyId?: string;
+  modality: string;
+  description?: string;
+  performedAt?: Timestamp;
+  /**
+   * Full report text, exactly as signed.
+   */
+  text: string;
+  /**
+   * True only for invented demonstration reports. Only synthetic reports may be sent to an external model API.
+   */
+  synthetic: boolean;
+}
+/**
+ * One finding extracted from a radiology report, before mapping to standard codes.
+ *
+ * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema
+ * via the `definition` "ReportFinding".
+ */
+export interface ReportFinding {
+  id: string;
+  reportId: string;
+  /**
+   * The report text the finding comes from, verbatim.
+   */
+  quote: string;
+  /**
+   * Character offsets of `quote` in the report text (end exclusive), computed by Patient4D, not by the model.
+   */
+  span: {
+    start: number;
+    end: number;
+  };
+  /**
+   * Plain name of the finding without laterality, severity or change, e.g. 'pleural effusion'. Used to search the vocabularies.
+   */
+  term: string;
+  /**
+   * Local concept key from the concept map when the finding is one Patient4D already knows; absent for new concepts.
+   */
+  concept?: string;
+  /**
+   * Body site as written in the report.
+   */
+  anatomyText?: string;
+  anatomyIds: AnatomyId[];
+  laterality: 'left' | 'right' | 'bilateral' | 'not_applicable' | 'unspecified';
+  assertion: Assertion;
+  severity?: Severity;
+  /**
+   * Only when the report states a change against a prior study.
+   */
+  trajectory?: 'improving' | 'stable' | 'worsening' | 'unknown';
+  measurement?: Measurement;
+  section: 'findings' | 'impression' | 'other';
+}
+/**
+ * Output of report extraction for one report.
+ *
+ * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema
+ * via the `definition` "ReportExtraction".
+ */
+export interface ReportExtraction {
+  reportId: string;
+  patientId: string;
+  studyId?: string;
+  synthetic: boolean;
+  extractor: {
+    name: string;
+    model?: string;
+    /**
+     * Model that actually produced the answer (differs from `model` after a fallback).
+     */
+    servedBy?: string;
+    promptVersion: string;
+  };
+  extractedAt: Timestamp;
+  findings: ReportFinding[];
+  /**
+   * Findings dropped or problems found, e.g. a quote that is not in the report.
+   */
+  warnings: string[];
+}
+/**
+ * A standard-vocabulary concept found by search. A candidate only: never a code until a person accepts it.
+ *
+ * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema
+ * via the `definition` "ConceptCandidate".
+ */
+export interface ConceptCandidate {
+  vocabularyId: string;
+  conceptId: number;
+  conceptCode: string;
+  conceptName: string;
+  domainId: string;
+  conceptClassId?: string;
+  standard: boolean;
+  /**
+   * Name or synonym that matched the search.
+   */
+  matchedName?: string;
+  exactName: boolean;
+}
+/**
+ * Candidate standard concepts for one extracted term, for human review.
+ *
+ * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema
+ * via the `definition` "MappingCandidates".
+ */
+export interface MappingCandidates {
+  term: string;
+  kind: 'finding' | 'anatomy' | 'measurement';
+  /**
+   * Local concept key, when known.
+   */
+  concept?: string;
+  /**
+   * Reviewed codes already in the concept map; when present, no search is needed.
+   */
+  conceptMapCodes?: Coding[];
+  occurrences: number;
+  quotes: string[];
+  candidates: ConceptCandidate[];
+}
+/**
+ * Step 4 of report mapping: the model's pick among the vocabulary candidates for one term, with rule checks and a critic's verdict.
+ *
+ * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema
+ * via the `definition` "MappingProposal".
+ */
+export interface MappingProposal {
+  term: string;
+  kind: 'finding' | 'anatomy' | 'measurement';
+  /**
+   * Local concept key, when known.
+   */
+  concept?: string;
+  /**
+   * already_mapped: reviewed codes exist. proposed: model choice that passed the rule checks and the critic. needs_review: a choice with a failed check, a doubtful critic, low confidence or a narrower/related relationship. no_match: no candidate fits. Every status still goes to a person; none of them is a code.
+   */
+  status: 'already_mapped' | 'proposed' | 'needs_review' | 'no_match';
+  proposal?: {
+    concept: ConceptCandidate;
+    relationship: 'exact' | 'broader' | 'narrower' | 'related';
+    confidence: 'high' | 'medium' | 'low';
+    reason: string;
+  };
+  critic?: {
+    verdict: 'agree' | 'disagree' | 'unsure';
+    reason: string;
+  };
+  /**
+   * Rule-check problems found with the proposal; empty when it passed.
+   */
+  checks: string[];
+  /**
+   * Every phrasing searched in the vocabulary, the extracted term first.
+   */
+  searchedTerms: string[];
+  model?: string;
+  promptVersion?: string;
 }

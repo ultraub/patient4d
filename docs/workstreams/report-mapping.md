@@ -1,0 +1,74 @@
+# Radiology report extraction and concept mapping
+
+Turns radiology report text into structured findings with standard codes, for
+OMOP (`NOTE_NLP`, then MI-CDM `Image_feature`) and for the patient state.
+
+```
+report text ─▶ 1 extract ─▶ 2 concept map? ─▶ 3 vocabulary candidates ─▶ 4 choose + check ─▶ 5 human review ─▶ concept-map.csv
+               (Claude)      (reviewed codes)    (OMOP CDM, read-only)      (Claude + rules     (review.csv)
+                                                                             + critic)
+```
+
+| Step | Status | Code |
+|---|---|---|
+| 1 Extract findings (term, local concept, anatomy, laterality, assertion, severity, change, measurement, verbatim quote) | built | `services/api/p4d/extraction/` |
+| 2 Reuse reviewed codes from the concept map | built | `p4d/terminology.py` |
+| 3 Search SNOMED (findings, anatomy) and LOINC (measurements) in the CDM | built (word match) | `p4d/mapping_candidates.py`, `p4d/vocabulary_db.py` |
+| 4 Model picks among the candidates (or suggests other phrasings, searched once more), then rule checks and a separate critic call | built | `p4d/mapping_choice.py` |
+| 5 Reviewer decides in `review.csv`; accepted codes go to `concept-map.csv` | manual | |
+
+## Run it
+
+```bash
+cd services/api && .venv/bin/pip install -e '.[dev,omop,extraction]'   # once
+npm run omop:check                                    # read-only connection, vocabulary releases
+npm run reports:extract                               # Claude + vocabulary search on the demo case's synthetic reports
+npm run reports:extract -- --extractor gold           # no model: the hand-written answer key (fixtures/imaging)
+npm run reports:extract -- --no-vocab                 # skip the vocabulary search (and step 4)
+npm run reports:extract -- --no-choose                # steps 1-3 only
+services/api/.venv/bin/python tools/choose_mappings.py data/mapping-runs/<run>   # step 4 on an earlier run
+```
+
+Output goes to `data/mapping-runs/<UTC time>/` (gitignored): `extractions.json`,
+`candidates.json`, `proposals.json` (step 4), `review.csv`, `summary.json` (with precision/recall against
+the answer key when the model extractor ran).
+
+## Configuration
+
+- **Model:** Claude Opus 5.5 with structured outputs; credentials from
+  `ANTHROPIC_API_KEY` or an `ant auth login` profile. Server-side refusal
+  fallback (`fallbacks: "default"`) is on; the model that answered is
+  recorded as `extractor.servedBy`.
+- **CDM:** `P4D_OMOP_*` in `.env`, password only in `~/.pgpass`. Sessions are
+  read-only and checked; nothing is ever written to the CDM.
+
+## Rules
+
+- **Only synthetic reports go to an external model API.** The Claude extractor
+  refuses any report not marked `synthetic: true` before making a request. Real
+  reports need de-identification under an approved process, or a model in an
+  approved environment.
+- **The model never assigns codes.** It names the finding, may link it to a
+  known local concept (from a fixed list), and quotes the report.
+- **Every finding points at real text.** A finding whose quote is not in the
+  report is dropped and reported; offsets are computed by Patient4D.
+- **Anatomy and concepts come from fixed lists** (anatomy registry, concept map).
+- **Step 4 picks only from listed candidates** (the answer schema enumerates
+  them) and records negation separately from the code, as OMOP `NOTE_NLP` does.
+  Status: `proposed` (rules passed, critic agreed, confidence not low),
+  `needs_review`, `no_match` or `already_mapped`. Every status still goes to a
+  person; `review.csv` shows the proposal but leaves the decision columns empty.
+- **Candidates are not codes.** Only a reviewer's accepted choice, recorded in
+  `concept-map.csv` with reviewer, date and releases, becomes a code.
+
+## Known limits
+
+- Candidate search is word matching over names and synonyms. Step 4 recovers
+  many misses by suggesting standard phrasings, but a concept with no matching
+  words at all can still be missed (embedding search is the planned fix).
+- "Not assessed" statements about a structure (e.g. "pulmonary arteries not
+  assessed") come out as findings and end as `no_match`; they should become
+  anatomy marked not assessed.
+- The answer key covers the findings the demo needs, not every negative
+  statement in the reports, so "extra" findings are not all errors.
+- RadLex is not in the CDM yet; RadLex candidates need the RSNA release file.

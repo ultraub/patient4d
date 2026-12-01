@@ -45,6 +45,7 @@ CT. The demo script is `docs/demo/demo-script.md`; every workstream targets it.
 | Path | Owner | What it is |
 |---|---|---|
 | `packages/contracts/` | P5 + P2 review | schema, generated types, validators, anatomy registry |
+| `packages/contracts/terminology/` | P2 + P4 (clinical review) | concept map: SNOMED CT, RadLex, RadElement and LOINC codes per concept |
 | `fixtures/cases/` | P2 | the clinical course of the demo case (hand-authored) |
 | `fixtures/imaging/` | P4 | imaging engine output per study (hand-authored until the pipeline exists) |
 | `fixtures/` (the rest) | generated | `npm run fixtures`; never edit by hand |
@@ -86,6 +87,15 @@ npm run test:web       # vitest only
 - JSON field names are camelCase everywhere, in TypeScript and Python alike.
   Python handles payloads as dicts validated with `p4d.contracts.validate`.
 - Anatomy is addressed only by ids from `packages/contracts/anatomy/registry.json`.
+- Standard codes come only from `packages/contracts/terminology/concept-map.csv`:
+  SNOMED CT is the primary code, RadLex and RadElement sit alongside it, and
+  LOINC codes measurements and procedures. A new finding concept or anatomy id
+  needs a row there (CI checks). RadLex reaches OMOP as a custom vocabulary
+  (`npm run omop:radlex -- --radlex-version <release>`).
+- Report extraction and mapping (`npm run reports:extract`, docs in
+  `docs/workstreams/report-mapping.md`): the model extracts findings with
+  verified quotes and never assigns codes; candidates come from a read-only
+  search of the OMOP vocabulary; a person accepts codes into the concept map.
 - Timestamps are ISO 8601 UTC. `observedAt` is when something happened;
   `availableAt` is when the record knew it. Filtering by time uses `availableAt`.
 - Backend: async I/O with `httpx`, thin routes, errors raised as `P4DError`

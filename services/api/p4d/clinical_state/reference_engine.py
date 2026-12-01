@@ -10,6 +10,9 @@ Rules implemented here are PLACEHOLDERS for the cardiology lead to replace:
   its sub-structures; an organ with no findings is "unknown", never "normal";
 - organ trajectory: only what a source states (worsening > improving > stable);
 - question status: ordered rules in the case file keyed on finding concepts.
+
+Standard codes are not part of these rules: each finding gets the reviewed
+codes for its concept from the shared concept map (p4d.terminology).
 """
 
 from __future__ import annotations
@@ -24,6 +27,7 @@ from p4d.anatomy import AnatomyRegistry
 from p4d.clinical_state.base import DemoStep
 from p4d.errors import P4DError
 from p4d.imaging.base import ImagingEngine
+from p4d.terminology import ConceptMap, get_concept_map
 
 SEVERITY_ORDER = ["normal", "mild", "moderate", "severe"]
 OPEN_STATUSES = {"unresolved", "partially_resolved"}
@@ -38,9 +42,16 @@ def _dedupe(items: list[str]) -> list[str]:
 
 
 class ReferenceCaseEngine:
-    def __init__(self, fixtures_dir: Path, imaging: ImagingEngine, registry: AnatomyRegistry):
+    def __init__(
+        self,
+        fixtures_dir: Path,
+        imaging: ImagingEngine,
+        registry: AnatomyRegistry,
+        concepts: ConceptMap | None = None,
+    ):
         self._imaging = imaging
         self._registry = registry
+        self._concepts = concepts or get_concept_map()
         self._cases: dict[str, dict[str, Any]] = {}
         for path in sorted((fixtures_dir / "cases").glob("*/case.json")):
             case = json.loads(path.read_text())
@@ -206,6 +217,10 @@ class ReferenceCaseEngine:
 
         findings = self._supersede(findings)
         findings += self._infer(case, findings)
+        for finding in findings:
+            codes = self._concepts.codings("finding", finding["concept"])
+            if codes:
+                finding["codes"] = codes
         by_concept: dict[str, list[dict[str, Any]]] = {}
         for finding in findings:
             by_concept.setdefault(finding["concept"], []).append(finding)

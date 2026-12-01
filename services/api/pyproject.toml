@@ -13,6 +13,10 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.6"]
+# Read-only OMOP CDM vocabulary lookups for concept mapping (p4d.vocabulary_db)
+omop = ["psycopg[binary]>=3.2"]
+# Report extraction with Claude (p4d.extraction.claude)
+extraction = ["anthropic>=1.0"]
 
 [build-system]
 requires = ["setuptools>=68"]

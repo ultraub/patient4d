@@ -64,6 +64,7 @@
       ],
       "properties": {
         "system": {
+          "description": "Code system URI. The systems Patient4D uses are listed in packages/contracts/terminology/code-systems.json.",
           "type": "string"
         },
         "code": {
@@ -325,6 +326,13 @@
         },
         "label": {
           "type": "string"
+        },
+        "codes": {
+          "description": "Standard codes for the concept, taken from packages/contracts/terminology/concept-map.csv: SNOMED CT first (primary), then RadLex, RadElement and LOINC when mapped. Absent while the concept has no reviewed mapping.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Coding"
+          }
         },
         "anatomyIds": {
           "type": "array",
@@ -1705,6 +1713,417 @@
           "items": {
             "$ref": "#/$defs/AnatomyStructure"
           }
+        }
+      }
+    },
+    "RadiologyReport": {
+      "description": "Input to report extraction: one radiology report.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "patientId",
+        "modality",
+        "text",
+        "synthetic"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "patientId": {
+          "type": "string"
+        },
+        "studyId": {
+          "type": "string"
+        },
+        "modality": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "performedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "text": {
+          "description": "Full report text, exactly as signed.",
+          "type": "string"
+        },
+        "synthetic": {
+          "description": "True only for invented demonstration reports. Only synthetic reports may be sent to an external model API.",
+          "type": "boolean"
+        }
+      }
+    },
+    "ReportFinding": {
+      "description": "One finding extracted from a radiology report, before mapping to standard codes.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "reportId",
+        "quote",
+        "span",
+        "term",
+        "anatomyIds",
+        "laterality",
+        "assertion",
+        "section"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "reportId": {
+          "type": "string"
+        },
+        "quote": {
+          "description": "The report text the finding comes from, verbatim.",
+          "type": "string"
+        },
+        "span": {
+          "description": "Character offsets of `quote` in the report text (end exclusive), computed by Patient4D, not by the model.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "start",
+            "end"
+          ],
+          "properties": {
+            "start": {
+              "type": "integer"
+            },
+            "end": {
+              "type": "integer"
+            }
+          }
+        },
+        "term": {
+          "description": "Plain name of the finding without laterality, severity or change, e.g. 'pleural effusion'. Used to search the vocabularies.",
+          "type": "string"
+        },
+        "concept": {
+          "description": "Local concept key from the concept map when the finding is one Patient4D already knows; absent for new concepts.",
+          "type": "string"
+        },
+        "anatomyText": {
+          "description": "Body site as written in the report.",
+          "type": "string"
+        },
+        "anatomyIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AnatomyId"
+          }
+        },
+        "laterality": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right",
+            "bilateral",
+            "not_applicable",
+            "unspecified"
+          ]
+        },
+        "assertion": {
+          "$ref": "#/$defs/Assertion"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "trajectory": {
+          "description": "Only when the report states a change against a prior study.",
+          "$ref": "#/$defs/Trajectory"
+        },
+        "measurement": {
+          "$ref": "#/$defs/Measurement"
+        },
+        "section": {
+          "type": "string",
+          "enum": [
+            "findings",
+            "impression",
+            "other"
+          ]
+        }
+      }
+    },
+    "ReportExtraction": {
+      "description": "Output of report extraction for one report.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reportId",
+        "patientId",
+        "synthetic",
+        "extractor",
+        "extractedAt",
+        "findings",
+        "warnings"
+      ],
+      "properties": {
+        "reportId": {
+          "type": "string"
+        },
+        "patientId": {
+          "type": "string"
+        },
+        "studyId": {
+          "type": "string"
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "extractor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "promptVersion"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "model": {
+              "type": "string"
+            },
+            "servedBy": {
+              "description": "Model that actually produced the answer (differs from `model` after a fallback).",
+              "type": "string"
+            },
+            "promptVersion": {
+              "type": "string"
+            }
+          }
+        },
+        "extractedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ReportFinding"
+          }
+        },
+        "warnings": {
+          "description": "Findings dropped or problems found, e.g. a quote that is not in the report.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ConceptCandidate": {
+      "description": "A standard-vocabulary concept found by search. A candidate only: never a code until a person accepts it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vocabularyId",
+        "conceptId",
+        "conceptCode",
+        "conceptName",
+        "domainId",
+        "standard",
+        "exactName"
+      ],
+      "properties": {
+        "vocabularyId": {
+          "type": "string"
+        },
+        "conceptId": {
+          "type": "integer"
+        },
+        "conceptCode": {
+          "type": "string"
+        },
+        "conceptName": {
+          "type": "string"
+        },
+        "domainId": {
+          "type": "string"
+        },
+        "conceptClassId": {
+          "type": "string"
+        },
+        "standard": {
+          "type": "boolean"
+        },
+        "matchedName": {
+          "description": "Name or synonym that matched the search.",
+          "type": "string"
+        },
+        "exactName": {
+          "type": "boolean"
+        }
+      }
+    },
+    "MappingCandidates": {
+      "description": "Candidate standard concepts for one extracted term, for human review.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "term",
+        "kind",
+        "occurrences",
+        "quotes",
+        "candidates"
+      ],
+      "properties": {
+        "term": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "finding",
+            "anatomy",
+            "measurement"
+          ]
+        },
+        "concept": {
+          "description": "Local concept key, when known.",
+          "type": "string"
+        },
+        "conceptMapCodes": {
+          "description": "Reviewed codes already in the concept map; when present, no search is needed.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Coding"
+          }
+        },
+        "occurrences": {
+          "type": "integer"
+        },
+        "quotes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ConceptCandidate"
+          }
+        }
+      }
+    },
+    "MappingProposal": {
+      "description": "Step 4 of report mapping: the model's pick among the vocabulary candidates for one term, with rule checks and a critic's verdict.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "term",
+        "kind",
+        "status",
+        "searchedTerms",
+        "checks"
+      ],
+      "properties": {
+        "term": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "finding",
+            "anatomy",
+            "measurement"
+          ]
+        },
+        "concept": {
+          "description": "Local concept key, when known.",
+          "type": "string"
+        },
+        "status": {
+          "description": "already_mapped: reviewed codes exist. proposed: model choice that passed the rule checks and the critic. needs_review: a choice with a failed check, a doubtful critic, low confidence or a narrower/related relationship. no_match: no candidate fits. Every status still goes to a person; none of them is a code.",
+          "type": "string",
+          "enum": [
+            "already_mapped",
+            "proposed",
+            "needs_review",
+            "no_match"
+          ]
+        },
+        "proposal": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "concept",
+            "relationship",
+            "confidence",
+            "reason"
+          ],
+          "properties": {
+            "concept": {
+              "$ref": "#/$defs/ConceptCandidate"
+            },
+            "relationship": {
+              "type": "string",
+              "enum": [
+                "exact",
+                "broader",
+                "narrower",
+                "related"
+              ]
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "high",
+                "medium",
+                "low"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          }
+        },
+        "critic": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "verdict",
+            "reason"
+          ],
+          "properties": {
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "agree",
+                "disagree",
+                "unsure"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          }
+        },
+        "checks": {
+          "description": "Rule-check problems found with the proposal; empty when it passed.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "searchedTerms": {
+          "description": "Every phrasing searched in the vocabulary, the extracted term first.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "model": {
+          "type": "string"
+        },
+        "promptVersion": {
+          "type": "string"
         }
       }
     }
