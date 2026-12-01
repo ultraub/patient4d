@@ -18,6 +18,8 @@ jobs:
       # One command, same as locally: generated types current, fixtures current and
       # valid against the schema, type-check, lint (incl. module boundaries), tests, build.
       - run: npm run check
+      # The composed WintEHR module must reach every directory it imports.
+      - run: python3 tools/check_module_links.py
 
   # Deploy main to the WintEHR dev server once the checks pass. The server
   # pulls this repository with a read-only deploy key and runs its own
