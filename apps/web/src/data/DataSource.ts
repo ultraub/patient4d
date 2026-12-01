@@ -1,10 +1,12 @@
 import type {
   AgentRequest,
   AgentResponse,
+  AgentSuggestions,
   ImagingEvidenceBundle,
   IngestResult,
   PatientContext,
   PatientState,
+  SuggestionRequest,
 } from '@patient4d/contracts';
 
 /** One piece of evidence the demo can introduce (a study or a clinical event). */
@@ -43,6 +45,8 @@ export interface DataSource {
   reset(patientId: string): Promise<void>;
   getImagingEvidence(patientId: string, studyId: string): Promise<ImagingEvidenceBundle>;
   ask(request: AgentRequest): Promise<AgentResponse>;
+  /** Questions the agent suggests the clinician consider at this timepoint (workstream 1). */
+  suggest(request: SuggestionRequest): Promise<AgentSuggestions>;
   /** Resolve a relative asset path (mesh, image) from a contract to a URL the browser can load. */
   fileUrl(relative: string): string;
 }

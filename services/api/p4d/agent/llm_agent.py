@@ -32,6 +32,8 @@ from dotenv import load_dotenv
 
 from p4d.agent.fhir_reader import READ_FHIR_SOURCE_TOOL, FhirReader
 from p4d.agent.prompts import SUBMIT_ANSWER_TOOL, SYSTEM_PROMPT
+from p4d.agent.suggestions import SUBMIT_SUGGESTIONS_TOOL, SUGGEST_INSTRUCTIONS
+from p4d.agent.suggestions import build as build_suggestions
 from p4d.agent.tools import TOOLS, ToolContext, tool_definitions
 from p4d.ehr.base import EHRAdapter
 from p4d.errors import P4DError
@@ -105,6 +107,7 @@ class LLMAgent:
             self.tools.append(READ_FHIR_SOURCE_TOOL)
         self.tools.append(SUBMIT_ANSWER_TOOL)
         self.last_latency_s: float | None = None
+        self._suggestion_cache: dict[tuple[str, int, str], dict[str, Any]] = {}
 
     def _get_client(self) -> Any:
         if self._client is None:
@@ -113,13 +116,42 @@ class LLMAgent:
             self._client = anthropic.AsyncAnthropic(timeout=self.timeout, max_retries=1)
         return self._client
 
-    async def _call(self, messages: list[dict[str, Any]]) -> Any:
+    async def suggest(self, state: dict[str, Any]) -> dict[str, Any]:
+        """Suggested questions for the clinician at this timepoint (AgentSuggestions). One model call,
+        cached per state version and timepoint so reopening the panel costs nothing."""
+        key = (state["patientId"], state["version"], state["asOf"])
+        if key in self._suggestion_cache:
+            return self._suggestion_cache[key]
+        started = time.monotonic()
+        messages: list[dict[str, Any]] = [
+            {"role": "user", "content": f"<patient_state>\n{_state_for_prompt(state)}\n</patient_state>"},
+            {"role": "assistant", "content": "I have the patient state for this timepoint."},
+            {"role": "user", "content": f"Timepoint: {state['asOf']}.\n\n{SUGGEST_INSTRUCTIONS}"},
+        ]
+        questions = None
+        for _ in range(2):  # one nudge if the model answers in text
+            response = await self._call(messages, tools=[SUBMIT_SUGGESTIONS_TOOL])
+            block = next((b for b in response.content if b.type == "tool_use" and b.name == "submit_suggestions"), None)
+            if block is not None and isinstance(block.input, dict):
+                questions = block.input.get("questions", [])
+                break
+            messages += [{"role": "assistant", "content": response.content},
+                         {"role": "user", "content": "Call submit_suggestions now."}]
+        if questions is None:
+            raise P4DError("agent_unavailable", "The model did not return suggestions")
+        self.last_latency_s = round(time.monotonic() - started, 2)
+        log.info("llm suggestions in %.2fs (model %s)", self.last_latency_s, self.model)
+        payload = build_suggestions(state, self.mode, questions)
+        self._suggestion_cache[key] = payload
+        return payload
+
+    async def _call(self, messages: list[dict[str, Any]], tools: list[dict[str, Any]] | None = None) -> Any:
         try:
             response = await self._get_client().beta.messages.create(
                 model=self.model,
                 max_tokens=8000,
                 system=SYSTEM_PROMPT,
-                tools=self.tools,
+                tools=tools if tools is not None else self.tools,
                 messages=messages,
                 output_config={"effort": self.effort},
                 cache_control={"type": "ephemeral"},
