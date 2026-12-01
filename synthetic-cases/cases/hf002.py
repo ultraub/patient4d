@@ -12,7 +12,7 @@ Times are UTC; clinic is Eastern (EDT = UTC-4 until 1 Nov 2026, EST = UTC-5 afte
 """
 
 CASE_ID = "HF002"
-FHIR_PATIENT_ID = "p4d-hf-002"
+FHIR_PATIENT_ID = "p4d-clin-hf002"
 TITLE = "Obesity-phenotype HFpEF (outpatient): exertional dyspnea, normal resting filling pressures, confirmed by exercise RHC"
 
 PATIENT = {

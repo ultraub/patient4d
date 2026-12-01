@@ -1,6 +1,6 @@
 {
   "_note": "Per-study display guidance for the WintEHR/Patient4D viewer. 'realism' series: default for chart review, measurement tools OFF (no calibration). 'computational' series: phantom; use for measurements, MPR, SEG overlay, 3D.",
-  "p4d-hf-001-cxr001": {
+  "p4d-clin-hf001-cxr001": {
     "studyInstanceUid": "2.25.338725228270995725707351491804998856755",
     "description": "XR CHEST 2 VIEWS",
     "defaultSeriesUids": [
@@ -54,7 +54,7 @@
       }
     ]
   },
-  "p4d-hf-001-echo001": {
+  "p4d-clin-hf001-echo001": {
     "studyInstanceUid": "2.25.194327094982938368776531961443803310496",
     "description": "TRANSTHORACIC ECHO COMPLETE",
     "defaultSeriesUids": [
@@ -200,7 +200,7 @@
       }
     ]
   },
-  "p4d-hf-001-ct001": {
+  "p4d-clin-hf001-ct001": {
     "studyInstanceUid": "2.25.263587180179137609554413403573087238685",
     "description": "CTA CHEST PE PROTOCOL",
     "defaultSeriesUids": [

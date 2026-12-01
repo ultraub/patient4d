@@ -1,12 +1,12 @@
 {
   "caseId": "HF002",
-  "fhirPatientId": "p4d-hf-002",
+  "fhirPatientId": "p4d-clin-hf002",
   "title": "Obesity-phenotype HFpEF (outpatient): exertional dyspnea, normal resting filling pressures, confirmed by exercise RHC",
   "setting": "ambulatory",
   "status": "draft - clinical lead review",
   "synthetic": true,
   "patient": {
-    "id": "p4d-hf-002",
+    "id": "p4d-clin-hf002",
     "mrn": "P4D-HF002",
     "given": "Eleanor",
     "family": "Bennett",

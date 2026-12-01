@@ -1,139 +1,139 @@
 {
   "enc-pcp-annual": {
-    "fhirRef": "Encounter/p4d-hf-002-enc-pcp-annual",
+    "fhirRef": "Encounter/p4d-clin-hf002-enc-pcp-annual",
     "kind": "encounter",
     "label": "Primary care annual visit",
     "t": "2026-03-10T13:30:00Z",
     "provenance": "documented"
   },
   "enc-pcp-dyspnea": {
-    "fhirRef": "Encounter/p4d-hf-002-enc-pcp-dyspnea",
+    "fhirRef": "Encounter/p4d-clin-hf002-enc-pcp-dyspnea",
     "kind": "encounter",
     "label": "Primary care visit",
     "t": "2026-08-10T14:00:00Z",
     "provenance": "documented"
   },
   "enc-echo": {
-    "fhirRef": "Encounter/p4d-hf-002-enc-echo",
+    "fhirRef": "Encounter/p4d-clin-hf002-enc-echo",
     "kind": "encounter",
     "label": "Outpatient echocardiography",
     "t": "2026-08-20T13:00:00Z",
     "provenance": "documented"
   },
   "enc-cards-1": {
-    "fhirRef": "Encounter/p4d-hf-002-enc-cards-1",
+    "fhirRef": "Encounter/p4d-clin-hf002-enc-cards-1",
     "kind": "encounter",
     "label": "Cardiology new patient",
     "t": "2026-08-20T15:00:00Z",
     "provenance": "documented"
   },
   "enc-ccta": {
-    "fhirRef": "Encounter/p4d-hf-002-enc-ccta",
+    "fhirRef": "Encounter/p4d-clin-hf002-enc-ccta",
     "kind": "encounter",
     "label": "Coronary CT angiography",
     "t": "2026-08-27T13:00:00Z",
     "provenance": "documented"
   },
   "enc-stress": {
-    "fhirRef": "Encounter/p4d-hf-002-enc-stress",
+    "fhirRef": "Encounter/p4d-clin-hf002-enc-stress",
     "kind": "encounter",
     "label": "Diastolic stress echocardiography",
     "t": "2026-09-03T13:00:00Z",
     "provenance": "documented"
   },
   "enc-cards-2": {
-    "fhirRef": "Encounter/p4d-hf-002-enc-cards-2",
+    "fhirRef": "Encounter/p4d-clin-hf002-enc-cards-2",
     "kind": "encounter",
     "label": "Cardiology follow-up",
     "t": "2026-09-03T15:00:00Z",
     "provenance": "documented"
   },
   "enc-rhc": {
-    "fhirRef": "Encounter/p4d-hf-002-enc-rhc",
+    "fhirRef": "Encounter/p4d-clin-hf002-enc-rhc",
     "kind": "encounter",
     "label": "Invasive exercise hemodynamics (outpatient)",
     "t": "2026-09-17T12:00:00Z",
     "provenance": "documented"
   },
   "enc-phone": {
-    "fhirRef": "Encounter/p4d-hf-002-enc-phone",
+    "fhirRef": "Encounter/p4d-clin-hf002-enc-phone",
     "kind": "encounter",
     "label": "Nurse telephone follow-up",
     "t": "2026-10-15T14:00:00Z",
     "provenance": "documented"
   },
   "enc-cards-3": {
-    "fhirRef": "Encounter/p4d-hf-002-enc-cards-3",
+    "fhirRef": "Encounter/p4d-clin-hf002-enc-cards-3",
     "kind": "encounter",
     "label": "Cardiology follow-up",
     "t": "2026-11-19T15:00:00Z",
     "provenance": "documented"
   },
   "cond_htn": {
-    "fhirRef": "Condition/p4d-hf-002-cond-htn",
+    "fhirRef": "Condition/p4d-clin-hf002-cond-htn",
     "kind": "condition",
     "label": "Hypertensive disorder",
     "t": "2010-04-01",
     "provenance": "documented"
   },
   "cond_t2dm": {
-    "fhirRef": "Condition/p4d-hf-002-cond-t2dm",
+    "fhirRef": "Condition/p4d-clin-hf002-cond-t2dm",
     "kind": "condition",
     "label": "Diabetes mellitus type 2",
     "t": "2014-06-01",
     "provenance": "documented"
   },
   "cond_hld": {
-    "fhirRef": "Condition/p4d-hf-002-cond-hld",
+    "fhirRef": "Condition/p4d-clin-hf002-cond-hld",
     "kind": "condition",
     "label": "Hyperlipidemia",
     "t": "2014-06-01",
     "provenance": "documented"
   },
   "cond_obesity": {
-    "fhirRef": "Condition/p4d-hf-002-cond-obesity",
+    "fhirRef": "Condition/p4d-clin-hf002-cond-obesity",
     "kind": "condition",
     "label": "Obesity",
     "t": "2012-01-01",
     "provenance": "documented"
   },
   "cond_osa": {
-    "fhirRef": "Condition/p4d-hf-002-cond-osa",
+    "fhirRef": "Condition/p4d-clin-hf002-cond-osa",
     "kind": "condition",
     "label": "Obstructive sleep apnea syndrome",
     "t": "2019-05-01",
     "provenance": "documented"
   },
   "cond_doe": {
-    "fhirRef": "Condition/p4d-hf-002-cond-doe",
+    "fhirRef": "Condition/p4d-clin-hf002-cond-doe",
     "kind": "condition",
     "label": "Dyspnea on exertion",
     "t": "2026-08-10T14:30:00Z",
     "provenance": "documented"
   },
   "cond_cad": {
-    "fhirRef": "Condition/p4d-hf-002-cond-cad",
+    "fhirRef": "Condition/p4d-clin-hf002-cond-cad",
     "kind": "condition",
     "label": "Coronary arteriosclerosis",
     "t": "2026-08-27T16:00:00Z",
     "provenance": "documented"
   },
   "cond_steatosis": {
-    "fhirRef": "Condition/p4d-hf-002-cond-steatosis",
+    "fhirRef": "Condition/p4d-clin-hf002-cond-steatosis",
     "kind": "condition",
     "label": "Steatosis of liver",
     "t": "2026-08-27T16:00:00Z",
     "provenance": "documented"
   },
   "cond_hf": {
-    "fhirRef": "Condition/p4d-hf-002-cond-hf",
+    "fhirRef": "Condition/p4d-clin-hf002-cond-hf",
     "kind": "condition",
     "label": "Heart failure with normal ejection fraction",
     "t": "2026-09-17T15:30:00Z",
     "provenance": "documented"
   },
   "vital_hr_annual": {
-    "fhirRef": "Observation/p4d-hf-002-vital-hr-annual",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-hr-annual",
     "kind": "vital",
     "label": "Heart rate",
     "t": "2026-03-10T13:35:00Z",
@@ -144,7 +144,7 @@
     "enc": "enc-pcp-annual"
   },
   "vital_rr_annual": {
-    "fhirRef": "Observation/p4d-hf-002-vital-rr-annual",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-rr-annual",
     "kind": "vital",
     "label": "Respiratory rate",
     "t": "2026-03-10T13:35:00Z",
@@ -155,7 +155,7 @@
     "enc": "enc-pcp-annual"
   },
   "vital_spo2_annual": {
-    "fhirRef": "Observation/p4d-hf-002-vital-spo2-annual",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-spo2-annual",
     "kind": "vital",
     "label": "Oxygen saturation in Arterial blood by Pulse oximetry",
     "t": "2026-03-10T13:35:00Z",
@@ -166,7 +166,7 @@
     "enc": "enc-pcp-annual"
   },
   "vital_temp_annual": {
-    "fhirRef": "Observation/p4d-hf-002-vital-temp-annual",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-temp-annual",
     "kind": "vital",
     "label": "Body temperature",
     "t": "2026-03-10T13:35:00Z",
@@ -177,7 +177,7 @@
     "enc": "enc-pcp-annual"
   },
   "vital_weight_annual": {
-    "fhirRef": "Observation/p4d-hf-002-vital-weight-annual",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-weight-annual",
     "kind": "vital",
     "label": "Body weight",
     "t": "2026-03-10T13:35:00Z",
@@ -188,7 +188,7 @@
     "enc": "enc-pcp-annual"
   },
   "vital_height_annual": {
-    "fhirRef": "Observation/p4d-hf-002-vital-height-annual",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-height-annual",
     "kind": "vital",
     "label": "Body height",
     "t": "2026-03-10T13:35:00Z",
@@ -199,7 +199,7 @@
     "enc": "enc-pcp-annual"
   },
   "vital_bmi_annual": {
-    "fhirRef": "Observation/p4d-hf-002-vital-bmi-annual",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-bmi-annual",
     "kind": "vital",
     "label": "Body mass index (BMI) [Ratio]",
     "t": "2026-03-10T13:35:00Z",
@@ -210,7 +210,7 @@
     "enc": "enc-pcp-annual"
   },
   "vital_bp_annual": {
-    "fhirRef": "Observation/p4d-hf-002-vital-bp-annual",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-bp-annual",
     "kind": "vital",
     "label": "Blood pressure",
     "t": "2026-03-10T13:35:00Z",
@@ -221,7 +221,7 @@
     "enc": "enc-pcp-annual"
   },
   "vital_hr_v1": {
-    "fhirRef": "Observation/p4d-hf-002-vital-hr-v1",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-hr-v1",
     "kind": "vital",
     "label": "Heart rate",
     "t": "2026-08-10T14:05:00Z",
@@ -232,7 +232,7 @@
     "enc": "enc-pcp-dyspnea"
   },
   "vital_rr_v1": {
-    "fhirRef": "Observation/p4d-hf-002-vital-rr-v1",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-rr-v1",
     "kind": "vital",
     "label": "Respiratory rate",
     "t": "2026-08-10T14:05:00Z",
@@ -243,7 +243,7 @@
     "enc": "enc-pcp-dyspnea"
   },
   "vital_spo2_v1": {
-    "fhirRef": "Observation/p4d-hf-002-vital-spo2-v1",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-spo2-v1",
     "kind": "vital",
     "label": "Oxygen saturation in Arterial blood by Pulse oximetry",
     "t": "2026-08-10T14:05:00Z",
@@ -254,7 +254,7 @@
     "enc": "enc-pcp-dyspnea"
   },
   "vital_temp_v1": {
-    "fhirRef": "Observation/p4d-hf-002-vital-temp-v1",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-temp-v1",
     "kind": "vital",
     "label": "Body temperature",
     "t": "2026-08-10T14:05:00Z",
@@ -265,7 +265,7 @@
     "enc": "enc-pcp-dyspnea"
   },
   "vital_weight_v1": {
-    "fhirRef": "Observation/p4d-hf-002-vital-weight-v1",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-weight-v1",
     "kind": "vital",
     "label": "Body weight",
     "t": "2026-08-10T14:05:00Z",
@@ -276,7 +276,7 @@
     "enc": "enc-pcp-dyspnea"
   },
   "vital_height_v1": {
-    "fhirRef": "Observation/p4d-hf-002-vital-height-v1",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-height-v1",
     "kind": "vital",
     "label": "Body height",
     "t": "2026-08-10T14:05:00Z",
@@ -287,7 +287,7 @@
     "enc": "enc-pcp-dyspnea"
   },
   "vital_bmi_v1": {
-    "fhirRef": "Observation/p4d-hf-002-vital-bmi-v1",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-bmi-v1",
     "kind": "vital",
     "label": "Body mass index (BMI) [Ratio]",
     "t": "2026-08-10T14:05:00Z",
@@ -298,7 +298,7 @@
     "enc": "enc-pcp-dyspnea"
   },
   "vital_bp_v1": {
-    "fhirRef": "Observation/p4d-hf-002-vital-bp-v1",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-bp-v1",
     "kind": "vital",
     "label": "Blood pressure",
     "t": "2026-08-10T14:05:00Z",
@@ -309,7 +309,7 @@
     "enc": "enc-pcp-dyspnea"
   },
   "vital_hr_echo": {
-    "fhirRef": "Observation/p4d-hf-002-vital-hr-echo",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-hr-echo",
     "kind": "vital",
     "label": "Heart rate",
     "t": "2026-08-20T13:05:00Z",
@@ -320,7 +320,7 @@
     "enc": "enc-echo"
   },
   "vital_weight_echo": {
-    "fhirRef": "Observation/p4d-hf-002-vital-weight-echo",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-weight-echo",
     "kind": "vital",
     "label": "Body weight",
     "t": "2026-08-20T13:05:00Z",
@@ -331,7 +331,7 @@
     "enc": "enc-echo"
   },
   "vital_height_echo": {
-    "fhirRef": "Observation/p4d-hf-002-vital-height-echo",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-height-echo",
     "kind": "vital",
     "label": "Body height",
     "t": "2026-08-20T13:05:00Z",
@@ -342,7 +342,7 @@
     "enc": "enc-echo"
   },
   "vital_bmi_echo": {
-    "fhirRef": "Observation/p4d-hf-002-vital-bmi-echo",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-bmi-echo",
     "kind": "vital",
     "label": "Body mass index (BMI) [Ratio]",
     "t": "2026-08-20T13:05:00Z",
@@ -353,7 +353,7 @@
     "enc": "enc-echo"
   },
   "vital_bp_echo": {
-    "fhirRef": "Observation/p4d-hf-002-vital-bp-echo",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-bp-echo",
     "kind": "vital",
     "label": "Blood pressure",
     "t": "2026-08-20T13:05:00Z",
@@ -364,7 +364,7 @@
     "enc": "enc-echo"
   },
   "vital_hr_cards1": {
-    "fhirRef": "Observation/p4d-hf-002-vital-hr-cards1",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-hr-cards1",
     "kind": "vital",
     "label": "Heart rate",
     "t": "2026-08-20T15:05:00Z",
@@ -375,7 +375,7 @@
     "enc": "enc-cards-1"
   },
   "vital_rr_cards1": {
-    "fhirRef": "Observation/p4d-hf-002-vital-rr-cards1",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-rr-cards1",
     "kind": "vital",
     "label": "Respiratory rate",
     "t": "2026-08-20T15:05:00Z",
@@ -386,7 +386,7 @@
     "enc": "enc-cards-1"
   },
   "vital_spo2_cards1": {
-    "fhirRef": "Observation/p4d-hf-002-vital-spo2-cards1",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-spo2-cards1",
     "kind": "vital",
     "label": "Oxygen saturation in Arterial blood by Pulse oximetry",
     "t": "2026-08-20T15:05:00Z",
@@ -397,7 +397,7 @@
     "enc": "enc-cards-1"
   },
   "vital_weight_cards1": {
-    "fhirRef": "Observation/p4d-hf-002-vital-weight-cards1",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-weight-cards1",
     "kind": "vital",
     "label": "Body weight",
     "t": "2026-08-20T15:05:00Z",
@@ -408,7 +408,7 @@
     "enc": "enc-cards-1"
   },
   "vital_height_cards1": {
-    "fhirRef": "Observation/p4d-hf-002-vital-height-cards1",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-height-cards1",
     "kind": "vital",
     "label": "Body height",
     "t": "2026-08-20T15:05:00Z",
@@ -419,7 +419,7 @@
     "enc": "enc-cards-1"
   },
   "vital_bmi_cards1": {
-    "fhirRef": "Observation/p4d-hf-002-vital-bmi-cards1",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-bmi-cards1",
     "kind": "vital",
     "label": "Body mass index (BMI) [Ratio]",
     "t": "2026-08-20T15:05:00Z",
@@ -430,7 +430,7 @@
     "enc": "enc-cards-1"
   },
   "vital_bp_cards1": {
-    "fhirRef": "Observation/p4d-hf-002-vital-bp-cards1",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-bp-cards1",
     "kind": "vital",
     "label": "Blood pressure",
     "t": "2026-08-20T15:05:00Z",
@@ -441,7 +441,7 @@
     "enc": "enc-cards-1"
   },
   "vital_hr_stress": {
-    "fhirRef": "Observation/p4d-hf-002-vital-hr-stress",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-hr-stress",
     "kind": "vital",
     "label": "Heart rate",
     "t": "2026-09-03T13:05:00Z",
@@ -452,7 +452,7 @@
     "enc": "enc-stress"
   },
   "vital_spo2_stress": {
-    "fhirRef": "Observation/p4d-hf-002-vital-spo2-stress",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-spo2-stress",
     "kind": "vital",
     "label": "Oxygen saturation in Arterial blood by Pulse oximetry",
     "t": "2026-09-03T13:05:00Z",
@@ -463,7 +463,7 @@
     "enc": "enc-stress"
   },
   "vital_bp_stress": {
-    "fhirRef": "Observation/p4d-hf-002-vital-bp-stress",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-bp-stress",
     "kind": "vital",
     "label": "Blood pressure",
     "t": "2026-09-03T13:05:00Z",
@@ -474,7 +474,7 @@
     "enc": "enc-stress"
   },
   "vital_hr_rhc": {
-    "fhirRef": "Observation/p4d-hf-002-vital-hr-rhc",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-hr-rhc",
     "kind": "vital",
     "label": "Heart rate",
     "t": "2026-09-17T12:10:00Z",
@@ -485,7 +485,7 @@
     "enc": "enc-rhc"
   },
   "vital_rr_rhc": {
-    "fhirRef": "Observation/p4d-hf-002-vital-rr-rhc",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-rr-rhc",
     "kind": "vital",
     "label": "Respiratory rate",
     "t": "2026-09-17T12:10:00Z",
@@ -496,7 +496,7 @@
     "enc": "enc-rhc"
   },
   "vital_spo2_rhc": {
-    "fhirRef": "Observation/p4d-hf-002-vital-spo2-rhc",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-spo2-rhc",
     "kind": "vital",
     "label": "Oxygen saturation in Arterial blood by Pulse oximetry",
     "t": "2026-09-17T12:10:00Z",
@@ -507,7 +507,7 @@
     "enc": "enc-rhc"
   },
   "vital_temp_rhc": {
-    "fhirRef": "Observation/p4d-hf-002-vital-temp-rhc",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-temp-rhc",
     "kind": "vital",
     "label": "Body temperature",
     "t": "2026-09-17T12:10:00Z",
@@ -518,7 +518,7 @@
     "enc": "enc-rhc"
   },
   "vital_weight_rhc": {
-    "fhirRef": "Observation/p4d-hf-002-vital-weight-rhc",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-weight-rhc",
     "kind": "vital",
     "label": "Body weight",
     "t": "2026-09-17T12:10:00Z",
@@ -529,7 +529,7 @@
     "enc": "enc-rhc"
   },
   "vital_height_rhc": {
-    "fhirRef": "Observation/p4d-hf-002-vital-height-rhc",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-height-rhc",
     "kind": "vital",
     "label": "Body height",
     "t": "2026-09-17T12:10:00Z",
@@ -540,7 +540,7 @@
     "enc": "enc-rhc"
   },
   "vital_bmi_rhc": {
-    "fhirRef": "Observation/p4d-hf-002-vital-bmi-rhc",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-bmi-rhc",
     "kind": "vital",
     "label": "Body mass index (BMI) [Ratio]",
     "t": "2026-09-17T12:10:00Z",
@@ -551,7 +551,7 @@
     "enc": "enc-rhc"
   },
   "vital_bp_rhc": {
-    "fhirRef": "Observation/p4d-hf-002-vital-bp-rhc",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-bp-rhc",
     "kind": "vital",
     "label": "Blood pressure",
     "t": "2026-09-17T12:10:00Z",
@@ -562,7 +562,7 @@
     "enc": "enc-rhc"
   },
   "vital_hr_v3": {
-    "fhirRef": "Observation/p4d-hf-002-vital-hr-v3",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-hr-v3",
     "kind": "vital",
     "label": "Heart rate",
     "t": "2026-11-19T15:05:00Z",
@@ -573,7 +573,7 @@
     "enc": "enc-cards-3"
   },
   "vital_rr_v3": {
-    "fhirRef": "Observation/p4d-hf-002-vital-rr-v3",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-rr-v3",
     "kind": "vital",
     "label": "Respiratory rate",
     "t": "2026-11-19T15:05:00Z",
@@ -584,7 +584,7 @@
     "enc": "enc-cards-3"
   },
   "vital_spo2_v3": {
-    "fhirRef": "Observation/p4d-hf-002-vital-spo2-v3",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-spo2-v3",
     "kind": "vital",
     "label": "Oxygen saturation in Arterial blood by Pulse oximetry",
     "t": "2026-11-19T15:05:00Z",
@@ -595,7 +595,7 @@
     "enc": "enc-cards-3"
   },
   "vital_temp_v3": {
-    "fhirRef": "Observation/p4d-hf-002-vital-temp-v3",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-temp-v3",
     "kind": "vital",
     "label": "Body temperature",
     "t": "2026-11-19T15:05:00Z",
@@ -606,7 +606,7 @@
     "enc": "enc-cards-3"
   },
   "vital_weight_v3": {
-    "fhirRef": "Observation/p4d-hf-002-vital-weight-v3",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-weight-v3",
     "kind": "vital",
     "label": "Body weight",
     "t": "2026-11-19T15:05:00Z",
@@ -617,7 +617,7 @@
     "enc": "enc-cards-3"
   },
   "vital_height_v3": {
-    "fhirRef": "Observation/p4d-hf-002-vital-height-v3",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-height-v3",
     "kind": "vital",
     "label": "Body height",
     "t": "2026-11-19T15:05:00Z",
@@ -628,7 +628,7 @@
     "enc": "enc-cards-3"
   },
   "vital_bmi_v3": {
-    "fhirRef": "Observation/p4d-hf-002-vital-bmi-v3",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-bmi-v3",
     "kind": "vital",
     "label": "Body mass index (BMI) [Ratio]",
     "t": "2026-11-19T15:05:00Z",
@@ -639,7 +639,7 @@
     "enc": "enc-cards-3"
   },
   "vital_bp_v3": {
-    "fhirRef": "Observation/p4d-hf-002-vital-bp-v3",
+    "fhirRef": "Observation/p4d-clin-hf002-vital-bp-v3",
     "kind": "vital",
     "label": "Blood pressure",
     "t": "2026-11-19T15:05:00Z",
@@ -650,7 +650,7 @@
     "enc": "enc-cards-3"
   },
   "lab_na_annual": {
-    "fhirRef": "Observation/p4d-hf-002-lab-na-annual",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-na-annual",
     "kind": "lab",
     "label": "Sodium",
     "t": "2026-03-10T14:00:00Z",
@@ -663,7 +663,7 @@
     "panel": "BMP"
   },
   "lab_k_annual": {
-    "fhirRef": "Observation/p4d-hf-002-lab-k-annual",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-k-annual",
     "kind": "lab",
     "label": "Potassium",
     "t": "2026-03-10T14:00:00Z",
@@ -676,7 +676,7 @@
     "panel": "BMP"
   },
   "lab_cl_annual": {
-    "fhirRef": "Observation/p4d-hf-002-lab-cl-annual",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-cl-annual",
     "kind": "lab",
     "label": "Chloride",
     "t": "2026-03-10T14:00:00Z",
@@ -689,7 +689,7 @@
     "panel": "BMP"
   },
   "lab_co2_annual": {
-    "fhirRef": "Observation/p4d-hf-002-lab-co2-annual",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-co2-annual",
     "kind": "lab",
     "label": "Carbon dioxide, total",
     "t": "2026-03-10T14:00:00Z",
@@ -702,7 +702,7 @@
     "panel": "BMP"
   },
   "lab_bun_annual": {
-    "fhirRef": "Observation/p4d-hf-002-lab-bun-annual",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-bun-annual",
     "kind": "lab",
     "label": "Urea nitrogen",
     "t": "2026-03-10T14:00:00Z",
@@ -715,7 +715,7 @@
     "panel": "BMP"
   },
   "lab_creat_annual": {
-    "fhirRef": "Observation/p4d-hf-002-lab-creat-annual",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-creat-annual",
     "kind": "lab",
     "label": "Creatinine",
     "t": "2026-03-10T14:00:00Z",
@@ -728,7 +728,7 @@
     "panel": "BMP"
   },
   "lab_glucose_annual": {
-    "fhirRef": "Observation/p4d-hf-002-lab-glucose-annual",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-glucose-annual",
     "kind": "lab",
     "label": "Glucose",
     "t": "2026-03-10T14:00:00Z",
@@ -741,7 +741,7 @@
     "panel": "BMP"
   },
   "lab_hgb_annual": {
-    "fhirRef": "Observation/p4d-hf-002-lab-hgb-annual",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-hgb-annual",
     "kind": "lab",
     "label": "Hemoglobin",
     "t": "2026-03-10T14:00:00Z",
@@ -754,7 +754,7 @@
     "panel": "CBC"
   },
   "lab_wbc_annual": {
-    "fhirRef": "Observation/p4d-hf-002-lab-wbc-annual",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-wbc-annual",
     "kind": "lab",
     "label": "Leukocytes",
     "t": "2026-03-10T14:00:00Z",
@@ -767,7 +767,7 @@
     "panel": "CBC"
   },
   "lab_plt_annual": {
-    "fhirRef": "Observation/p4d-hf-002-lab-plt-annual",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-plt-annual",
     "kind": "lab",
     "label": "Platelets",
     "t": "2026-03-10T14:00:00Z",
@@ -780,7 +780,7 @@
     "panel": "CBC"
   },
   "lab_a1c_annual": {
-    "fhirRef": "Observation/p4d-hf-002-lab-a1c-annual",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-a1c-annual",
     "kind": "lab",
     "label": "Hemoglobin A1c/Hemoglobin.total in Blood",
     "t": "2026-03-10T14:00:00Z",
@@ -793,7 +793,7 @@
     "panel": "diabetes"
   },
   "lab_ldl_annual": {
-    "fhirRef": "Observation/p4d-hf-002-lab-ldl-annual",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-ldl-annual",
     "kind": "lab",
     "label": "Cholesterol in LDL",
     "t": "2026-03-10T14:00:00Z",
@@ -806,7 +806,7 @@
     "panel": "lipids"
   },
   "lab_alt_annual": {
-    "fhirRef": "Observation/p4d-hf-002-lab-alt-annual",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-alt-annual",
     "kind": "lab",
     "label": "Alanine aminotransferase",
     "t": "2026-03-10T14:00:00Z",
@@ -819,7 +819,7 @@
     "panel": "hepatic"
   },
   "lab_ast_annual": {
-    "fhirRef": "Observation/p4d-hf-002-lab-ast-annual",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-ast-annual",
     "kind": "lab",
     "label": "Aspartate aminotransferase",
     "t": "2026-03-10T14:00:00Z",
@@ -832,7 +832,7 @@
     "panel": "hepatic"
   },
   "lab_alb_annual": {
-    "fhirRef": "Observation/p4d-hf-002-lab-alb-annual",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-alb-annual",
     "kind": "lab",
     "label": "Albumin",
     "t": "2026-03-10T14:00:00Z",
@@ -845,7 +845,7 @@
     "panel": "hepatic"
   },
   "lab_uacr_annual": {
-    "fhirRef": "Observation/p4d-hf-002-lab-uacr-annual",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-uacr-annual",
     "kind": "lab",
     "label": "Albumin/Creatinine",
     "t": "2026-03-10T14:00:00Z",
@@ -858,7 +858,7 @@
     "panel": "renal"
   },
   "lab_egfr_annual": {
-    "fhirRef": "Observation/p4d-hf-002-lab-egfr-annual",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-egfr-annual",
     "kind": "lab",
     "label": "Glomerular filtration rate/1.73 sq M.predicted",
     "t": "2026-03-10T14:00:00Z",
@@ -871,7 +871,7 @@
     "panel": "BMP"
   },
   "lab_ntprobnp_v1": {
-    "fhirRef": "Observation/p4d-hf-002-lab-ntprobnp-v1",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-ntprobnp-v1",
     "kind": "lab",
     "label": "NT-proBNP",
     "t": "2026-08-10T14:40:00Z",
@@ -884,7 +884,7 @@
     "panel": "cardiac"
   },
   "lab_hstni_v1": {
-    "fhirRef": "Observation/p4d-hf-002-lab-hstni-v1",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-hstni-v1",
     "kind": "lab",
     "label": "Troponin I.cardiac",
     "t": "2026-08-10T14:40:00Z",
@@ -897,7 +897,7 @@
     "panel": "cardiac"
   },
   "lab_na_v1": {
-    "fhirRef": "Observation/p4d-hf-002-lab-na-v1",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-na-v1",
     "kind": "lab",
     "label": "Sodium",
     "t": "2026-08-10T14:40:00Z",
@@ -910,7 +910,7 @@
     "panel": "BMP"
   },
   "lab_k_v1": {
-    "fhirRef": "Observation/p4d-hf-002-lab-k-v1",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-k-v1",
     "kind": "lab",
     "label": "Potassium",
     "t": "2026-08-10T14:40:00Z",
@@ -923,7 +923,7 @@
     "panel": "BMP"
   },
   "lab_cl_v1": {
-    "fhirRef": "Observation/p4d-hf-002-lab-cl-v1",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-cl-v1",
     "kind": "lab",
     "label": "Chloride",
     "t": "2026-08-10T14:40:00Z",
@@ -936,7 +936,7 @@
     "panel": "BMP"
   },
   "lab_co2_v1": {
-    "fhirRef": "Observation/p4d-hf-002-lab-co2-v1",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-co2-v1",
     "kind": "lab",
     "label": "Carbon dioxide, total",
     "t": "2026-08-10T14:40:00Z",
@@ -949,7 +949,7 @@
     "panel": "BMP"
   },
   "lab_bun_v1": {
-    "fhirRef": "Observation/p4d-hf-002-lab-bun-v1",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-bun-v1",
     "kind": "lab",
     "label": "Urea nitrogen",
     "t": "2026-08-10T14:40:00Z",
@@ -962,7 +962,7 @@
     "panel": "BMP"
   },
   "lab_creat_v1": {
-    "fhirRef": "Observation/p4d-hf-002-lab-creat-v1",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-creat-v1",
     "kind": "lab",
     "label": "Creatinine",
     "t": "2026-08-10T14:40:00Z",
@@ -975,7 +975,7 @@
     "panel": "BMP"
   },
   "lab_glucose_v1": {
-    "fhirRef": "Observation/p4d-hf-002-lab-glucose-v1",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-glucose-v1",
     "kind": "lab",
     "label": "Glucose",
     "t": "2026-08-10T14:40:00Z",
@@ -988,7 +988,7 @@
     "panel": "BMP"
   },
   "lab_hgb_v1": {
-    "fhirRef": "Observation/p4d-hf-002-lab-hgb-v1",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-hgb-v1",
     "kind": "lab",
     "label": "Hemoglobin",
     "t": "2026-08-10T14:40:00Z",
@@ -1001,7 +1001,7 @@
     "panel": "CBC"
   },
   "lab_wbc_v1": {
-    "fhirRef": "Observation/p4d-hf-002-lab-wbc-v1",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-wbc-v1",
     "kind": "lab",
     "label": "Leukocytes",
     "t": "2026-08-10T14:40:00Z",
@@ -1014,7 +1014,7 @@
     "panel": "CBC"
   },
   "lab_plt_v1": {
-    "fhirRef": "Observation/p4d-hf-002-lab-plt-v1",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-plt-v1",
     "kind": "lab",
     "label": "Platelets",
     "t": "2026-08-10T14:40:00Z",
@@ -1027,7 +1027,7 @@
     "panel": "CBC"
   },
   "lab_tsh_v1": {
-    "fhirRef": "Observation/p4d-hf-002-lab-tsh-v1",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-tsh-v1",
     "kind": "lab",
     "label": "Thyrotropin",
     "t": "2026-08-10T14:40:00Z",
@@ -1040,7 +1040,7 @@
     "panel": "dyspnea work-up"
   },
   "lab_alb_v1": {
-    "fhirRef": "Observation/p4d-hf-002-lab-alb-v1",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-alb-v1",
     "kind": "lab",
     "label": "Albumin",
     "t": "2026-08-10T14:40:00Z",
@@ -1053,7 +1053,7 @@
     "panel": "hepatic"
   },
   "lab_egfr_v1": {
-    "fhirRef": "Observation/p4d-hf-002-lab-egfr-v1",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-egfr-v1",
     "kind": "lab",
     "label": "Glomerular filtration rate/1.73 sq M.predicted",
     "t": "2026-08-10T14:40:00Z",
@@ -1066,7 +1066,7 @@
     "panel": "BMP"
   },
   "lab_na_rhc": {
-    "fhirRef": "Observation/p4d-hf-002-lab-na-rhc",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-na-rhc",
     "kind": "lab",
     "label": "Sodium",
     "t": "2026-09-17T12:20:00Z",
@@ -1079,7 +1079,7 @@
     "panel": "BMP"
   },
   "lab_k_rhc": {
-    "fhirRef": "Observation/p4d-hf-002-lab-k-rhc",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-k-rhc",
     "kind": "lab",
     "label": "Potassium",
     "t": "2026-09-17T12:20:00Z",
@@ -1092,7 +1092,7 @@
     "panel": "BMP"
   },
   "lab_cl_rhc": {
-    "fhirRef": "Observation/p4d-hf-002-lab-cl-rhc",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-cl-rhc",
     "kind": "lab",
     "label": "Chloride",
     "t": "2026-09-17T12:20:00Z",
@@ -1105,7 +1105,7 @@
     "panel": "BMP"
   },
   "lab_co2_rhc": {
-    "fhirRef": "Observation/p4d-hf-002-lab-co2-rhc",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-co2-rhc",
     "kind": "lab",
     "label": "Carbon dioxide, total",
     "t": "2026-09-17T12:20:00Z",
@@ -1118,7 +1118,7 @@
     "panel": "BMP"
   },
   "lab_bun_rhc": {
-    "fhirRef": "Observation/p4d-hf-002-lab-bun-rhc",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-bun-rhc",
     "kind": "lab",
     "label": "Urea nitrogen",
     "t": "2026-09-17T12:20:00Z",
@@ -1131,7 +1131,7 @@
     "panel": "BMP"
   },
   "lab_creat_rhc": {
-    "fhirRef": "Observation/p4d-hf-002-lab-creat-rhc",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-creat-rhc",
     "kind": "lab",
     "label": "Creatinine",
     "t": "2026-09-17T12:20:00Z",
@@ -1144,7 +1144,7 @@
     "panel": "BMP"
   },
   "lab_glucose_rhc": {
-    "fhirRef": "Observation/p4d-hf-002-lab-glucose-rhc",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-glucose-rhc",
     "kind": "lab",
     "label": "Glucose",
     "t": "2026-09-17T12:20:00Z",
@@ -1157,7 +1157,7 @@
     "panel": "BMP"
   },
   "lab_hgb_rhc": {
-    "fhirRef": "Observation/p4d-hf-002-lab-hgb-rhc",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-hgb-rhc",
     "kind": "lab",
     "label": "Hemoglobin",
     "t": "2026-09-17T12:20:00Z",
@@ -1170,7 +1170,7 @@
     "panel": "CBC"
   },
   "lab_wbc_rhc": {
-    "fhirRef": "Observation/p4d-hf-002-lab-wbc-rhc",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-wbc-rhc",
     "kind": "lab",
     "label": "Leukocytes",
     "t": "2026-09-17T12:20:00Z",
@@ -1183,7 +1183,7 @@
     "panel": "CBC"
   },
   "lab_plt_rhc": {
-    "fhirRef": "Observation/p4d-hf-002-lab-plt-rhc",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-plt-rhc",
     "kind": "lab",
     "label": "Platelets",
     "t": "2026-09-17T12:20:00Z",
@@ -1196,7 +1196,7 @@
     "panel": "CBC"
   },
   "lab_egfr_rhc": {
-    "fhirRef": "Observation/p4d-hf-002-lab-egfr-rhc",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-egfr-rhc",
     "kind": "lab",
     "label": "Glomerular filtration rate/1.73 sq M.predicted",
     "t": "2026-09-17T12:20:00Z",
@@ -1209,7 +1209,7 @@
     "panel": "BMP"
   },
   "lab_ntprobnp_v3": {
-    "fhirRef": "Observation/p4d-hf-002-lab-ntprobnp-v3",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-ntprobnp-v3",
     "kind": "lab",
     "label": "NT-proBNP",
     "t": "2026-11-19T15:10:00Z",
@@ -1222,7 +1222,7 @@
     "panel": "cardiac"
   },
   "lab_na_v3": {
-    "fhirRef": "Observation/p4d-hf-002-lab-na-v3",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-na-v3",
     "kind": "lab",
     "label": "Sodium",
     "t": "2026-11-19T15:10:00Z",
@@ -1235,7 +1235,7 @@
     "panel": "BMP"
   },
   "lab_k_v3": {
-    "fhirRef": "Observation/p4d-hf-002-lab-k-v3",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-k-v3",
     "kind": "lab",
     "label": "Potassium",
     "t": "2026-11-19T15:10:00Z",
@@ -1248,7 +1248,7 @@
     "panel": "BMP"
   },
   "lab_cl_v3": {
-    "fhirRef": "Observation/p4d-hf-002-lab-cl-v3",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-cl-v3",
     "kind": "lab",
     "label": "Chloride",
     "t": "2026-11-19T15:10:00Z",
@@ -1261,7 +1261,7 @@
     "panel": "BMP"
   },
   "lab_co2_v3": {
-    "fhirRef": "Observation/p4d-hf-002-lab-co2-v3",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-co2-v3",
     "kind": "lab",
     "label": "Carbon dioxide, total",
     "t": "2026-11-19T15:10:00Z",
@@ -1274,7 +1274,7 @@
     "panel": "BMP"
   },
   "lab_bun_v3": {
-    "fhirRef": "Observation/p4d-hf-002-lab-bun-v3",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-bun-v3",
     "kind": "lab",
     "label": "Urea nitrogen",
     "t": "2026-11-19T15:10:00Z",
@@ -1287,7 +1287,7 @@
     "panel": "BMP"
   },
   "lab_creat_v3": {
-    "fhirRef": "Observation/p4d-hf-002-lab-creat-v3",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-creat-v3",
     "kind": "lab",
     "label": "Creatinine",
     "t": "2026-11-19T15:10:00Z",
@@ -1300,7 +1300,7 @@
     "panel": "BMP"
   },
   "lab_glucose_v3": {
-    "fhirRef": "Observation/p4d-hf-002-lab-glucose-v3",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-glucose-v3",
     "kind": "lab",
     "label": "Glucose",
     "t": "2026-11-19T15:10:00Z",
@@ -1313,7 +1313,7 @@
     "panel": "BMP"
   },
   "lab_mg_v3": {
-    "fhirRef": "Observation/p4d-hf-002-lab-mg-v3",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-mg-v3",
     "kind": "lab",
     "label": "Magnesium",
     "t": "2026-11-19T15:10:00Z",
@@ -1326,7 +1326,7 @@
     "panel": "BMP"
   },
   "lab_hgb_v3": {
-    "fhirRef": "Observation/p4d-hf-002-lab-hgb-v3",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-hgb-v3",
     "kind": "lab",
     "label": "Hemoglobin",
     "t": "2026-11-19T15:10:00Z",
@@ -1339,7 +1339,7 @@
     "panel": "CBC"
   },
   "lab_a1c_v3": {
-    "fhirRef": "Observation/p4d-hf-002-lab-a1c-v3",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-a1c-v3",
     "kind": "lab",
     "label": "Hemoglobin A1c/Hemoglobin.total in Blood",
     "t": "2026-11-19T15:10:00Z",
@@ -1352,7 +1352,7 @@
     "panel": "diabetes"
   },
   "lab_ldl_v3": {
-    "fhirRef": "Observation/p4d-hf-002-lab-ldl-v3",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-ldl-v3",
     "kind": "lab",
     "label": "Cholesterol in LDL",
     "t": "2026-11-19T15:10:00Z",
@@ -1365,7 +1365,7 @@
     "panel": "lipids"
   },
   "lab_alt_v3": {
-    "fhirRef": "Observation/p4d-hf-002-lab-alt-v3",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-alt-v3",
     "kind": "lab",
     "label": "Alanine aminotransferase",
     "t": "2026-11-19T15:10:00Z",
@@ -1378,7 +1378,7 @@
     "panel": "hepatic"
   },
   "lab_ast_v3": {
-    "fhirRef": "Observation/p4d-hf-002-lab-ast-v3",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-ast-v3",
     "kind": "lab",
     "label": "Aspartate aminotransferase",
     "t": "2026-11-19T15:10:00Z",
@@ -1391,7 +1391,7 @@
     "panel": "hepatic"
   },
   "lab_alb_v3": {
-    "fhirRef": "Observation/p4d-hf-002-lab-alb-v3",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-alb-v3",
     "kind": "lab",
     "label": "Albumin",
     "t": "2026-11-19T15:10:00Z",
@@ -1404,7 +1404,7 @@
     "panel": "hepatic"
   },
   "lab_uacr_v3": {
-    "fhirRef": "Observation/p4d-hf-002-lab-uacr-v3",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-uacr-v3",
     "kind": "lab",
     "label": "Albumin/Creatinine",
     "t": "2026-11-19T15:10:00Z",
@@ -1417,7 +1417,7 @@
     "panel": "renal"
   },
   "lab_egfr_v3": {
-    "fhirRef": "Observation/p4d-hf-002-lab-egfr-v3",
+    "fhirRef": "Observation/p4d-clin-hf002-lab-egfr-v3",
     "kind": "lab",
     "label": "Glomerular filtration rate/1.73 sq M.predicted",
     "t": "2026-11-19T15:10:00Z",
@@ -1430,7 +1430,7 @@
     "panel": "BMP"
   },
   "ecg_v1": {
-    "fhirRef": "Observation/p4d-hf-002-ecg-v1",
+    "fhirRef": "Observation/p4d-clin-hf002-ecg-v1",
     "kind": "ecg",
     "label": "12-lead ECG",
     "t": "2026-08-10T14:25:00Z",
@@ -1438,7 +1438,7 @@
     "provenance": "documented"
   },
   "exam_edema_v1": {
-    "fhirRef": "Observation/p4d-hf-002-exam-edema-v1",
+    "fhirRef": "Observation/p4d-clin-hf002-exam-edema-v1",
     "kind": "exam",
     "label": "Edema of lower extremity",
     "t": "2026-08-10T14:15:00Z",
@@ -1449,7 +1449,7 @@
     "provenance": "documented"
   },
   "exam_jvp_v1": {
-    "fhirRef": "Observation/p4d-hf-002-exam-jvp-v1",
+    "fhirRef": "Observation/p4d-clin-hf002-exam-jvp-v1",
     "kind": "exam",
     "label": "Jugular venous pressure estimate",
     "t": "2026-08-10T14:15:00Z",
@@ -1460,7 +1460,7 @@
     "provenance": "documented"
   },
   "exam_lung_v1": {
-    "fhirRef": "Observation/p4d-hf-002-exam-lung-v1",
+    "fhirRef": "Observation/p4d-clin-hf002-exam-lung-v1",
     "kind": "exam",
     "label": "Lung auscultation/percussion",
     "t": "2026-08-10T14:15:00Z",
@@ -1472,7 +1472,7 @@
     "provenance": "documented"
   },
   "exam_nyha_cards1": {
-    "fhirRef": "Observation/p4d-hf-002-exam-nyha-cards1",
+    "fhirRef": "Observation/p4d-clin-hf002-exam-nyha-cards1",
     "kind": "exam",
     "label": "NYHA functional class",
     "t": "2026-08-20T15:15:00Z",
@@ -1483,7 +1483,7 @@
     "provenance": "documented"
   },
   "exam_edema_v3": {
-    "fhirRef": "Observation/p4d-hf-002-exam-edema-v3",
+    "fhirRef": "Observation/p4d-clin-hf002-exam-edema-v3",
     "kind": "exam",
     "label": "Edema of lower extremity",
     "t": "2026-11-19T15:15:00Z",
@@ -1494,7 +1494,7 @@
     "provenance": "documented"
   },
   "exam_nyha_v3": {
-    "fhirRef": "Observation/p4d-hf-002-exam-nyha-v3",
+    "fhirRef": "Observation/p4d-clin-hf002-exam-nyha-v3",
     "kind": "exam",
     "label": "NYHA functional class",
     "t": "2026-11-19T15:15:00Z",
@@ -1505,91 +1505,91 @@
     "provenance": "documented"
   },
   "rx_losartan": {
-    "fhirRef": "MedicationRequest/p4d-hf-002-rx-losartan",
+    "fhirRef": "MedicationRequest/p4d-clin-hf002-rx-losartan",
     "kind": "medication",
     "label": "losartan 100 mg PO once daily",
     "t": "2018-03-01",
     "provenance": "documented"
   },
   "rx_metformin": {
-    "fhirRef": "MedicationRequest/p4d-hf-002-rx-metformin",
+    "fhirRef": "MedicationRequest/p4d-clin-hf002-rx-metformin",
     "kind": "medication",
     "label": "metformin 1000 mg PO twice daily",
     "t": "2014-06-15",
     "provenance": "documented"
   },
   "rx_atorva20": {
-    "fhirRef": "MedicationRequest/p4d-hf-002-rx-atorva20",
+    "fhirRef": "MedicationRequest/p4d-clin-hf002-rx-atorva20",
     "kind": "medication",
     "label": "atorvastatin 20 mg PO once daily",
     "t": "2014-06-15",
     "provenance": "documented"
   },
   "rx_amlodipine": {
-    "fhirRef": "MedicationRequest/p4d-hf-002-rx-amlodipine",
+    "fhirRef": "MedicationRequest/p4d-clin-hf002-rx-amlodipine",
     "kind": "medication",
     "label": "amlodipine 5 mg PO once daily",
     "t": "2026-03-10T14:10:00Z",
     "provenance": "documented"
   },
   "rx_atorva40": {
-    "fhirRef": "MedicationRequest/p4d-hf-002-rx-atorva40",
+    "fhirRef": "MedicationRequest/p4d-clin-hf002-rx-atorva40",
     "kind": "medication",
     "label": "atorvastatin 40 mg PO once daily",
     "t": "2026-09-03T15:40:00Z",
     "provenance": "documented"
   },
   "rx_empagliflozin": {
-    "fhirRef": "MedicationRequest/p4d-hf-002-rx-empagliflozin",
+    "fhirRef": "MedicationRequest/p4d-clin-hf002-rx-empagliflozin",
     "kind": "medication",
     "label": "empagliflozin 10 mg PO once daily",
     "t": "2026-09-17T17:00:00Z",
     "provenance": "documented"
   },
   "rx_sema025": {
-    "fhirRef": "MedicationRequest/p4d-hf-002-rx-sema025",
+    "fhirRef": "MedicationRequest/p4d-clin-hf002-rx-sema025",
     "kind": "medication",
     "label": "semaglutide 0.25 mg SC once weekly (escalation step 1)",
     "t": "2026-09-17T17:00:00Z",
     "provenance": "documented"
   },
   "rx_sema05": {
-    "fhirRef": "MedicationRequest/p4d-hf-002-rx-sema05",
+    "fhirRef": "MedicationRequest/p4d-clin-hf002-rx-sema05",
     "kind": "medication",
     "label": "semaglutide 0.5 mg SC once weekly (escalation step 2)",
     "t": "2026-10-15T14:15:00Z",
     "provenance": "documented"
   },
   "rx_spironolactone": {
-    "fhirRef": "MedicationRequest/p4d-hf-002-rx-spironolactone",
+    "fhirRef": "MedicationRequest/p4d-clin-hf002-rx-spironolactone",
     "kind": "medication",
     "label": "spironolactone 12.5 mg PO once daily",
     "t": "2026-11-19T15:45:00Z",
     "provenance": "documented"
   },
   "ma_metoprolol": {
-    "fhirRef": "MedicationAdministration/p4d-hf-002-ma-metoprolol",
+    "fhirRef": "MedicationAdministration/p4d-clin-hf002-ma-metoprolol",
     "kind": "administration",
     "label": "metoprolol tartrate 50 mg PO",
     "t": "2026-08-27T13:05:00Z",
     "provenance": "documented"
   },
   "ma_ntg": {
-    "fhirRef": "MedicationAdministration/p4d-hf-002-ma-ntg",
+    "fhirRef": "MedicationAdministration/p4d-clin-hf002-ma-ntg",
     "kind": "administration",
     "label": "nitroglycerin 0.8 mg SL",
     "t": "2026-08-27T13:38:00Z",
     "provenance": "documented"
   },
   "ma_contrast": {
-    "fhirRef": "MedicationAdministration/p4d-hf-002-ma-contrast",
+    "fhirRef": "MedicationAdministration/p4d-clin-hf002-ma-contrast",
     "kind": "administration",
     "label": "iohexol 350 mgI/mL 80 mL IV",
     "t": "2026-08-27T13:40:00Z",
     "provenance": "documented"
   },
   "cxr_cardiomegaly": {
-    "fhirRef": "Observation/p4d-hf-002-cxr-cardiomegaly",
+    "fhirRef": "Observation/p4d-clin-hf002-cxr-cardiomegaly",
     "kind": "imaging_finding",
     "label": "cardiomegaly",
     "t": "2026-08-10T15:40:00Z",
@@ -1604,7 +1604,7 @@
     "provenance": "measured"
   },
   "cxr_no_edema": {
-    "fhirRef": "Observation/p4d-hf-002-cxr-no-edema",
+    "fhirRef": "Observation/p4d-clin-hf002-cxr-no-edema",
     "kind": "imaging_finding",
     "label": "pulmonary_edema",
     "t": "2026-08-10T15:40:00Z",
@@ -1620,7 +1620,7 @@
     "provenance": "measured"
   },
   "cxr_no_effusion": {
-    "fhirRef": "Observation/p4d-hf-002-cxr-no-effusion",
+    "fhirRef": "Observation/p4d-clin-hf002-cxr-no-effusion",
     "kind": "imaging_finding",
     "label": "pleural_effusion",
     "t": "2026-08-10T15:40:00Z",
@@ -1636,7 +1636,7 @@
     "provenance": "measured"
   },
   "cxr_no_consol": {
-    "fhirRef": "Observation/p4d-hf-002-cxr-no-consol",
+    "fhirRef": "Observation/p4d-clin-hf002-cxr-no-consol",
     "kind": "imaging_finding",
     "label": "consolidation",
     "t": "2026-08-10T15:40:00Z",
@@ -1652,7 +1652,7 @@
     "provenance": "measured"
   },
   "echo_lvef": {
-    "fhirRef": "Observation/p4d-hf-002-echo-lvef",
+    "fhirRef": "Observation/p4d-clin-hf002-echo-lvef",
     "kind": "imaging_finding",
     "label": "lv_ejection_fraction",
     "t": "2026-08-20T14:00:00Z",
@@ -1667,7 +1667,7 @@
     "provenance": "measured"
   },
   "echo_lvh": {
-    "fhirRef": "Observation/p4d-hf-002-echo-lvh",
+    "fhirRef": "Observation/p4d-clin-hf002-echo-lvh",
     "kind": "imaging_finding",
     "label": "concentric_lv_hypertrophy",
     "t": "2026-08-20T14:00:00Z",
@@ -1682,7 +1682,7 @@
     "provenance": "measured"
   },
   "echo_gls": {
-    "fhirRef": "Observation/p4d-hf-002-echo-gls",
+    "fhirRef": "Observation/p4d-clin-hf002-echo-gls",
     "kind": "imaging_finding",
     "label": "lv_global_longitudinal_strain",
     "t": "2026-08-20T14:00:00Z",
@@ -1697,7 +1697,7 @@
     "provenance": "measured"
   },
   "echo_la": {
-    "fhirRef": "Observation/p4d-hf-002-echo-la",
+    "fhirRef": "Observation/p4d-clin-hf002-echo-la",
     "kind": "imaging_finding",
     "label": "left_atrial_enlargement",
     "t": "2026-08-20T14:00:00Z",
@@ -1712,7 +1712,7 @@
     "provenance": "measured"
   },
   "echo_diastolic": {
-    "fhirRef": "Observation/p4d-hf-002-echo-diastolic",
+    "fhirRef": "Observation/p4d-clin-hf002-echo-diastolic",
     "kind": "imaging_finding",
     "label": "diastolic_dysfunction",
     "t": "2026-08-20T14:00:00Z",
@@ -1728,7 +1728,7 @@
     "provenance": "measured"
   },
   "echo_tr": {
-    "fhirRef": "Observation/p4d-hf-002-echo-tr",
+    "fhirRef": "Observation/p4d-clin-hf002-echo-tr",
     "kind": "imaging_finding",
     "label": "tricuspid_regurgitation_peak_velocity",
     "t": "2026-08-20T14:00:00Z",
@@ -1744,7 +1744,7 @@
     "provenance": "measured"
   },
   "echo_rv": {
-    "fhirRef": "Observation/p4d-hf-002-echo-rv",
+    "fhirRef": "Observation/p4d-clin-hf002-echo-rv",
     "kind": "imaging_finding",
     "label": "rv_systolic_dysfunction",
     "t": "2026-08-20T14:00:00Z",
@@ -1759,7 +1759,7 @@
     "provenance": "measured"
   },
   "echo_ivc": {
-    "fhirRef": "Observation/p4d-hf-002-echo-ivc",
+    "fhirRef": "Observation/p4d-clin-hf002-echo-ivc",
     "kind": "imaging_finding",
     "label": "ivc_plethora",
     "t": "2026-08-20T14:00:00Z",
@@ -1774,7 +1774,7 @@
     "provenance": "measured"
   },
   "ct_cac": {
-    "fhirRef": "Observation/p4d-hf-002-ct-cac",
+    "fhirRef": "Observation/p4d-clin-hf002-ct-cac",
     "kind": "imaging_finding",
     "label": "coronary_artery_calcium_score",
     "t": "2026-08-27T16:00:00Z",
@@ -1789,7 +1789,7 @@
     "provenance": "measured"
   },
   "ct_lad_plaque": {
-    "fhirRef": "Observation/p4d-hf-002-ct-lad-plaque",
+    "fhirRef": "Observation/p4d-clin-hf002-ct-lad-plaque",
     "kind": "imaging_finding",
     "label": "coronary_stenosis",
     "t": "2026-08-27T16:00:00Z",
@@ -1804,7 +1804,7 @@
     "provenance": "measured"
   },
   "ct_lvh": {
-    "fhirRef": "Observation/p4d-hf-002-ct-lvh",
+    "fhirRef": "Observation/p4d-clin-hf002-ct-lvh",
     "kind": "imaging_finding",
     "label": "lv_wall_thickening",
     "t": "2026-08-27T16:00:00Z",
@@ -1819,7 +1819,7 @@
     "provenance": "measured"
   },
   "ct_la": {
-    "fhirRef": "Observation/p4d-hf-002-ct-la",
+    "fhirRef": "Observation/p4d-clin-hf002-ct-la",
     "kind": "imaging_finding",
     "label": "left_atrial_enlargement",
     "t": "2026-08-27T16:00:00Z",
@@ -1834,7 +1834,7 @@
     "provenance": "measured"
   },
   "ct_no_effusion": {
-    "fhirRef": "Observation/p4d-hf-002-ct-no-effusion",
+    "fhirRef": "Observation/p4d-clin-hf002-ct-no-effusion",
     "kind": "imaging_finding",
     "label": "pleural_effusion",
     "t": "2026-08-27T16:00:00Z",
@@ -1850,7 +1850,7 @@
     "provenance": "measured"
   },
   "ct_pa": {
-    "fhirRef": "Observation/p4d-hf-002-ct-pa",
+    "fhirRef": "Observation/p4d-clin-hf002-ct-pa",
     "kind": "imaging_finding",
     "label": "main_pulmonary_artery_diameter",
     "t": "2026-08-27T16:00:00Z",
@@ -1865,7 +1865,7 @@
     "provenance": "measured"
   },
   "ct_steatosis": {
-    "fhirRef": "Observation/p4d-hf-002-ct-steatosis",
+    "fhirRef": "Observation/p4d-clin-hf002-ct-steatosis",
     "kind": "imaging_finding",
     "label": "hepatic_steatosis",
     "t": "2026-08-27T16:00:00Z",
@@ -1880,13 +1880,13 @@
     "provenance": "measured"
   },
   "stress_workload": {
-    "fhirRef": "Observation/p4d-hf-002-stress-workload",
+    "fhirRef": "Observation/p4d-clin-hf002-stress-workload",
     "kind": "procedure_finding",
     "label": "peak_workload",
     "t": "2026-09-03T14:30:00Z",
     "procedure_id": "STRESS002",
     "source_type": "stress_echo_report",
-    "report_ref": "DiagnosticReport/p4d-hf-002-report-stress002",
+    "report_ref": "DiagnosticReport/p4d-clin-hf002-report-stress002",
     "anatomy": [
       "heart"
     ],
@@ -1895,13 +1895,13 @@
     "provenance": "measured"
   },
   "stress_ee_rest": {
-    "fhirRef": "Observation/p4d-hf-002-stress-ee-rest",
+    "fhirRef": "Observation/p4d-clin-hf002-stress-ee-rest",
     "kind": "procedure_finding",
     "label": "average_E_over_e_prime",
     "t": "2026-09-03T14:30:00Z",
     "procedure_id": "STRESS002",
     "source_type": "stress_echo_report",
-    "report_ref": "DiagnosticReport/p4d-hf-002-report-stress002",
+    "report_ref": "DiagnosticReport/p4d-clin-hf002-report-stress002",
     "anatomy": [
       "heart.left_ventricle",
       "heart.left_atrium"
@@ -1911,13 +1911,13 @@
     "provenance": "measured"
   },
   "stress_ee_peak": {
-    "fhirRef": "Observation/p4d-hf-002-stress-ee-peak",
+    "fhirRef": "Observation/p4d-clin-hf002-stress-ee-peak",
     "kind": "procedure_finding",
     "label": "average_E_over_e_prime",
     "t": "2026-09-03T14:30:00Z",
     "procedure_id": "STRESS002",
     "source_type": "stress_echo_report",
-    "report_ref": "DiagnosticReport/p4d-hf-002-report-stress002",
+    "report_ref": "DiagnosticReport/p4d-clin-hf002-report-stress002",
     "anatomy": [
       "heart.left_ventricle",
       "heart.left_atrium"
@@ -1927,13 +1927,13 @@
     "provenance": "measured"
   },
   "stress_tr_peak": {
-    "fhirRef": "Observation/p4d-hf-002-stress-tr-peak",
+    "fhirRef": "Observation/p4d-clin-hf002-stress-tr-peak",
     "kind": "procedure_finding",
     "label": "tricuspid_regurgitation_peak_velocity",
     "t": "2026-09-03T14:30:00Z",
     "procedure_id": "STRESS002",
     "source_type": "stress_echo_report",
-    "report_ref": "DiagnosticReport/p4d-hf-002-report-stress002",
+    "report_ref": "DiagnosticReport/p4d-clin-hf002-report-stress002",
     "anatomy": [
       "pulmonary_arteries",
       "heart.right_ventricle"
@@ -1943,13 +1943,13 @@
     "provenance": "measured"
   },
   "stress_no_wma": {
-    "fhirRef": "Observation/p4d-hf-002-stress-no-wma",
+    "fhirRef": "Observation/p4d-clin-hf002-stress-no-wma",
     "kind": "procedure_finding",
     "label": "inducible_wall_motion_abnormality",
     "t": "2026-09-03T14:30:00Z",
     "procedure_id": "STRESS002",
     "source_type": "stress_echo_report",
-    "report_ref": "DiagnosticReport/p4d-hf-002-report-stress002",
+    "report_ref": "DiagnosticReport/p4d-clin-hf002-report-stress002",
     "anatomy": [
       "heart.left_ventricle",
       "coronary_arteries"
@@ -1959,20 +1959,20 @@
     "provenance": "measured"
   },
   "report_STRESS002": {
-    "fhirRef": "DiagnosticReport/p4d-hf-002-report-stress002",
+    "fhirRef": "DiagnosticReport/p4d-clin-hf002-report-stress002",
     "kind": "procedure_report",
     "label": "DIASTOLIC STRESS ECHOCARDIOGRAM (SUPINE BICYCLE)",
     "t": "2026-09-03T14:30:00Z",
     "provenance": "documented"
   },
   "rhc_ra_rest": {
-    "fhirRef": "Observation/p4d-hf-002-rhc-ra-rest",
+    "fhirRef": "Observation/p4d-clin-hf002-rhc-ra-rest",
     "kind": "procedure_finding",
     "label": "right_atrial_pressure",
     "t": "2026-09-17T15:30:00Z",
     "procedure_id": "RHC002",
     "source_type": "cath_report",
-    "report_ref": "DiagnosticReport/p4d-hf-002-report-rhc002",
+    "report_ref": "DiagnosticReport/p4d-clin-hf002-report-rhc002",
     "anatomy": [
       "heart.right_atrium"
     ],
@@ -1981,13 +1981,13 @@
     "provenance": "measured"
   },
   "rhc_mpap_rest": {
-    "fhirRef": "Observation/p4d-hf-002-rhc-mpap-rest",
+    "fhirRef": "Observation/p4d-clin-hf002-rhc-mpap-rest",
     "kind": "procedure_finding",
     "label": "mean_pulmonary_artery_pressure",
     "t": "2026-09-17T15:30:00Z",
     "procedure_id": "RHC002",
     "source_type": "cath_report",
-    "report_ref": "DiagnosticReport/p4d-hf-002-report-rhc002",
+    "report_ref": "DiagnosticReport/p4d-clin-hf002-report-rhc002",
     "anatomy": [
       "pulmonary_arteries"
     ],
@@ -1996,13 +1996,13 @@
     "provenance": "measured"
   },
   "rhc_pcwp_rest": {
-    "fhirRef": "Observation/p4d-hf-002-rhc-pcwp-rest",
+    "fhirRef": "Observation/p4d-clin-hf002-rhc-pcwp-rest",
     "kind": "procedure_finding",
     "label": "pulmonary_capillary_wedge_pressure",
     "t": "2026-09-17T15:30:00Z",
     "procedure_id": "RHC002",
     "source_type": "cath_report",
-    "report_ref": "DiagnosticReport/p4d-hf-002-report-rhc002",
+    "report_ref": "DiagnosticReport/p4d-clin-hf002-report-rhc002",
     "anatomy": [
       "heart.left_atrium"
     ],
@@ -2011,13 +2011,13 @@
     "provenance": "measured"
   },
   "rhc_co_rest": {
-    "fhirRef": "Observation/p4d-hf-002-rhc-co-rest",
+    "fhirRef": "Observation/p4d-clin-hf002-rhc-co-rest",
     "kind": "procedure_finding",
     "label": "cardiac_output",
     "t": "2026-09-17T15:30:00Z",
     "procedure_id": "RHC002",
     "source_type": "cath_report",
-    "report_ref": "DiagnosticReport/p4d-hf-002-report-rhc002",
+    "report_ref": "DiagnosticReport/p4d-clin-hf002-report-rhc002",
     "anatomy": [
       "heart"
     ],
@@ -2026,13 +2026,13 @@
     "provenance": "measured"
   },
   "rhc_pvr": {
-    "fhirRef": "Observation/p4d-hf-002-rhc-pvr",
+    "fhirRef": "Observation/p4d-clin-hf002-rhc-pvr",
     "kind": "procedure_finding",
     "label": "pulmonary_vascular_resistance",
     "t": "2026-09-17T15:30:00Z",
     "procedure_id": "RHC002",
     "source_type": "cath_report",
-    "report_ref": "DiagnosticReport/p4d-hf-002-report-rhc002",
+    "report_ref": "DiagnosticReport/p4d-clin-hf002-report-rhc002",
     "anatomy": [
       "pulmonary_arteries"
     ],
@@ -2041,13 +2041,13 @@
     "provenance": "measured"
   },
   "rhc_ra_peak": {
-    "fhirRef": "Observation/p4d-hf-002-rhc-ra-peak",
+    "fhirRef": "Observation/p4d-clin-hf002-rhc-ra-peak",
     "kind": "procedure_finding",
     "label": "right_atrial_pressure",
     "t": "2026-09-17T15:30:00Z",
     "procedure_id": "RHC002",
     "source_type": "cath_report",
-    "report_ref": "DiagnosticReport/p4d-hf-002-report-rhc002",
+    "report_ref": "DiagnosticReport/p4d-clin-hf002-report-rhc002",
     "anatomy": [
       "heart.right_atrium"
     ],
@@ -2056,13 +2056,13 @@
     "provenance": "measured"
   },
   "rhc_mpap_peak": {
-    "fhirRef": "Observation/p4d-hf-002-rhc-mpap-peak",
+    "fhirRef": "Observation/p4d-clin-hf002-rhc-mpap-peak",
     "kind": "procedure_finding",
     "label": "mean_pulmonary_artery_pressure",
     "t": "2026-09-17T15:30:00Z",
     "procedure_id": "RHC002",
     "source_type": "cath_report",
-    "report_ref": "DiagnosticReport/p4d-hf-002-report-rhc002",
+    "report_ref": "DiagnosticReport/p4d-clin-hf002-report-rhc002",
     "anatomy": [
       "pulmonary_arteries"
     ],
@@ -2071,13 +2071,13 @@
     "provenance": "measured"
   },
   "rhc_pcwp_peak": {
-    "fhirRef": "Observation/p4d-hf-002-rhc-pcwp-peak",
+    "fhirRef": "Observation/p4d-clin-hf002-rhc-pcwp-peak",
     "kind": "procedure_finding",
     "label": "pulmonary_capillary_wedge_pressure",
     "t": "2026-09-17T15:30:00Z",
     "procedure_id": "RHC002",
     "source_type": "cath_report",
-    "report_ref": "DiagnosticReport/p4d-hf-002-report-rhc002",
+    "report_ref": "DiagnosticReport/p4d-clin-hf002-report-rhc002",
     "anatomy": [
       "heart.left_atrium",
       "heart.left_ventricle"
@@ -2087,13 +2087,13 @@
     "provenance": "measured"
   },
   "rhc_co_peak": {
-    "fhirRef": "Observation/p4d-hf-002-rhc-co-peak",
+    "fhirRef": "Observation/p4d-clin-hf002-rhc-co-peak",
     "kind": "procedure_finding",
     "label": "cardiac_output",
     "t": "2026-09-17T15:30:00Z",
     "procedure_id": "RHC002",
     "source_type": "cath_report",
-    "report_ref": "DiagnosticReport/p4d-hf-002-report-rhc002",
+    "report_ref": "DiagnosticReport/p4d-clin-hf002-report-rhc002",
     "anatomy": [
       "heart"
     ],
@@ -2102,13 +2102,13 @@
     "provenance": "measured"
   },
   "rhc_pcwp_co_slope": {
-    "fhirRef": "Observation/p4d-hf-002-rhc-pcwp-co-slope",
+    "fhirRef": "Observation/p4d-clin-hf002-rhc-pcwp-co-slope",
     "kind": "procedure_finding",
     "label": "pcwp_cardiac_output_slope",
     "t": "2026-09-17T15:30:00Z",
     "procedure_id": "RHC002",
     "source_type": "cath_report",
-    "report_ref": "DiagnosticReport/p4d-hf-002-report-rhc002",
+    "report_ref": "DiagnosticReport/p4d-clin-hf002-report-rhc002",
     "anatomy": [
       "heart.left_ventricle",
       "heart.left_atrium"
@@ -2118,13 +2118,13 @@
     "provenance": "measured"
   },
   "rhc_mpap_co_slope": {
-    "fhirRef": "Observation/p4d-hf-002-rhc-mpap-co-slope",
+    "fhirRef": "Observation/p4d-clin-hf002-rhc-mpap-co-slope",
     "kind": "procedure_finding",
     "label": "mpap_cardiac_output_slope",
     "t": "2026-09-17T15:30:00Z",
     "procedure_id": "RHC002",
     "source_type": "cath_report",
-    "report_ref": "DiagnosticReport/p4d-hf-002-report-rhc002",
+    "report_ref": "DiagnosticReport/p4d-clin-hf002-report-rhc002",
     "anatomy": [
       "pulmonary_arteries"
     ],
@@ -2133,84 +2133,84 @@
     "provenance": "measured"
   },
   "report_RHC002": {
-    "fhirRef": "DiagnosticReport/p4d-hf-002-report-rhc002",
+    "fhirRef": "DiagnosticReport/p4d-clin-hf002-report-rhc002",
     "kind": "procedure_report",
     "label": "RIGHT HEART CATHETERIZATION WITH SUPINE BICYCLE EXERCISE",
     "t": "2026-09-17T15:30:00Z",
     "provenance": "documented"
   },
   "note_pcp_annual": {
-    "fhirRef": "DocumentReference/p4d-hf-002-note-pcp-annual",
+    "fhirRef": "DocumentReference/p4d-clin-hf002-note-pcp-annual",
     "kind": "note",
     "label": "Primary Care - Annual Visit",
     "t": "2026-03-10T14:10:00Z",
     "provenance": "documented"
   },
   "note_pcp_v1": {
-    "fhirRef": "DocumentReference/p4d-hf-002-note-pcp-v1",
+    "fhirRef": "DocumentReference/p4d-clin-hf002-note-pcp-v1",
     "kind": "note",
     "label": "Primary Care - Visit for Exertional Dyspnea",
     "t": "2026-08-10T15:45:00Z",
     "provenance": "documented"
   },
   "note_cards_1": {
-    "fhirRef": "DocumentReference/p4d-hf-002-note-cards-1",
+    "fhirRef": "DocumentReference/p4d-clin-hf002-note-cards-1",
     "kind": "note",
     "label": "Cardiology (HFpEF Clinic) - New Patient Consultation",
     "t": "2026-08-20T16:00:00Z",
     "provenance": "documented"
   },
   "note_cards_2": {
-    "fhirRef": "DocumentReference/p4d-hf-002-note-cards-2",
+    "fhirRef": "DocumentReference/p4d-clin-hf002-note-cards-2",
     "kind": "note",
     "label": "Cardiology (HFpEF Clinic) - Follow-up after CCTA and Stress Echo",
     "t": "2026-09-03T15:40:00Z",
     "provenance": "documented"
   },
   "note_cards_rhc": {
-    "fhirRef": "DocumentReference/p4d-hf-002-note-cards-rhc",
+    "fhirRef": "DocumentReference/p4d-clin-hf002-note-cards-rhc",
     "kind": "note",
     "label": "Cardiology (HFpEF Clinic) - Diagnosis and Treatment Plan after Exercise RHC",
     "t": "2026-09-17T16:50:00Z",
     "provenance": "documented"
   },
   "note_tel": {
-    "fhirRef": "DocumentReference/p4d-hf-002-note-tel",
+    "fhirRef": "DocumentReference/p4d-clin-hf002-note-tel",
     "kind": "note",
     "label": "Nurse Telephone Call - Semaglutide Dose Escalation",
     "t": "2026-10-15T14:15:00Z",
     "provenance": "documented"
   },
   "note_cards_3": {
-    "fhirRef": "DocumentReference/p4d-hf-002-note-cards-3",
+    "fhirRef": "DocumentReference/p4d-clin-hf002-note-cards-3",
     "kind": "note",
     "label": "Cardiology (HFpEF Clinic) - Follow-up",
     "t": "2026-11-19T15:45:00Z",
     "provenance": "documented"
   },
   "order_stress": {
-    "fhirRef": "ServiceRequest/p4d-hf-002-order-stress",
+    "fhirRef": "ServiceRequest/p4d-clin-hf002-order-stress",
     "kind": "order",
     "label": "Diastolic (supine bicycle) stress echocardiography",
     "t": "2026-08-20T15:50:00Z",
     "provenance": "documented"
   },
   "order_rhc": {
-    "fhirRef": "ServiceRequest/p4d-hf-002-order-rhc",
+    "fhirRef": "ServiceRequest/p4d-clin-hf002-order-rhc",
     "kind": "order",
     "label": "Right heart catheterization with supine bicycle exercise",
     "t": "2026-09-03T15:35:00Z",
     "provenance": "documented"
   },
   "order_bmp": {
-    "fhirRef": "ServiceRequest/p4d-hf-002-order-bmp",
+    "fhirRef": "ServiceRequest/p4d-clin-hf002-order-bmp",
     "kind": "order",
     "label": "BMP at 1 and 4 weeks (MRA started)",
     "t": "2026-11-19T15:40:00Z",
     "provenance": "documented"
   },
   "order_exercise": {
-    "fhirRef": "ServiceRequest/p4d-hf-002-order-exercise",
+    "fhirRef": "ServiceRequest/p4d-clin-hf002-order-exercise",
     "kind": "order",
     "label": "Supervised exercise training program (12 weeks)",
     "t": "2026-11-19T15:40:00Z",
