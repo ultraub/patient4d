@@ -89,6 +89,8 @@ function Workspace({ patient = null, encounter = null, height = '100%', embedded
   }, []);
   const data = getDataSource();
   const { init, refresh } = ws;
+  // Stable, so the image viewer does not reload a study on every poll.
+  const dicom = useMemo(() => ({ load: (uid: string) => data.getDicomImageSet(uid), imageUrl: data.dicomImageUrl.bind(data) }), [data]);
 
   // A new launch context (different patient or encounter) restarts the workspace.
   useEffect(() => { void init({ patient, encounter }); }, [init, patient, encounter]);
@@ -227,7 +229,7 @@ function Workspace({ patient = null, encounter = null, height = '100%', embedded
 
       {/* Right: imaging, full height */}
       <Paper elevation={0} sx={(t) => ({ ...cardSx(t), gridColumn: '5', gridRow: '1 / -1', minHeight: 0, overflow: 'hidden' })}>
-        <ImagingPanel patientState={state} activeStudyId={ws.view.activeStudyId} onStudySelect={ws.openStudy} onEvidenceSelect={ws.openEvidence} onHighlight={highlight} resolveAssetUrl={(relative) => data.fileUrl(relative)} />
+        <ImagingPanel patientState={state} activeStudyId={ws.view.activeStudyId} onStudySelect={ws.openStudy} onEvidenceSelect={ws.openEvidence} onHighlight={highlight} resolveAssetUrl={(relative) => data.fileUrl(relative)} dicom={dicom} />
       </Paper>
 
       {/* Copilot: floating panel toggled by the button in the bottom-right corner.

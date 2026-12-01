@@ -154,7 +154,7 @@ class FhirStateEngine:
                 "availableAt": started,
                 "status": "available",
                 "fhirImagingStudyId": study["id"],
-                "viewer": {"kind": "wintehr_dicom", "note": "Open in the WintEHR Imaging tab."},
+                "viewer": {"kind": "wintehr_dicom", "note": "WintEHR image archive"},
                 "evidenceIds": [],
                 "meshAssetIds": [],
             }

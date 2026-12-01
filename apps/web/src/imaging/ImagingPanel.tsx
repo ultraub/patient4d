@@ -3,7 +3,7 @@ import { anatomy, type PatientState } from '@patient4d/contracts';
 import ImageSearchOutlinedIcon from '@mui/icons-material/ImageSearchOutlined';
 import { SectionIconTile } from '../ui/SectionHeader';
 import { SNAP_ITEM, SNAP_LIST, useSnapLists } from '../ui/useSnapToItems';
-import { ImageViewer } from './ImageViewer';
+import { ImageViewer, type DicomImageSource } from './ImageViewer';
 
 export interface ImagingPanelProps {
   patientState: PatientState;
@@ -12,12 +12,14 @@ export interface ImagingPanelProps {
   onEvidenceSelect: (evidenceIds: string[]) => void;
   onHighlight: (anatomyIds: string[]) => void;
   resolveAssetUrl: (relative: string) => string;
+  /** Images held in the host EHR's archive. */
+  dicom?: DicomImageSource;
 }
 
 const when = (iso: string) => new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 
 /** Imaging panel: studies, their structured findings, source images and derived meshes. Placeholder UI for workstream 4. */
-export function ImagingPanel({ patientState, activeStudyId, onStudySelect, onEvidenceSelect, onHighlight, resolveAssetUrl }: ImagingPanelProps) {
+export function ImagingPanel({ patientState, activeStudyId, onStudySelect, onEvidenceSelect, onHighlight, resolveAssetUrl, dicom }: ImagingPanelProps) {
   const panel = useSnapLists<HTMLDivElement>();
   const studies = patientState.imagingStudies;
   const active = studies.find((s) => s.id === activeStudyId) ?? null;
@@ -142,7 +144,7 @@ export function ImagingPanel({ patientState, activeStudyId, onStudySelect, onEvi
           mt: auto keeps it there when the snap layout shortens the list above to end on a whole item. */}
       <Box component="div" sx={{ mt: 'auto', px: 2.5, pt: 1, pb: 2.5, flexShrink: 0, borderTop: 1, borderColor: 'divider' }}>
         <Typography variant="overline">Source images</Typography>
-        <ImageViewer study={active} resolveAssetUrl={resolveAssetUrl} emptyLabel={studies.length ? 'No study selected' : 'No imaging at this timepoint'} />
+        <ImageViewer study={active} resolveAssetUrl={resolveAssetUrl} dicom={dicom} emptyLabel={studies.length ? 'No study selected' : 'No imaging at this timepoint'} />
       </Box>
     </Box>
   );

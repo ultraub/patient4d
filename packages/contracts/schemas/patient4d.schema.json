@@ -120,6 +120,68 @@
         }
       }
     },
+    "DicomImageSet": {
+      "description": "The images of one DICOM study in the WintEHR image archive, grouped by series, as the image viewer pages through them. Image instances only (no SR or SEG). Pixel data is fetched per instance and frame.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "studyInstanceUid",
+        "series"
+      ],
+      "properties": {
+        "studyInstanceUid": {
+          "description": "Bare OID, no urn:oid: prefix.",
+          "type": "string"
+        },
+        "series": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "seriesInstanceUid",
+              "modality",
+              "instances"
+            ],
+            "properties": {
+              "seriesInstanceUid": {
+                "type": "string"
+              },
+              "modality": {
+                "description": "DICOM modality code, e.g. CT, CR, DX, US.",
+                "type": "string"
+              },
+              "instances": {
+                "description": "In instance-number order.",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "sopInstanceUid",
+                    "instanceNumber",
+                    "numberOfFrames"
+                  ],
+                  "properties": {
+                    "sopInstanceUid": {
+                      "type": "string"
+                    },
+                    "instanceNumber": {
+                      "type": "integer"
+                    },
+                    "numberOfFrames": {
+                      "description": "More than 1 for multi-frame objects such as echo cine loops.",
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "EvidenceReference": {
       "description": "Pointer to the source of a finding. Every evidenceId used anywhere in a PatientState resolves to one of these in PatientState.evidence.",
       "type": "object",

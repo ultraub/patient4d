@@ -15,7 +15,7 @@ from typing import Any
 from fastapi import Body, FastAPI, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from p4d import contracts
@@ -23,7 +23,7 @@ from p4d.agent import Agent, MockAgent, validate_agent_response
 from p4d.agent.suggestions import validate_suggestions
 from p4d.anatomy import get_registry
 from p4d.clinical_state import ClinicalStateEngine, FhirStateEngine, ReferenceCaseEngine
-from p4d.ehr import EHRAdapter, FixtureEHRAdapter, WintEHRAdapter
+from p4d.ehr import EHRAdapter, FixtureEHRAdapter, WintEHRAdapter, WintEHRImageArchive
 from p4d.errors import P4DError
 from p4d.imaging import FixtureImagingEngine, ImagingEngine
 from p4d.settings import Settings, get_settings
@@ -39,6 +39,7 @@ class Services:
         ehr: EHRAdapter | None = None,
         imaging: ImagingEngine | None = None,
         agent: Agent | None = None,
+        image_archive: WintEHRImageArchive | None = None,
     ):
         self.settings = settings
         self.registry = get_registry()
@@ -50,6 +51,10 @@ class Services:
             self.ehr = WintEHRAdapter(settings.fhir_base_url, settings.wintehr_ui_url, settings.fhir_bearer_token)
         else:
             self.ehr = FixtureEHRAdapter(settings.fixtures_dir)
+        # Source images of studies that live in WintEHR's archive. Fixture studies carry static images instead.
+        self.image_archive = image_archive
+        if image_archive is None and settings.ehr_mode == "wintehr":
+            self.image_archive = WintEHRImageArchive(settings.wintehr_api_url, settings.fhir_bearer_token)
         self.curated = ReferenceCaseEngine(settings.fixtures_dir, self.imaging, self.registry)
         self.generic = FhirStateEngine(self.ehr, self.registry)
         # Workstream 1: P4D_AGENT_MODE=llm selects the Claude agent (p4d/agent/llm_agent.py).
@@ -115,9 +120,10 @@ def create_app(
     ehr: EHRAdapter | None = None,
     imaging: ImagingEngine | None = None,
     agent: Agent | None = None,
+    image_archive: WintEHRImageArchive | None = None,
 ) -> FastAPI:
     settings = settings or get_settings()
-    services = Services(settings, ehr, imaging, agent)
+    services = Services(settings, ehr, imaging, agent, image_archive)
     app = FastAPI(title="Patient4D API", version=contracts.schema_version())
     app.state.services = services
     app.add_middleware(
@@ -206,6 +212,28 @@ def create_app(
             if study.get("statusMessage"):
                 result["warnings"] = [study["statusMessage"]]
         return contracts.validate("IngestResult", result)
+
+    def _archive() -> WintEHRImageArchive:
+        if services.image_archive is None:
+            raise P4DError("ehr_unavailable", "No image archive is connected (Patient4D is not in WintEHR mode).")
+        return services.image_archive
+
+    @app.get("/api/dicom/studies/{study_uid}")
+    async def dicom_image_set(study_uid: str) -> dict[str, Any]:
+        return contracts.validate("DicomImageSet", await _archive().image_set(study_uid))
+
+    @app.get("/api/dicom/studies/{study_uid}/series/{series_uid}/instances/{sop_uid}/image")
+    async def dicom_image(
+        study_uid: str,
+        series_uid: str,
+        sop_uid: str,
+        frame: int = Query(1, ge=1, le=10000),
+        windowCenter: int | None = Query(None, ge=-5000, le=50000),
+        windowWidth: int | None = Query(None, ge=1, le=100000),
+    ) -> Response:
+        content, media_type = await _archive().image(study_uid, series_uid, sop_uid, frame, windowCenter, windowWidth)
+        # Instances are immutable once in the archive, so the browser may keep a frame.
+        return Response(content, media_type=media_type, headers={"Cache-Control": "private, max-age=3600"})
 
     @app.post("/api/imaging/ingest")
     async def ingest(payload: dict[str, Any] = Body(...)) -> dict[str, Any]:

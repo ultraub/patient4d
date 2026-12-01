@@ -28,6 +28,8 @@ class Settings:
     ehr_mode: str = field(default_factory=lambda: os.getenv("P4D_EHR_MODE", "fixture"))
     fhir_base_url: str = field(default_factory=lambda: os.getenv("P4D_FHIR_BASE_URL", "http://localhost:8888/fhir"))
     fhir_bearer_token: str = field(default_factory=lambda: os.getenv("P4D_FHIR_BEARER_TOKEN", ""))
+    # WintEHR's backend API, for its read-only image archive proxy (/api/dicom).
+    wintehr_api_url: str = field(default_factory=lambda: os.getenv("P4D_WINTEHR_API_URL", "http://localhost:8000"))
     # Browser-facing WintEHR URL, used only to build "back to chart" links.
     wintehr_ui_url: str = field(default_factory=lambda: os.getenv("P4D_WINTEHR_UI_URL", "http://localhost:3000"))
     agent_mode: str = field(default_factory=lambda: os.getenv("P4D_AGENT_MODE", "mock"))

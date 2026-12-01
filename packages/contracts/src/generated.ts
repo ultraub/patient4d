@@ -118,6 +118,36 @@ export interface DicomReference {
   frameNumber?: number;
 }
 /**
+ * The images of one DICOM study in the WintEHR image archive, grouped by series, as the image viewer pages through them. Image instances only (no SR or SEG). Pixel data is fetched per instance and frame.
+ *
+ * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema
+ * via the `definition` "DicomImageSet".
+ */
+export interface DicomImageSet {
+  /**
+   * Bare OID, no urn:oid: prefix.
+   */
+  studyInstanceUid: string;
+  series: {
+    seriesInstanceUid: string;
+    /**
+     * DICOM modality code, e.g. CT, CR, DX, US.
+     */
+    modality: string;
+    /**
+     * In instance-number order.
+     */
+    instances: {
+      sopInstanceUid: string;
+      instanceNumber: number;
+      /**
+       * More than 1 for multi-frame objects such as echo cine loops.
+       */
+      numberOfFrames: number;
+    }[];
+  }[];
+}
+/**
  * Pointer to the source of a finding. Every evidenceId used anywhere in a PatientState resolves to one of these in PatientState.evidence.
  *
  * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema

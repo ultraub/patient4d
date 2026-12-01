@@ -2,6 +2,7 @@ import type {
   AgentRequest,
   AgentResponse,
   AgentSuggestions,
+  DicomImageSet,
   ImagingEvidenceBundle,
   IngestResult,
   PatientContext,
@@ -152,6 +153,14 @@ export class FixtureDataSource implements DataSource {
     const response = entry && byName(agentFiles, entry.file);
     if (!response) throw new DataError('agent_unavailable', 'No scripted answer for this stage');
     return { ...response, id: `${response.id}-${Date.now()}`, patientStateVersion: this.stage, generatedAt: new Date().toISOString() };
+  }
+
+  async getDicomImageSet(): Promise<DicomImageSet> {
+    throw new DataError('ehr_unavailable', 'No image archive in fixture mode. Fixture studies carry their own images.');
+  }
+
+  dicomImageUrl() {
+    return '';
   }
 
   fileUrl(relative: string) {

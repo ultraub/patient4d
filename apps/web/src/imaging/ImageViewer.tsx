@@ -1,11 +1,20 @@
-import { Box, Typography } from '@mui/material';
-import type { ReactNode } from 'react';
-import type { ImagingStudy } from '@patient4d/contracts';
+import { Box, Button, Slider, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
+import { useEffect, useMemo, useRef, useState, type ReactNode, type WheelEvent } from 'react';
+import type { DicomImageSet, ImagingStudy } from '@patient4d/contracts';
+import type { DicomFrameRef } from '../data/DataSource';
+
+/** Where archive images come from (the workspace passes its DataSource). */
+export interface DicomImageSource {
+  load: (studyInstanceUid: string) => Promise<DicomImageSet>;
+  imageUrl: (ref: DicomFrameRef) => string;
+}
 
 export interface ImageViewerProps {
   /** The study to show, or null for an empty frame. */
   study: ImagingStudy | null;
   resolveAssetUrl: (relative: string) => string;
+  /** Images held in the host EHR's archive (viewer.kind = "wintehr_dicom"). Without it those studies show a pointer to the archive. */
+  dicom?: DicomImageSource;
   /** Text in the empty frame when there is no study. */
   emptyLabel?: string;
 }
@@ -35,10 +44,10 @@ const FrameText = ({ children }: { children: ReactNode }) => (
  * for a DICOM viewer (workstream 4) without touching the panel around it.
  * Always renders the same fixed-size frame, whatever the study (or none).
  *   viewer.kind = "static"        pre-rendered images (this scaffold)
- *   viewer.kind = "wintehr_dicom" images live in WintEHR's PACS; link out for now
+ *   viewer.kind = "wintehr_dicom" images in WintEHR's archive, paged one frame at a time
  *   viewer.kind = "none"          report only
  */
-export function ImageViewer({ study, resolveAssetUrl, emptyLabel = 'No study selected' }: ImageViewerProps) {
+export function ImageViewer({ study, resolveAssetUrl, dicom, emptyLabel = 'No study selected' }: ImageViewerProps) {
   if (!study) return <Frame><FrameText>{emptyLabel}</FrameText></Frame>;
   const viewer = study.viewer ?? { kind: 'none' as const };
   if (viewer.kind === 'static' && viewer.imageUrls?.length) {
@@ -55,6 +64,9 @@ export function ImageViewer({ study, resolveAssetUrl, emptyLabel = 'No study sel
       </Frame>
     );
   }
+  if (viewer.kind === 'wintehr_dicom' && study.dicom && dicom) {
+    return <ArchiveViewer key={study.dicom.studyInstanceUid} studyInstanceUid={study.dicom.studyInstanceUid} description={study.description} source={dicom} />;
+  }
   if (viewer.kind === 'wintehr_dicom') {
     return (
       <Frame>
@@ -65,4 +77,176 @@ export function ImageViewer({ study, resolveAssetUrl, emptyLabel = 'No study sel
     );
   }
   return <Frame><FrameText>No images for this study. The report is shown below.</FrameText></Frame>;
+}
+
+// ---- Archive images ---------------------------------------------------------
+
+/** CT window presets (Hounsfield units). Other modalities use the archive's default rendering. */
+const CT_WINDOWS = {
+  soft: { label: 'Soft tissue', center: 40, width: 400 },
+  lung: { label: 'Lung', center: -600, width: 1500 },
+} as const;
+type CtWindow = keyof typeof CT_WINDOWS;
+
+/** Wheel distance (px) per image step, so a trackpad does not race through a CT. */
+const WHEEL_STEP = 40;
+
+const overlaySx = { position: 'absolute', zIndex: 1, bgcolor: 'rgba(11,15,20,0.72)', borderRadius: 1 } as const;
+
+type Load = { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; set: DicomImageSet };
+
+/** Index of the series to open first: the one with the most images (the axial stack rather than a scout). */
+function defaultSeries(set: DicomImageSet): number {
+  const sizes = set.series.map((s) => s.instances.reduce((n, i) => n + i.numberOfFrames, 0));
+  return sizes.indexOf(Math.max(...sizes));
+}
+
+function ArchiveViewer({ studyInstanceUid, description, source }: { studyInstanceUid: string; description: string; source: DicomImageSource }) {
+  const [load, setLoad] = useState<Load>({ status: 'loading' });
+  const [seriesIndex, setSeriesIndex] = useState(0);
+  const [position, setPosition] = useState(0);
+  const [ctWindow, setCtWindow] = useState<CtWindow>('soft');
+  const [failed, setFailed] = useState<string | null>(null);
+  const wheel = useRef(0);
+
+  useEffect(() => {
+    let live = true;
+    source.load(studyInstanceUid).then(
+      (set) => {
+        if (!live) return;
+        const first = set.series.length ? defaultSeries(set) : 0;
+        const count = set.series[first]?.instances.reduce((n, i) => n + i.numberOfFrames, 0) ?? 0;
+        setSeriesIndex(first);
+        // A CT opens mid-stack, where the anatomy is; other studies at their first image.
+        setPosition(set.series[first]?.modality === 'CT' ? Math.floor(count / 2) : 0);
+        setLoad({ status: 'ready', set });
+      },
+      (error: Error) => live && setLoad({ status: 'error', message: error.message }),
+    );
+    return () => {
+      live = false;
+    };
+  }, [studyInstanceUid, source]);
+
+  const series = load.status === 'ready' ? load.set.series[seriesIndex] : undefined;
+  // One entry per displayable image: each frame of each instance, in instance order.
+  const images = useMemo(
+    () => series?.instances.flatMap((instance) => Array.from({ length: instance.numberOfFrames }, (_, f) => ({ instance, frame: f + 1 }))) ?? [],
+    [series],
+  );
+  const isCt = series?.modality === 'CT';
+  const urlAt = (index: number) => {
+    const image = images[index];
+    if (!series || !image) return '';
+    const window = isCt ? CT_WINDOWS[ctWindow] : undefined;
+    return source.imageUrl({
+      studyInstanceUid,
+      seriesInstanceUid: series.seriesInstanceUid,
+      sopInstanceUid: image.instance.sopInstanceUid,
+      frame: image.frame,
+      ...(window ? { window: { center: window.center, width: window.width } } : {}),
+    });
+  };
+  const current = Math.min(position, Math.max(images.length - 1, 0));
+  const src = urlAt(current);
+
+  // Warm the neighbours so stepping through a stack does not flash.
+  useEffect(() => {
+    for (const index of [current - 1, current + 1]) {
+      const url = urlAt(index);
+      if (url) new Image().src = url;
+    }
+    // urlAt is derived from the values below.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [current, images, ctWindow]);
+
+  if (load.status === 'loading') return <Frame><FrameText>Loading images from the WintEHR image archive…</FrameText></Frame>;
+  if (load.status === 'error') return <Frame><FrameText>Could not load the images: {load.message}</FrameText></Frame>;
+  if (!series || images.length === 0) return <Frame><FrameText>The WintEHR image archive has no images for this study.</FrameText></Frame>;
+
+  const step = (delta: number) => {
+    setFailed(null);
+    setPosition(Math.max(0, Math.min(images.length - 1, current + delta)));
+  };
+  const onWheel = (event: WheelEvent) => {
+    if (images.length < 2) return;
+    wheel.current += event.deltaY;
+    const steps = Math.trunc(wheel.current / WHEEL_STEP);
+    if (steps) {
+      wheel.current -= steps * WHEEL_STEP;
+      step(steps);
+    }
+  };
+  const multiFrame = series.instances.length === 1 && images.length > 1;
+  const counter = `${multiFrame ? 'Frame' : 'Image'} ${current + 1} / ${images.length}`;
+
+  return (
+    <Frame>
+      <Box component="div" onWheel={onWheel} sx={{ position: 'absolute', inset: 0 }}>
+        {failed === src ? (
+          <Box component="div" sx={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', px: 2 }}>
+            <FrameText>This image could not be loaded from the archive.</FrameText>
+          </Box>
+        ) : (
+          <Box
+            component="img"
+            src={src}
+            alt={`${description}, ${series.modality} ${counter.toLowerCase()}`}
+            onError={() => setFailed(src)}
+            sx={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
+          />
+        )}
+      </Box>
+
+      {load.set.series.length > 1 && (
+        <Box component="div" sx={{ ...overlaySx, top: 6, left: 6, display: 'flex', gap: 0.5, p: 0.25 }}>
+          {load.set.series.map((s, index) => (
+            <Button
+              key={s.seriesInstanceUid}
+              size="small"
+              variant={index === seriesIndex ? 'contained' : 'text'}
+              onClick={() => {
+                setFailed(null);
+                setSeriesIndex(index);
+                setPosition(0);
+              }}
+              sx={{ minWidth: 0, px: 1, py: 0, fontSize: 11, lineHeight: '20px' }}
+            >
+              {`${s.modality} ${index + 1}`}
+            </Button>
+          ))}
+        </Box>
+      )}
+
+      {isCt && (
+        <ToggleButtonGroup
+          size="small"
+          exclusive
+          value={ctWindow}
+          onChange={(_, value: CtWindow | null) => value && setCtWindow(value)}
+          aria-label="CT window"
+          sx={{ ...overlaySx, top: 6, right: 6, '& .MuiToggleButton-root': { px: 1, py: 0, fontSize: 11, lineHeight: '20px', border: 0 } }}
+        >
+          {(Object.keys(CT_WINDOWS) as CtWindow[]).map((key) => (
+            <ToggleButton key={key} value={key}>{CT_WINDOWS[key].label}</ToggleButton>
+          ))}
+        </ToggleButtonGroup>
+      )}
+
+      <Box component="div" sx={{ ...overlaySx, left: 6, right: 6, bottom: 6, display: 'flex', alignItems: 'center', gap: 1.5, px: 1.25 }}>
+        <Typography variant="caption" sx={{ color: muted, whiteSpace: 'nowrap', minWidth: 92, textAlign: 'left' }}>{counter}</Typography>
+        {images.length > 1 && (
+          <Slider
+            size="small"
+            min={0}
+            max={images.length - 1}
+            value={current}
+            onChange={(_, value) => step((value as number) - current)}
+            aria-label={multiFrame ? 'Frame' : 'Image'}
+            sx={{ py: 1 }}
+          />
+        )}
+      </Box>
+    </Frame>
+  );
 }

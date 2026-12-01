@@ -4,13 +4,14 @@ import {
   type AgentResponse,
   type AgentSuggestions,
   type ContractName,
+  type DicomImageSet,
   type ImagingEvidenceBundle,
   type IngestResult,
   type PatientContext,
   type PatientState,
   type SuggestionRequest,
 } from '@patient4d/contracts';
-import { DataError, type DataSource, type DemoStep } from './DataSource';
+import { DataError, type DataSource, type DemoStep, type DicomFrameRef } from './DataSource';
 
 /** Talks to the Patient4D API. The base is relative, so it works standalone and under a proxy sub-path. */
 export class ApiDataSource implements DataSource {
@@ -80,6 +81,20 @@ export class ApiDataSource implements DataSource {
 
   suggest(request: SuggestionRequest) {
     return this.request<AgentSuggestions>('/agent/suggestions', { method: 'POST', body: JSON.stringify(request) }, 'AgentSuggestions');
+  }
+
+  getDicomImageSet(studyInstanceUid: string) {
+    return this.request<DicomImageSet>(`/dicom/studies/${encodeURIComponent(studyInstanceUid)}`, undefined, 'DicomImageSet');
+  }
+
+  dicomImageUrl({ studyInstanceUid, seriesInstanceUid, sopInstanceUid, frame, window }: DicomFrameRef) {
+    const query = new URLSearchParams({ frame: String(frame) });
+    if (window) {
+      query.set('windowCenter', String(Math.round(window.center)));
+      query.set('windowWidth', String(Math.round(window.width)));
+    }
+    const path = [studyInstanceUid, 'series', seriesInstanceUid, 'instances', sopInstanceUid].map(encodeURIComponent).join('/');
+    return `${this.base}/dicom/studies/${path}/image?${query}`;
   }
 
   fileUrl(relative: string) {

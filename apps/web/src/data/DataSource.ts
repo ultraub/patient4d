@@ -2,6 +2,7 @@ import type {
   AgentRequest,
   AgentResponse,
   AgentSuggestions,
+  DicomImageSet,
   ImagingEvidenceBundle,
   IngestResult,
   PatientContext,
@@ -16,6 +17,16 @@ export interface DemoStep {
   label: string;
   available_at: string;
   released: boolean;
+}
+
+/** One frame of one instance in the host EHR's image archive. */
+export interface DicomFrameRef {
+  studyInstanceUid: string;
+  seriesInstanceUid: string;
+  sopInstanceUid: string;
+  /** 1-based. */
+  frame: number;
+  window?: { center: number; width: number };
 }
 
 /** Error carrying an ApiError code so the UI can react to specific failures. */
@@ -47,6 +58,10 @@ export interface DataSource {
   ask(request: AgentRequest): Promise<AgentResponse>;
   /** Questions the agent suggests the clinician consider at this timepoint (workstream 1). */
   suggest(request: SuggestionRequest): Promise<AgentSuggestions>;
+  /** The images of a study in the host EHR's image archive. Rejects with ehr_unavailable when there is none. */
+  getDicomImageSet(studyInstanceUid: string): Promise<DicomImageSet>;
+  /** URL of one frame of an archive image, for an <img>. Window values apply to grayscale single-frame images. */
+  dicomImageUrl(ref: DicomFrameRef): string;
   /** Resolve a relative asset path (mesh, image) from a contract to a URL the browser can load. */
   fileUrl(relative: string): string;
 }
