@@ -7,6 +7,9 @@ body is an ApiError.
 
 from __future__ import annotations
 
+import asyncio
+import inspect
+import json
 import os
 from dataclasses import asdict
 from datetime import UTC, datetime
@@ -15,7 +18,7 @@ from typing import Any
 from fastapi import Body, FastAPI, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 from p4d import contracts
@@ -249,8 +252,7 @@ def create_app(
     async def asset_file(asset_id: str) -> FileResponse:
         return FileResponse(services.imaging.asset_path(asset_id), media_type="model/gltf-binary")
 
-    @app.post("/api/agent/chat")
-    async def agent_chat(payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
+    async def _chat_request(payload: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
         request = _body("AgentRequest", payload)
         patient_id = request["patientId"]
         current = services.store.version(patient_id)
@@ -262,11 +264,17 @@ def create_app(
             )
         # The agent only ever sees the state cut to the selected timepoint.
         state = await services.state(patient_id, _timepoint(request.get("selectedTimepoint"), "selectedTimepoint"))
+        return request, state
+
+    async def _answer(request: dict[str, Any], state: dict[str, Any], on_event: Any = None) -> dict[str, Any]:
         warnings: list[str] = []
         try:
             if services.agent is None:
                 raise P4DError("agent_unavailable", "No LLM agent is configured (P4D_AGENT_MODE=llm has no implementation yet)")
-            response = await services.agent.respond(request, state)
+            if on_event is not None and "on_event" in inspect.signature(services.agent.respond).parameters:
+                response = await services.agent.respond(request, state, on_event=on_event)
+            else:
+                response = await services.agent.respond(request, state)
         except P4DError as exc:
             if exc.code != "agent_unavailable" or os.getenv("P4D_AGENT_FALLBACK_TO_MOCK", "true").lower() != "true":
                 raise
@@ -276,6 +284,41 @@ def create_app(
         if warnings:
             response["warnings"] = [*warnings, *response.get("warnings", [])]
         return response
+
+    @app.post("/api/agent/chat")
+    async def agent_chat(payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
+        request, state = await _chat_request(payload)
+        return await _answer(request, state)
+
+    @app.post("/api/agent/chat/stream")
+    async def agent_chat_stream(payload: dict[str, Any] = Body(...)) -> StreamingResponse:
+        """Workstream 1: the same answer as /api/agent/chat, streamed as server-sent events (AgentStreamEvent):
+        the model's thinking and each step as they happen, then the validated AgentResponse. Request errors
+        (invalid body, stale version) are returned as ordinary JSON errors before the stream starts."""
+        request, state = await _chat_request(payload)
+        queue: asyncio.Queue[dict[str, Any] | None] = asyncio.Queue()
+
+        async def run() -> None:
+            try:
+                response = await _answer(request, state, on_event=queue.put)
+                await queue.put({"type": "answer", "response": response})
+            except P4DError as exc:
+                await queue.put({"type": "error", "code": exc.code, "message": exc.message})
+            except Exception as exc:  # never leave the client waiting on a broken stream
+                await queue.put({"type": "error", "code": "internal", "message": f"The copilot failed: {exc}"})
+            finally:
+                await queue.put(None)
+
+        async def events():
+            task = asyncio.create_task(run())
+            try:
+                while (event := await queue.get()) is not None:
+                    yield f"data: {json.dumps(event, default=str)}\n\n"
+            finally:
+                task.cancel()
+
+        return StreamingResponse(events(), media_type="text/event-stream",
+                                 headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
     @app.post("/api/agent/suggestions")
     async def agent_suggestions(payload: dict[str, Any] = Body(...)) -> dict[str, Any]:

@@ -11,6 +11,7 @@ Configuration (environment, or a local untracked .env at the repo root):
   ANTHROPIC_API_KEY   required in llm mode
   CLAUDE_MODEL        default claude-sonnet-5-5
   CLAUDE_EFFORT       default low (low | medium | high)
+  CLAUDE_STREAM_EFFORT  effort for streamed answers that show thinking, default high
   P4D_AGENT_TIMEOUT   seconds per model call, default 60
 
 Any provider failure raises P4DError("agent_unavailable") so the API falls back
@@ -23,6 +24,7 @@ import json
 import logging
 import os
 import time
+from collections.abc import Awaitable, Callable
 from datetime import UTC, datetime
 from typing import Any
 from uuid import uuid4
@@ -31,6 +33,7 @@ import anthropic
 from dotenv import load_dotenv
 
 from p4d.agent.fhir_reader import READ_FHIR_SOURCE_TOOL, FhirReader
+from p4d.agent.progress import step_label
 from p4d.agent.prompts import SUBMIT_ANSWER_TOOL, SYSTEM_PROMPT
 from p4d.agent.suggestions import SUBMIT_SUGGESTIONS_TOOL, SUGGEST_INSTRUCTIONS
 from p4d.agent.suggestions import build as build_suggestions
@@ -42,6 +45,9 @@ from p4d.llm import default_client
 from p4d.settings import REPO_ROOT
 
 log = logging.getLogger(__name__)
+
+# Receives streamed progress: {"type": "thinking", "text": ...} or {"type": "step", "label": ...}.
+OnEvent = Callable[[dict[str, Any]], Awaitable[None]]
 
 load_dotenv(REPO_ROOT / ".env", override=False)
 
@@ -103,6 +109,9 @@ class LLMAgent:
         self._ehr = ehr  # when set, the model may read the FHIR resources behind its evidence
         self.model = model or os.getenv("CLAUDE_MODEL", "claude-sonnet-5-5")
         self.effort = effort or os.getenv("CLAUDE_EFFORT", "low")
+        # Streamed answers show the model's thinking. At low effort Sonnet 5.5 usually skips thinking on these
+        # questions, so the streamed path defaults to high (first thinking in ~2-5 s, full answer ~11-17 s).
+        self.stream_effort = effort or os.getenv("CLAUDE_STREAM_EFFORT", "high")
         self.timeout = timeout or float(os.getenv("P4D_AGENT_TIMEOUT", "60"))
         self.tools = [t for t in tool_definitions() if t["name"] not in _SKIP_TOOLS]
         if ehr is not None:
@@ -147,19 +156,22 @@ class LLMAgent:
         self._suggestion_cache[key] = payload
         return payload
 
+    def _kwargs(self, messages: list[dict[str, Any]], tools: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+        return {
+            "model": self.model,
+            "max_tokens": 8000,
+            "system": SYSTEM_PROMPT,
+            "tools": tools if tools is not None else self.tools,
+            "messages": messages,
+            "output_config": {"effort": self.effort},
+            "cache_control": {"type": "ephemeral"},
+            "betas": ["server-side-fallback-2026-07-01"],
+            "fallbacks": "default",
+        }
+
     async def _call(self, messages: list[dict[str, Any]], tools: list[dict[str, Any]] | None = None) -> Any:
         try:
-            response = await self._get_client().beta.messages.create(
-                model=self.model,
-                max_tokens=8000,
-                system=SYSTEM_PROMPT,
-                tools=tools if tools is not None else self.tools,
-                messages=messages,
-                output_config={"effort": self.effort},
-                cache_control={"type": "ephemeral"},
-                betas=["server-side-fallback-2026-07-01"],
-                fallbacks="default",
-            )
+            response = await self._get_client().beta.messages.create(**self._kwargs(messages, tools))
         except anthropic.APIStatusError as exc:
             raise P4DError("agent_unavailable", f"Claude API error {exc.status_code}") from exc
         except anthropic.APIConnectionError as exc:  # includes timeouts
@@ -168,7 +180,36 @@ class LLMAgent:
             raise P4DError("agent_unavailable", "The model declined to answer")
         return response
 
-    async def respond(self, request: dict[str, Any], state: dict[str, Any]) -> dict[str, Any]:
+    async def _call_streaming(self, messages: list[dict[str, Any]], on_event: OnEvent) -> Any:
+        """Same request, streamed, with the model's thinking summaries passed to `on_event` as they arrive.
+        Sonnet 5.5 thinks adaptively by default; `display: summarized` makes the thinking text visible
+        (it is empty by default). Thinking blocks stay in `response.content` and go back unchanged."""
+        kwargs = {**self._kwargs(messages), "output_config": {"effort": self.stream_effort},
+                  "thinking": {"type": "adaptive", "display": "summarized"}}
+        started_block = False
+        try:
+            async with self._get_client().beta.messages.stream(**kwargs) as stream:
+                async for event in stream:
+                    if event.type == "content_block_start" and getattr(event.content_block, "type", "") == "thinking":
+                        if started_block:
+                            await on_event({"type": "thinking", "text": "\n\n"})
+                        started_block = True
+                    elif event.type == "content_block_delta" and getattr(event.delta, "type", "") == "thinking_delta":
+                        if event.delta.thinking:
+                            await on_event({"type": "thinking", "text": event.delta.thinking})
+                response = await stream.get_final_message()
+        except anthropic.APIStatusError as exc:
+            raise P4DError("agent_unavailable", f"Claude API error {exc.status_code}") from exc
+        except anthropic.APIConnectionError as exc:
+            raise P4DError("agent_unavailable", "Claude API unreachable or timed out") from exc
+        if response.stop_reason == "refusal":
+            raise P4DError("agent_unavailable", "The model declined to answer")
+        return response
+
+    async def respond(self, request: dict[str, Any], state: dict[str, Any],
+                      on_event: OnEvent | None = None) -> dict[str, Any]:
+        """Answer the question. With `on_event`, the model's thinking and each step it takes are streamed
+        to it as they happen ({"type": "thinking", "text"} / {"type": "step", "label"})."""
         started = time.monotonic()
         tools = ToolContext(state)
         reader = FhirReader(self._ehr, state) if self._ehr is not None else None
@@ -177,7 +218,7 @@ class LLMAgent:
         nudged = False
 
         for _ in range(MAX_ROUNDS):
-            response = await self._call(messages)
+            response = await (self._call_streaming(messages, on_event) if on_event else self._call(messages))
             tool_uses = [b for b in response.content if b.type == "tool_use"]
             if not tool_uses:
                 text = "".join(b.text for b in response.content if b.type == "text").strip()
@@ -193,6 +234,10 @@ class LLMAgent:
 
             results = []
             for block in tool_uses:
+                if on_event is not None:
+                    await on_event({"type": "step", "label": step_label(
+                        block.name, block.input if isinstance(block.input, dict) else {}, state,
+                        self._ehr.source if self._ehr is not None else None)})
                 if block.name == "submit_answer":
                     answer = block.input if isinstance(block.input, dict) else None
                     results.append({"type": "tool_result", "tool_use_id": block.id, "content": "Answer received."})
@@ -251,6 +296,8 @@ class LLMAgent:
             "followUpQuestions": [q for q in answer.get("followUpQuestions", []) if isinstance(q, str)],
         }
         if reader is not None:
+            if on_event is not None:
+                await on_event({"type": "step", "label": "Checking the cited sources in the EHR"})
             # Confirm in the EHR that what the answer cites exists there (one search per resource type).
             response["fhirSources"] = await reader.check(cited)
         return response
