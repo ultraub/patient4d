@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Alert, Button, Chip, Stack, Typography } from '@mui/material';
 import type { VisualLayer } from '@patient4d/contracts';
+import { AvatarControls, type AvatarMode } from '../avatar/AvatarControls';
 import { PatientAvatar } from '../avatar/PatientAvatar';
 import { initialView, runCommands, type CommandLogEntry } from '../state/visualCommands';
 import { INVALID_COMMANDS, STATE_FIXTURES, VALID_COMMANDS } from './fixtures';
@@ -12,6 +13,7 @@ export function AvatarHarness() {
   const [view, setView] = useState(initialView);
   const [log, setLog] = useState<CommandLogEntry[]>([]);
   const [evidence, setEvidence] = useState<string[]>([]);
+  const [mode, setMode] = useState<AvatarMode>('avatar');
   const state = STATE_FIXTURES.find((f) => f.id === fixtureId)!.state;
   const send = (command: unknown) => {
     // A fresh copy per send, so repeating a command (e.g. focus_anatomy after panning away) reaches the avatar again.
@@ -48,17 +50,34 @@ export function AvatarHarness() {
         </Stack>
       }
     >
+      <div style={{ display: 'flex', height: '100%', minHeight: 0 }}>
+      <div style={{ width: 300, flexShrink: 0, display: 'flex', flexDirection: 'column', minHeight: 0, borderRight: '1px solid rgba(0,0,0,0.12)' }}>
+        <AvatarControls
+          patientState={state}
+          mode={mode}
+          onModeChange={setMode}
+          visualLayer={view.layer}
+          onLayerChange={(layer: VisualLayer) => setView({ ...view, layer })}
+          selectedAnatomy={view.selectedAnatomyId}
+          highlightedAnatomy={view.highlightedAnatomyIds}
+          onAnatomySelect={(id) => setView({ ...view, selectedAnatomyId: id })}
+        />
+      </div>
+      <div style={{ flex: 1, minWidth: 0, minHeight: 0 }}>
       <PatientAvatar
         patientState={state}
         selectedAnatomy={view.selectedAnatomyId}
         visualLayer={view.layer}
+        mode={mode}
+        onModeChange={setMode}
         highlightedAnatomy={view.highlightedAnatomyIds}
         visualCommand={(last?.command as never) ?? null}
         onAnatomySelect={(id) => setView({ ...view, selectedAnatomyId: id })}
         onEvidenceSelect={setEvidence}
-        onLayerChange={(layer: VisualLayer) => setView({ ...view, layer })}
         resolveAssetUrl={(relative) => `${import.meta.env.BASE_URL}${relative}`}
       />
+      </div>
+      </div>
     </HarnessShell>
   );
 }

@@ -450,6 +450,14 @@
         "q-hypoxemia"
       ]
     },
+    "trachea": {
+      "anatomyId": "trachea",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "assessment": "not_assessed",
+      "findingIds": [],
+      "unresolvedQuestionIds": []
+    },
     "esophagus": {
       "anatomyId": "esophagus",
       "severity": "unknown",
@@ -468,6 +476,38 @@
         "q-renal"
       ]
     },
+    "liver": {
+      "anatomyId": "liver",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "assessment": "not_assessed",
+      "findingIds": [],
+      "unresolvedQuestionIds": []
+    },
+    "bowel": {
+      "anatomyId": "bowel",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "assessment": "not_assessed",
+      "findingIds": [],
+      "unresolvedQuestionIds": []
+    },
+    "bowel.small_intestine": {
+      "anatomyId": "bowel.small_intestine",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "assessment": "not_assessed",
+      "findingIds": [],
+      "unresolvedQuestionIds": []
+    },
+    "bowel.large_intestine": {
+      "anatomyId": "bowel.large_intestine",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "assessment": "not_assessed",
+      "findingIds": [],
+      "unresolvedQuestionIds": []
+    },
     "kidneys": {
       "anatomyId": "kidneys",
       "severity": "unknown",
@@ -477,6 +517,14 @@
       "unresolvedQuestionIds": [
         "q-renal"
       ]
+    },
+    "upper_extremities": {
+      "anatomyId": "upper_extremities",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "assessment": "not_assessed",
+      "findingIds": [],
+      "unresolvedQuestionIds": []
     },
     "lower_extremities": {
       "anatomyId": "lower_extremities",

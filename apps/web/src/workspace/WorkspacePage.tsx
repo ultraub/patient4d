@@ -4,6 +4,7 @@ import ChatIcon from '@mui/icons-material/Chat';
 import ForumOutlinedIcon from '@mui/icons-material/ForumOutlined';
 import CloseIcon from '@mui/icons-material/Close';
 import { anatomy, type VisualCommand } from '@patient4d/contracts';
+import { AvatarControls, type AvatarMode } from '../avatar/AvatarControls';
 import { PatientAvatar } from '../avatar/PatientAvatar';
 import { ClinicalPanel } from '../clinical/ClinicalPanel';
 import { CopilotPanel } from '../copilot/CopilotPanel';
@@ -72,6 +73,7 @@ function Workspace({ patient = null, encounter = null, height = '100%', embedded
   const ws = useWorkspace();
   // The copilot is a floating, toggleable panel for now; its final placement is still to be decided.
   const [copilotOpen, setCopilotOpen] = useState(false);
+  const [avatarMode, setAvatarMode] = useState<AvatarMode>('avatar');
   const [layout, setLayoutState] = useState<Layout>(loadLayout);
   const setLayout = useCallback((patch: Partial<Layout>) => setLayoutState((prev) => { const next = { ...prev, ...patch }; saveLayout(next); return next; }), []);
   // Width of the workspace, so the columns can never squeeze the avatar below MIN_AVATAR.
@@ -186,7 +188,21 @@ function Workspace({ patient = null, encounter = null, height = '100%', embedded
       {/* overflow stays visible so the cards' shadows are not clipped square at the corners;
           the lists inside scroll on their own. */}
       <Box component="div" sx={{ gridColumn: '1', gridRow: hasControls ? '2' : '1 / -1', minHeight: 0 }}>
-        <ClinicalPanel patientState={state} selectedAnatomy={ws.view.selectedAnatomyId} onAnatomySelect={ws.selectAnatomy} onEvidenceSelect={ws.openEvidence} onHighlight={highlight} />
+        <ClinicalPanel patientState={state} selectedAnatomy={ws.view.selectedAnatomyId} onAnatomySelect={ws.selectAnatomy} onEvidenceSelect={ws.openEvidence} onHighlight={highlight}>
+          {/* The avatar's controls sit in this column so the 3D view gets the whole centre panel. */}
+          <Paper elevation={0} sx={(t) => ({ ...cardSx(t), flex: '1 1 0', minHeight: 160, display: 'flex', flexDirection: 'column', overflow: 'hidden' })}>
+            <AvatarControls
+              patientState={state}
+              mode={avatarMode}
+              onModeChange={setAvatarMode}
+              visualLayer={ws.view.layer}
+              onLayerChange={ws.setLayer}
+              selectedAnatomy={ws.view.selectedAnatomyId}
+              highlightedAnatomy={ws.view.highlightedAnatomyIds}
+              onAnatomySelect={ws.selectAnatomy}
+            />
+          </Paper>
+        </ClinicalPanel>
       </Box>
 
       <Splitter gridColumn="2" label="Resize clinical column" value={leftWidth} min={LIMITS.left[0]} max={leftMax} direction={1} onChange={(left) => setLayout({ left })} onReset={() => setLayout({ left: LAYOUT_DEFAULTS.left })} />
@@ -201,7 +217,8 @@ function Workspace({ patient = null, encounter = null, height = '100%', embedded
           visualCommand={lastCommand}
           onAnatomySelect={ws.selectAnatomy}
           onEvidenceSelect={ws.openEvidence}
-          onLayerChange={ws.setLayer}
+          mode={avatarMode}
+          onModeChange={setAvatarMode}
           resolveAssetUrl={(relative) => data.fileUrl(relative)}
         />
       </Paper>

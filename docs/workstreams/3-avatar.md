@@ -66,7 +66,7 @@ No backend, no FHIR, no LLM.
 
 - `schematicLayout.ts`: one primitive per anatomy id. Replace with your
   model; keep the anatomy-id addressing.
-- `AvatarScene.tsx`: React Three Fiber scene, selection, highlight pulse,
+- `AvatarScene.tsx`: React Three Fiber scene, selection, highlight outline,
   camera focus animation.
 - `colors.ts`: the encoding for each layer. `organStyle` guarantees an
   unassessed organ is a grey wireframe in every layer; there is a test.

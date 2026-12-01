@@ -4,7 +4,7 @@ import { OrbitControls, useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import type { PatientState, VisualLayer } from '@patient4d/contracts';
-import { heartOutlineStyle, INK_COLOR, NOT_ASSESSED_COLOR, organStyle, SELECTED_COLOR } from './colors';
+import { heartOutlineStyle, NOT_ASSESSED_COLOR, organStyle, SELECTED_COLOR } from './colors';
 import { buildAnatomyModel, ENVELOPE_IDS, focusFadedIds, gapAnchors, isLungId, pickAnatomy, type AnatomyModel, type AnatomyPart } from './anatomyModel';
 import { createOutlineUniforms, OutlineMaterial, RENDER_ORDER, STENCIL, stencilMaskMaterial } from './outline';
 import { HATCH_MATERIAL_PROPS, PATTERN_UNIFORMS, STIPPLE_MATERIAL_PROPS } from './patterns';
@@ -30,8 +30,6 @@ interface SceneProps {
 }
 
 export const CAMERA_FOV = 40;
-/** How far past the whole-body (home) framing the user may zoom out, as a multiple of its distance. */
-const MAX_ZOOM_OUT = 1.25;
 /** Starting camera before the model is placed; also fixes the home viewing direction (anterior, slightly above). */
 export const HOME_CAMERA_POSITION: [number, number, number] = [0, 0.1, 3.3];
 const HOME_DIRECTION = new THREE.Vector3(...HOME_CAMERA_POSITION).normalize();
@@ -51,8 +49,6 @@ const FOCUS_FADE = 0.27;
 /** Outline widths in CSS pixels. */
 const HEART_OUTLINE_PX = 3;
 const SELECTED_OUTLINE_PX = 1.5;
-const HIGHLIGHT_OUTLINE_PX = 6;
-const HIGHLIGHT_CORE_PX = 3.5;
 /** Pleura rim edge: thinner and lower contrast than the selection outline, so it never reads as selected. */
 const PLEURA_EDGE_PX = 1.25;
 const PLEURA_EDGE_COLOR = '#5b6275';
@@ -172,12 +168,12 @@ function useOutlineKit(dark: boolean) {
       pleuraEdge: new OutlineMaterial(uniforms, { color: PLEURA_EDGE_COLOR, widthPx: PLEURA_EDGE_PX, stencilRef: STENCIL.pleura, depthTest: true }),
       heart: new OutlineMaterial(uniforms, { color: NOT_ASSESSED_COLOR, widthPx: HEART_OUTLINE_PX, stencilRef: STENCIL.heart }),
       selected: new OutlineMaterial(uniforms, { color: SELECTED_COLOR, widthPx: SELECTED_OUTLINE_PX, stencilRef: STENCIL.selected }),
-      highlightInk: new OutlineMaterial(uniforms, { color: INK_COLOR, widthPx: HIGHLIGHT_OUTLINE_PX, stencilRef: STENCIL.highlighted, pulsing: true }),
-      highlightCore: new OutlineMaterial(uniforms, { color: '#ffffff', widthPx: HIGHLIGHT_CORE_PX, stencilRef: STENCIL.highlighted, pulsing: true }),
+      // Highlighted structures share the selection's look (same colour and width).
+      highlight: new OutlineMaterial(uniforms, { color: SELECTED_COLOR, widthPx: SELECTED_OUTLINE_PX, stencilRef: STENCIL.highlighted }),
     };
   }, []);
   useEffect(() => () => {
-    for (const material of [...Object.values(kit.masks), kit.pleuraMask, kit.pleuraEdge, kit.heart, kit.selected, kit.highlightInk, kit.highlightCore]) material.dispose();
+    for (const material of [...Object.values(kit.masks), kit.pleuraMask, kit.pleuraEdge, kit.heart, kit.selected, kit.highlight]) material.dispose();
   }, [kit]);
   // Theme switch: a uniform change, no new material.
   useEffect(() => kit.pleuraEdge.setColor(dark ? PLEURA_EDGE_COLOR_DARK : PLEURA_EDGE_COLOR), [kit, dark]);
@@ -278,12 +274,12 @@ function CameraRig({ model, focusAnatomyIds, resetToken, badgeTopY }: { model: A
     const wholeModel = model.parts.reduce((acc, part) => acc.union(part.box), new THREE.Box3());
     const box = (home ? null : model.box(focusAnatomyIds)) ?? wholeModel;
     const aspect = width / Math.max(1, height);
-    // Zooming out stops a little past the whole-body framing: further out only shrinks the body.
-    const maxDistance = fitHome(wholeModel, aspect, height, null).distance * MAX_ZOOM_OUT;
+    // Zooming out stops at the whole-body framing: further out only shrinks the body.
+    const maxDistance = THREE.MathUtils.clamp(fitHome(wholeModel, aspect, height, null).distance, 0.45, 6);
     if (home) {
       const fit = fitHome(box, aspect, height, homeBadgeTopY);
       const distance = THREE.MathUtils.clamp(fit.distance, 0.45, 6);
-      return { target: fit.target, distance, home, maxDistance: Math.max(maxDistance, distance * MAX_ZOOM_OUT) };
+      return { target: fit.target, distance, home, maxDistance: distance };
     }
     const distance = THREE.MathUtils.clamp(fitDistance(box, aspect) * FOCUS_MARGIN, 0.45, 6);
     return { target: box.getCenter(new THREE.Vector3()), distance, home, maxDistance: Math.max(maxDistance, distance) };
@@ -326,7 +322,7 @@ function CameraRig({ model, focusAnatomyIds, resetToken, badgeTopY }: { model: A
     if (orbit.target.distanceTo(goal.target) < 0.004 && Math.abs(offset.length() - goal.distance) < 0.01) settled.current = true;
   });
   // The target is set imperatively above; passing it as a prop would reset it on every re-render.
-  return <OrbitControls ref={controls} makeDefault enablePan minDistance={0.3} maxDistance={goal.maxDistance} onStart={() => { settled.current = true; }} />;
+  return <OrbitControls ref={controls} makeDefault enablePan zoomToCursor minDistance={0.3} maxDistance={goal.maxDistance} onStart={() => { settled.current = true; }} />;
 }
 
 /**
@@ -365,11 +361,6 @@ export function AvatarScene({ patientState, layer, selectedAnatomyId, highlighte
     const ys = gapAnchors(model, patientState.organs).map((a) => a.point.y);
     return ys.length ? Math.max(...ys) : null;
   }, [model, patientState.organs]);
-
-  // The pulse: one shared uniform, updated once per frame.
-  useFrame(({ clock }) => {
-    kit.uniforms.p4dPulse.value = 0.5 + 0.5 * Math.sin(clock.elapsedTime * 4);
-  });
 
   // Whole-heart state: a thin x-ray outline around the heart's silhouette. Never paints a chamber.
   const heartOutline = heartOutlineStyle(patientState.organs.heart, layer);
@@ -449,8 +440,7 @@ export function AvatarScene({ patientState, layer, selectedAnatomyId, highlighte
         {selectedParts.map((part) => <Overlay key={`sel-mask-${part.name}`} part={part} material={kit.masks.selected} renderOrder={RENDER_ORDER.selectedMask} />)}
         {selectedParts.map((part) => <Overlay key={`sel-outline-${part.name}`} part={part} material={kit.selected} renderOrder={RENDER_ORDER.selectedOutline} />)}
         {highlightedParts.map((part) => <Overlay key={`hl-mask-${part.name}`} part={part} material={kit.masks.highlighted} renderOrder={RENDER_ORDER.highlightMask} />)}
-        {highlightedParts.map((part) => <Overlay key={`hl-ink-${part.name}`} part={part} material={kit.highlightInk} renderOrder={RENDER_ORDER.highlightOutlineInk} />)}
-        {highlightedParts.map((part) => <Overlay key={`hl-core-${part.name}`} part={part} material={kit.highlightCore} renderOrder={RENDER_ORDER.highlightOutlineCore} />)}
+        {highlightedParts.map((part) => <Overlay key={`hl-outline-${part.name}`} part={part} material={kit.highlight} renderOrder={RENDER_ORDER.highlightOutlineInk} />)}
       </group>
       <CameraRig model={model} focusAnatomyIds={focusAnatomyIds} resetToken={resetToken} badgeTopY={badgeTopY} />
       <EdgeCue target={selectedBox} cue={edgeCue} />

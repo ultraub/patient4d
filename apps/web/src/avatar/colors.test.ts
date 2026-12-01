@@ -74,9 +74,8 @@ describe('legends', () => {
     for (const layer of ['severity', 'trajectory'] as const) expect(LEGENDS[layer].some((i) => i.pattern === 'stippled' && i.label === 'Assessed, no findings')).toBe(true);
     expect(LEGENDS.uncertainty.some((i) => i.pattern === 'stippled')).toBe(false);
   });
-  it('list the selection and highlight outlines, and the heart outline only when it is drawn', () => {
-    expect(outlineLegend(null).map((i) => i.label)).toEqual(['Selected', 'Highlighted (pulsing)']);
-    expect(outlineLegend({ color: '#a50f15', hatched: false }).map((i) => i.label)).toContain('Whole-heart state (thin outline)');
+  it('list the selection and highlight outline only (the whole-heart outline is not in the key)', () => {
+    expect(outlineLegend().map((i) => i.label)).toEqual(['Selected or highlighted']);
   });
 });
 

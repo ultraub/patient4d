@@ -52,7 +52,7 @@ export function ReconstructionView({ patientState, resolveAssetUrl }: { patientS
             </Center>
           </Bounds>
         </Suspense>
-        <OrbitControls makeDefault />
+        <OrbitControls makeDefault zoomToCursor />
       </Canvas>
       <Stack spacing={0.5} sx={{ position: 'absolute', top: 8, left: 8, right: 8, pointerEvents: 'none' }}>
         {anyPlaceholder && (

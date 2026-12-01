@@ -29,16 +29,17 @@ describe('anatomy model (hra-male-avatar.glb)', () => {
   it('only uses registry ids, and indexes by userData.anatomyId', () => {
     for (const id of model.drawnIds) expect(anatomy.has(id), id).toBe(true);
     expect(model.drawnIds.sort()).toEqual([
-      'brain', 'esophagus', 'eyes',
+      'bowel.large_intestine', 'bowel.small_intestine', 'brain', 'esophagus', 'eyes',
       'heart.aortic_valve', 'heart.left_atrium', 'heart.left_ventricle', 'heart.mitral_valve', 'heart.right_atrium', 'heart.right_ventricle',
-      'kidneys', 'lower_extremities', 'lung_left', 'lung_left.lower_lobe', 'lung_right', 'lung_right.lower_lobe',
-      'pleural_space_left', 'pleural_space_right',
+      'kidneys', 'liver', 'lower_extremities', 'lung_left', 'lung_left.lower_lobe', 'lung_right', 'lung_right.lower_lobe',
+      'pleural_space_left', 'pleural_space_right', 'trachea', 'upper_extremities',
     ]);
   });
 
   it('expands groups without a mesh of their own', () => {
     expect(model.resolve('heart').sort()).toEqual(['heart.aortic_valve', 'heart.left_atrium', 'heart.left_ventricle', 'heart.mitral_valve', 'heart.right_atrium', 'heart.right_ventricle']);
-    expect(model.resolve('abdomen')).toEqual(['kidneys']);
+    expect(model.resolve('abdomen').sort()).toEqual(['bowel.large_intestine', 'bowel.small_intestine', 'kidneys', 'liver']);
+    expect(model.resolve('bowel').sort()).toEqual(['bowel.large_intestine', 'bowel.small_intestine']);
     expect(model.resolve('head').sort()).toEqual(['brain', 'eyes']);
     expect(model.partsFor(['eyes'])).toHaveLength(2);
     expect(model.resolve('thorax')).toContain('pleural_space_right');
@@ -49,8 +50,8 @@ describe('anatomy model (hra-male-avatar.glb)', () => {
     expect(model.contextParts.length).toBe(7); // skin, septum, tricuspid and pulmonary valves, papillary muscles, irises (L, R)
     expect(model.contextParts.filter((p) => /^VH_M_iris_[LR]$/.test(p.sourceNode[0])).length).toBe(2);
     expect(model.anatomyParts.every((p) => p.anatomyId !== null)).toBe(true);
-    expect(model.derivedNotes(['pleural_space_left', 'lower_extremities', 'heart', 'head']).map((n) => n.anatomyId).sort())
-      .toEqual(['brain', 'lower_extremities', 'pleural_space_left']);
+    expect(model.derivedNotes(['pleural_space_left', 'lower_extremities', 'upper_extremities', 'heart', 'head']).map((n) => n.anatomyId).sort())
+      .toEqual(['brain', 'lower_extremities', 'pleural_space_left', 'upper_extremities']);
     expect(model.derivedNotes(['esophagus'])[0].derivation).toMatch(/^Generic geometry/);
   });
 
@@ -62,11 +63,38 @@ describe('anatomy model (hra-male-avatar.glb)', () => {
     expect(eso.min.z).toBeGreaterThan(-0.04); // in front of the vertebral column (cord at about -0.07 m)
   });
 
+  it('places the liver, trachea and bowel from the source (HRA frame: +X patient left, +Y up, +Z anterior)', () => {
+    const liver = model.box(['liver'])!, trachea = model.box(['trachea'])!, eso = model.box(['esophagus'])!;
+    const kidneys = model.box(['kidneys'])!, lungs = model.box(['lung_right'])!, bowel = model.box(['bowel'])!;
+    expect(model.centroid(['liver'])!.x).toBeLessThan(0); // mostly on the patient's right
+    expect(liver.max.y).toBeLessThan(lungs.max.y); // under the lung, above the kidneys' lower poles
+    expect(liver.min.y).toBeGreaterThan(kidneys.min.y);
+    expect(trachea.max.y).toBeGreaterThan(eso.max.y); // reaches the larynx, above the esophagus
+    expect(trachea.max.z).toBeGreaterThan(eso.max.z); // in front of the esophagus
+    expect(bowel.max.y).toBeLessThan(liver.max.y); // the splenic flexure rises under the diaphragm, below the liver's dome
+    expect(bowel.min.y).toBeLessThan(kidneys.min.y); // down into the pelvis (sigmoid colon, rectum)
+    expect(model.derivedNotes(['liver', 'trachea', 'bowel'])).toHaveLength(0); // source geometry, not generic
+  });
+
   it('gives the legs one combined derivation note without per-side text', () => {
     const notes = model.derivedNotes(['lower_extremities']);
     expect(notes).toHaveLength(1);
     expect(notes[0].derivation).toContain('crotch-level plane');
     expect(notes[0].derivation).not.toMatch(/this is the (left|right) leg/);
+  });
+
+  it('cuts each arm from the skin at the axilla, one per side, with one combined note', () => {
+    const [left, right] = ['left', 'right'].map((side) => model.anatomyParts.find((p) => p.anatomyId === 'upper_extremities' && p.derivation?.includes(`the ${side} arm`))!.box);
+    expect(left.min.x).toBeGreaterThan(0.17); // patient left is +X; starts lateral to the trunk
+    expect(right.max.x).toBeLessThan(-0.17);
+    for (const box of [left, right]) {
+      expect(box.max.y).toBeLessThan(0.47); // cut just below the axilla (0.414 m); the shoulder cap stays skin
+      expect(box.min.y).toBeLessThan(0); // down to the fingertips
+    }
+    const notes = model.derivedNotes(['upper_extremities']);
+    expect(notes).toHaveLength(1);
+    expect(notes[0].derivation).toContain('axilla');
+    expect(notes[0].derivation).not.toMatch(/the (left|right) arm/);
   });
 
   it('puts each eye in the skin eye socket, level with it and just behind the skin', () => {
@@ -87,10 +115,11 @@ describe('anatomy model (hra-male-avatar.glb)', () => {
   });
 
   it('lists every registry id except the whole-region groups', () => {
-    expect(LISTED_IDS).toHaveLength(18);
+    expect(LISTED_IDS).toHaveLength(24);
     expect(LISTED_IDS).toContain('brain');
     expect(LISTED_IDS).toContain('esophagus');
     expect(LISTED_IDS).toContain('eyes');
+    for (const id of ['trachea', 'liver', 'bowel', 'bowel.small_intestine', 'bowel.large_intestine', 'upper_extremities']) expect(LISTED_IDS).toContain(id);
     expect(LISTED_IDS).not.toContain('head');
   });
 });
@@ -174,9 +203,11 @@ describe('gapAnchors', () => {
     const box = model.box(['heart'])!;
     expect(heart.point.y).toBeCloseTo(box.max.y, 6);
     expect(heart.point.x).toBeCloseTo((box.min.x + box.max.x) / 2, 6);
-    // abdomen resolves to the kidneys: the same anchor, so the two always cluster.
-    const [abdomen, kidneys] = ['abdomen', 'kidneys'].map((id) => gapAnchors(model, organs).find((a) => a.anatomyId === id)!.point);
-    expect(abdomen.distanceTo(kidneys)).toBeLessThan(1e-9);
+    // abdomen resolves to the liver, bowel and kidneys: anchored at the top centre of all of them.
+    const abdomen = gapAnchors(model, organs).find((a) => a.anatomyId === 'abdomen')!.point;
+    const abdomenBox = model.box(['abdomen'])!;
+    expect(abdomen.y).toBeCloseTo(abdomenBox.max.y, 6);
+    expect(abdomen.x).toBeCloseTo((abdomenBox.min.x + abdomenBox.max.x) / 2, 6);
   });
   it('keeps only the focused structures and their children under a focus', () => {
     expect(gapAnchors(model, organs, ['heart']).map((a) => a.anatomyId).sort()).toEqual(['heart', 'heart.mitral_valve']);

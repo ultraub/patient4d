@@ -119,13 +119,11 @@ export interface OutlineLegendItem {
   text?: string;
 }
 
-/** Legend entries for the outlines (selection, highlight, whole-heart state), as CSS swatches. */
-export function outlineLegend(heart: { color: string; hatched: boolean } | null): OutlineLegendItem[] {
+/** Legend entries for the outlines (selection, highlight), as CSS swatches. The whole-heart outline is drawn but not listed. */
+export function outlineLegend(): OutlineLegendItem[] {
   const ring: CSSProperties = { ...SWATCH_BASE, width: 14, height: 10, background: 'transparent' };
   return [
-    { label: 'Selected', swatch: { ...ring, border: `1.5px solid ${SELECTED_COLOR}` } },
-    { label: 'Highlighted (pulsing)', swatch: { ...ring, border: '2px solid #ffffff', outline: `2px solid ${INK_COLOR}` } },
-    ...(heart ? [{ label: 'Whole-heart state (thin outline)', swatch: { ...ring, borderRadius: 7, border: `2px ${heart.hatched ? 'dashed' : 'solid'} ${heart.color}` } }] : []),
+    { label: 'Selected or highlighted', swatch: { ...ring, border: `1.5px solid ${SELECTED_COLOR}` } },
   ];
 }
 
