@@ -15,6 +15,7 @@ from datetime import UTC, datetime
 from typing import Any
 from uuid import uuid4
 
+from p4d.agent.suggestions import mock_suggestions
 from p4d.agent.tools import ToolContext
 
 OPEN = ("unresolved", "partially_resolved")
@@ -67,6 +68,10 @@ class MockAgent:
             "visualCommands": tools.visual_commands,
             "followUpQuestions": follow_ups,
         }
+
+    async def suggest(self, state: dict[str, Any]) -> dict[str, Any]:
+        """Scripted suggested questions (AgentSuggestions)."""
+        return mock_suggestions(state)
 
     # ---- answer templates -------------------------------------------------
     def _hypoxemia(self, state: dict[str, Any], tools: ToolContext) -> tuple[str, list[dict[str, Any]]]:

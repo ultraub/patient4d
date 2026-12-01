@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Alert, Box, Button, Chip, CircularProgress, Paper, Stack, TextField, Typography, alpha } from '@mui/material';
 import type { AgentClaim, AgentResponse, FhirSource } from '@patient4d/contracts';
 import { suggestionChips } from './followUps';
+import { SuggestedQuestions } from './SuggestedQuestions';
 
 export interface CopilotMessage {
   id: string;
@@ -108,8 +109,9 @@ export function CopilotPanel({ messages, currentVersion, asking, disabled, sugge
     <Box component="div" sx={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
       <Box component="div" sx={{ flex: 1, overflow: 'auto', p: 2 }}>
         {messages.length === 0 && (
-          <Typography variant="body2" color="text.secondary">Ask about this patient. Answers cite the record and separate what is established from what is plausible.</Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>Ask about this patient. Answers cite the record and separate what is established from what is plausible.</Typography>
         )}
+        <SuggestedQuestions collapsed={messages.length > 0} />
         <Stack spacing={1.25}>
           {messages.map((message) => (
             <Paper key={message.id} variant="outlined" sx={{ px: 1.5, py: 1.25, borderRadius: 2.5, boxShadow: 'none', alignSelf: message.role === 'clinician' ? 'flex-end' : 'stretch', bgcolor: message.role === 'clinician' ? (t) => alpha(t.palette.primary.main, t.palette.mode === 'dark' ? 0.18 : 0.08) : 'background.paper', borderColor: message.role === 'clinician' ? 'transparent' : 'divider', borderBottomRightRadius: message.role === 'clinician' ? 6 : undefined, maxWidth: message.role === 'clinician' ? '90%' : '100%' }}>

@@ -1,10 +1,13 @@
 import type {
   AgentRequest,
   AgentResponse,
+  AgentSuggestions,
   ImagingEvidenceBundle,
   IngestResult,
   PatientContext,
   PatientState,
+  SuggestedQuestion,
+  SuggestionRequest,
 } from '@patient4d/contracts';
 import stateIndex from '@fixtures/patient-states/index.json';
 import agentIndex from '@fixtures/agent-responses/index.json';
@@ -96,6 +99,41 @@ export class FixtureDataSource implements DataSource {
       throw new DataError('study_not_found', `Study '${studyId}' has not been introduced`);
     }
     return bundle;
+  }
+
+  /** Scripted suggestions, mirroring the backend mock: the latest study, then the open clinical questions. */
+  async suggest(request: SuggestionRequest): Promise<AgentSuggestions> {
+    this.check(request.patientId);
+    const state = await this.getState(request.patientId, request.selectedTimepoint);
+    const questions: Omit<SuggestedQuestion, 'id'>[] = [];
+    const latest = [...state.imagingStudies].sort((a, b) => b.availableAt.localeCompare(a.availableAt))[0];
+    if (latest) {
+      questions.push({ question: `What does the ${latest.description.toLowerCase()} change, and what does it leave open?`, rationale: `${latest.description} is the most recent study in the record.`, priority: 'high', category: 'imaging', evidenceIds: (latest.evidenceIds ?? []).slice(0, 3) });
+    }
+    const rank: Record<string, number> = { high: 0, medium: 1, low: 2 };
+    state.clinicalQuestions
+      .filter((q) => q.status === 'unresolved' || q.status === 'partially_resolved')
+      .sort((a, b) => (rank[a.priority] ?? 1) - (rank[b.priority] ?? 1))
+      .forEach((q) => {
+        const missing = q.missingInformation ?? [];
+        questions.push({
+          question: q.question,
+          rationale: missing.length ? `Still open; missing: ${missing.join('; ')}.` : 'Still open in the record.',
+          priority: q.priority,
+          category: missing.length ? 'missing_information' : 'treatment',
+          evidenceIds: (q.evidenceIds ?? []).slice(0, 3),
+        });
+      });
+    // Same ordering as the backend guard: by priority, stable within a level.
+    questions.sort((a, b) => (rank[a.priority] ?? 1) - (rank[b.priority] ?? 1));
+    return {
+      patientId: state.patientId,
+      patientStateVersion: state.version,
+      asOf: state.asOf,
+      generatedAt: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
+      mode: 'mock',
+      questions: questions.slice(0, 10).map((q, i) => ({ id: `sq-${i + 1}`, ...q })) as AgentSuggestions['questions'],
+    };
   }
 
   async ask(request: AgentRequest): Promise<AgentResponse> {

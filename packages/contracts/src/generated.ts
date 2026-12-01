@@ -513,6 +513,117 @@ export interface PatientState {
   evidence: EvidenceReference[];
 }
 /**
+ * Ask the agent which questions the clinician should consider at this timepoint.
+ *
+ * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema
+ * via the `definition` "SuggestionRequest".
+ */
+export interface SuggestionRequest {
+  patientId: string;
+  patientStateVersion: number;
+  selectedTimepoint?: Timestamp;
+}
+/**
+ * A question the agent suggests the clinician consider, grounded in the record. A prompt for the clinician, not a finding and not an order.
+ *
+ * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema
+ * via the `definition` "SuggestedQuestion".
+ */
+export interface SuggestedQuestion {
+  id: string;
+  question: string;
+  /**
+   * One sentence: what in the record prompts this question.
+   */
+  rationale: string;
+  /**
+   * high = could change immediate management or safety; medium = affects the diagnosis or plan this admission; low = useful context. The list is ordered by this, highest first.
+   */
+  priority: 'high' | 'medium' | 'low';
+  /**
+   * The kind of concern: data that conflict, raised by imaging, raised by a lab or vital sign, information missing from the record, or about the current treatment.
+   */
+  category: 'conflicting_data' | 'imaging' | 'labs_vitals' | 'missing_information' | 'treatment';
+  evidenceIds: string[];
+}
+/**
+ * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema
+ * via the `definition` "AgentSuggestions".
+ */
+export interface AgentSuggestions {
+  patientId: string;
+  patientStateVersion: number;
+  asOf?: Timestamp;
+  generatedAt: Timestamp;
+  /**
+   * mock = scripted, not an LLM. The UI shows this.
+   */
+  mode: 'mock' | 'llm';
+  /**
+   * Every concern the agent finds, ordered by priority (highest first); there is no target count. The ceiling only guards the panel.
+   *
+   * @maxItems 10
+   */
+  questions:
+    | []
+    | [SuggestedQuestion]
+    | [SuggestedQuestion, SuggestedQuestion]
+    | [SuggestedQuestion, SuggestedQuestion, SuggestedQuestion]
+    | [SuggestedQuestion, SuggestedQuestion, SuggestedQuestion, SuggestedQuestion]
+    | [SuggestedQuestion, SuggestedQuestion, SuggestedQuestion, SuggestedQuestion, SuggestedQuestion]
+    | [
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion
+      ]
+    | [
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion
+      ]
+    | [
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion
+      ]
+    | [
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion
+      ]
+    | [
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion
+      ];
+  warnings?: string[];
+}
+/**
  * A FHIR resource behind the answer's evidence, as fetched from the EHR while answering (read-only).
  *
  * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema

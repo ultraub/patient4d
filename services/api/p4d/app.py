@@ -20,6 +20,7 @@ from fastapi.staticfiles import StaticFiles
 
 from p4d import contracts
 from p4d.agent import Agent, MockAgent, validate_agent_response
+from p4d.agent.suggestions import validate_suggestions
 from p4d.anatomy import get_registry
 from p4d.clinical_state import ClinicalStateEngine, FhirStateEngine, ReferenceCaseEngine
 from p4d.ehr import EHRAdapter, FixtureEHRAdapter, WintEHRAdapter
@@ -247,6 +248,31 @@ def create_app(
         if warnings:
             response["warnings"] = [*warnings, *response.get("warnings", [])]
         return response
+
+    @app.post("/api/agent/suggestions")
+    async def agent_suggestions(payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
+        # Workstream 1: questions the clinician might consider at this timepoint (p4d/agent/suggestions.py).
+        request = _body("SuggestionRequest", payload)
+        patient_id = request["patientId"]
+        current = services.store.version(patient_id)
+        if request["patientStateVersion"] != current:
+            raise P4DError("stale_state", "The patient state changed. Reload the state and ask again.",
+                           {"currentVersion": current, "requestVersion": request["patientStateVersion"]})
+        state = await services.state(patient_id, _timepoint(request.get("selectedTimepoint"), "selectedTimepoint"))
+        warnings: list[str] = []
+        try:
+            if services.agent is None or not hasattr(services.agent, "suggest"):
+                raise P4DError("agent_unavailable", "No agent with suggestions is configured")
+            result = await services.agent.suggest(state)
+        except P4DError as exc:
+            if exc.code != "agent_unavailable" or os.getenv("P4D_AGENT_FALLBACK_TO_MOCK", "true").lower() != "true":
+                raise
+            result = await services.fallback_agent.suggest(state)
+            warnings.append(f"Reasoning service unavailable ({exc.message}). These are scripted suggestions.")
+        result = validate_suggestions(result, state)
+        if warnings:
+            result["warnings"] = [*warnings, *result.get("warnings", [])]
+        return result
 
     @app.get("/api/agent/tools")
     async def agent_tools() -> list[dict[str, Any]]:
