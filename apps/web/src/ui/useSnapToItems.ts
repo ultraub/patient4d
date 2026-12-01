@@ -29,7 +29,15 @@ function setFade(list: HTMLElement, on: boolean) {
   list.style.setProperty('-webkit-mask-image', on ? FADE : '');
 }
 
+/**
+ * The list's own inline flex (from its style prop), saved before layout first overrides it.
+ * Layout must put this back, not clear it: React does not re-apply an unchanged style prop,
+ * so a cleared `flex: 1` would turn a flexible list into a content-sized one for good.
+ */
+const ownFlex = (list: HTMLElement) => (list.dataset.snapFlex ??= list.style.flex);
+
 function setHeight(list: HTMLElement, height: number) {
+  ownFlex(list);
   list.style.flex = '0 0 auto';
   list.style.height = `${height}px`;
 }
@@ -49,7 +57,7 @@ function layout(root: HTMLElement) {
   const scroll = lists.map((list) => list.scrollTop);
   for (const list of lists) {
     list.style.height = '';
-    list.style.flex = '';
+    list.style.flex = ownFlex(list);
     setFade(list, false);
     if (list.parentElement) list.parentElement.style.maxHeight = '';
   }
