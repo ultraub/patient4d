@@ -26,7 +26,7 @@ const LAYOUT_KEY = 'p4d.workspace.layout';
 const LAYOUT_DEFAULTS = { left: 300, imaging: 480, copilotWidth: 400, copilotHeight: 560 };
 const LIMITS = { left: [220, 520], imaging: [280, 900], copilotWidth: [300, 720], copilotHeight: [280, 900] } as const;
 const MIN_AVATAR = 320;
-const GUTTER = 16;
+const GUTTER = 8;
 type Layout = typeof LAYOUT_DEFAULTS;
 function loadLayout(): Layout {
   try {
@@ -157,8 +157,8 @@ function Workspace({ patient = null, encounter = null, height = '100%', embedded
         gridTemplateRows: 'auto minmax(0, 1fr)',
         // clinical | handle | avatar | handle | imaging
         gridTemplateColumns: `${leftWidth}px ${GUTTER}px minmax(${MIN_AVATAR}px, 1fr) ${GUTTER}px ${imagingWidth}px`,
-        rowGap: 2,
-        p: 2,
+        rowGap: 1,
+        p: 1,
         bgcolor: 'background.default',
       }}
     >
@@ -190,7 +190,7 @@ function Workspace({ patient = null, encounter = null, height = '100%', embedded
       <Box component="div" sx={{ gridColumn: '1', gridRow: hasControls ? '2' : '1 / -1', minHeight: 0 }}>
         <ClinicalPanel patientState={state} selectedAnatomy={ws.view.selectedAnatomyId} onAnatomySelect={ws.selectAnatomy} onEvidenceSelect={ws.openEvidence} onHighlight={highlight}>
           {/* The avatar's controls sit in this column so the 3D view gets the whole centre panel. */}
-          <Paper elevation={0} sx={(t) => ({ ...cardSx(t), flex: '1 1 0', minHeight: 160, display: 'flex', flexDirection: 'column', overflow: 'hidden' })}>
+          <Paper elevation={0} sx={(t) => ({ ...cardSx(t), flex: '1 1 0', minHeight: 120, display: 'flex', flexDirection: 'column', overflow: 'hidden' })}>
             <AvatarControls
               patientState={state}
               mode={avatarMode}

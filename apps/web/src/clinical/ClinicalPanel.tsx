@@ -29,7 +29,7 @@ export function ClinicalPanel({ patientState, onEvidenceSelect, children }: Clin
   const column = useSnapLists<HTMLDivElement>();
 
   return (
-    <Box component="div" ref={column} sx={{ height: '100%', minHeight: 0, display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+    <Box component="div" ref={column} sx={{ height: '100%', minHeight: 0, display: 'flex', flexDirection: 'column', gap: 1 }}>
       {/* Cards, each with its own scroll area; they share the column's height. The host's cards come last. */}
       <Paper elevation={0} sx={(t) => ({ ...cardSx(t), flex: '0 1 auto', minHeight: 0, display: 'flex', flexDirection: 'column', pb: 1.25, overflow: 'hidden' })}>
       <SectionHeader dense icon={<MonitorHeartOutlinedIcon />} title="Measurements" />

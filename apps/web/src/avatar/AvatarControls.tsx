@@ -4,6 +4,7 @@ import { anatomy, type PatientState, type VisualLayer } from '@patient4d/contrac
 import { LISTED_IDS } from './anatomyModel';
 import { LEGENDS, markerLegend, organStyle, outlineLegend, swatchStyle } from './colors';
 import { SNAP_ITEM, SNAP_LIST } from '../ui/useSnapToItems';
+import { referenceCaption } from './referenceModel';
 
 export type AvatarMode = 'avatar' | 'reconstruction';
 
@@ -49,7 +50,7 @@ export function AvatarControls({
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: '12px 16px 10px', flexShrink: 0 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: '10px 12px', flexShrink: 0 }}>
         {/* The Avatar / Imaging-derived toggle is hidden until real CT-derived meshes exist (the current ones
             are placeholders). ReconstructionView and the mode plumbing stay; re-add the toggle here with
             onModeChange. */}
@@ -62,57 +63,60 @@ export function AvatarControls({
         )}
       </div>
 
-      {/* Legend: fills first, then outlines and markers. */}
-      {mode === 'avatar' && (
-        <div aria-label="legend" style={{ display: 'flex', flexDirection: 'column', gap: 6, padding: '10px 16px', borderTop: `1px solid ${theme.palette.divider}`, flexShrink: 0 }}>
-          <div style={LEGEND_ROW}>
-            {LEGENDS[visualLayer].map((item) => (
-              <LegendEntry key={item.label} label={item.label}>
-                <span aria-hidden style={swatchStyle(item.color, item.pattern)} />
-              </LegendEntry>
-            ))}
+      {/* Legend, structure list and caption scroll together below the layer toggle, so nothing is cut off
+          when the column is short. */}
+      <div {...SNAP_LIST} style={{ flex: 1, minHeight: 0, overflowY: 'auto', borderTop: `1px solid ${theme.palette.divider}` }}>
+        {/* Legend: fills first, then outlines and markers. */}
+        {mode === 'avatar' && (
+          <div {...SNAP_ITEM} aria-label="legend" style={{ display: 'flex', flexDirection: 'column', gap: 6, padding: '10px 16px' }}>
+            <div style={LEGEND_ROW}>
+              {LEGENDS[visualLayer].map((item) => (
+                <LegendEntry key={item.label} label={item.label}>
+                  <span aria-hidden style={swatchStyle(item.color, item.pattern)} />
+                </LegendEntry>
+              ))}
+            </div>
+            <div style={LEGEND_ROW}>
+              {[...outlineLegend(), ...markerLegend(visualLayer)].map((item) => (
+                <LegendEntry key={item.label} label={item.label}>
+                  <span aria-hidden style={item.swatch}>{item.text}</span>
+                </LegendEntry>
+              ))}
+            </div>
           </div>
-          <div style={LEGEND_ROW}>
-            {[...outlineLegend(), ...markerLegend(visualLayer)].map((item) => (
-              <LegendEntry key={item.label} label={item.label}>
-                <span aria-hidden style={item.swatch}>{item.text}</span>
-              </LegendEntry>
-            ))}
-          </div>
+        )}
+
+        {/* Structure list: chips wrap to the column's width. */}
+        <div
+          aria-label="anatomical structures"
+          style={{ display: 'flex', flexWrap: 'wrap', alignContent: 'flex-start', gap: 4, padding: '10px 12px', borderTop: `1px solid ${theme.palette.divider}` }}
+        >
+          {LISTED_IDS.map((id) => {
+            const style = organStyle(patientState.organs[id], visualLayer);
+            const questions = patientState.organs[id]?.unresolvedQuestionIds.length ?? 0;
+            return (
+              <Tooltip key={id} title={`${style.label}${questions ? `, ${questions} open question(s)` : ''}`}>
+                <Chip
+                  {...SNAP_ITEM}
+                  size="small"
+                  label={`${anatomy.label(id)}${questions ? ' ?' : ''}`}
+                  variant={selectedAnatomy === id ? 'filled' : 'outlined'}
+                  color={highlightedAnatomy.includes(id) ? 'warning' : 'default'}
+                  onClick={() => onAnatomySelect(selectedAnatomy === id ? null : id)}
+                  icon={<span aria-hidden style={{ ...swatchStyle(style.color, style.pattern, 10), marginLeft: 6 }} />}
+                />
+              </Tooltip>
+            );
+          })}
         </div>
-      )}
 
-      {/* Structure list: chips wrap to the column's width and scroll on their own. */}
-      <div
-        {...SNAP_LIST}
-        aria-label="anatomical structures"
-        style={{ flex: 1, minHeight: 0, overflowY: 'auto', display: 'flex', flexWrap: 'wrap', alignContent: 'flex-start', gap: 4, padding: '10px 12px', borderTop: `1px solid ${theme.palette.divider}` }}
-      >
-        {LISTED_IDS.map((id) => {
-          const style = organStyle(patientState.organs[id], visualLayer);
-          const questions = patientState.organs[id]?.unresolvedQuestionIds.length ?? 0;
-          return (
-            <Tooltip key={id} title={`${style.label}${questions ? `, ${questions} open question(s)` : ''}`}>
-              <Chip
-                {...SNAP_ITEM}
-                size="small"
-                label={`${anatomy.label(id)}${questions ? ' ?' : ''}`}
-                variant={selectedAnatomy === id ? 'filled' : 'outlined'}
-                color={highlightedAnatomy.includes(id) ? 'warning' : 'default'}
-                onClick={() => onAnatomySelect(selectedAnatomy === id ? null : id)}
-                icon={<span aria-hidden style={{ ...swatchStyle(style.color, style.pattern, 10), marginLeft: 6 }} />}
-              />
-            </Tooltip>
-          );
-        })}
+        {/* The generic-anatomy label sits here, out of the 3D view, so it never covers the model. */}
+        {mode === 'avatar' && (
+          <Typography {...SNAP_ITEM} variant="caption" color="text.secondary" component="div" sx={{ px: 2, pt: 0.75, pb: 1.25, lineHeight: 1.3, borderTop: 1, borderColor: 'divider' }}>
+            {referenceCaption(patientState.demographics?.sex)}
+          </Typography>
+        )}
       </div>
-
-      {/* The generic-anatomy label sits here, out of the 3D view, so it never covers the model. */}
-      {mode === 'avatar' && (
-        <Typography variant="caption" color="text.secondary" sx={{ px: 2, pt: 0.75, pb: 1.25, lineHeight: 1.3, flexShrink: 0, borderTop: 1, borderColor: 'divider' }}>
-          Generic reference anatomy, not this patient&apos;s. Anatomy: HRA 3D Reference Object Library (male v1.9), CC BY 4.0, modified. Viewer&apos;s right is the patient&apos;s left.
-        </Typography>
-      )}
     </div>
   );
 }
