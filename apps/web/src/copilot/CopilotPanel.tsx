@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Alert, Box, Button, Chip, CircularProgress, Paper, Stack, TextField, Typography, alpha } from '@mui/material';
-import type { AgentClaim, AgentResponse, FhirSource } from '@patient4d/contracts';
+import type { AgentClaim, AgentResponse, FhirSource, VisualCommand } from '@patient4d/contracts';
+import { useWorkspace } from '../state/workspaceStore';
 import { suggestionChips } from './followUps';
+import { citedStudies, commandLabel, labelContext } from './viewActions';
 import { SuggestedQuestions } from './SuggestedQuestions';
 
 export interface CopilotMessage {
@@ -56,7 +58,29 @@ function FhirSources({ sources }: { sources: FhirSource[] }) {
   );
 }
 
+/** One button per view action, labelled with what it shows, plus "Show all". They only change the screen. */
+function ViewActions({ commands, stale, onRunCommands }: { commands: VisualCommand[]; stale: boolean } & Pick<CopilotPanelProps, 'onRunCommands'>) {
+  const state = useWorkspace((s) => s.state);
+  const ctx = labelContext(state);
+  return (
+    <Box component="div">
+      <Typography variant="overline">Show in view</Typography>
+      <Stack direction="row" spacing={0.5} flexWrap="wrap" rowGap={0.5}>
+        {commands.map((command) => (
+          <Button key={command.id} size="small" variant="outlined" disabled={stale} onClick={() => onRunCommands([command])} sx={{ textTransform: 'none' }}>
+            {commandLabel(command, ctx)}
+          </Button>
+        ))}
+        {commands.length > 1 && (
+          <Button size="small" disabled={stale} onClick={() => onRunCommands(commands)} sx={{ textTransform: 'none' }}>Show all</Button>
+        )}
+      </Stack>
+    </Box>
+  );
+}
+
 function Answer({ response, stale, onEvidenceSelect, onRunCommands }: { response: AgentResponse; stale: boolean } & Pick<CopilotPanelProps, 'onEvidenceSelect' | 'onRunCommands'>) {
+  const state = useWorkspace((s) => s.state);
   return (
     <Stack spacing={0.75}>
       {response.mode === 'mock' && <Chip size="small" color="warning" variant="outlined" label="Scripted mock answer, not an AI model" sx={{ alignSelf: 'flex-start' }} />}
@@ -67,9 +91,13 @@ function Answer({ response, stale, onEvidenceSelect, onRunCommands }: { response
         <Stack key={index} direction="row" spacing={0.75} alignItems="flex-start">
           <Chip size="small" color={CERTAINTY[claim.certainty].color} label={CERTAINTY[claim.certainty].label} sx={{ minWidth: 88 }} />
           <Typography variant="caption" sx={{ flex: 1 }}>{claim.text}</Typography>
+          {!stale && citedStudies(claim.evidenceIds, state).map((study) => (
+            <Chip key={study.id} size="small" variant="outlined" color="primary" label={`Open ${study.description.split(',')[0].toLowerCase()}`} onClick={() => onRunCommands([{ id: `vc-claim-${study.id}`, action: 'open_study', studyId: study.id }])} />
+          ))}
           {claim.evidenceIds.length > 0 && <Chip size="small" variant="outlined" label="Source" onClick={() => onEvidenceSelect(claim.evidenceIds)} />}
         </Stack>
       ))}
+      {response.visualCommands.length > 0 && <ViewActions commands={response.visualCommands} stale={stale} onRunCommands={onRunCommands} />}
       {response.fhirSources && response.fhirSources.length > 0 && <FhirSources sources={response.fhirSources} />}
       {response.suggestedActions.length > 0 && (
         <Box component="div">
@@ -84,11 +112,7 @@ function Answer({ response, stale, onEvidenceSelect, onRunCommands }: { response
           <Typography variant="caption" color="text.secondary">Suggestions only. Nothing is ordered from here.</Typography>
         </Box>
       )}
-      {response.visualCommands.length > 0 && (
-        <Button size="small" variant="outlined" disabled={stale} onClick={() => onRunCommands(response.visualCommands)} sx={{ alignSelf: 'flex-start' }}>
-          Show in view ({response.visualCommands.length})
-        </Button>
-      )}
+
     </Stack>
   );
 }

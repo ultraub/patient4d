@@ -35,6 +35,7 @@ from p4d.agent.prompts import SUBMIT_ANSWER_TOOL, SYSTEM_PROMPT
 from p4d.agent.suggestions import SUBMIT_SUGGESTIONS_TOOL, SUGGEST_INSTRUCTIONS
 from p4d.agent.suggestions import build as build_suggestions
 from p4d.agent.tools import TOOLS, ToolContext, tool_definitions
+from p4d.agent.view_actions import derive_view_actions
 from p4d.ehr.base import EHRAdapter
 from p4d.errors import P4DError
 from p4d.llm import default_client
@@ -244,7 +245,8 @@ class LLMAgent:
             "resolvedQuestions": [q["id"] for q in state["clinicalQuestions"] if q["status"] == "characterized"],
             "remainingQuestions": [q for q in state["clinicalQuestions"] if q["status"] in OPEN],
             "suggestedActions": tools.suggested_actions,
-            "visualCommands": tools.visual_commands,
+            # The model's view commands, plus any its citations call for (view_actions.py).
+            "visualCommands": derive_view_actions(tools.visual_commands, cited, state),
             # Cleaned and capped by validate_agent_response.
             "followUpQuestions": [q for q in answer.get("followUpQuestions", []) if isinstance(q, str)],
         }

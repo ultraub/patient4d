@@ -5,17 +5,41 @@
   evidence), every anatomy id in the registry, every study id in the state;
 - offending references and commands are dropped and reported in `warnings`
   rather than failing the whole answer;
+- view commands may not move to a timepoint after the state's asOf;
 - every suggested action is forced to requiresClinicianReview = true;
 - follow-up questions are trimmed, de-duplicated and capped at three.
 """
 
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Any
 
 from p4d import contracts
 from p4d.anatomy import get_registry
 from p4d.errors import P4DError
+
+
+def _parse(value: str) -> datetime | None:
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except (AttributeError, ValueError):
+        return None
+    return parsed if parsed.tzinfo else None
+
+
+def _timepoint_problems(command: dict[str, Any], as_of: str) -> list[str]:
+    """A view may move back in time, never past the timepoint the agent reasoned at (no future leakage)."""
+    limit = _parse(as_of)
+    problems = []
+    for field in ("timepoint", "comparisonTimepoint"):
+        if field in command:
+            when = _parse(command[field])
+            if when is None:
+                problems.append(f"unreadable {field} '{command[field]}'")
+            elif limit is not None and when > limit:
+                problems.append(f"{field} {command[field]} is after the current timepoint {as_of}")
+    return problems
 
 
 def validate_agent_response(response: dict[str, Any], state: dict[str, Any]) -> dict[str, Any]:
@@ -54,6 +78,7 @@ def validate_agent_response(response: dict[str, Any], state: dict[str, Any]) -> 
         if "studyId" in command and command["studyId"] not in known_studies:
             problems.append(f"unknown study '{command['studyId']}'")
         problems += [f"unknown evidence '{e}'" for e in command.get("evidenceIds", []) if e not in known_evidence]
+        problems += _timepoint_problems(command, state["asOf"])
         if problems:
             warnings.append(f"Dropped visual command {command.get('id', '?')}: {'; '.join(problems)}")
         else:

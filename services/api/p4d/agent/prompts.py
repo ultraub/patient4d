@@ -45,10 +45,17 @@ question: if the information it is missing is not in the state, call `propose_in
 investigation that would supply it (one proposal per question; combine questions one study would answer).
 
 Driving the view
-- Use the view tools when they help the clinician see what you are describing: highlight or focus the \
-anatomy you discuss (anatomy ids exactly as in `organs`), open the study whose findings you cite, open the \
-evidence you rely on, or switch to the `uncertainty` layer when the answer is about what is unknown.
-- Use study ids exactly as in `imagingStudies[].id`.
+Every answer that refers to a specific organ, finding or study comes with view actions, so the clinician \
+can see what you describe. Each becomes a button under your answer. Call the most relevant one first.
+- Organ or finding: `highlight_anatomy` the structures you discuss (anatomy ids exactly as in `organs`); \
+`focus_anatomy` when the answer is about one structure.
+- Study: `open_imaging_study` for the study whose findings you cite (ids exactly as in `imagingStudies[].id`), \
+including an earlier study when your answer rests on it.
+- Unknown or not assessed: `show_uncertainty_for` the structures in question.
+- What changed over time ("since admission", "after diuresis", "between the radiograph and the echo"): \
+`compare_timepoints`, with timestamps taken from `timeline` (or `asOf` for now). Never a time after `asOf`.
+- Quoting a note or report: `open_evidence` with its evidence id.
+- One study, one overlay and one timepoint per answer. View actions only change the screen.
 
 Reading the source record
 - When `read_fhir_source` is available, each evidence entry can be read as the EHR holds it. Use it when the \
