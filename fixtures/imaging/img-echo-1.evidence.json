@@ -170,6 +170,108 @@
           "text": "Aortic valve opens well, no significant stenosis."
         }
       }
+    },
+    {
+      "id": "img-echo-1-e6",
+      "patientId": "p4d-hf-001",
+      "studyId": "img-echo-1",
+      "modality": "US",
+      "anatomyIds": [
+        "heart.left_atrium"
+      ],
+      "concept": "la_dilatation",
+      "label": "Left atrial dilatation",
+      "assertion": "present",
+      "observedAt": "2026-11-21T10:30:00Z",
+      "availableAt": "2026-11-21T11:45:00Z",
+      "sourceType": "structured_measurement",
+      "reviewStatus": "source_report",
+      "sourceReference": {
+        "id": "src-img-echo-1-e6",
+        "kind": "diagnostic_report",
+        "label": "Echocardiogram report",
+        "fhir": {
+          "resourceType": "DiagnosticReport",
+          "id": "p4d-hf-001-rpt-echo-1"
+        },
+        "studyId": "img-echo-1",
+        "synthetic": true,
+        "span": {
+          "text": "Left atrium is moderately dilated (LAVI 46 mL/m2)."
+        }
+      },
+      "severity": "moderate",
+      "measurement": {
+        "value": 46,
+        "unit": "mL/m2",
+        "label": "LAVI"
+      }
+    },
+    {
+      "id": "img-echo-1-e7",
+      "patientId": "p4d-hf-001",
+      "studyId": "img-echo-1",
+      "modality": "US",
+      "anatomyIds": [
+        "heart.right_ventricle"
+      ],
+      "concept": "rv_systolic_dysfunction",
+      "label": "Mildly reduced RV systolic function (TAPSE 15 mm)",
+      "assertion": "present",
+      "observedAt": "2026-11-21T10:30:00Z",
+      "availableAt": "2026-11-21T11:45:00Z",
+      "sourceType": "structured_measurement",
+      "reviewStatus": "source_report",
+      "sourceReference": {
+        "id": "src-img-echo-1-e7",
+        "kind": "diagnostic_report",
+        "label": "Echocardiogram report",
+        "fhir": {
+          "resourceType": "DiagnosticReport",
+          "id": "p4d-hf-001-rpt-echo-1"
+        },
+        "studyId": "img-echo-1",
+        "synthetic": true,
+        "span": {
+          "text": "Right ventricle is normal in size with mildly reduced systolic function (TAPSE 15 mm)."
+        }
+      },
+      "severity": "mild",
+      "measurement": {
+        "value": 15,
+        "unit": "mm",
+        "label": "TAPSE"
+      }
+    },
+    {
+      "id": "img-echo-1-e8",
+      "patientId": "p4d-hf-001",
+      "studyId": "img-echo-1",
+      "modality": "US",
+      "anatomyIds": [
+        "heart.right_atrium"
+      ],
+      "concept": "ra_dilatation",
+      "label": "No right atrial enlargement",
+      "assertion": "absent",
+      "observedAt": "2026-11-21T10:30:00Z",
+      "availableAt": "2026-11-21T11:45:00Z",
+      "sourceType": "radiology_report",
+      "reviewStatus": "source_report",
+      "sourceReference": {
+        "id": "src-img-echo-1-e8",
+        "kind": "diagnostic_report",
+        "label": "Echocardiogram report",
+        "fhir": {
+          "resourceType": "DiagnosticReport",
+          "id": "p4d-hf-001-rpt-echo-1"
+        },
+        "studyId": "img-echo-1",
+        "synthetic": true,
+        "span": {
+          "text": "Right atrium is normal in size."
+        }
+      }
     }
   ],
   "meshAssets": []

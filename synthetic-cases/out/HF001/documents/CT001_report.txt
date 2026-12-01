@@ -1,0 +1,32 @@
+EXAM: CT ANGIOGRAPHY CHEST, PULMONARY EMBOLISM PROTOCOL
+
+CLINICAL INDICATION: New HFrEF (LVEF 28%) on GDMT and oral diuresis with 3.8 kg weight loss and improving peripheral edema, but worsening hypoxemia (SpO2 91% at rest, 86% with ambulation on room air). Evaluate for pulmonary embolism and pleural/parenchymal cause.
+
+TECHNIQUE: Helical CT of the chest from the thoracic inlet through the upper abdomen following intravenous administration of 80 mL iohexol 350 mgI/mL, bolus-tracked to the main pulmonary artery. Axial 2.0 mm reconstructions in soft-tissue and lung kernels; coronal and sagittal reformats. eGFR 55 mL/min/1.73m2 on the day of the exam; contrast administered per institutional protocol.
+Dose: CTDIvol 8.1 mGy; DLP 290 mGy-cm.
+
+COMPARISON: Chest radiograph 11/02/2026. Echocardiogram 11/05/2026 (report).
+
+FINDINGS:
+Pulmonary arteries: Diagnostic opacification to the subsegmental level (main PA 420 HU). No filling defect to suggest pulmonary embolism. The main pulmonary artery is dilated, measuring 3.2 cm. RV/LV diameter ratio 0.9. No reflux of contrast into the hepatic veins.
+Heart: Cardiomegaly, left ventricular predominant, with left atrial enlargement. No pericardial effusion. Moderate coronary artery calcification involving the left anterior descending and right coronary arteries (non-gated exam; Agatston score not calculated).
+Aorta and great vessels: Normal caliber thoracic aorta without dissection. Conventional arch branching.
+Mediastinum and hila: Mildly enlarged mediastinal lymph nodes, the largest subcarinal measuring 11 mm in short axis, likely reactive in the setting of heart failure. No hilar mass. Esophagus unremarkable.
+Pleura: Moderate bilateral pleural effusions, right greater than left, layering dependently, of simple fluid attenuation (approximately 10-15 HU). No pleural thickening, nodularity or enhancement. No loculation.
+Lungs and airways: Compressive atelectasis of the dependent right and left lower lobes adjacent to the effusions, right greater than left; the atelectatic lung enhances normally. Smooth interlobular septal thickening and mild ground-glass opacity, predominantly basilar, decreased relative to the interstitial pattern on the 11/02/2026 radiograph. No consolidation outside the atelectatic lung. A 4 mm solid nodule is present in the right upper lobe (series 2, image 25). Central airways are patent.
+Upper abdomen: Limited evaluation. The liver is normal in size; no ascites. Visualized adrenal glands are normal.
+Bones and soft tissues: No suspicious osseous lesion. Mild degenerative change of the thoracic spine.
+
+IMPRESSION:
+1. No pulmonary embolism.
+2. Moderate bilateral pleural effusions (right greater than left) with compressive atelectasis of both lower lobes; this is the most likely principal contributor to the patient's hypoxemia. Interstitial edema has improved compared with 11/02/2026.
+3. Cardiomegaly with left atrial enlargement. Dilated main pulmonary artery (3.2 cm), suggestive of pulmonary hypertension, concordant with echocardiographic RVSP.
+4. Moderate coronary artery calcification (LAD, RCA). In the setting of new cardiomyopathy, this raises the pretest probability of coronary artery disease; dedicated evaluation is suggested as clinically appropriate.
+5. 4 mm solid right upper lobe nodule. Patient is a former smoker (high risk). Per Fleischner Society 2017 guidelines, optional CT at 12 months.
+6. Mildly enlarged mediastinal lymph nodes, likely reactive.
+
+ADDENDUM (automated, not radiologist-verified): AI segmentation of pleural fluid estimates volumes of 650 mL (right) and 410 mL (left). These are algorithm estimates and have not been reviewed by the interpreting radiologist.
+
+Findings discussed with Dr. Raman by telephone at 14:28 EST.
+
+Electronically signed by: Elena Marsh, MD - Cardiothoracic Radiology - 11/16/2026 14:30 EST

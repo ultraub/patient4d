@@ -1,0 +1,258 @@
+{
+  "_note": "Per-study display guidance for the WintEHR/Patient4D viewer. 'realism' series: default for chart review, measurement tools OFF (no calibration). 'computational' series: phantom; use for measurements, MPR, SEG overlay, 3D.",
+  "p4d-clin-hf001-cxr001": {
+    "studyInstanceUid": "2.25.338725228270995725707351491804998856755",
+    "description": "XR CHEST 2 VIEWS",
+    "defaultSeriesUids": [
+      "2.25.327384308933183427899562015861809046842",
+      "2.25.130044147267312093888322547941672221471"
+    ],
+    "series": [
+      {
+        "seriesUid": "2.25.327384308933183427899562015861809046842",
+        "number": 101,
+        "modality": "DX",
+        "description": "CHEST PA - AI-GENERATED SYNTHETIC (uncalibrated)",
+        "layer": "realism",
+        "default": true,
+        "measurementTools": "disabled",
+        "pairedComputationalSeriesUid": "2.25.64866832958767648191740545460508825348",
+        "clinicalReview": "accepted"
+      },
+      {
+        "seriesUid": "2.25.130044147267312093888322547941672221471",
+        "number": 102,
+        "modality": "DX",
+        "description": "CHEST LAT - AI-GENERATED SYNTHETIC (uncalibrated)",
+        "layer": "realism",
+        "default": true,
+        "measurementTools": "disabled",
+        "pairedComputationalSeriesUid": "2.25.21405447388281580063436221727604516022",
+        "clinicalReview": "accepted"
+      },
+      {
+        "seriesUid": "2.25.64866832958767648191740545460508825348",
+        "number": 1,
+        "modality": "DX",
+        "description": "CHEST PA",
+        "layer": "computational",
+        "default": false,
+        "measurementTools": "enabled",
+        "pairedComputationalSeriesUid": null,
+        "clinicalReview": null
+      },
+      {
+        "seriesUid": "2.25.21405447388281580063436221727604516022",
+        "number": 2,
+        "modality": "DX",
+        "description": "CHEST LAT",
+        "layer": "computational",
+        "default": false,
+        "measurementTools": "enabled",
+        "pairedComputationalSeriesUid": null,
+        "clinicalReview": null
+      }
+    ]
+  },
+  "p4d-clin-hf001-echo001": {
+    "studyInstanceUid": "2.25.194327094982938368776531961443803310496",
+    "description": "TRANSTHORACIC ECHO COMPLETE",
+    "defaultSeriesUids": [
+      "2.25.275329171419602460374401624337695370326",
+      "2.25.132734519286190060145309465359013912273",
+      "2.25.314170722417552570797160829932232117265",
+      "2.25.275942037090439873640772367250200682398",
+      "2.25.171715144146375518775826364346022844060",
+      "2.25.112276637964881677221351406516551889989"
+    ],
+    "series": [
+      {
+        "seriesUid": "2.25.275329171419602460374401624337695370326",
+        "number": 101,
+        "modality": "US",
+        "description": "PLAX 2D - AI-GENERATED SYNTHETIC (uncalibrated)",
+        "layer": "realism",
+        "default": true,
+        "measurementTools": "disabled",
+        "pairedComputationalSeriesUid": "2.25.126702889322439947006048411651426602846",
+        "clinicalReview": "accepted"
+      },
+      {
+        "seriesUid": "2.25.132734519286190060145309465359013912273",
+        "number": 102,
+        "modality": "US",
+        "description": "PSAX mid-papillary 2D - AI-GENERATED SYNTHETIC (uncalibrated)",
+        "layer": "realism",
+        "default": true,
+        "measurementTools": "disabled",
+        "pairedComputationalSeriesUid": "2.25.71646842297703222911926425502327509901",
+        "clinicalReview": "accepted"
+      },
+      {
+        "seriesUid": "2.25.314170722417552570797160829932232117265",
+        "number": 103,
+        "modality": "US",
+        "description": "A4C 2D - AI-GENERATED SYNTHETIC (uncalibrated)",
+        "layer": "realism",
+        "default": true,
+        "measurementTools": "disabled",
+        "pairedComputationalSeriesUid": "2.25.291817068343618824178490974584429904002",
+        "clinicalReview": "accepted"
+      },
+      {
+        "seriesUid": "2.25.275942037090439873640772367250200682398",
+        "number": 104,
+        "modality": "US",
+        "description": "A2C 2D - AI-GENERATED SYNTHETIC (uncalibrated)",
+        "layer": "realism",
+        "default": true,
+        "measurementTools": "disabled",
+        "pairedComputationalSeriesUid": "2.25.242392962324810059919548075768688561199",
+        "clinicalReview": "accepted"
+      },
+      {
+        "seriesUid": "2.25.171715144146375518775826364346022844060",
+        "number": 105,
+        "modality": "US",
+        "description": "A4C color Doppler mitral - AI-GENERATED SYNTHETIC (uncalibrated)",
+        "layer": "realism",
+        "default": true,
+        "measurementTools": "disabled",
+        "pairedComputationalSeriesUid": "2.25.227537988410709442054029812375879762011",
+        "clinicalReview": "accepted"
+      },
+      {
+        "seriesUid": "2.25.112276637964881677221351406516551889989",
+        "number": 106,
+        "modality": "US",
+        "description": "Subcostal IVC - AI-GENERATED SYNTHETIC (uncalibrated)",
+        "layer": "realism",
+        "default": true,
+        "measurementTools": "disabled",
+        "pairedComputationalSeriesUid": "2.25.57117137988791496037449541401836377707",
+        "clinicalReview": "accepted"
+      },
+      {
+        "seriesUid": "2.25.126702889322439947006048411651426602846",
+        "number": 1,
+        "modality": "US",
+        "description": "PLAX 2D",
+        "layer": "computational",
+        "default": false,
+        "measurementTools": "enabled",
+        "pairedComputationalSeriesUid": null,
+        "clinicalReview": null
+      },
+      {
+        "seriesUid": "2.25.71646842297703222911926425502327509901",
+        "number": 2,
+        "modality": "US",
+        "description": "PSAX mid-papillary 2D",
+        "layer": "computational",
+        "default": false,
+        "measurementTools": "enabled",
+        "pairedComputationalSeriesUid": null,
+        "clinicalReview": null
+      },
+      {
+        "seriesUid": "2.25.291817068343618824178490974584429904002",
+        "number": 3,
+        "modality": "US",
+        "description": "A4C 2D",
+        "layer": "computational",
+        "default": false,
+        "measurementTools": "enabled",
+        "pairedComputationalSeriesUid": null,
+        "clinicalReview": null
+      },
+      {
+        "seriesUid": "2.25.242392962324810059919548075768688561199",
+        "number": 4,
+        "modality": "US",
+        "description": "A2C 2D",
+        "layer": "computational",
+        "default": false,
+        "measurementTools": "enabled",
+        "pairedComputationalSeriesUid": null,
+        "clinicalReview": null
+      },
+      {
+        "seriesUid": "2.25.227537988410709442054029812375879762011",
+        "number": 5,
+        "modality": "US",
+        "description": "A4C color Doppler mitral",
+        "layer": "computational",
+        "default": false,
+        "measurementTools": "enabled",
+        "pairedComputationalSeriesUid": null,
+        "clinicalReview": null
+      },
+      {
+        "seriesUid": "2.25.57117137988791496037449541401836377707",
+        "number": 6,
+        "modality": "US",
+        "description": "Subcostal IVC",
+        "layer": "computational",
+        "default": false,
+        "measurementTools": "enabled",
+        "pairedComputationalSeriesUid": null,
+        "clinicalReview": null
+      }
+    ]
+  },
+  "p4d-clin-hf001-ct001": {
+    "studyInstanceUid": "2.25.263587180179137609554413403573087238685",
+    "description": "CTA CHEST PE PROTOCOL",
+    "defaultSeriesUids": [
+      "2.25.29200848888553801863723519753635800647",
+      "2.25.97039171050005186923615648685055456756",
+      "2.25.253294947715625665786725251511362699863"
+    ],
+    "series": [
+      {
+        "seriesUid": "2.25.71573879017002369583238380957583462411",
+        "number": 101,
+        "modality": "CT",
+        "description": "CTA CHEST KEY IMAGES - AI-GENERATED SYNTHETIC (uncalibrated)",
+        "layer": "realism",
+        "default": false,
+        "measurementTools": "disabled",
+        "pairedComputationalSeriesUid": "2.25.29200848888553801863723519753635800647",
+        "clinicalReview": "accepted"
+      },
+      {
+        "seriesUid": "2.25.29200848888553801863723519753635800647",
+        "number": 1,
+        "modality": "CT",
+        "description": "CTA PE 2.0mm axial",
+        "layer": "computational",
+        "default": true,
+        "measurementTools": "enabled",
+        "pairedComputationalSeriesUid": null,
+        "clinicalReview": null
+      },
+      {
+        "seriesUid": "2.25.97039171050005186923615648685055456756",
+        "number": 2,
+        "modality": "CT",
+        "description": "Lung kernel 2.0mm axial",
+        "layer": "computational",
+        "default": true,
+        "measurementTools": "enabled",
+        "pairedComputationalSeriesUid": null,
+        "clinicalReview": null
+      },
+      {
+        "seriesUid": "2.25.253294947715625665786725251511362699863",
+        "number": 3,
+        "modality": "SEG",
+        "description": "AI segmentation: lungs, heart, effusion, atelectasis (UNREVIEWED)",
+        "layer": "computational",
+        "default": true,
+        "measurementTools": "enabled",
+        "pairedComputationalSeriesUid": null,
+        "clinicalReview": null
+      }
+    ]
+  }
+}

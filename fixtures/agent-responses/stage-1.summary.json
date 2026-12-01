@@ -163,5 +163,8 @@
         "heart"
       ]
     }
+  ],
+  "followUpQuestions": [
+    "What is still unknown about this patient?"
   ]
 }

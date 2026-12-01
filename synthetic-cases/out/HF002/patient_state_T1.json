@@ -1,0 +1,946 @@
+{
+  "patientId": "p4d-clin-hf002",
+  "caseId": "HF002",
+  "asOf": "2026-08-10T15:45:00Z",
+  "version": 2,
+  "scene": "PCP: exertional dyspnea; CXR without edema, NT-proBNP 168",
+  "currentEncounterId": "enc-pcp-dyspnea",
+  "vitals": [
+    {
+      "id": "vital_hr_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-hr-annual",
+      "label": "Heart rate",
+      "value": 74,
+      "unit": "beats/min",
+      "effective": "2026-03-10T13:35:00Z",
+      "interpretation": null,
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "vital_rr_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-rr-annual",
+      "label": "Respiratory rate",
+      "value": 14,
+      "unit": "breaths/min",
+      "effective": "2026-03-10T13:35:00Z",
+      "interpretation": null,
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "vital_spo2_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-spo2-annual",
+      "label": "Oxygen saturation in Arterial blood by Pulse oximetry",
+      "value": 98,
+      "unit": "%",
+      "effective": "2026-03-10T13:35:00Z",
+      "interpretation": null,
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "vital_temp_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-temp-annual",
+      "label": "Body temperature",
+      "value": 36.6,
+      "unit": "Cel",
+      "effective": "2026-03-10T13:35:00Z",
+      "interpretation": null,
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "vital_weight_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-weight-annual",
+      "label": "Body weight",
+      "value": 93.0,
+      "unit": "kg",
+      "effective": "2026-03-10T13:35:00Z",
+      "interpretation": null,
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "vital_height_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-height-annual",
+      "label": "Body height",
+      "value": 163,
+      "unit": "cm",
+      "effective": "2026-03-10T13:35:00Z",
+      "interpretation": null,
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "vital_bmi_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-bmi-annual",
+      "label": "Body mass index (BMI) [Ratio]",
+      "value": 35.0,
+      "unit": "kg/m2",
+      "effective": "2026-03-10T13:35:00Z",
+      "interpretation": null,
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "vital_bp_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-bp-annual",
+      "label": "Blood pressure",
+      "value": "146/86",
+      "unit": "mmHg",
+      "effective": "2026-03-10T13:35:00Z",
+      "interpretation": null,
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "vital_hr_v1",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-hr-v1",
+      "label": "Heart rate",
+      "value": 82,
+      "unit": "beats/min",
+      "effective": "2026-08-10T14:05:00Z",
+      "interpretation": null,
+      "encounterId": "enc-pcp-dyspnea",
+      "provenance": "measured"
+    },
+    {
+      "id": "vital_rr_v1",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-rr-v1",
+      "label": "Respiratory rate",
+      "value": 18,
+      "unit": "breaths/min",
+      "effective": "2026-08-10T14:05:00Z",
+      "interpretation": null,
+      "encounterId": "enc-pcp-dyspnea",
+      "provenance": "measured"
+    },
+    {
+      "id": "vital_spo2_v1",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-spo2-v1",
+      "label": "Oxygen saturation in Arterial blood by Pulse oximetry",
+      "value": 97,
+      "unit": "%",
+      "effective": "2026-08-10T14:05:00Z",
+      "interpretation": null,
+      "encounterId": "enc-pcp-dyspnea",
+      "provenance": "measured"
+    },
+    {
+      "id": "vital_temp_v1",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-temp-v1",
+      "label": "Body temperature",
+      "value": 36.7,
+      "unit": "Cel",
+      "effective": "2026-08-10T14:05:00Z",
+      "interpretation": null,
+      "encounterId": "enc-pcp-dyspnea",
+      "provenance": "measured"
+    },
+    {
+      "id": "vital_weight_v1",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-weight-v1",
+      "label": "Body weight",
+      "value": 93.4,
+      "unit": "kg",
+      "effective": "2026-08-10T14:05:00Z",
+      "interpretation": null,
+      "encounterId": "enc-pcp-dyspnea",
+      "provenance": "measured"
+    },
+    {
+      "id": "vital_height_v1",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-height-v1",
+      "label": "Body height",
+      "value": 163,
+      "unit": "cm",
+      "effective": "2026-08-10T14:05:00Z",
+      "interpretation": null,
+      "encounterId": "enc-pcp-dyspnea",
+      "provenance": "measured"
+    },
+    {
+      "id": "vital_bmi_v1",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-bmi-v1",
+      "label": "Body mass index (BMI) [Ratio]",
+      "value": 35.2,
+      "unit": "kg/m2",
+      "effective": "2026-08-10T14:05:00Z",
+      "interpretation": null,
+      "encounterId": "enc-pcp-dyspnea",
+      "provenance": "measured"
+    },
+    {
+      "id": "vital_bp_v1",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-bp-v1",
+      "label": "Blood pressure",
+      "value": "138/82",
+      "unit": "mmHg",
+      "effective": "2026-08-10T14:05:00Z",
+      "interpretation": null,
+      "encounterId": "enc-pcp-dyspnea",
+      "provenance": "measured"
+    }
+  ],
+  "laboratories": [
+    {
+      "id": "lab_na_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-na-annual",
+      "label": "Sodium",
+      "value": 140,
+      "unit": "mmol/L",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_k_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-k-annual",
+      "label": "Potassium",
+      "value": 4.3,
+      "unit": "mmol/L",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_cl_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-cl-annual",
+      "label": "Chloride",
+      "value": 103,
+      "unit": "mmol/L",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_co2_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-co2-annual",
+      "label": "Carbon dioxide, total",
+      "value": 26,
+      "unit": "mmol/L",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_bun_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-bun-annual",
+      "label": "Urea nitrogen",
+      "value": 15,
+      "unit": "mg/dL",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_creat_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-creat-annual",
+      "label": "Creatinine",
+      "value": 0.98,
+      "unit": "mg/dL",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_glucose_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-glucose-annual",
+      "label": "Glucose",
+      "value": 142,
+      "unit": "mg/dL",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "H",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_hgb_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-hgb-annual",
+      "label": "Hemoglobin",
+      "value": 13.0,
+      "unit": "g/dL",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_wbc_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-wbc-annual",
+      "label": "Leukocytes",
+      "value": 6.8,
+      "unit": "10*3/uL",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_plt_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-plt-annual",
+      "label": "Platelets",
+      "value": 254,
+      "unit": "10*3/uL",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_a1c_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-a1c-annual",
+      "label": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "value": 7.1,
+      "unit": "%",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "H",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_ldl_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-ldl-annual",
+      "label": "Cholesterol in LDL",
+      "value": 92,
+      "unit": "mg/dL",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_alt_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-alt-annual",
+      "label": "Alanine aminotransferase",
+      "value": 48,
+      "unit": "U/L",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_ast_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-ast-annual",
+      "label": "Aspartate aminotransferase",
+      "value": 36,
+      "unit": "U/L",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_alb_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-alb-annual",
+      "label": "Albumin",
+      "value": 4.1,
+      "unit": "g/dL",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_uacr_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-uacr-annual",
+      "label": "Albumin/Creatinine",
+      "value": 38,
+      "unit": "mg/g",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "H",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_egfr_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-egfr-annual",
+      "label": "Glomerular filtration rate/1.73 sq M.predicted",
+      "value": 63,
+      "unit": "mL/min/1.73m2",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "inferred"
+    },
+    {
+      "id": "lab_ntprobnp_v1",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-ntprobnp-v1",
+      "label": "NT-proBNP",
+      "value": 168,
+      "unit": "pg/mL",
+      "effective": "2026-08-10T14:40:00Z",
+      "interpretation": "H",
+      "encounterId": "enc-pcp-dyspnea",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_hstni_v1",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-hstni-v1",
+      "label": "Troponin I.cardiac",
+      "value": 6,
+      "unit": "ng/L",
+      "effective": "2026-08-10T14:40:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-dyspnea",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_na_v1",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-na-v1",
+      "label": "Sodium",
+      "value": 139,
+      "unit": "mmol/L",
+      "effective": "2026-08-10T14:40:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-dyspnea",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_k_v1",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-k-v1",
+      "label": "Potassium",
+      "value": 4.4,
+      "unit": "mmol/L",
+      "effective": "2026-08-10T14:40:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-dyspnea",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_cl_v1",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-cl-v1",
+      "label": "Chloride",
+      "value": 102,
+      "unit": "mmol/L",
+      "effective": "2026-08-10T14:40:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-dyspnea",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_co2_v1",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-co2-v1",
+      "label": "Carbon dioxide, total",
+      "value": 27,
+      "unit": "mmol/L",
+      "effective": "2026-08-10T14:40:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-dyspnea",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_bun_v1",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-bun-v1",
+      "label": "Urea nitrogen",
+      "value": 17,
+      "unit": "mg/dL",
+      "effective": "2026-08-10T14:40:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-dyspnea",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_creat_v1",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-creat-v1",
+      "label": "Creatinine",
+      "value": 1.0,
+      "unit": "mg/dL",
+      "effective": "2026-08-10T14:40:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-dyspnea",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_glucose_v1",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-glucose-v1",
+      "label": "Glucose",
+      "value": 151,
+      "unit": "mg/dL",
+      "effective": "2026-08-10T14:40:00Z",
+      "interpretation": "H",
+      "encounterId": "enc-pcp-dyspnea",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_hgb_v1",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-hgb-v1",
+      "label": "Hemoglobin",
+      "value": 13.1,
+      "unit": "g/dL",
+      "effective": "2026-08-10T14:40:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-dyspnea",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_wbc_v1",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-wbc-v1",
+      "label": "Leukocytes",
+      "value": 7.0,
+      "unit": "10*3/uL",
+      "effective": "2026-08-10T14:40:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-dyspnea",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_plt_v1",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-plt-v1",
+      "label": "Platelets",
+      "value": 248,
+      "unit": "10*3/uL",
+      "effective": "2026-08-10T14:40:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-dyspnea",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_tsh_v1",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-tsh-v1",
+      "label": "Thyrotropin",
+      "value": 2.2,
+      "unit": "m[IU]/L",
+      "effective": "2026-08-10T14:40:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-dyspnea",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_alb_v1",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-alb-v1",
+      "label": "Albumin",
+      "value": 4.0,
+      "unit": "g/dL",
+      "effective": "2026-08-10T14:40:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-dyspnea",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_egfr_v1",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-egfr-v1",
+      "label": "Glomerular filtration rate/1.73 sq M.predicted",
+      "value": 62,
+      "unit": "mL/min/1.73m2",
+      "effective": "2026-08-10T14:40:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-dyspnea",
+      "provenance": "inferred"
+    }
+  ],
+  "medications": [
+    {
+      "id": "rx_losartan",
+      "fhirRef": "MedicationRequest/p4d-clin-hf002-rx-losartan",
+      "name": "losartan",
+      "dose": "100 mg PO once daily",
+      "class": "ARB",
+      "status": "active",
+      "start": "2018-03-01",
+      "stop": null
+    },
+    {
+      "id": "rx_metformin",
+      "fhirRef": "MedicationRequest/p4d-clin-hf002-rx-metformin",
+      "name": "metformin",
+      "dose": "1000 mg PO twice daily",
+      "class": "biguanide",
+      "status": "active",
+      "start": "2014-06-15",
+      "stop": null
+    },
+    {
+      "id": "rx_atorva20",
+      "fhirRef": "MedicationRequest/p4d-clin-hf002-rx-atorva20",
+      "name": "atorvastatin",
+      "dose": "20 mg PO once daily",
+      "class": "statin",
+      "status": "active",
+      "start": "2014-06-15",
+      "stop": null
+    },
+    {
+      "id": "rx_amlodipine",
+      "fhirRef": "MedicationRequest/p4d-clin-hf002-rx-amlodipine",
+      "name": "amlodipine",
+      "dose": "5 mg PO once daily",
+      "class": "calcium channel blocker",
+      "status": "active",
+      "start": "2026-03-10T14:10:00Z",
+      "stop": null
+    }
+  ],
+  "findings": [
+    {
+      "id": "exam_edema_v1",
+      "fhirRef": "Observation/p4d-clin-hf002-exam-edema-v1",
+      "concept": "Edema of lower extremity",
+      "anatomyIds": [
+        "lower_extremities"
+      ],
+      "assertion": "present",
+      "observedAt": "2026-08-10T14:15:00Z",
+      "value": "Trace bilateral ankle edema (amlodipine started in March)",
+      "source": {
+        "type": "physical_exam"
+      },
+      "provenance": "documented"
+    },
+    {
+      "id": "exam_jvp_v1",
+      "fhirRef": "Observation/p4d-clin-hf002-exam-jvp-v1",
+      "concept": "Jugular venous pressure estimate",
+      "anatomyIds": [
+        "heart.right_atrium"
+      ],
+      "assertion": "present",
+      "observedAt": "2026-08-10T14:15:00Z",
+      "value": "JVP about 7 cm H2O; hepatojugular reflux negative",
+      "source": {
+        "type": "physical_exam"
+      },
+      "provenance": "documented"
+    },
+    {
+      "id": "exam_lung_v1",
+      "fhirRef": "Observation/p4d-clin-hf002-exam-lung-v1",
+      "concept": "Lung auscultation/percussion",
+      "anatomyIds": [
+        "lung_left",
+        "lung_right"
+      ],
+      "assertion": "present",
+      "observedAt": "2026-08-10T14:15:00Z",
+      "value": "Clear to auscultation bilaterally; no crackles, wheeze or dullness",
+      "source": {
+        "type": "physical_exam"
+      },
+      "provenance": "documented"
+    },
+    {
+      "id": "cxr_cardiomegaly",
+      "fhirRef": "Observation/p4d-clin-hf002-cxr-cardiomegaly",
+      "concept": "cardiomegaly",
+      "anatomyIds": [
+        "heart"
+      ],
+      "severity": "mild",
+      "assertion": "present",
+      "observedAt": "2026-08-10T15:40:00Z",
+      "source": {
+        "type": "radiology_report",
+        "studyId": "CXR002",
+        "seriesUid": "2.25.20526569617860617243498975602146260895",
+        "instanceUid": "2.25.69413102217068159690133618139456932246"
+      },
+      "quantity": null,
+      "meshAssetId": null,
+      "incidental": false,
+      "provenance": "measured"
+    },
+    {
+      "id": "cxr_no_edema",
+      "fhirRef": "Observation/p4d-clin-hf002-cxr-no-edema",
+      "concept": "pulmonary_edema",
+      "anatomyIds": [
+        "lung_left",
+        "lung_right"
+      ],
+      "severity": "normal",
+      "assertion": "absent",
+      "observedAt": "2026-08-10T15:40:00Z",
+      "source": {
+        "type": "radiology_report",
+        "studyId": "CXR002",
+        "seriesUid": "2.25.20526569617860617243498975602146260895",
+        "instanceUid": "2.25.69413102217068159690133618139456932246"
+      },
+      "quantity": null,
+      "meshAssetId": null,
+      "incidental": false,
+      "provenance": "measured"
+    },
+    {
+      "id": "cxr_no_effusion",
+      "fhirRef": "Observation/p4d-clin-hf002-cxr-no-effusion",
+      "concept": "pleural_effusion",
+      "anatomyIds": [
+        "pleural_space_right",
+        "pleural_space_left"
+      ],
+      "severity": "normal",
+      "assertion": "absent",
+      "observedAt": "2026-08-10T15:40:00Z",
+      "source": {
+        "type": "radiology_report",
+        "studyId": "CXR002",
+        "seriesUid": "2.25.290535327352085348327949297667470415472",
+        "instanceUid": "2.25.30344112984568160347549550437628778742"
+      },
+      "quantity": null,
+      "meshAssetId": null,
+      "incidental": false,
+      "provenance": "measured"
+    },
+    {
+      "id": "cxr_no_consol",
+      "fhirRef": "Observation/p4d-clin-hf002-cxr-no-consol",
+      "concept": "consolidation",
+      "anatomyIds": [
+        "lung_left",
+        "lung_right"
+      ],
+      "severity": "normal",
+      "assertion": "absent",
+      "observedAt": "2026-08-10T15:40:00Z",
+      "source": {
+        "type": "radiology_report",
+        "studyId": "CXR002",
+        "seriesUid": "2.25.20526569617860617243498975602146260895",
+        "instanceUid": "2.25.69413102217068159690133618139456932246"
+      },
+      "quantity": null,
+      "meshAssetId": null,
+      "incidental": false,
+      "provenance": "measured"
+    }
+  ],
+  "organs": {
+    "heart": {
+      "anatomyId": "heart",
+      "severity": "mild",
+      "trajectory": "unknown",
+      "findingIds": [
+        "cxr_cardiomegaly"
+      ],
+      "unresolvedQuestionIds": [
+        "q_dyspnea"
+      ],
+      "geometry": {
+        "assetUrl": "/patient4d/assets/generic/heart.glb",
+        "type": "generic"
+      }
+    },
+    "heart.left_ventricle": {
+      "anatomyId": "heart.left_ventricle",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "findingIds": [],
+      "unresolvedQuestionIds": [
+        "q_lv",
+        "q_filling"
+      ],
+      "geometry": {
+        "assetUrl": "/patient4d/assets/generic/heart.left_ventricle.glb",
+        "type": "generic"
+      }
+    },
+    "lung_left": {
+      "anatomyId": "lung_left",
+      "severity": "normal",
+      "trajectory": "stable",
+      "findingIds": [
+        "exam_lung_v1",
+        "cxr_no_edema",
+        "cxr_no_consol"
+      ],
+      "unresolvedQuestionIds": [
+        "q_dyspnea",
+        "q_volume"
+      ],
+      "geometry": {
+        "assetUrl": "/patient4d/assets/generic/lung_left.glb",
+        "type": "generic"
+      }
+    },
+    "lung_right": {
+      "anatomyId": "lung_right",
+      "severity": "normal",
+      "trajectory": "stable",
+      "findingIds": [
+        "exam_lung_v1",
+        "cxr_no_edema",
+        "cxr_no_consol"
+      ],
+      "unresolvedQuestionIds": [
+        "q_dyspnea",
+        "q_volume"
+      ],
+      "geometry": {
+        "assetUrl": "/patient4d/assets/generic/lung_right.glb",
+        "type": "generic"
+      }
+    },
+    "kidneys": {
+      "anatomyId": "kidneys",
+      "severity": "mild",
+      "trajectory": "stable",
+      "findingIds": [],
+      "unresolvedQuestionIds": [],
+      "geometry": {
+        "assetUrl": "/patient4d/assets/generic/kidneys.glb",
+        "type": "generic"
+      }
+    },
+    "liver": {
+      "anatomyId": "liver",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "findingIds": [],
+      "unresolvedQuestionIds": [],
+      "geometry": {
+        "assetUrl": "/patient4d/assets/generic/liver.glb",
+        "type": "generic"
+      }
+    },
+    "lower_extremities": {
+      "anatomyId": "lower_extremities",
+      "severity": "mild",
+      "trajectory": "unknown",
+      "findingIds": [
+        "exam_edema_v1"
+      ],
+      "unresolvedQuestionIds": [
+        "q_volume"
+      ],
+      "geometry": {
+        "assetUrl": "/patient4d/assets/generic/lower_extremities.glb",
+        "type": "generic"
+      }
+    }
+  },
+  "imagingStudies": [
+    {
+      "studyId": "CXR002",
+      "fhirRef": "ImagingStudy/p4d-clin-hf002-cxr002",
+      "reportRef": "DiagnosticReport/p4d-clin-hf002-report-cxr002",
+      "modality": "DX",
+      "description": "XR CHEST 2 VIEWS",
+      "studyInstanceUid": "2.25.161412224202943363608459605256329465653",
+      "started": "2026-08-10T15:00:00Z",
+      "reported": "2026-08-10T15:40:00Z"
+    }
+  ],
+  "clinicalQuestions": [
+    {
+      "id": "q_dyspnea",
+      "question": "What is causing her exertional dyspnea?",
+      "anatomyIds": [
+        "heart",
+        "lung_left",
+        "lung_right"
+      ],
+      "status": "unresolved",
+      "priority": "high",
+      "evidenceIds": [
+        "exam_lung_v1",
+        "lab_ntprobnp_v1",
+        "cxr_no_edema",
+        "cxr_cardiomegaly",
+        "ecg_v1"
+      ],
+      "suggestedActions": [
+        {
+          "action": "Transthoracic echocardiography",
+          "rationale": "Exertional dyspnea, LVH on ECG; NT-proBNP 168 is unreliable with BMI 35",
+          "requiresClinicianReview": true
+        }
+      ]
+    },
+    {
+      "id": "q_lv",
+      "question": "What are LV structure and systolic function?",
+      "anatomyIds": [
+        "heart.left_ventricle"
+      ],
+      "status": "unresolved",
+      "priority": "high",
+      "evidenceIds": [
+        "ecg_v1",
+        "cxr_cardiomegaly"
+      ],
+      "suggestedActions": []
+    },
+    {
+      "id": "q_cad",
+      "question": "Is obstructive coronary disease contributing?",
+      "anatomyIds": [
+        "coronary_arteries"
+      ],
+      "status": "unresolved",
+      "priority": "high",
+      "evidenceIds": [],
+      "suggestedActions": [
+        {
+          "action": "Coronary CTA",
+          "rationale": "Exertional dyspnea may be an anginal equivalent in a woman with diabetes and hypertension",
+          "requiresClinicianReview": true
+        }
+      ]
+    },
+    {
+      "id": "q_filling",
+      "question": "Are LV filling pressures elevated at rest or with exercise?",
+      "anatomyIds": [
+        "heart.left_ventricle",
+        "heart.left_atrium"
+      ],
+      "status": "unresolved",
+      "priority": "high",
+      "evidenceIds": [],
+      "suggestedActions": []
+    },
+    {
+      "id": "q_volume",
+      "question": "Is she congested at rest (is a loop diuretic needed)?",
+      "anatomyIds": [
+        "lower_extremities",
+        "lung_left",
+        "lung_right"
+      ],
+      "status": "unresolved",
+      "priority": "medium",
+      "evidenceIds": [
+        "exam_edema_v1",
+        "exam_jvp_v1",
+        "cxr_no_edema",
+        "cxr_no_effusion"
+      ],
+      "suggestedActions": []
+    }
+  ],
+  "timeline": [
+    {
+      "t": "2026-03-10T13:30:00Z",
+      "type": "encounter",
+      "label": "Primary care annual visit",
+      "encounterId": "enc-pcp-annual"
+    },
+    {
+      "t": "2026-03-10T14:10:00Z",
+      "type": "medication_start",
+      "label": "Start amlodipine 5 mg PO once daily"
+    },
+    {
+      "t": "2026-08-10T14:00:00Z",
+      "type": "encounter",
+      "label": "Primary care visit",
+      "encounterId": "enc-pcp-dyspnea"
+    },
+    {
+      "t": "2026-08-10T15:40:00Z",
+      "type": "imaging",
+      "label": "XR CHEST 2 VIEWS reported",
+      "studyId": "CXR002"
+    }
+  ]
+}

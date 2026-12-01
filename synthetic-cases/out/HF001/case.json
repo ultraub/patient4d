@@ -1,0 +1,1123 @@
+{
+  "caseId": "HF001",
+  "fhirPatientId": "p4d-clin-hf001",
+  "title": "New HFrEF (outpatient) with worsening hypoxemia despite diuresis",
+  "setting": "ambulatory",
+  "status": "draft - clinical lead review",
+  "synthetic": true,
+  "patient": {
+    "id": "p4d-clin-hf001",
+    "mrn": "P4D-HF001",
+    "given": "Marcus",
+    "family": "Delane",
+    "gender": "male",
+    "birthDate": "1962-03-14",
+    "smoking": {
+      "status": "former",
+      "pack_years": 20,
+      "quit_year": 2014
+    },
+    "address": {
+      "city": "Columbus",
+      "state": "OH"
+    }
+  },
+  "encounters": [
+    {
+      "id": "enc-pcp-annual",
+      "class": "AMB",
+      "type": "Primary care annual visit",
+      "start": "2026-03-10T14:00:00Z",
+      "end": "2026-03-10T14:40:00Z",
+      "service": "Primary care",
+      "reason": "Annual visit: hypertension, type 2 diabetes follow-up"
+    },
+    {
+      "id": "enc-pcp-sick",
+      "class": "AMB",
+      "type": "Primary care same-day visit",
+      "start": "2026-11-02T15:00:00Z",
+      "end": "2026-11-02T18:30:00Z",
+      "service": "Primary care",
+      "reason": "3 weeks progressive dyspnea, orthopnea and leg swelling"
+    },
+    {
+      "id": "enc-phone",
+      "class": "VR",
+      "type": "Nurse telephone follow-up",
+      "start": "2026-11-04T15:00:00Z",
+      "end": "2026-11-04T15:10:00Z",
+      "service": "Primary care",
+      "reason": "48-hour diuretic check"
+    },
+    {
+      "id": "enc-echo",
+      "class": "AMB",
+      "type": "Outpatient echocardiography",
+      "start": "2026-11-05T14:30:00Z",
+      "end": "2026-11-05T15:30:00Z",
+      "service": "Cardiology - echo lab",
+      "reason": "New heart failure symptoms; assess LV function"
+    },
+    {
+      "id": "enc-hf-1",
+      "class": "AMB",
+      "type": "Heart failure clinic new patient",
+      "start": "2026-11-06T15:00:00Z",
+      "end": "2026-11-06T17:30:00Z",
+      "service": "Cardiology - heart failure clinic",
+      "reason": "New HFrEF, GDMT initiation"
+    },
+    {
+      "id": "enc-hf-2",
+      "class": "AMB",
+      "type": "Heart failure clinic follow-up",
+      "start": "2026-11-16T14:00:00Z",
+      "end": "2026-11-16T20:30:00Z",
+      "service": "Cardiology - heart failure clinic",
+      "reason": "2-week follow-up after GDMT initiation; worsening dyspnea"
+    }
+  ],
+  "synopsis": "64-year-old man with hypertension, type 2 diabetes and a 20 pack-year former smoking history. Seen by his PCP (2 Nov) for 3 weeks of exertional dyspnea, 3-pillow orthopnea, PND, bilateral leg swelling and ~5 kg weight gain. SpO2 93% on room air, NT-proBNP 6840 pg/mL, creatinine 1.30 mg/dL. Same-day CXR: cardiomegaly, interstitial edema, small bilateral effusions. Started oral furosemide, urgent echo and heart-failure clinic referral. Outpatient TTE (5 Nov): dilated LV, global hypokinesis, LVEF 28%, moderate functional MR -> new HFrEF, etiology undetermined. HF clinic (6 Nov): lisinopril stopped, sacubitril/valsartan, metoprolol succinate and dapagliflozin started, furosemide increased; iron deficiency treated with IV ferric carboxymaltose. Follow-up (16 Nov): weight down 3.8 kg, edema 3+ -> 1+, NT-proBNP 3920, yet resting SpO2 91% and 86% on ambulation with basal dullness. Same-day CTPA: no PE; moderate bilateral effusions with compressive lower-lobe atelectasis, resolving interstitial edema, moderate coronary calcification (re-opens the ischemic question), incidental 4 mm RUL nodule.",
+  "teachingPoints": [
+    "Improving peripheral congestion does not guarantee improving pleural/pulmonary status.",
+    "Each modality resolves different questions: CXR (congestion), echo (LV function, valves, filling), CT (PE, pleura, parenchyma, coronary calcium).",
+    "Cross-modality severity is not directly comparable (CXR 'small' erect vs CT 'moderate' supine effusion).",
+    "GDMT initiation causes an expected small creatinine rise; distinguish from true renal injury.",
+    "Coronary calcification on non-gated CT raises but does not establish ischemic etiology.",
+    "Incidental findings must be tracked without derailing the primary question."
+  ],
+  "demoTimepoints": [
+    {
+      "label": "T0",
+      "asOf": "2026-11-02T16:15:00Z",
+      "scene": "PCP visit: suspected new HF, labs back, no imaging yet"
+    },
+    {
+      "label": "T1",
+      "asOf": "2026-11-02T18:30:00Z",
+      "scene": "Chest radiograph available; oral diuretic started"
+    },
+    {
+      "label": "T2",
+      "asOf": "2026-11-06T17:30:00Z",
+      "scene": "Echo available; HF clinic starts GDMT"
+    },
+    {
+      "label": "T3",
+      "asOf": "2026-11-16T20:30:00Z",
+      "scene": "Follow-up: improving edema, worsening SpO2; CTPA available"
+    }
+  ],
+  "vitals": [
+    {
+      "label": "annual",
+      "encounter": "enc-pcp-annual",
+      "t": "2026-03-10T14:05:00Z",
+      "hr": 78,
+      "rr": 14,
+      "spo2": 97,
+      "sbp": 142,
+      "dbp": 88,
+      "temp": 36.7,
+      "weight": 83.4,
+      "height": 178
+    },
+    {
+      "label": "v1",
+      "encounter": "enc-pcp-sick",
+      "t": "2026-11-02T15:10:00Z",
+      "hr": 104,
+      "rr": 22,
+      "spo2": 93,
+      "sbp": 146,
+      "dbp": 90,
+      "temp": 36.9,
+      "weight": 88.2,
+      "height": 178
+    },
+    {
+      "label": "echo",
+      "encounter": "enc-echo",
+      "t": "2026-11-05T14:35:00Z",
+      "hr": 100,
+      "sbp": 138,
+      "dbp": 86,
+      "weight": 87.6
+    },
+    {
+      "label": "v2",
+      "encounter": "enc-hf-1",
+      "t": "2026-11-06T15:10:00Z",
+      "hr": 98,
+      "rr": 20,
+      "spo2": 94,
+      "sbp": 134,
+      "dbp": 84,
+      "temp": 36.8,
+      "weight": 87.0,
+      "height": 178
+    },
+    {
+      "label": "v3",
+      "encounter": "enc-hf-2",
+      "t": "2026-11-16T14:10:00Z",
+      "hr": 88,
+      "rr": 22,
+      "spo2": 91,
+      "spo2_amb": 86,
+      "sbp": 112,
+      "dbp": 72,
+      "temp": 37.0,
+      "weight": 84.4,
+      "height": 178
+    }
+  ],
+  "labs": [
+    {
+      "label": "annual",
+      "encounter": "enc-pcp-annual",
+      "t": "2026-03-10T14:30:00Z",
+      "na": 139,
+      "k": 4.3,
+      "cl": 102,
+      "co2": 26,
+      "bun": 16,
+      "creat": 1.0,
+      "glucose": 148,
+      "hgb": 14.1,
+      "wbc": 7.2,
+      "plt": 241,
+      "a1c": 7.2,
+      "ldl": 96,
+      "alt": 28,
+      "ast": 24,
+      "alb": 4.2,
+      "uacr": 42,
+      "egfr": 85
+    },
+    {
+      "label": "v1",
+      "encounter": "enc-pcp-sick",
+      "t": "2026-11-02T16:00:00Z",
+      "ntprobnp": 6840,
+      "hstni": 26,
+      "na": 135,
+      "k": 4.4,
+      "cl": 100,
+      "co2": 25,
+      "bun": 28,
+      "creat": 1.3,
+      "glucose": 162,
+      "mg": 2.0,
+      "hgb": 12.8,
+      "wbc": 7.9,
+      "plt": 228,
+      "tsh": 2.1,
+      "alt": 44,
+      "ast": 39,
+      "alb": 3.7,
+      "egfr": 61
+    },
+    {
+      "label": "v2",
+      "encounter": "enc-hf-1",
+      "t": "2026-11-06T15:30:00Z",
+      "na": 136,
+      "k": 4.2,
+      "cl": 99,
+      "co2": 27,
+      "bun": 30,
+      "creat": 1.35,
+      "glucose": 151,
+      "mg": 1.9,
+      "ferritin": 62,
+      "tsat": 14,
+      "a1c": 7.6,
+      "egfr": 59
+    },
+    {
+      "label": "v3",
+      "encounter": "enc-hf-2",
+      "t": "2026-11-16T14:30:00Z",
+      "ntprobnp": 3920,
+      "na": 136,
+      "k": 4.7,
+      "cl": 98,
+      "co2": 29,
+      "bun": 34,
+      "creat": 1.42,
+      "glucose": 139,
+      "mg": 1.9,
+      "hgb": 12.9,
+      "wbc": 8.1,
+      "plt": 236,
+      "egfr": 55
+    }
+  ],
+  "medications": [
+    {
+      "id": "rx_lisinopril",
+      "dose": "20 mg PO once daily",
+      "class": "ACEi",
+      "start": "2014-06-01",
+      "drug": "lisinopril",
+      "stop": "2026-11-06T16:30:00Z",
+      "why": "Switched to ARNI (36-h washout before sacubitril/valsartan)"
+    },
+    {
+      "id": "rx_metformin",
+      "dose": "1000 mg PO twice daily",
+      "class": "biguanide",
+      "start": "2016-09-15",
+      "drug": "metformin",
+      "stop": null,
+      "why": null
+    },
+    {
+      "id": "rx_atorva20",
+      "dose": "20 mg PO once daily",
+      "class": "statin",
+      "start": "2016-09-15",
+      "drug": "atorvastatin",
+      "stop": "2026-11-16T20:00:00Z",
+      "why": "Dose increased (coronary calcification)"
+    },
+    {
+      "id": "rx_furosemide40d",
+      "dose": "40 mg PO once daily",
+      "class": "loop diuretic",
+      "start": "2026-11-02T18:00:00Z",
+      "drug": "furosemide",
+      "stop": "2026-11-06T16:30:00Z",
+      "why": "Dose increased"
+    },
+    {
+      "id": "rx_furosemide40bid",
+      "dose": "40 mg PO twice daily",
+      "class": "loop diuretic",
+      "start": "2026-11-06T16:30:00Z",
+      "drug": "furosemide",
+      "stop": null,
+      "why": null
+    },
+    {
+      "id": "rx_arni",
+      "dose": "24/26 mg PO twice daily",
+      "class": "ARNI",
+      "start": "2026-11-08T17:00:00Z",
+      "drug": "sacubitril 24 mg / valsartan 26 mg",
+      "stop": null,
+      "why": "Start after 36-h ACE-inhibitor washout"
+    },
+    {
+      "id": "rx_metoprolol",
+      "dose": "metoprolol succinate ER 25 mg PO once daily",
+      "class": "beta-blocker",
+      "start": "2026-11-06T16:30:00Z",
+      "drug": "metoprolol",
+      "stop": null,
+      "why": null
+    },
+    {
+      "id": "rx_dapagliflozin",
+      "dose": "10 mg PO once daily",
+      "class": "SGLT2i",
+      "start": "2026-11-06T16:30:00Z",
+      "drug": "dapagliflozin",
+      "stop": null,
+      "why": null
+    },
+    {
+      "id": "rx_spironolactone",
+      "dose": "12.5 mg PO once daily",
+      "class": "MRA",
+      "start": "2026-11-16T20:00:00Z",
+      "drug": "spironolactone",
+      "stop": null,
+      "why": "K 4.7, eGFR >30; recheck BMP in 1 week"
+    },
+    {
+      "id": "rx_atorva40",
+      "dose": "40 mg PO once daily",
+      "class": "statin",
+      "start": "2026-11-16T20:00:00Z",
+      "drug": "atorvastatin",
+      "stop": null,
+      "why": null
+    }
+  ],
+  "administrations": [
+    {
+      "drug": "ferric carboxymaltose",
+      "dose": [
+        750,
+        "mg"
+      ],
+      "t": "2026-11-06T17:00:00Z",
+      "reason": "Iron deficiency in HFrEF (ferritin 62, TSAT 14%)"
+    },
+    {
+      "drug": "iohexol 350 mgI/mL",
+      "dose": [
+        80,
+        "mL"
+      ],
+      "t": "2026-11-16T18:30:00Z",
+      "reason": "CTPA contrast"
+    }
+  ],
+  "imaging": [
+    {
+      "studyId": "CXR001",
+      "modality": "DX",
+      "procedure": {
+        "system": "http://loinc.org",
+        "code": "36643-5",
+        "display": "XR Chest 2 Views",
+        "verified": true
+      },
+      "started": "2026-11-02T16:45:00Z",
+      "encounter": "enc-pcp-sick",
+      "reason": "Dyspnea, orthopnea, edema; evaluate for pulmonary edema",
+      "report": {
+        "findings": "Heart is enlarged (cardiothoracic ratio approximately 0.54). Upper-lobe pulmonary venous redistribution. Bilateral interstitial opacities with peribronchial cuffing and Kerley B lines at the lung bases. Small bilateral pleural effusions with blunting of the costophrenic angles, right greater than left; posterior blunting on the lateral view. No focal consolidation. No pneumothorax.",
+        "impression": "1. Mild cardiomegaly with interstitial pulmonary edema, consistent with congestive heart failure.\n2. Small bilateral pleural effusions, right greater than left."
+      },
+      "dicom": {
+        "PA": {
+          "series_uid": "2.25.64866832958767648191740545460508825348",
+          "instances": 1,
+          "description": "CHEST PA"
+        },
+        "LAT": {
+          "series_uid": "2.25.21405447388281580063436221727604516022",
+          "instances": 1,
+          "description": "CHEST LAT"
+        }
+      },
+      "findings": [
+        {
+          "id": "cxr_cardiomegaly",
+          "concept": "cardiomegaly",
+          "anatomy": [
+            "heart"
+          ],
+          "severity": "mild",
+          "assertion": "present"
+        },
+        {
+          "id": "cxr_edema",
+          "concept": "interstitial_pulmonary_edema",
+          "anatomy": [
+            "lung_left",
+            "lung_right"
+          ],
+          "severity": "moderate",
+          "assertion": "present"
+        },
+        {
+          "id": "cxr_congestion",
+          "concept": "pulmonary_venous_congestion",
+          "anatomy": [
+            "lung_left",
+            "lung_right"
+          ],
+          "severity": "moderate",
+          "assertion": "present"
+        },
+        {
+          "id": "cxr_effusion",
+          "concept": "pleural_effusion",
+          "anatomy": [
+            "pleural_space_right",
+            "pleural_space_left"
+          ],
+          "severity": "mild",
+          "assertion": "present"
+        },
+        {
+          "id": "cxr_no_ptx",
+          "concept": "pneumothorax",
+          "anatomy": [
+            "pleural_space_right",
+            "pleural_space_left"
+          ],
+          "severity": "normal",
+          "assertion": "absent"
+        },
+        {
+          "id": "cxr_no_consol",
+          "concept": "consolidation",
+          "anatomy": [
+            "lung_left",
+            "lung_right"
+          ],
+          "severity": "normal",
+          "assertion": "absent"
+        }
+      ]
+    },
+    {
+      "studyId": "ECHO001",
+      "modality": "US",
+      "procedure": {
+        "system": "http://snomed.info/sct",
+        "code": "433236007",
+        "display": "Transthoracic echocardiography",
+        "verified": false
+      },
+      "started": "2026-11-05T14:30:00Z",
+      "encounter": "enc-echo",
+      "reason": "New heart failure symptoms; assess LV/RV function, valves, filling pressures",
+      "report": {
+        "findings": "LV: dilated (LVEDD 6.4 cm), normal wall thickness. Global hypokinesis without a clear regional pattern. LVEF 28% (biplane method of disks). Grade III (restrictive) diastolic dysfunction, E/A 2.3, average E/e' 18.\nLA: severely dilated (LAVI 48 mL/m2).\nRV: normal size, mildly reduced function (TAPSE 15 mm).\nMitral valve: structurally normal leaflets; moderate functional (secondary) MR with central jet.\nAortic valve: trileaflet, no stenosis or regurgitation.\nTricuspid: mild TR; RVSP 48 mmHg assuming RAP 15.\nIVC: 2.4 cm, <50% inspiratory collapse.\nPericardium: no effusion. Small left pleural effusion noted.",
+        "impression": "1. Dilated LV with severely reduced systolic function, LVEF 28%, global hypokinesis.\n2. Elevated LV filling pressures (restrictive filling, E/e' 18); severe LA enlargement.\n3. Moderate functional mitral regurgitation.\n4. Mildly reduced RV function; estimated RVSP 48 mmHg; elevated RA pressure."
+      },
+      "dicom": {
+        "PLAX": {
+          "series_uid": "2.25.126702889322439947006048411651426602846",
+          "instances": 12,
+          "description": "PLAX 2D"
+        },
+        "PSAX": {
+          "series_uid": "2.25.71646842297703222911926425502327509901",
+          "instances": 12,
+          "description": "PSAX mid-papillary 2D"
+        },
+        "A4C": {
+          "series_uid": "2.25.291817068343618824178490974584429904002",
+          "instances": 12,
+          "description": "A4C 2D"
+        },
+        "A2C": {
+          "series_uid": "2.25.242392962324810059919548075768688561199",
+          "instances": 12,
+          "description": "A2C 2D"
+        },
+        "A4C_CFD": {
+          "series_uid": "2.25.227537988410709442054029812375879762011",
+          "instances": 6,
+          "description": "A4C color Doppler mitral"
+        },
+        "SC_IVC": {
+          "series_uid": "2.25.57117137988791496037449541401836377707",
+          "instances": 6,
+          "description": "Subcostal IVC"
+        }
+      },
+      "findings": [
+        {
+          "id": "echo_lvef",
+          "concept": "lv_ejection_fraction",
+          "anatomy": [
+            "heart.left_ventricle"
+          ],
+          "severity": "severe",
+          "assertion": "present"
+        },
+        {
+          "id": "echo_lv_dilation",
+          "concept": "lv_dilation",
+          "anatomy": [
+            "heart.left_ventricle"
+          ],
+          "severity": "moderate",
+          "assertion": "present"
+        },
+        {
+          "id": "echo_global_hk",
+          "concept": "global_hypokinesis",
+          "anatomy": [
+            "heart.left_ventricle"
+          ],
+          "severity": "severe",
+          "assertion": "present"
+        },
+        {
+          "id": "echo_filling",
+          "concept": "elevated_lv_filling_pressure",
+          "anatomy": [
+            "heart.left_ventricle",
+            "heart.left_atrium"
+          ],
+          "severity": "severe",
+          "assertion": "present"
+        },
+        {
+          "id": "echo_mr",
+          "concept": "mitral_regurgitation",
+          "anatomy": [
+            "heart.mitral_valve"
+          ],
+          "severity": "moderate",
+          "assertion": "present"
+        },
+        {
+          "id": "echo_rv",
+          "concept": "rv_systolic_dysfunction",
+          "anatomy": [
+            "heart.right_ventricle"
+          ],
+          "severity": "mild",
+          "assertion": "present"
+        },
+        {
+          "id": "echo_ivc",
+          "concept": "ivc_plethora",
+          "anatomy": [
+            "heart.right_atrium"
+          ],
+          "severity": "moderate",
+          "assertion": "present"
+        }
+      ]
+    },
+    {
+      "studyId": "CT001",
+      "modality": "CT",
+      "procedure": {
+        "system": "http://loinc.org",
+        "code": "79077-4",
+        "display": "CTA Pulmonary arteries for pulmonary embolus W contrast IV",
+        "verified": true
+      },
+      "started": "2026-11-16T18:30:00Z",
+      "encounter": "enc-hf-2",
+      "reason": "Resting SpO2 91% / 86% ambulating despite diuresis and improving edema; evaluate for PE and pleural/parenchymal cause",
+      "report": {
+        "findings": "Pulmonary arteries: adequately opacified to the subsegmental level. No filling defect to suggest pulmonary embolism. Main pulmonary artery 3.2 cm (dilated). RV/LV diameter ratio 0.9.\nPleura: moderate bilateral pleural effusions, right greater than left, layering, simple fluid attenuation, no pleural thickening or enhancement.\nLungs: compressive atelectasis of the bilateral lower lobes, right greater than left. Smooth interlobular septal thickening and mild ground-glass, decreased compared with the 2 Nov radiograph appearance. No consolidation outside atelectatic lung. 4 mm solid nodule right upper lobe.\nHeart: cardiomegaly, LV predominant. No pericardial effusion. Moderate coronary artery calcification involving the LAD and RCA.\nMediastinum: mildly enlarged reactive-appearing mediastinal nodes up to 11 mm short axis.\nUpper abdomen: no acute finding.",
+        "impression": "1. No pulmonary embolism.\n2. Moderate bilateral pleural effusions (R>L) with compressive lower-lobe atelectasis, likely the principal contributor to hypoxemia; interstitial edema has improved.\n3. Cardiomegaly and dilated main pulmonary artery, suggestive of pulmonary hypertension.\n4. Moderate coronary artery calcification (LAD, RCA).\n5. 4 mm RUL solid nodule. Former smoker (high risk): optional CT at 12 months per Fleischner 2017."
+      },
+      "dicom": {
+        "AX_CTA": {
+          "series_uid": "2.25.29200848888553801863723519753635800647",
+          "instances": 141,
+          "description": "CTA PE 2.0mm axial"
+        },
+        "AX_LUNG": {
+          "series_uid": "2.25.97039171050005186923615648685055456756",
+          "instances": 141,
+          "description": "Lung kernel 2.0mm axial"
+        },
+        "SEG_AI": {
+          "series_uid": "2.25.253294947715625665786725251511362699863",
+          "instances": 1,
+          "description": "AI segmentation: lungs, heart, effusion, atelectasis (UNREVIEWED)"
+        }
+      },
+      "findings": [
+        {
+          "id": "ct_no_pe",
+          "concept": "pulmonary_embolism",
+          "anatomy": [
+            "pulmonary_arteries"
+          ],
+          "severity": "normal",
+          "assertion": "absent"
+        },
+        {
+          "id": "ct_eff_r",
+          "concept": "pleural_effusion",
+          "anatomy": [
+            "pleural_space_right"
+          ],
+          "severity": "moderate",
+          "assertion": "present"
+        },
+        {
+          "id": "ct_eff_l",
+          "concept": "pleural_effusion",
+          "anatomy": [
+            "pleural_space_left"
+          ],
+          "severity": "moderate",
+          "assertion": "present"
+        },
+        {
+          "id": "ct_atelectasis",
+          "concept": "compressive_atelectasis",
+          "anatomy": [
+            "lung_right.lower_lobe",
+            "lung_left.lower_lobe"
+          ],
+          "severity": "moderate",
+          "assertion": "present"
+        },
+        {
+          "id": "ct_edema",
+          "concept": "interstitial_pulmonary_edema",
+          "anatomy": [
+            "lung_left",
+            "lung_right"
+          ],
+          "severity": "mild",
+          "assertion": "present"
+        },
+        {
+          "id": "ct_pa_dilated",
+          "concept": "dilated_main_pulmonary_artery",
+          "anatomy": [
+            "pulmonary_arteries"
+          ],
+          "severity": "mild",
+          "assertion": "present"
+        },
+        {
+          "id": "ct_cac",
+          "concept": "coronary_artery_calcification",
+          "anatomy": [
+            "coronary_arteries"
+          ],
+          "severity": "moderate",
+          "assertion": "present"
+        },
+        {
+          "id": "ct_cardiomegaly",
+          "concept": "cardiomegaly",
+          "anatomy": [
+            "heart"
+          ],
+          "severity": "moderate",
+          "assertion": "present"
+        },
+        {
+          "id": "ct_nodule",
+          "concept": "pulmonary_nodule",
+          "anatomy": [
+            "lung_right.upper_lobe"
+          ],
+          "severity": "mild",
+          "assertion": "present"
+        }
+      ]
+    }
+  ],
+  "clinicalQuestions": [
+    {
+      "id": "q_congestion",
+      "question": "Is there pulmonary congestion/edema?",
+      "anatomy": [
+        "lung_left",
+        "lung_right"
+      ],
+      "priority": "high",
+      "status": {
+        "T0": "unresolved",
+        "T1": "characterized",
+        "T2": "characterized",
+        "T3": "characterized"
+      },
+      "evidence": {
+        "T0": [
+          "exam_lung_v1",
+          "lab_ntprobnp_v1"
+        ],
+        "T1": [
+          "cxr_edema",
+          "cxr_congestion"
+        ],
+        "T3": [
+          "cxr_edema",
+          "ct_edema"
+        ]
+      },
+      "suggested": {
+        "T0": [
+          [
+            "Chest radiograph (2 views)",
+            "Dyspnea, orthopnea, crackles, NT-proBNP 6840"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q_lv_function",
+      "question": "What is LV systolic function?",
+      "anatomy": [
+        "heart.left_ventricle"
+      ],
+      "priority": "high",
+      "status": {
+        "T0": "unresolved",
+        "T1": "partially_resolved",
+        "T2": "characterized",
+        "T3": "characterized"
+      },
+      "evidence": {
+        "T0": [
+          "lab_ntprobnp_v1"
+        ],
+        "T1": [
+          "cxr_cardiomegaly",
+          "lab_ntprobnp_v1"
+        ],
+        "T2": [
+          "echo_lvef",
+          "echo_global_hk"
+        ]
+      },
+      "suggested": {
+        "T0": [
+          [
+            "Transthoracic echocardiography",
+            "Suspected new HF; LVEF determines phenotype and therapy"
+          ]
+        ],
+        "T1": [
+          [
+            "Transthoracic echocardiography",
+            "CXR suggests HF but cannot assess LV function"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q_valves",
+      "question": "Is there significant valvular disease contributing?",
+      "anatomy": [
+        "heart.mitral_valve"
+      ],
+      "priority": "medium",
+      "status": {
+        "T0": "unresolved",
+        "T1": "unresolved",
+        "T2": "characterized",
+        "T3": "characterized"
+      },
+      "evidence": {
+        "T2": [
+          "echo_mr"
+        ]
+      }
+    },
+    {
+      "id": "q_etiology",
+      "question": "What is the etiology of LV dysfunction (ischemic vs non-ischemic)?",
+      "anatomy": [
+        "heart.left_ventricle",
+        "coronary_arteries"
+      ],
+      "priority": "high",
+      "status": {
+        "T0": "not_applicable",
+        "T1": "not_applicable",
+        "T2": "unresolved",
+        "T3": "partially_resolved"
+      },
+      "evidence": {
+        "T2": [
+          "echo_global_hk"
+        ],
+        "T3": [
+          "echo_global_hk",
+          "ct_cac"
+        ]
+      },
+      "suggested": {
+        "T2": [
+          [
+            "Ischemic evaluation (coronary CTA or invasive angiography)",
+            "New HFrEF requires exclusion of CAD"
+          ],
+          [
+            "Cardiac MRI with LGE",
+            "Distinguishes ischemic scar from non-ischemic patterns"
+          ]
+        ],
+        "T3": [
+          [
+            "Ischemic evaluation (coronary CTA or invasive angiography)",
+            "Moderate LAD/RCA calcification raises pretest probability of CAD"
+          ],
+          [
+            "Cardiac MRI with LGE",
+            "Tissue characterization; viability if CAD confirmed"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q_renal",
+      "question": "Is the creatinine rise renal injury or expected hemodynamic change with GDMT/diuresis?",
+      "anatomy": [
+        "kidneys"
+      ],
+      "priority": "medium",
+      "status": {
+        "T0": "unresolved",
+        "T1": "unresolved",
+        "T2": "partially_resolved",
+        "T3": "partially_resolved"
+      },
+      "evidence": {
+        "T0": [
+          "lab_creat_annual",
+          "lab_creat_v1"
+        ],
+        "T2": [
+          "lab_creat_v2",
+          "lab_egfr_v2"
+        ],
+        "T3": [
+          "lab_creat_v3",
+          "lab_egfr_v3",
+          "lab_k_v3"
+        ]
+      },
+      "suggested": {
+        "T3": [
+          [
+            "Repeat BMP in 1 week",
+            "MRA started; Cr 1.42, K 4.7"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q_hypoxemia",
+      "question": "Why is the patient hypoxemic despite effective diuresis?",
+      "anatomy": [
+        "lung_left",
+        "lung_right",
+        "pleural_space_left",
+        "pleural_space_right",
+        "pulmonary_arteries"
+      ],
+      "priority": "high",
+      "status": {
+        "T0": "not_applicable",
+        "T1": "not_applicable",
+        "T2": "not_applicable",
+        "T3": "partially_resolved"
+      },
+      "evidence": {
+        "T3": [
+          "vital_spo2_v3",
+          "vital_spo2_amb_v3",
+          "vital_weight_v3",
+          "exam_edema_v3",
+          "exam_lung_v3",
+          "ct_no_pe",
+          "ct_eff_r",
+          "ct_eff_l",
+          "ct_atelectasis"
+        ]
+      },
+      "suggested": {
+        "T3": [
+          [
+            "US-guided right therapeutic thoracentesis",
+            "Moderate effusion with compressive atelectasis; SpO2 86% ambulating"
+          ],
+          [
+            "Pleural fluid analysis (Light's criteria)",
+            "Confirm transudate; exclude alternate cause"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q_pe",
+      "question": "Is there pulmonary embolism?",
+      "anatomy": [
+        "pulmonary_arteries"
+      ],
+      "priority": "high",
+      "status": {
+        "T0": "not_applicable",
+        "T1": "not_applicable",
+        "T2": "not_applicable",
+        "T3": "characterized"
+      },
+      "evidence": {
+        "T3": [
+          "ct_no_pe"
+        ]
+      }
+    },
+    {
+      "id": "q_rv_ph",
+      "question": "Is there RV dysfunction or pulmonary hypertension?",
+      "anatomy": [
+        "heart.right_ventricle",
+        "pulmonary_arteries"
+      ],
+      "priority": "medium",
+      "status": {
+        "T0": "unresolved",
+        "T1": "unresolved",
+        "T2": "partially_resolved",
+        "T3": "partially_resolved"
+      },
+      "evidence": {
+        "T0": [
+          "exam_jvp_v1"
+        ],
+        "T2": [
+          "echo_rv"
+        ],
+        "T3": [
+          "echo_rv",
+          "ct_pa_dilated"
+        ]
+      }
+    },
+    {
+      "id": "q_nodule",
+      "question": "Incidental RUL nodule: what follow-up?",
+      "anatomy": [
+        "lung_right.upper_lobe"
+      ],
+      "priority": "low",
+      "status": {
+        "T0": "not_applicable",
+        "T1": "not_applicable",
+        "T2": "not_applicable",
+        "T3": "characterized"
+      },
+      "evidence": {
+        "T3": [
+          "ct_nodule"
+        ]
+      }
+    }
+  ],
+  "codeAudit": {
+    "unverified": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "703272007",
+        "display": "Heart failure with reduced ejection fraction",
+        "verified": false
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "35240004",
+        "display": "Iron deficiency",
+        "verified": false
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "427359005",
+        "display": "Solitary nodule of lung",
+        "verified": false
+      },
+      {
+        "system": "http://radlex.org",
+        "code": null,
+        "display": "cardiomegaly (RID lookup pending)",
+        "verified": false
+      },
+      {
+        "system": "http://radlex.org",
+        "code": null,
+        "display": "consolidation (RID lookup pending)",
+        "verified": false
+      },
+      {
+        "system": "http://patient4d.example.org/CodeSystem/p4d",
+        "code": "lvedd",
+        "display": "LV end-diastolic diameter (map to LOINC/DICOM CID 12200)",
+        "verified": false
+      },
+      {
+        "system": "http://patient4d.example.org/CodeSystem/p4d",
+        "code": "lv_global_hypokinesis",
+        "display": "LV global hypokinesis",
+        "verified": false
+      },
+      {
+        "system": "http://patient4d.example.org/CodeSystem/p4d",
+        "code": "lv_filling_pressure_elevated",
+        "display": "Elevated LV filling pressure",
+        "verified": false
+      },
+      {
+        "system": "http://patient4d.example.org/CodeSystem/p4d",
+        "code": "rv_dysfunction",
+        "display": "RV systolic dysfunction",
+        "verified": false
+      },
+      {
+        "system": "http://patient4d.example.org/CodeSystem/p4d",
+        "code": "ivc_plethoric",
+        "display": "Plethoric IVC",
+        "verified": false
+      },
+      {
+        "system": "http://patient4d.example.org/CodeSystem/p4d",
+        "code": "mpa_dilated",
+        "display": "Dilated main pulmonary artery",
+        "verified": false
+      },
+      {
+        "system": "http://radlex.org",
+        "code": null,
+        "display": "coronary artery calcification (RID lookup pending)",
+        "verified": false
+      },
+      {
+        "system": "http://patient4d.example.org/CodeSystem/p4d",
+        "code": "lung_nodule",
+        "display": "Pulmonary nodule (map to RadLex)",
+        "verified": false
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "433236007",
+        "display": "Transthoracic echocardiography",
+        "verified": false
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "102572006",
+        "display": "Edema of lower extremity",
+        "verified": false
+      },
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": null,
+        "display": "sacubitril 24 mg / valsartan 26 mg",
+        "verified": false
+      },
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "1488564",
+        "display": "dapagliflozin",
+        "verified": false
+      },
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": null,
+        "display": "ferric carboxymaltose",
+        "verified": false
+      },
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": null,
+        "display": "iohexol 350 mgI/mL",
+        "verified": false
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "91602002",
+        "display": "Thoracentesis",
+        "verified": false
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "57485005",
+        "display": "Oxygen therapy",
+        "verified": false
+      },
+      {
+        "system": "http://loinc.org",
+        "code": "51990-0",
+        "display": "Basic metabolic panel - Blood",
+        "verified": false
+      }
+    ],
+    "note": "verified=False entries drafted from memory or RadLex RID pending; confirm before release."
+  }
+}

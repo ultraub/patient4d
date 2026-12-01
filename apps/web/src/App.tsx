@@ -1,21 +1,14 @@
 import { useMemo } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import { CssBaseline, ThemeProvider, createTheme, useMediaQuery } from '@mui/material';
+import { CssBaseline, ThemeProvider, useMediaQuery } from '@mui/material';
 import { AvatarHarness } from './harness/AvatarHarness';
 import { ClinicalHarness, CopilotHarness, ImagingHarness } from './harness/PanelHarnesses';
 import { StandaloneWorkspaceRoute } from './StandaloneWorkspaceRoute';
+import { standaloneTheme, withWorkspaceStyle } from './ui/theme';
 
 export function App() {
   const dark = useMediaQuery('(prefers-color-scheme: dark)');
-  const theme = useMemo(
-    () =>
-      createTheme({
-        palette: { mode: dark ? 'dark' : 'light', primary: { main: dark ? '#7aa7ff' : '#2456b8' }, background: dark ? { default: '#0f1318', paper: '#161b22' } : { default: '#f2f4f7', paper: '#ffffff' } },
-        typography: { fontSize: 13, h6: { fontSize: '1.05rem' } },
-        shape: { borderRadius: 6 },
-      }),
-    [dark],
-  );
+  const theme = useMemo(() => withWorkspaceStyle(standaloneTheme(dark)), [dark]);
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />

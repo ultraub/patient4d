@@ -18,3 +18,34 @@ jobs:
       # One command, same as locally: generated types current, fixtures current and
       # valid against the schema, type-check, lint (incl. module boundaries), tests, build.
       - run: npm run check
+      # The composed WintEHR module must reach every directory it imports.
+      - run: python3 tools/check_module_links.py
+
+  # Deploy main to the WintEHR dev server once the checks pass. The server
+  # pulls this repository with a read-only deploy key and runs its own
+  # update script; the key this job uses can run only that script (it is
+  # restricted with command="..." in authorized_keys), so a leak of the
+  # secret cannot open a shell. Host, user and host key are repository
+  # variables; the key is the WINTEHR_DEV_SSH_KEY secret.
+  deploy-wintehrdev:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency: { group: deploy-wintehrdev, cancel-in-progress: false }
+    steps:
+      - name: Deploy ${{ github.sha }}
+        env:
+          SSH_KEY: ${{ secrets.WINTEHR_DEV_SSH_KEY }}
+          HOST: ${{ vars.WINTEHR_DEV_HOST }}
+          USER: ${{ vars.WINTEHR_DEV_USER }}
+          HOST_KEY: ${{ vars.WINTEHR_DEV_HOST_KEY }}
+        run: |
+          set -euo pipefail
+          : "${SSH_KEY:?secret WINTEHR_DEV_SSH_KEY is not set}"
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$HOST_KEY" > ~/.ssh/known_hosts
+          # The server ignores the command text except for the commit, which
+          # it compares with what it pulled.
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=30 \
+              "$USER@$HOST" "deploy ${{ github.sha }}"

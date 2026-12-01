@@ -10,6 +10,8 @@ WintEHR facts this relies on (verified against the WintEHR repo, 2026-11):
 
 from __future__ import annotations
 
+from urllib.parse import urlsplit, urlunsplit
+
 import httpx
 
 from p4d.ehr.base import Resource
@@ -34,6 +36,20 @@ class WintEHRAdapter:
         if bearer_token:
             self._headers["Authorization"] = f"Bearer {bearer_token}"
         self._transport = transport  # tests inject httpx.MockTransport
+
+    def _rebase(self, url: str) -> str:
+        """Point a paging link back at the configured base URL.
+
+        HAPI builds `next` links from its own server address. Behind Docker without
+        `hapi.fhir.server_address` set, that is the internal host
+        (e.g. http://hapi-fhir:8080/fhir?_getpages=...), which is unreachable from
+        here. Keep the link's path below the FHIR root and its query; replace the rest.
+        """
+        if url.startswith(self._base):
+            return url
+        link, base = urlsplit(url), urlsplit(self._base)
+        rest = link.path[len(base.path):] if link.path.startswith(base.path) else ""
+        return urlunsplit((base.scheme, base.netloc, base.path + rest, link.query, ""))
 
     def _client(self) -> httpx.AsyncClient:
         return httpx.AsyncClient(headers=self._headers, timeout=20.0, transport=self._transport)
@@ -60,7 +76,7 @@ class WintEHRAdapter:
                 next_url = next((link["url"] for link in bundle.get("link", []) if link.get("relation") == "next"), None)
                 if not next_url:
                     break
-                bundle = await self._get(client, next_url)
+                bundle = await self._get(client, self._rebase(next_url))
         return resources
 
     async def get_patient(self, patient_id: str) -> Resource:

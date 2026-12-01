@@ -1,0 +1,413 @@
+{
+  "patientId": "p4d-clin-hf002",
+  "caseId": "HF002",
+  "asOf": "2026-03-10T14:10:00Z",
+  "version": 1,
+  "scene": "Annual visit: cardiometabolic risk factors, no dyspnea",
+  "currentEncounterId": "enc-pcp-annual",
+  "vitals": [
+    {
+      "id": "vital_hr_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-hr-annual",
+      "label": "Heart rate",
+      "value": 74,
+      "unit": "beats/min",
+      "effective": "2026-03-10T13:35:00Z",
+      "interpretation": null,
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "vital_rr_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-rr-annual",
+      "label": "Respiratory rate",
+      "value": 14,
+      "unit": "breaths/min",
+      "effective": "2026-03-10T13:35:00Z",
+      "interpretation": null,
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "vital_spo2_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-spo2-annual",
+      "label": "Oxygen saturation in Arterial blood by Pulse oximetry",
+      "value": 98,
+      "unit": "%",
+      "effective": "2026-03-10T13:35:00Z",
+      "interpretation": null,
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "vital_temp_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-temp-annual",
+      "label": "Body temperature",
+      "value": 36.6,
+      "unit": "Cel",
+      "effective": "2026-03-10T13:35:00Z",
+      "interpretation": null,
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "vital_weight_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-weight-annual",
+      "label": "Body weight",
+      "value": 93.0,
+      "unit": "kg",
+      "effective": "2026-03-10T13:35:00Z",
+      "interpretation": null,
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "vital_height_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-height-annual",
+      "label": "Body height",
+      "value": 163,
+      "unit": "cm",
+      "effective": "2026-03-10T13:35:00Z",
+      "interpretation": null,
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "vital_bmi_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-bmi-annual",
+      "label": "Body mass index (BMI) [Ratio]",
+      "value": 35.0,
+      "unit": "kg/m2",
+      "effective": "2026-03-10T13:35:00Z",
+      "interpretation": null,
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "vital_bp_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-bp-annual",
+      "label": "Blood pressure",
+      "value": "146/86",
+      "unit": "mmHg",
+      "effective": "2026-03-10T13:35:00Z",
+      "interpretation": null,
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    }
+  ],
+  "laboratories": [
+    {
+      "id": "lab_na_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-na-annual",
+      "label": "Sodium",
+      "value": 140,
+      "unit": "mmol/L",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_k_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-k-annual",
+      "label": "Potassium",
+      "value": 4.3,
+      "unit": "mmol/L",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_cl_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-cl-annual",
+      "label": "Chloride",
+      "value": 103,
+      "unit": "mmol/L",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_co2_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-co2-annual",
+      "label": "Carbon dioxide, total",
+      "value": 26,
+      "unit": "mmol/L",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_bun_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-bun-annual",
+      "label": "Urea nitrogen",
+      "value": 15,
+      "unit": "mg/dL",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_creat_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-creat-annual",
+      "label": "Creatinine",
+      "value": 0.98,
+      "unit": "mg/dL",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_glucose_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-glucose-annual",
+      "label": "Glucose",
+      "value": 142,
+      "unit": "mg/dL",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "H",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_hgb_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-hgb-annual",
+      "label": "Hemoglobin",
+      "value": 13.0,
+      "unit": "g/dL",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_wbc_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-wbc-annual",
+      "label": "Leukocytes",
+      "value": 6.8,
+      "unit": "10*3/uL",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_plt_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-plt-annual",
+      "label": "Platelets",
+      "value": 254,
+      "unit": "10*3/uL",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_a1c_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-a1c-annual",
+      "label": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "value": 7.1,
+      "unit": "%",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "H",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_ldl_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-ldl-annual",
+      "label": "Cholesterol in LDL",
+      "value": 92,
+      "unit": "mg/dL",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_alt_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-alt-annual",
+      "label": "Alanine aminotransferase",
+      "value": 48,
+      "unit": "U/L",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_ast_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-ast-annual",
+      "label": "Aspartate aminotransferase",
+      "value": 36,
+      "unit": "U/L",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_alb_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-alb-annual",
+      "label": "Albumin",
+      "value": 4.1,
+      "unit": "g/dL",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_uacr_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-uacr-annual",
+      "label": "Albumin/Creatinine",
+      "value": 38,
+      "unit": "mg/g",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "H",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "measured"
+    },
+    {
+      "id": "lab_egfr_annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-egfr-annual",
+      "label": "Glomerular filtration rate/1.73 sq M.predicted",
+      "value": 63,
+      "unit": "mL/min/1.73m2",
+      "effective": "2026-03-10T14:00:00Z",
+      "interpretation": "N",
+      "encounterId": "enc-pcp-annual",
+      "provenance": "inferred"
+    }
+  ],
+  "medications": [
+    {
+      "id": "rx_losartan",
+      "fhirRef": "MedicationRequest/p4d-clin-hf002-rx-losartan",
+      "name": "losartan",
+      "dose": "100 mg PO once daily",
+      "class": "ARB",
+      "status": "active",
+      "start": "2018-03-01",
+      "stop": null
+    },
+    {
+      "id": "rx_metformin",
+      "fhirRef": "MedicationRequest/p4d-clin-hf002-rx-metformin",
+      "name": "metformin",
+      "dose": "1000 mg PO twice daily",
+      "class": "biguanide",
+      "status": "active",
+      "start": "2014-06-15",
+      "stop": null
+    },
+    {
+      "id": "rx_atorva20",
+      "fhirRef": "MedicationRequest/p4d-clin-hf002-rx-atorva20",
+      "name": "atorvastatin",
+      "dose": "20 mg PO once daily",
+      "class": "statin",
+      "status": "active",
+      "start": "2014-06-15",
+      "stop": null
+    },
+    {
+      "id": "rx_amlodipine",
+      "fhirRef": "MedicationRequest/p4d-clin-hf002-rx-amlodipine",
+      "name": "amlodipine",
+      "dose": "5 mg PO once daily",
+      "class": "calcium channel blocker",
+      "status": "active",
+      "start": "2026-03-10T14:10:00Z",
+      "stop": null
+    }
+  ],
+  "findings": [],
+  "organs": {
+    "heart": {
+      "anatomyId": "heart",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "findingIds": [],
+      "unresolvedQuestionIds": [],
+      "geometry": {
+        "assetUrl": "/patient4d/assets/generic/heart.glb",
+        "type": "generic"
+      }
+    },
+    "lung_left": {
+      "anatomyId": "lung_left",
+      "severity": "normal",
+      "trajectory": "stable",
+      "findingIds": [],
+      "unresolvedQuestionIds": [],
+      "geometry": {
+        "assetUrl": "/patient4d/assets/generic/lung_left.glb",
+        "type": "generic"
+      }
+    },
+    "lung_right": {
+      "anatomyId": "lung_right",
+      "severity": "normal",
+      "trajectory": "stable",
+      "findingIds": [],
+      "unresolvedQuestionIds": [],
+      "geometry": {
+        "assetUrl": "/patient4d/assets/generic/lung_right.glb",
+        "type": "generic"
+      }
+    },
+    "kidneys": {
+      "anatomyId": "kidneys",
+      "severity": "mild",
+      "trajectory": "stable",
+      "findingIds": [],
+      "unresolvedQuestionIds": [],
+      "geometry": {
+        "assetUrl": "/patient4d/assets/generic/kidneys.glb",
+        "type": "generic"
+      }
+    },
+    "liver": {
+      "anatomyId": "liver",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "findingIds": [],
+      "unresolvedQuestionIds": [],
+      "geometry": {
+        "assetUrl": "/patient4d/assets/generic/liver.glb",
+        "type": "generic"
+      }
+    },
+    "lower_extremities": {
+      "anatomyId": "lower_extremities",
+      "severity": "normal",
+      "trajectory": "stable",
+      "findingIds": [],
+      "unresolvedQuestionIds": [],
+      "geometry": {
+        "assetUrl": "/patient4d/assets/generic/lower_extremities.glb",
+        "type": "generic"
+      }
+    }
+  },
+  "imagingStudies": [],
+  "clinicalQuestions": [],
+  "timeline": [
+    {
+      "t": "2026-03-10T13:30:00Z",
+      "type": "encounter",
+      "label": "Primary care annual visit",
+      "encounterId": "enc-pcp-annual"
+    },
+    {
+      "t": "2026-03-10T14:10:00Z",
+      "type": "medication_start",
+      "label": "Start amlodipine 5 mg PO once daily"
+    }
+  ]
+}

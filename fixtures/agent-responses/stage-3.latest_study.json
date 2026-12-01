@@ -5,7 +5,7 @@
   "asOf": "2026-11-21T11:45:00Z",
   "generatedAt": "2026-11-21T11:45:00Z",
   "mode": "mock",
-  "assessment": "Transthoracic echocardiogram adds: Severely reduced LV systolic function (LVEF 28%); Left ventricular dilatation; Global hypokinesis; Moderate mitral regurgitation; No significant aortic stenosis. Questions it informs: What is the left ventricular systolic function? (characterized); Is there significant valvular disease? (partially resolved); What is the underlying cause of the cardiomyopathy? (unresolved).",
+  "assessment": "Transthoracic echocardiogram adds: Severely reduced LV systolic function (LVEF 28%); Left ventricular dilatation; Global hypokinesis; Moderate mitral regurgitation; No significant aortic stenosis; Left atrial dilatation; Mildly reduced RV systolic function (TAPSE 15 mm); No right atrial enlargement. Questions it informs: What is the left ventricular systolic function? (characterized); Is there significant valvular disease? (partially resolved); What is the underlying cause of the cardiomyopathy? (unresolved).",
   "claims": [
     {
       "text": "Severely reduced LV systolic function (LVEF 28%).",
@@ -41,6 +41,27 @@
       "evidenceIds": [
         "src-img-echo-1-e5"
       ]
+    },
+    {
+      "text": "Left atrial dilatation.",
+      "certainty": "established",
+      "evidenceIds": [
+        "src-img-echo-1-e6"
+      ]
+    },
+    {
+      "text": "Mildly reduced RV systolic function (TAPSE 15 mm).",
+      "certainty": "established",
+      "evidenceIds": [
+        "src-img-echo-1-e7"
+      ]
+    },
+    {
+      "text": "No right atrial enlargement.",
+      "certainty": "established",
+      "evidenceIds": [
+        "src-img-echo-1-e8"
+      ]
     }
   ],
   "evidenceIds": [
@@ -48,7 +69,10 @@
     "src-img-echo-1-e2",
     "src-img-echo-1-e3",
     "src-img-echo-1-e4",
-    "src-img-echo-1-e5"
+    "src-img-echo-1-e5",
+    "src-img-echo-1-e6",
+    "src-img-echo-1-e7",
+    "src-img-echo-1-e8"
   ],
   "resolvedQuestions": [
     "q-lv-function"
@@ -150,8 +174,15 @@
       "anatomyIds": [
         "heart.left_ventricle",
         "heart.mitral_valve",
-        "heart.aortic_valve"
+        "heart.aortic_valve",
+        "heart.left_atrium",
+        "heart.right_ventricle",
+        "heart.right_atrium"
       ]
     }
+  ],
+  "followUpQuestions": [
+    "What is still unknown about this patient?",
+    "Summarize the patient's current condition."
   ]
 }

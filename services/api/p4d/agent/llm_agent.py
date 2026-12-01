@@ -1,0 +1,221 @@
+"""LLM clinical reasoning agent (workstream 1).
+
+Claude with tool calling over the existing tool registry (`tools.py`). The
+model reads the PatientState it is given (already cut to the selected
+timepoint by the API), may call read / view / action tools, and finishes by
+calling `submit_answer`. View commands and proposals are collected by
+`ToolContext` exactly as for the mock, so the response shape and the
+server-side guard (`validation.py`) are unchanged.
+
+Configuration (environment, or a local untracked .env at the repo root):
+  ANTHROPIC_API_KEY   required in llm mode
+  CLAUDE_MODEL        default claude-sonnet-5-5
+  CLAUDE_EFFORT       default low (low | medium | high)
+  P4D_AGENT_TIMEOUT   seconds per model call, default 60
+
+Any provider failure raises P4DError("agent_unavailable") so the API falls back
+to the labelled mock answer instead of failing.
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import os
+import time
+from datetime import UTC, datetime
+from typing import Any
+from uuid import uuid4
+
+import anthropic
+from dotenv import load_dotenv
+
+from p4d.agent.fhir_reader import READ_FHIR_SOURCE_TOOL, FhirReader
+from p4d.agent.prompts import SUBMIT_ANSWER_TOOL, SYSTEM_PROMPT
+from p4d.agent.tools import TOOLS, ToolContext, tool_definitions
+from p4d.ehr.base import EHRAdapter
+from p4d.errors import P4DError
+from p4d.settings import REPO_ROOT
+
+log = logging.getLogger(__name__)
+
+load_dotenv(REPO_ROOT / ".env", override=False)
+
+OPEN = ("unresolved", "partially_resolved")
+MAX_ROUNDS = 8
+# Tools the model does not need: it already has the full state in context.
+_SKIP_TOOLS = {"get_patient_state"}
+
+
+def _now() -> str:
+    return datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def _state_for_prompt(state: dict[str, Any]) -> str:
+    """The state as the model sees it: everything clinical, without render-only geometry."""
+    slim = {**state, "organs": {k: {f: v for f, v in o.items() if f != "geometry"} for k, o in state["organs"].items()}}
+    observations = slim.get("observations", [])
+    if len(observations) > 300:  # large FHIR-derived records: keep the newest
+        slim["observations"] = observations[-300:]
+        slim["observationsTruncated"] = len(observations) - 300
+    return json.dumps(slim, separators=(",", ":"))
+
+
+def _messages(request: dict[str, Any], state: dict[str, Any]) -> list[dict[str, Any]]:
+    messages: list[dict[str, Any]] = [
+        {"role": "user", "content": f"<patient_state>\n{_state_for_prompt(state)}\n</patient_state>"},
+        {"role": "assistant", "content": "I have the patient state for this timepoint."},
+    ]
+    for turn in request.get("conversation", [])[-10:]:
+        role = "user" if turn["role"] == "clinician" else "assistant"
+        if messages[-1]["role"] == role:  # keep strict alternation
+            messages[-1] = {"role": role, "content": f"{messages[-1]['content']}\n\n{turn['text']}"}
+        else:
+            messages.append({"role": role, "content": turn["text"]})
+    context = []
+    if request.get("selectedAnatomyId"):
+        context.append(f"The clinician has selected anatomy `{request['selectedAnatomyId']}`.")
+    context.append(f"Timepoint: {state['asOf']}" + (" (historical view)." if state.get("isHistorical") else "."))
+    question = " ".join(context) + f"\n\nQuestion: {request['question']}"
+    if messages[-1]["role"] == "user":
+        messages[-1] = {"role": "user", "content": f"{messages[-1]['content']}\n\n{question}"}
+    else:
+        messages.append({"role": "user", "content": question})
+    return messages
+
+
+class LLMAgent:
+    mode = "llm"
+
+    def __init__(
+        self,
+        client: Any | None = None,
+        model: str | None = None,
+        effort: str | None = None,
+        timeout: float | None = None,
+        ehr: EHRAdapter | None = None,
+    ):
+        self._client = client  # tests inject a fake; the real one is created lazily
+        self._ehr = ehr  # when set, the model may read the FHIR resources behind its evidence
+        self.model = model or os.getenv("CLAUDE_MODEL", "claude-sonnet-5-5")
+        self.effort = effort or os.getenv("CLAUDE_EFFORT", "low")
+        self.timeout = timeout or float(os.getenv("P4D_AGENT_TIMEOUT", "60"))
+        self.tools = [t for t in tool_definitions() if t["name"] not in _SKIP_TOOLS]
+        if ehr is not None:
+            self.tools.append(READ_FHIR_SOURCE_TOOL)
+        self.tools.append(SUBMIT_ANSWER_TOOL)
+        self.last_latency_s: float | None = None
+
+    def _get_client(self) -> Any:
+        if self._client is None:
+            if not os.getenv("ANTHROPIC_API_KEY"):
+                raise P4DError("agent_unavailable", "ANTHROPIC_API_KEY is not set")
+            self._client = anthropic.AsyncAnthropic(timeout=self.timeout, max_retries=1)
+        return self._client
+
+    async def _call(self, messages: list[dict[str, Any]]) -> Any:
+        try:
+            response = await self._get_client().beta.messages.create(
+                model=self.model,
+                max_tokens=8000,
+                system=SYSTEM_PROMPT,
+                tools=self.tools,
+                messages=messages,
+                output_config={"effort": self.effort},
+                cache_control={"type": "ephemeral"},
+                betas=["server-side-fallback-2026-07-01"],
+                fallbacks="default",
+            )
+        except anthropic.APIStatusError as exc:
+            raise P4DError("agent_unavailable", f"Claude API error {exc.status_code}") from exc
+        except anthropic.APIConnectionError as exc:  # includes timeouts
+            raise P4DError("agent_unavailable", "Claude API unreachable or timed out") from exc
+        if response.stop_reason == "refusal":
+            raise P4DError("agent_unavailable", "The model declined to answer")
+        return response
+
+    async def respond(self, request: dict[str, Any], state: dict[str, Any]) -> dict[str, Any]:
+        started = time.monotonic()
+        tools = ToolContext(state)
+        reader = FhirReader(self._ehr, state) if self._ehr is not None else None
+        messages = _messages(request, state)
+        answer: dict[str, Any] | None = None
+        nudged = False
+
+        for _ in range(MAX_ROUNDS):
+            response = await self._call(messages)
+            tool_uses = [b for b in response.content if b.type == "tool_use"]
+            if not tool_uses:
+                text = "".join(b.text for b in response.content if b.type == "text").strip()
+                if nudged:
+                    answer = {"assessment": text or "No answer was produced.", "claims": []}
+                    break
+                nudged = True
+                messages.append({"role": "assistant", "content": response.content})
+                messages.append({"role": "user", "content": "Call submit_answer now with your final answer."})
+                continue
+            if response.stop_reason == "max_tokens":
+                raise P4DError("agent_unavailable", "The model's answer was cut off")
+
+            results = []
+            for block in tool_uses:
+                if block.name == "submit_answer":
+                    answer = block.input if isinstance(block.input, dict) else None
+                    results.append({"type": "tool_result", "tool_use_id": block.id, "content": "Answer received."})
+                    continue
+                if block.name == READ_FHIR_SOURCE_TOOL["name"] and reader is not None:
+                    out = await reader.read(str((block.input or {}).get("evidence_id", "")))
+                    results.append({"type": "tool_result", "tool_use_id": block.id, "is_error": "error" in out,
+                                    "content": json.dumps(out, default=str)})
+                    continue
+                if block.name not in TOOLS:
+                    results.append({"type": "tool_result", "tool_use_id": block.id, "is_error": True,
+                                    "content": f"Unknown tool {block.name}"})
+                    continue
+                try:
+                    out = tools.call(block.name, block.input or {})
+                    results.append({"type": "tool_result", "tool_use_id": block.id,
+                                    "content": json.dumps(out, default=str)})
+                except Exception as exc:  # a bad argument must not kill the answer
+                    log.warning("tool %s failed: %s", block.name, exc)
+                    results.append({"type": "tool_result", "tool_use_id": block.id, "is_error": True,
+                                    "content": f"Tool error: {exc}"})
+            if answer is not None:
+                break
+            messages.append({"role": "assistant", "content": response.content})
+            messages.append({"role": "user", "content": results})
+
+        if answer is None:
+            raise P4DError("agent_unavailable", "The model did not finish within the tool-call limit")
+
+        self.last_latency_s = round(time.monotonic() - started, 2)
+        log.info("llm agent answered in %.2fs (model %s)", self.last_latency_s, self.model)
+        claims = [
+            {"text": c.get("text", ""), "certainty": c.get("certainty", "speculative"),
+             "evidenceIds": list(dict.fromkeys(c.get("evidenceIds", [])))}
+            for c in answer.get("claims", [])
+            if isinstance(c, dict) and c.get("text")
+        ]
+        cited = list(dict.fromkeys(e for c in claims for e in c["evidenceIds"]))
+        response: dict[str, Any] = {
+            "id": f"ar-{uuid4().hex[:10]}",
+            "patientId": state["patientId"],
+            "patientStateVersion": state["version"],
+            "asOf": state["asOf"],
+            "generatedAt": _now(),
+            "mode": self.mode,
+            "assessment": answer.get("assessment", ""),
+            "claims": claims,
+            "evidenceIds": cited,
+            # Question status belongs to the clinical state, not to the agent.
+            "resolvedQuestions": [q["id"] for q in state["clinicalQuestions"] if q["status"] == "characterized"],
+            "remainingQuestions": [q for q in state["clinicalQuestions"] if q["status"] in OPEN],
+            "suggestedActions": tools.suggested_actions,
+            "visualCommands": tools.visual_commands,
+            # Cleaned and capped by validate_agent_response.
+            "followUpQuestions": [q for q in answer.get("followUpQuestions", []) if isinstance(q, str)],
+        }
+        if reader is not None:
+            # Confirm in the EHR that what the answer cites exists there (one search per resource type).
+            response["fhirSources"] = await reader.check(cited)
+        return response

@@ -1,0 +1,28 @@
+EXAM: CT ANGIOGRAPHY OF THE CORONARY ARTERIES WITH CORONARY CALCIUM SCORE
+
+CLINICAL INDICATION: 67-year-old woman with progressive exertional dyspnea (possible anginal equivalent), hypertension, type 2 diabetes, obesity and hyperlipidemia. Echo: LVEF 60%, concentric LVH. Exclude obstructive coronary artery disease.
+
+TECHNIQUE: Non-contrast prospectively ECG-triggered calcium score acquisition followed by prospectively ECG-triggered coronary CT angiography (70-80% R-R) after 80 mL iohexol 350 mgI/mL IV, bolus-tracked in the ascending aorta. Premedication: metoprolol tartrate 50 mg PO (HR 78 -> 61 bpm) and nitroglycerin 0.8 mg SL. Full field-of-view reconstructions for extracardiac review. eGFR 62 mL/min/1.73m2 (08/10/2026).
+Dose: DLP 312 mGy-cm (calcium score + CTA). Image quality: good; no significant motion artifact.
+
+COMPARISON: Echocardiogram 08/20/2026 (report). Chest radiograph 08/10/2026.
+
+CORONARY CALCIUM: Agatston score 42 (LAD 42; LM, LCx, RCA 0). MESA percentile approximately 62 for age, sex and race.
+
+CORONARY ARTERIES: Right dominant.
+Left main: Normal; no plaque.
+LAD: Partially calcified plaque in the proximal segment with mild (25-49%) stenosis. No positive remodeling, low-attenuation plaque, napkin-ring sign or spotty calcification. Mid and distal LAD and diagonals without plaque.
+Left circumflex and obtuse marginals: No plaque.
+RCA and PDA: No plaque.
+
+CARDIAC: Concentric LV wall thickening, basal septum 13 mm, with normal LV cavity size. Left atrium enlarged. Right heart normal in size. No pericardial effusion. Aortic valve mildly thickened without calcification. Mild mitral annular calcification. No intracardiac thrombus.
+
+EXTRACARDIAC: Main pulmonary artery 2.6 cm (normal). Thoracic aorta normal in caliber. Lungs clear without consolidation, nodule or interstitial thickening. No pleural effusion. Diffuse hepatic steatosis (liver 38 HU vs spleen 52 HU). No acute osseous abnormality.
+
+IMPRESSION:
+1. Mild non-obstructive coronary artery disease: partially calcified proximal LAD plaque with 25-49% stenosis, no high-risk plaque features. CAD-RADS 2. Coronary calcium score 42 (62nd percentile). Obstructive CAD is unlikely to explain the patient's dyspnea; preventive therapy is recommended.
+2. Concentric LV wall thickening and left atrial enlargement, concordant with echocardiography.
+3. No pleural effusion; normal pulmonary artery caliber.
+4. Diffuse hepatic steatosis. Clinical correlation and fibrosis risk assessment (e.g. FIB-4) suggested.
+
+Electronically signed by: Erik Lindqvist, MD - Cardiovascular CT - 08/27/2026 12:00 EDT

@@ -14,7 +14,10 @@ export function AvatarHarness() {
   const [evidence, setEvidence] = useState<string[]>([]);
   const state = STATE_FIXTURES.find((f) => f.id === fixtureId)!.state;
   const send = (command: unknown) => {
-    const result = runCommands(view, [command], state);
+    // A fresh copy per send, so repeating a command (e.g. focus_anatomy after panning away) reaches the avatar again.
+    // A deep copy: the avatar stores command.anatomyIds as state, and a shallow copy would hand it the same array.
+    const fresh = structuredClone(command);
+    const result = runCommands(view, [fresh], state);
     setView(result.view);
     setLog((previous) => [...result.log, ...previous].slice(0, 8));
   };

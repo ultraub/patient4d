@@ -1,0 +1,216 @@
+{
+  "case": "HF002",
+  "note": "Visual realism layer for HF002 (GPT master handoff, 10 static images; Doppler images intentionally omitted). Run: python3 realism/ingest.py HF002 && python3 validate.py HF002. Reports are the source of truth.",
+  "assets": [
+    {
+      "asset_id": "CXR002_PA_AI",
+      "study_id": "CXR002",
+      "series_key": "PA_AI",
+      "phantom_series_key": "PA",
+      "modality": "DX",
+      "kind": "still",
+      "files": [
+        "CXR002/CXR002_PA_v1.png"
+      ],
+      "version": 1,
+      "default_display": true,
+      "description": "CHEST PA",
+      "generator": {
+        "name": "ChatGPT image generation (OpenAI)",
+        "version": "unspecified",
+        "date": "2026-11-30"
+      },
+      "prompt_ref": "GPT master handoff HF002/realism/manifest.json",
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": "Mild cardiomegaly matches report. Slight right costophrenic blunting although the report states no effusion (flagged by GPT). Body habitus looks slimmer and less female than the patient (BMI 35, female)."
+      },
+      "color": "grayscale"
+    },
+    {
+      "asset_id": "CXR002_LAT_AI",
+      "study_id": "CXR002",
+      "series_key": "LAT_AI",
+      "phantom_series_key": "LAT",
+      "modality": "DX",
+      "kind": "still",
+      "files": [
+        "CXR002/CXR002_LAT_v1.png"
+      ],
+      "version": 1,
+      "default_display": true,
+      "description": "CHEST LAT",
+      "generator": {
+        "name": "ChatGPT image generation (OpenAI)",
+        "version": "unspecified",
+        "date": "2026-11-30"
+      },
+      "prompt_ref": "GPT master handoff HF002/realism/manifest.json",
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": "Normal lateral; no posterior effusion; consistent with report. Body habitus looks slimmer and less female than the patient (BMI 35, female)."
+      },
+      "color": "grayscale"
+    },
+    {
+      "asset_id": "ECHO002_PLAX_AI",
+      "study_id": "ECHO002",
+      "series_key": "PLAX_AI",
+      "phantom_series_key": "PLAX",
+      "modality": "US",
+      "kind": "still",
+      "files": [
+        "ECHO002/ECHO002_PLAX_v1.png"
+      ],
+      "version": 1,
+      "default_display": true,
+      "description": "PLAX 2D",
+      "generator": {
+        "name": "ChatGPT image generation (OpenAI)",
+        "version": "unspecified",
+        "date": "2026-11-30"
+      },
+      "prompt_ref": "GPT master handoff HF002/realism/manifest.json",
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": "LA enlarged; LV wall thickening less obvious than reported (IVSd 1.3 cm). Single still, uncalibrated."
+      },
+      "color": "grayscale"
+    },
+    {
+      "asset_id": "ECHO002_PSAX_AI",
+      "study_id": "ECHO002",
+      "series_key": "PSAX_AI",
+      "phantom_series_key": "PSAX",
+      "modality": "US",
+      "kind": "still",
+      "files": [
+        "ECHO002/ECHO002_PSAX_v1.png"
+      ],
+      "version": 1,
+      "default_display": true,
+      "description": "PSAX mid-papillary 2D",
+      "generator": {
+        "name": "ChatGPT image generation (OpenAI)",
+        "version": "unspecified",
+        "date": "2026-11-30"
+      },
+      "prompt_ref": "GPT master handoff HF002/realism/manifest.json",
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": "Concentric LV hypertrophy with small cavity and papillary muscles - good match. Single still."
+      },
+      "color": "grayscale"
+    },
+    {
+      "asset_id": "ECHO002_A4C_AI",
+      "study_id": "ECHO002",
+      "series_key": "A4C_AI",
+      "phantom_series_key": "A4C",
+      "modality": "US",
+      "kind": "still",
+      "files": [
+        "ECHO002/ECHO002_A4C_v1.png"
+      ],
+      "version": 1,
+      "default_display": true,
+      "description": "A4C 2D",
+      "generator": {
+        "name": "ChatGPT image generation (OpenAI)",
+        "version": "unspecified",
+        "date": "2026-11-30"
+      },
+      "prompt_ref": "GPT master handoff HF002/realism/manifest.json",
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": "Thick LV walls, normal RV, enlarged LA (RA also looks enlarged; report says RA normal). Single still."
+      },
+      "color": "grayscale"
+    },
+    {
+      "asset_id": "ECHO002_A2C_AI",
+      "study_id": "ECHO002",
+      "series_key": "A2C_AI",
+      "phantom_series_key": "A2C",
+      "modality": "US",
+      "kind": "still",
+      "files": [
+        "ECHO002/ECHO002_A2C_v1.png"
+      ],
+      "version": 1,
+      "default_display": true,
+      "description": "A2C 2D",
+      "generator": {
+        "name": "ChatGPT image generation (OpenAI)",
+        "version": "unspecified",
+        "date": "2026-11-30"
+      },
+      "prompt_ref": "GPT master handoff HF002/realism/manifest.json",
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": "LV and LA only (correct view); LA looks larger than LAVI 38 mL/m2 implies. Single still."
+      },
+      "color": "grayscale"
+    },
+    {
+      "asset_id": "ECHO002_SC_IVC_AI",
+      "study_id": "ECHO002",
+      "series_key": "SC_IVC_AI",
+      "phantom_series_key": "SC_IVC",
+      "modality": "US",
+      "kind": "still",
+      "files": [
+        "ECHO002/ECHO002_SC_IVC_v1.png"
+      ],
+      "version": 1,
+      "default_display": true,
+      "description": "Subcostal IVC",
+      "generator": {
+        "name": "ChatGPT image generation (OpenAI)",
+        "version": "unspecified",
+        "date": "2026-11-30"
+      },
+      "prompt_ref": "GPT master handoff HF002/realism/manifest.json",
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": "Normal-calibre IVC entering RA with hepatic vein; respiratory collapse cannot be shown in a still."
+      },
+      "color": "grayscale"
+    },
+    {
+      "asset_id": "CT002_KEY_AI",
+      "study_id": "CT002",
+      "series_key": "KEY_AI",
+      "phantom_series_key": "AX_CCTA",
+      "modality": "CT",
+      "kind": "still",
+      "files": [
+        "CT002/CT002_PA_level_v1.png",
+        "CT002/CT002_ventricular_level_v1.png",
+        "CT002/CT002_basal_level_v1.png"
+      ],
+      "version": 1,
+      "default_display": false,
+      "description": "CCTA KEY IMAGES",
+      "generator": {
+        "name": "ChatGPT image generation (OpenAI)",
+        "version": "unspecified",
+        "date": "2026-11-30"
+      },
+      "prompt_ref": "GPT master handoff HF002/realism/manifest.json",
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "notes": "Coronary-phase contrast (left heart bright), thick septum, normal PA, no effusion - consistent. Hepatic steatosis and proximal LAD plaque not visible; axial key images, not coronary reformats. Full phantom CT stays default. Body habitus looks slimmer and less female than the patient (BMI 35, female)."
+      },
+      "color": "grayscale"
+    }
+  ]
+}

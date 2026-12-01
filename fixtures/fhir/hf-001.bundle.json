@@ -962,11 +962,11 @@
             "reference": "ImagingStudy/p4d-hf-001-img-echo-1"
           }
         ],
-        "conclusion": "SYNTHETIC REPORT. Transthoracic echocardiogram. Left ventricle is dilated (LVIDd 64 mm) with global hypokinesis. LVEF approximately 28% (biplane). Moderate mitral regurgitation. Aortic valve opens well, no significant stenosis. Right ventricular size and function not well seen.",
+        "conclusion": "SYNTHETIC REPORT. Transthoracic echocardiogram. Left ventricle is dilated (LVIDd 64 mm) with global hypokinesis. LVEF approximately 28% (biplane). Moderate mitral regurgitation. Aortic valve opens well, no significant stenosis. Left atrium is moderately dilated (LAVI 46 mL/m2). Right ventricle is normal in size with mildly reduced systolic function (TAPSE 15 mm). Right atrium is normal in size.",
         "presentedForm": [
           {
             "contentType": "text/plain",
-            "data": "U1lOVEhFVElDIFJFUE9SVC4gVHJhbnN0aG9yYWNpYyBlY2hvY2FyZGlvZ3JhbS4gTGVmdCB2ZW50cmljbGUgaXMgZGlsYXRlZCAoTFZJRGQgNjQgbW0pIHdpdGggZ2xvYmFsIGh5cG9raW5lc2lzLiBMVkVGIGFwcHJveGltYXRlbHkgMjglIChiaXBsYW5lKS4gTW9kZXJhdGUgbWl0cmFsIHJlZ3VyZ2l0YXRpb24uIEFvcnRpYyB2YWx2ZSBvcGVucyB3ZWxsLCBubyBzaWduaWZpY2FudCBzdGVub3Npcy4gUmlnaHQgdmVudHJpY3VsYXIgc2l6ZSBhbmQgZnVuY3Rpb24gbm90IHdlbGwgc2Vlbi4="
+            "data": "U1lOVEhFVElDIFJFUE9SVC4gVHJhbnN0aG9yYWNpYyBlY2hvY2FyZGlvZ3JhbS4gTGVmdCB2ZW50cmljbGUgaXMgZGlsYXRlZCAoTFZJRGQgNjQgbW0pIHdpdGggZ2xvYmFsIGh5cG9raW5lc2lzLiBMVkVGIGFwcHJveGltYXRlbHkgMjglIChiaXBsYW5lKS4gTW9kZXJhdGUgbWl0cmFsIHJlZ3VyZ2l0YXRpb24uIEFvcnRpYyB2YWx2ZSBvcGVucyB3ZWxsLCBubyBzaWduaWZpY2FudCBzdGVub3Npcy4gTGVmdCBhdHJpdW0gaXMgbW9kZXJhdGVseSBkaWxhdGVkIChMQVZJIDQ2IG1ML20yKS4gUmlnaHQgdmVudHJpY2xlIGlzIG5vcm1hbCBpbiBzaXplIHdpdGggbWlsZGx5IHJlZHVjZWQgc3lzdG9saWMgZnVuY3Rpb24gKFRBUFNFIDE1IG1tKS4gUmlnaHQgYXRyaXVtIGlzIG5vcm1hbCBpbiBzaXplLg=="
           }
         ]
       },

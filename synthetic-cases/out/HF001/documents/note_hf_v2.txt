@@ -1,0 +1,40 @@
+HEART FAILURE CLINIC - NEW PATIENT CONSULTATION
+Date: 11/06/2026 10:00 EST | Provider: Priya Raman, MD | Referring: Dana Whitfield, MD
+Reason for referral: New heart failure with reduced ejection fraction.
+
+HISTORY OF PRESENT ILLNESS
+64-year-old man with HTN, T2DM, HLD and 20 pack-year former tobacco use referred after presenting to primary care on 11/02 with 3 weeks of progressive dyspnea, orthopnea, PND and edema with ~5 kg weight gain. NT-proBNP 6840; CXR with interstitial edema and small effusions. Started furosemide 40 mg daily with modest response (weight 88.2 -> 87.0 kg). TTE 11/05: LVEF 28%, LVIDd 6.4 cm, global hypokinesis, grade III diastolic dysfunction, moderate functional MR, RVSP 48 mmHg. Today: still dyspneic walking one block (NYHA III), 2 pillows, no PND for 2 nights. No angina, palpitations or presyncope. No family history of cardiomyopathy or sudden death. Alcohol 2-3 beers/week, now abstaining.
+
+MEDICATIONS ON ARRIVAL: furosemide 40 mg daily; lisinopril 20 mg daily; metformin 1000 mg BID; atorvastatin 20 mg daily.
+
+EXAMINATION
+BP 134/84 | HR 98 regular | RR 20 | SpO2 94% RA | T 36.8 C | Wt 87.0 kg | BMI 27.5
+JVP 10 cm H2O. S3 present; 2/6 apical holosystolic murmur. Fine bibasilar crackles. Abdomen soft. 2+ pitting edema to the ankles/lower shins. Extremities warm ("warm and wet" profile).
+
+DATA
+Labs today: Na 136, K 4.2, Cl 99, CO2 27, BUN 30, Cr 1.35 (eGFR 59), glucose 151, Mg 1.9, ferritin 62 ng/mL, transferrin saturation 14%, A1c 7.6%.
+ECG 11/02: sinus tachycardia, QRS 128 ms nonspecific IVCD (not LBBB).
+TTE 11/05 and CXR 11/02 personally reviewed (see reports).
+
+ASSESSMENT
+1. Heart failure with reduced ejection fraction (LVEF 28%), new diagnosis, ACC/AHA stage C, NYHA class III, volume overloaded but warm. Etiology undetermined: risk factors for ischemic disease (diabetes, hypertension, former smoker, family history), but global rather than regional dysfunction; differential includes non-ischemic dilated cardiomyopathy (hypertensive, post-viral, alcohol-related) and tachycardia contribution.
+2. Moderate functional mitral regurgitation, likely secondary to LV dilation; reassess after GDMT optimization.
+3. Iron deficiency without significant anemia (ferritin 62, TSAT 14%; Hgb 12.8) - meets HF criteria for IV iron.
+4. Creatinine 1.00 -> 1.35, likely cardiorenal/hemodynamic; stable since 11/02.
+5. Type 2 diabetes, A1c 7.6% - SGLT2 inhibitor indicated for both HF and diabetes.
+
+PLAN
+GDMT initiation:
+- STOP lisinopril today (last dose this morning).
+- START sacubitril/valsartan 24/26 mg PO BID on 11/08 at 12:00 (after 36-hour ACE-inhibitor washout). Patient counseled on angioedema risk and washout.
+- START metoprolol succinate 25 mg PO daily (euvolemia not yet achieved but warm, HR 98, BP adequate; low starting dose).
+- START dapagliflozin 10 mg PO daily (counseled on genital hygiene, sick-day rules, hold before procedures).
+- INCREASE furosemide to 40 mg PO BID.
+- Mineralocorticoid antagonist deferred until potassium/creatinine recheck.
+Iron: ferric carboxymaltose 750 mg IV given in clinic today.
+Ischemic evaluation: plan once closer to euvolemia (coronary CTA vs invasive angiography); consider cardiac MRI for tissue characterization.
+Device: ICD/CRT not indicated now; reassess LVEF after >= 3 months of optimized GDMT.
+Education: HF nurse education completed (daily weights, 2 g sodium, fluid 1.5-2 L, symptom diary, medication schedule). Alcohol abstinence advised.
+Follow-up: HF clinic in 10 days with BMP, Mg and NT-proBNP. Call for weight gain > 1 kg/day, SpO2 < 90%, worsening dyspnea, lightheadedness.
+
+Priya Raman, MD - Advanced Heart Failure and Transplant Cardiology

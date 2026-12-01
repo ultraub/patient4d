@@ -25,15 +25,15 @@ export function EvidenceDialog({ state, evidenceIds, chartUrl, onClose, onOpenSt
       <DialogTitle>Source evidence</DialogTitle>
       <DialogContent dividers>
         {items.length === 0 && <Typography variant="body2">This evidence is not available at the selected timepoint.</Typography>}
-        <Stack spacing={1.5}>
+        <Stack spacing={2}>
           {items.map((item) => (
-            <Stack key={item.id} spacing={0.5}>
+            <Stack key={item.id} spacing={0.75}>
               <Stack direction="row" spacing={0.5} alignItems="center" flexWrap="wrap">
                 <Chip size="small" label={KIND_LABEL[item.kind]} />
                 <Typography variant="subtitle2">{item.label}</Typography>
                 {item.synthetic && <Chip size="small" color="warning" variant="outlined" label="Synthetic" />}
               </Stack>
-              {item.span?.text && <Typography variant="body2" sx={{ borderLeft: 3, borderColor: 'divider', pl: 1, fontStyle: 'italic' }}>“{item.span.text}”</Typography>}
+              {item.span?.text && <Typography variant="body2" sx={{ borderLeft: 3, borderColor: 'primary.main', pl: 1.5, py: 0.75, pr: 1, fontStyle: 'italic', lineHeight: 1.6, bgcolor: 'action.hover', borderRadius: '0 6px 6px 0' }}>“{item.span.text}”</Typography>}
               <Typography variant="caption" color="text.secondary">
                 {item.fhir ? `${item.fhir.resourceType}/${item.fhir.id}` : ''}
                 {item.observedAt ? ` · observed ${new Date(item.observedAt).toLocaleString()}` : ''}

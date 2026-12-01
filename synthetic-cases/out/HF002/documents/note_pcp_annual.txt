@@ -1,0 +1,31 @@
+PRIMARY CARE - ANNUAL VISIT
+Date: 03/10/2026 09:30 EDT | Provider: Maria Alvarez, MD
+
+SUBJECTIVE
+67-year-old woman for annual follow-up of hypertension, type 2 diabetes, hyperlipidemia, obesity and obstructive sleep apnea. Feels well. Walks her dog 20 minutes daily without dyspnea, chest pain or palpitations. No orthopnea or leg swelling. Home BP readings mostly 140-150/84-90. Uses CPAP nightly (download: 5.8 h/night average, residual AHI 3). Retired school librarian. Never smoker; alcohol rarely. Mother had heart failure in her 80s.
+
+MEDICATIONS
+- Losartan 100 mg PO daily
+- Metformin 1000 mg PO twice daily
+- Atorvastatin 20 mg PO daily
+- CPAP nightly
+
+EXAMINATION
+BP 146/86 (repeat 144/86) | HR 74 | RR 14 | SpO2 98% RA | T 36.6 C | Wt 93.0 kg | Ht 163 cm | BMI 35.0
+Well appearing. JVP not raised. Heart regular, no murmur. Lungs clear. No edema.
+
+DATA (today)
+Na 140, K 4.3, Cl 103, CO2 26, BUN 15, Cr 0.98 (eGFR 63), glucose 142. A1c 7.1%. LDL 92 mg/dL. ALT 48, AST 36, albumin 4.1. Hgb 13.0, WBC 6.8, Plt 254. Urine albumin/creatinine 38 mg/g.
+
+ASSESSMENT AND PLAN
+1. Hypertension, above goal on maximal-dose ARB. ADD amlodipine 5 mg PO daily. Home BP log; recheck in 3 months. Goal < 130/80.
+2. Type 2 diabetes, A1c 7.1% on metformin, with moderately increased albuminuria (UACR 38, A2) and eGFR 63. Continue losartan at maximal dose. Discussed adding an SGLT2 inhibitor for kidney and cardiovascular protection and a GLP-1 receptor agonist for weight and glycemia; she prefers to focus on diet and walking first and revisit at the next visit.
+3. Obesity, BMI 35.0. Lifestyle counseling (Mediterranean-style diet, 150 min/week activity). Nutrition referral offered.
+4. Hyperlipidemia: LDL 92 on atorvastatin 20 mg. Continue; reassess intensity at next visit.
+5. Obstructive sleep apnea: adherent to CPAP, well controlled.
+6. Mildly raised ALT with obesity and diabetes: likely metabolic dysfunction-associated steatotic liver disease; repeat liver tests at next visit.
+7. Health maintenance: mammogram and colonoscopy up to date. Influenza and RSV vaccines in the fall.
+
+Return in 3 months or sooner as needed.
+
+Maria Alvarez, MD - Internal Medicine

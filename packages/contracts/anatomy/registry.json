@@ -2,6 +2,9 @@
   "version": "0.1.0",
   "structures": [
     { "id": "body", "label": "Whole body" },
+    { "id": "head", "label": "Head", "parentId": "body" },
+    { "id": "brain", "label": "Brain", "parentId": "head" },
+    { "id": "eyes", "label": "Eyes", "parentId": "head" },
     { "id": "thorax", "label": "Thorax", "parentId": "body" },
     { "id": "heart", "label": "Heart", "parentId": "thorax" },
     { "id": "heart.left_ventricle", "label": "Left ventricle", "parentId": "heart", "laterality": "left" },
@@ -16,6 +19,7 @@
     { "id": "lung_right.lower_lobe", "label": "Right lower lobe", "parentId": "lung_right", "laterality": "right" },
     { "id": "pleural_space_left", "label": "Left pleural space", "parentId": "thorax", "laterality": "left" },
     { "id": "pleural_space_right", "label": "Right pleural space", "parentId": "thorax", "laterality": "right" },
+    { "id": "esophagus", "label": "Esophagus", "parentId": "thorax" },
     { "id": "abdomen", "label": "Abdomen", "parentId": "body" },
     { "id": "kidneys", "label": "Kidneys", "parentId": "abdomen", "laterality": "bilateral" },
     { "id": "lower_extremities", "label": "Lower extremities", "parentId": "body", "laterality": "bilateral" }

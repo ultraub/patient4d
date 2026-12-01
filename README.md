@@ -5,6 +5,7 @@ with a clinical reasoning copilot that can explain findings, highlight anatomy
 and say what is still unknown. Built for an RSNA hackathon on top of
 [WintEHR](https://github.com/ultraub/WintEHR) as the EHR.
 
+
 > **Synthetic data only.** The demo patient, reports and timeline are
 > invented. The 3D shapes are schematic diagrams and placeholder meshes, and
 > the copilot in this scaffold is a scripted mock, not an AI model. Never load
