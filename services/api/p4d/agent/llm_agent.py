@@ -198,4 +198,6 @@ class LLMAgent:
             "remainingQuestions": [q for q in state["clinicalQuestions"] if q["status"] in OPEN],
             "suggestedActions": tools.suggested_actions,
             "visualCommands": tools.visual_commands,
+            # Cleaned and capped by validate_agent_response.
+            "followUpQuestions": [q for q in answer.get("followUpQuestions", []) if isinstance(q, str)],
         }

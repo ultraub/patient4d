@@ -157,5 +157,9 @@
         "heart"
       ]
     }
+  ],
+  "followUpQuestions": [
+    "What does the latest imaging study contribute?",
+    "What is still unknown about this patient?"
   ]
 }
