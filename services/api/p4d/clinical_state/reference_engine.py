@@ -25,12 +25,12 @@ from typing import Any
 from p4d import contracts
 from p4d.anatomy import AnatomyRegistry
 from p4d.clinical_state.base import DemoStep
+from p4d.clinical_state.rules import OPEN_STATUSES, SEVERITY_ORDER, organ_states, supersede
 from p4d.errors import P4DError
 from p4d.imaging.base import ImagingEngine
 from p4d.terminology import ConceptMap, get_concept_map
 
-SEVERITY_ORDER = ["normal", "mild", "moderate", "severe"]
-OPEN_STATUSES = {"unresolved", "partially_resolved"}
+__all__ = ["OPEN_STATUSES", "SEVERITY_ORDER", "ReferenceCaseEngine"]  # the rules now live in rules.py
 
 
 def _ts(value: str) -> datetime:
@@ -215,7 +215,7 @@ class ReferenceCaseEngine:
                 }
             )
 
-        findings = self._supersede(findings)
+        findings = supersede(findings)
         findings += self._infer(case, findings)
         for finding in findings:
             codes = self._concepts.codings("finding", finding["concept"])
@@ -264,16 +264,6 @@ class ReferenceCaseEngine:
         return contracts.validate("PatientState", state)
 
     @staticmethod
-    def _supersede(findings: list[dict[str, Any]]) -> list[dict[str, Any]]:
-        current: dict[str, dict[str, Any]] = {}
-        for finding in sorted(findings, key=lambda f: _ts(f["availableAt"])):
-            previous = current.get(finding["concept"])
-            if previous:
-                finding = {**finding, "supersedes": [*previous.get("supersedes", []), previous["id"]]}
-            current[finding["concept"]] = finding
-        return list(current.values())
-
-    @staticmethod
     def _infer(case: dict[str, Any], findings: list[dict[str, Any]]) -> list[dict[str, Any]]:
         present = {f["concept"]: f for f in findings if f["assertion"] == "present"}
         inferred: list[dict[str, Any]] = []
@@ -315,35 +305,4 @@ class ReferenceCaseEngine:
         questions: list[dict[str, Any]],
         geometry: dict[str, dict[str, Any]],
     ) -> dict[str, dict[str, Any]]:
-        organs: dict[str, dict[str, Any]] = {}
-        for anatomy_id in self._registry.ids():
-            scope = self._registry.self_and_descendants(anatomy_id)
-            own = [f for f in findings if scope & set(f["anatomyIds"])]
-            open_questions = [q["id"] for q in questions if q["status"] in OPEN_STATUSES and scope & set(q["anatomyIds"])]
-            graded = [f["severity"] for f in own if f["assertion"] in ("present", "suspected") and "severity" in f]
-            if graded:
-                severity = max(graded, key=SEVERITY_ORDER.index)
-            elif own and all(f["assertion"] == "absent" for f in own):
-                severity = "normal"
-            else:
-                severity = "unknown"
-            stated = {f["trajectory"] for f in own if "trajectory" in f}
-            trajectory = next((t for t in ("worsening", "improving", "stable") if t in stated), "unknown")
-            if not own:
-                assessment = "not_assessed"
-            elif open_questions:
-                assessment = "partially_assessed"
-            else:
-                assessment = "assessed"
-            organ = {
-                "anatomyId": anatomy_id,
-                "severity": severity,
-                "trajectory": trajectory,
-                "assessment": assessment,
-                "findingIds": [f["id"] for f in own],
-                "unresolvedQuestionIds": open_questions,
-            }
-            if anatomy_id in geometry:
-                organ["geometry"] = geometry[anatomy_id]
-            organs[anatomy_id] = organ
-        return organs
+        return organ_states(findings, questions, self._registry, geometry)
