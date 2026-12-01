@@ -13,6 +13,7 @@ class AnatomyRegistry:
         self.version = data["version"]
         self.structures = {s["id"]: s for s in data["structures"]}
         self._children: dict[str, list[str]] = {}
+        self._code_index: dict[tuple[str, str], str] | None = None
         for s in data["structures"]:
             if s.get("parentId"):
                 self._children.setdefault(s["parentId"], []).append(s["id"])
@@ -35,6 +36,26 @@ class AnatomyRegistry:
 
     def self_and_descendants(self, anatomy_id: str) -> set[str]:
         return {anatomy_id, *self.descendants(anatomy_id)}
+
+    # --- standard codes (from the reviewed concept map, kind "anatomy") ---
+
+    def codings(self, anatomy_id: str) -> list[dict[str, str]]:
+        """Reviewed standard codes for a structure, SNOMED first; empty when none."""
+        from p4d.terminology import get_concept_map
+
+        return get_concept_map().codings("anatomy", anatomy_id)
+
+    def by_code(self, system: str, code: str) -> str | None:
+        """The structure a reviewed code points at, or None. Exact code only;
+        placing a code by hierarchy (a finding site below a structure) is the
+        placement step's job, not the registry's."""
+        if self._code_index is None:
+            index: dict[tuple[str, str], str] = {}
+            for anatomy_id in self.structures:
+                for coding in self.codings(anatomy_id):
+                    index.setdefault((coding["system"], coding["code"]), anatomy_id)
+            self._code_index = index
+        return self._code_index.get((system, code))
 
 
 @lru_cache
