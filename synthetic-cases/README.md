@@ -15,6 +15,8 @@ Self-contained generator and outputs for clinician-authored synthetic heart fail
 the FHIR R4 transaction bundle, PatientState fixtures `patient_state_T*.json`, OMOP rows, `case.json`, evidence index, agent example,
 DICOM UID manifests, `viewer_hints.json`, mesh index and all reports/notes (`documents/*.txt|pdf`), plus the AI-image registries.
 
+**Image gallery:** [`gallery/README.md`](gallery/README.md) shows every registered image as a small JPG (3.8 MB total) for viewing on GitHub.
+
 **Not in git** (repo data rules: no DICOM, volumes, large meshes or images): DICOM series, GLB meshes, PNG previews, the AI-generated
 PNGs under `realism/assets/` and the CT label map. Download the data ZIP from the GitHub release **`synthetic-cases-data-v1`** and unzip it
 inside `synthetic-cases/`; it fills in exactly those paths. Without it, `build.py` still runs (it needs only the manifests), but
