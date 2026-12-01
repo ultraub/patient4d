@@ -2,11 +2,13 @@ import {
   contractErrors,
   type AgentRequest,
   type AgentResponse,
+  type AgentSuggestions,
   type ContractName,
   type ImagingEvidenceBundle,
   type IngestResult,
   type PatientContext,
   type PatientState,
+  type SuggestionRequest,
 } from '@patient4d/contracts';
 import { DataError, type DataSource, type DemoStep } from './DataSource';
 
@@ -74,6 +76,10 @@ export class ApiDataSource implements DataSource {
 
   ask(request: AgentRequest) {
     return this.request<AgentResponse>('/agent/chat', { method: 'POST', body: JSON.stringify(request) }, 'AgentResponse');
+  }
+
+  suggest(request: SuggestionRequest) {
+    return this.request<AgentSuggestions>('/agent/suggestions', { method: 'POST', body: JSON.stringify(request) }, 'AgentSuggestions');
   }
 
   fileUrl(relative: string) {

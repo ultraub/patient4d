@@ -55,3 +55,18 @@ describe('FixtureDataSource: the whole demo with no backend', () => {
     await expect(new FixtureDataSource().getState('someone-else')).rejects.toBeInstanceOf(DataError);
   });
 });
+
+describe('FixtureDataSource: suggested questions', () => {
+  it('returns scripted, contract-valid suggestions that follow the timepoint', async () => {
+    const data = new FixtureDataSource();
+    const first = await data.suggest({ patientId: PATIENT, patientStateVersion: 1 });
+    expect(contractErrors('AgentSuggestions', first)).toEqual([]);
+    expect(first.mode).toBe('mock');
+    expect(first.questions.some((q) => q.category === 'imaging')).toBe(false);
+
+    await data.release(PATIENT, (await data.getSteps(PATIENT))[0]);
+    const second = await data.suggest({ patientId: PATIENT, patientStateVersion: 2 });
+    expect(second.questions[0]?.category).toBe('imaging');
+    expect(second.questions.length).toBeLessThanOrEqual(10);
+  });
+});

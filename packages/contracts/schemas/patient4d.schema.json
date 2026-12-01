@@ -1353,6 +1353,100 @@
         }
       ]
     },
+    "SuggestionRequest": {
+      "description": "Ask the agent which questions the clinician should consider at this timepoint.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["patientId", "patientStateVersion"],
+      "properties": {
+        "patientId": {
+          "type": "string"
+        },
+        "patientStateVersion": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "selectedTimepoint": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      }
+    },
+    "SuggestedQuestion": {
+      "description": "A question the agent suggests the clinician consider, grounded in the record. A prompt for the clinician, not a finding and not an order.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "question", "rationale", "priority", "category", "evidenceIds"],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "rationale": {
+          "description": "One sentence: what in the record prompts this question.",
+          "type": "string",
+          "maxLength": 400
+        },
+        "priority": {
+          "description": "high = could change immediate management or safety; medium = affects the diagnosis or plan this admission; low = useful context. The list is ordered by this, highest first.",
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        },
+        "category": {
+          "description": "The kind of concern: data that conflict, raised by imaging, raised by a lab or vital sign, information missing from the record, or about the current treatment.",
+          "type": "string",
+          "enum": ["conflicting_data", "imaging", "labs_vitals", "missing_information", "treatment"]
+        },
+        "evidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "AgentSuggestions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["patientId", "patientStateVersion", "generatedAt", "mode", "questions"],
+      "properties": {
+        "patientId": {
+          "type": "string"
+        },
+        "patientStateVersion": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "asOf": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "generatedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "mode": {
+          "description": "mock = scripted, not an LLM. The UI shows this.",
+          "type": "string",
+          "enum": ["mock", "llm"]
+        },
+        "questions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedQuestion"
+          },
+          "description": "Every concern the agent finds, ordered by priority (highest first); there is no target count. The ceiling only guards the panel.",
+          "maxItems": 10
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
     "FhirSource": {
       "description": "A FHIR resource behind the answer's evidence, as fetched from the EHR while answering (read-only).",
       "type": "object",
