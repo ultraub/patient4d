@@ -1,8 +1,9 @@
 /**
  * The anatomical model as data: which meshes draw which anatomy id.
  *
- * The model is generic reference anatomy (HRA 3D Reference Object Library,
- * male v1.9, CC BY 4.0, modified; see assets/MODEL_LICENCE.md). Meshes are
+ * The model is generic reference anatomy (HRA 3D Reference Object Library v1.9,
+ * male or female, CC BY 4.0, modified; see assets/MODEL_LICENCE.md and
+ * assets/MODEL_LICENCE_FEMALE.md). Both files have the same nodes. Meshes are
  * indexed by `userData.anatomyId` (the glTF node extras), never by node name:
  * GLTFLoader strips "." and ":" from names. Context parts (skin, septum,
  * tricuspid and pulmonary valves, papillary muscles) have anatomyId null and

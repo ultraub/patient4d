@@ -9,7 +9,7 @@ import { buildAnatomyModel, ENVELOPE_IDS, focusFadedIds, gapAnchors, isLungId, p
 import { createOutlineUniforms, OutlineMaterial, RENDER_ORDER, STENCIL, stencilMaskMaterial } from './outline';
 import { HATCH_MATERIAL_PROPS, PATTERN_UNIFORMS, STIPPLE_MATERIAL_PROPS } from './patterns';
 import { BADGE_HEIGHT_PX, InfoGapLayer } from './InfoGapBadges';
-import modelUrl from './assets/hra-male-avatar.glb?url';
+import { REFERENCE_MODEL_URL, referenceBodyFor } from './referenceModel';
 
 interface SceneProps {
   patientState: PatientState;
@@ -331,7 +331,8 @@ function CameraRig({ model, focusAnatomyIds, resetToken, badgeTopY }: { model: A
  * decoder is fetched from a CDN.
  */
 export function AvatarScene({ patientState, layer, selectedAnatomyId, highlightedAnatomyIds, focusAnatomyIds, resetToken = 0, onAnatomySelect, onModelReady, edgeCue, markers, dark = false }: SceneProps) {
-  const { scene } = useGLTF(modelUrl, false, true);
+  // The reference body follows the patient's recorded sex (female, or male for everyone else; see referenceModel).
+  const { scene } = useGLTF(REFERENCE_MODEL_URL[referenceBodyFor(patientState.demographics?.sex)], false, true);
   const model = useMemo(() => buildAnatomyModel(scene), [scene]);
   useEffect(() => onModelReady(model), [model, onModelReady]);
   const gl = useThree((s) => s.gl);
