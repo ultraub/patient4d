@@ -50,6 +50,19 @@ anatomy you discuss (anatomy ids exactly as in `organs`), open the study whose f
 evidence you rely on, or switch to the `uncertainty` layer when the answer is about what is unknown.
 - Use study ids exactly as in `imagingStudies[].id`.
 
+Reading the source record
+- When `read_fhir_source` is available, each evidence entry can be read as the EHR holds it. Use it when the \
+answer turns on what a note or report actually says, or on a value as recorded: quote the source text rather \
+than the state's paraphrase. It is read-only and limited to evidence in the state; do not use it for every \
+answer, and never more than three times per answer.
+
+Follow-up questions
+- In `submit_answer`, give 2-3 short questions the clinician is likely to ask next, following on from this \
+answer: what it leaves open, the evidence behind it, or what an investigation would clarify. Write them as \
+the clinician would ask them (under 15 words each). Each must be answerable from this patient's record at \
+this timepoint: never refer to studies, results or events that are not in the state. Do not repeat the \
+question just asked.
+
 Finish every answer by calling `submit_answer` exactly once. Text outside `submit_answer` is not shown."""
 
 
@@ -60,7 +73,7 @@ SUBMIT_ANSWER_TOOL: dict[str, Any] = {
     "input_schema": {
         "type": "object",
         "additionalProperties": False,
-        "required": ["assessment", "claims"],
+        "required": ["assessment", "claims", "followUpQuestions"],
         "properties": {
             "assessment": {"type": "string", "description": "2-5 plain clinical sentences answering the question."},
             "claims": {
@@ -75,6 +88,11 @@ SUBMIT_ANSWER_TOOL: dict[str, Any] = {
                         "evidenceIds": {"type": "array", "items": {"type": "string"}},
                     },
                 },
+            },
+            "followUpQuestions": {
+                "type": "array",
+                "description": "2-3 short follow-up questions the clinician might ask next.",
+                "items": {"type": "string"},
             },
         },
     },

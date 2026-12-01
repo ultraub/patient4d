@@ -30,8 +30,10 @@ from uuid import uuid4
 import anthropic
 from dotenv import load_dotenv
 
+from p4d.agent.fhir_reader import READ_FHIR_SOURCE_TOOL, FhirReader
 from p4d.agent.prompts import SUBMIT_ANSWER_TOOL, SYSTEM_PROMPT
 from p4d.agent.tools import TOOLS, ToolContext, tool_definitions
+from p4d.ehr.base import EHRAdapter
 from p4d.errors import P4DError
 from p4d.settings import REPO_ROOT
 
@@ -91,12 +93,17 @@ class LLMAgent:
         model: str | None = None,
         effort: str | None = None,
         timeout: float | None = None,
+        ehr: EHRAdapter | None = None,
     ):
         self._client = client  # tests inject a fake; the real one is created lazily
+        self._ehr = ehr  # when set, the model may read the FHIR resources behind its evidence
         self.model = model or os.getenv("CLAUDE_MODEL", "claude-sonnet-5-5")
         self.effort = effort or os.getenv("CLAUDE_EFFORT", "low")
         self.timeout = timeout or float(os.getenv("P4D_AGENT_TIMEOUT", "60"))
-        self.tools = [t for t in tool_definitions() if t["name"] not in _SKIP_TOOLS] + [SUBMIT_ANSWER_TOOL]
+        self.tools = [t for t in tool_definitions() if t["name"] not in _SKIP_TOOLS]
+        if ehr is not None:
+            self.tools.append(READ_FHIR_SOURCE_TOOL)
+        self.tools.append(SUBMIT_ANSWER_TOOL)
         self.last_latency_s: float | None = None
 
     def _get_client(self) -> Any:
@@ -130,6 +137,7 @@ class LLMAgent:
     async def respond(self, request: dict[str, Any], state: dict[str, Any]) -> dict[str, Any]:
         started = time.monotonic()
         tools = ToolContext(state)
+        reader = FhirReader(self._ehr, state) if self._ehr is not None else None
         messages = _messages(request, state)
         answer: dict[str, Any] | None = None
         nudged = False
@@ -154,6 +162,11 @@ class LLMAgent:
                 if block.name == "submit_answer":
                     answer = block.input if isinstance(block.input, dict) else None
                     results.append({"type": "tool_result", "tool_use_id": block.id, "content": "Answer received."})
+                    continue
+                if block.name == READ_FHIR_SOURCE_TOOL["name"] and reader is not None:
+                    out = await reader.read(str((block.input or {}).get("evidence_id", "")))
+                    results.append({"type": "tool_result", "tool_use_id": block.id, "is_error": "error" in out,
+                                    "content": json.dumps(out, default=str)})
                     continue
                 if block.name not in TOOLS:
                     results.append({"type": "tool_result", "tool_use_id": block.id, "is_error": True,
@@ -183,7 +196,8 @@ class LLMAgent:
             for c in answer.get("claims", [])
             if isinstance(c, dict) and c.get("text")
         ]
-        return {
+        cited = list(dict.fromkeys(e for c in claims for e in c["evidenceIds"]))
+        response: dict[str, Any] = {
             "id": f"ar-{uuid4().hex[:10]}",
             "patientId": state["patientId"],
             "patientStateVersion": state["version"],
@@ -192,10 +206,16 @@ class LLMAgent:
             "mode": self.mode,
             "assessment": answer.get("assessment", ""),
             "claims": claims,
-            "evidenceIds": list(dict.fromkeys(e for c in claims for e in c["evidenceIds"])),
+            "evidenceIds": cited,
             # Question status belongs to the clinical state, not to the agent.
             "resolvedQuestions": [q["id"] for q in state["clinicalQuestions"] if q["status"] == "characterized"],
             "remainingQuestions": [q for q in state["clinicalQuestions"] if q["status"] in OPEN],
             "suggestedActions": tools.suggested_actions,
             "visualCommands": tools.visual_commands,
+            # Cleaned and capped by validate_agent_response.
+            "followUpQuestions": [q for q in answer.get("followUpQuestions", []) if isinstance(q, str)],
         }
+        if reader is not None:
+            # Confirm in the EHR that what the answer cites exists there (one search per resource type).
+            response["fhirSources"] = await reader.check(cited)
+        return response

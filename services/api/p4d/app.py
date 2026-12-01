@@ -52,7 +52,7 @@ class Services:
         self.curated = ReferenceCaseEngine(settings.fixtures_dir, self.imaging, self.registry)
         self.generic = FhirStateEngine(self.ehr, self.registry)
         # Workstream 1: P4D_AGENT_MODE=llm selects the Claude agent (p4d/agent/llm_agent.py).
-        self.agent: Agent | None = agent or _configured_agent(settings.agent_mode)
+        self.agent: Agent | None = agent or _configured_agent(settings.agent_mode, self.ehr)
         self.fallback_agent = MockAgent()
 
     def engine_for(self, patient_id: str) -> ClinicalStateEngine:
@@ -67,7 +67,7 @@ class Services:
         return state
 
 
-def _configured_agent(mode: str) -> Agent | None:
+def _configured_agent(mode: str, ehr: EHRAdapter) -> Agent | None:
     """mock -> MockAgent; llm -> LLMAgent, imported only here so mock mode needs no LLM SDK."""
     if mode == "mock":
         return MockAgent()
@@ -79,7 +79,7 @@ def _configured_agent(mode: str) -> Agent | None:
                 f"P4D_AGENT_MODE=llm needs the LLM agent's dependencies ({exc.name} is missing). "
                 "Install services/api from pyproject.toml."
             ) from exc
-        return LLMAgent()
+        return LLMAgent(ehr=ehr)
     return None
 
 

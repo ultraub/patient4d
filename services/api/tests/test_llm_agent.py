@@ -105,6 +105,29 @@ async def test_question_status_comes_from_the_state_not_the_model():
     assert {q["id"] for q in response["remainingQuestions"]} == {"q-valves", "q-etiology", "q-hypoxemia", "q-renal"}
 
 
+async def test_follow_up_questions_are_passed_through_cleaned_and_capped():
+    state = load(STAGE5)
+    client = FakeClient(reply(tool_use("submit_answer", {
+        "assessment": "ok", "claims": [],
+        "followUpQuestions": ["  Are the pulmonary arteries assessed? ", "are the pulmonary arteries assessed?", "",
+                              "What would a V/Q scan add?", "Is the effusion bilateral?", "A fourth one?"],
+    })))
+    response = validate_agent_response(await LLMAgent(client=client).respond(request(state), state), state)
+    assert response["followUpQuestions"] == [
+        "Are the pulmonary arteries assessed?", "What would a V/Q scan add?", "Is the effusion bilateral?"]
+    tool = next(t for t in client.requests[0]["tools"] if t["name"] == "submit_answer")
+    assert "followUpQuestions" in tool["input_schema"]["required"]
+
+
+async def test_mock_follow_ups_do_not_repeat_the_question():
+    from p4d.agent import MockAgent
+
+    state = load(STAGE5)
+    question = "What does the latest imaging study contribute?"
+    response = validate_agent_response(await MockAgent().respond(request(state, question), state), state)
+    assert response["followUpQuestions"] and question not in response["followUpQuestions"]
+
+
 async def test_invented_evidence_is_dropped_by_the_guard():
     state = load(STAGE5)
     client = FakeClient(reply(tool_use("submit_answer", {
