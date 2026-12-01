@@ -1,4 +1,4 @@
-import { Box, Chip, Divider, List, ListItemButton, Stack, Typography } from '@mui/material';
+import { Box, Chip, List, Paper, ListItemButton, Stack, Typography } from '@mui/material';
 import { anatomy, type ClinicalQuestion, type PatientState } from '@patient4d/contracts';
 
 export interface ClinicalPanelProps {
@@ -33,18 +33,12 @@ export function ClinicalPanel({ patientState, selectedAnatomy, onAnatomySelect, 
   const open = questions.filter((q) => q.status === 'unresolved' || q.status === 'partially_resolved').length;
 
   return (
-    <Box component="div" sx={{ height: '100%', overflow: 'auto', p: 1.5 }}>
-      <Typography variant="overline">Problems</Typography>
-      {patientState.problems.length === 0 && <Typography variant="body2" color="text.secondary">None recorded.</Typography>}
-      {patientState.problems.map((problem) => (
-        <Stack key={problem.id} direction="row" spacing={1} alignItems="center" sx={{ py: 0.25 }}>
-          <Typography variant="body2" sx={{ flex: 1 }}>{problem.label}</Typography>
-          <Chip size="small" variant="outlined" label={problem.status} onClick={() => onEvidenceSelect(problem.evidenceIds)} />
-        </Stack>
-      ))}
-
-      <Divider sx={{ my: 1 }} />
-      <Typography variant="overline">Measurements</Typography>
+    <Box component="div" sx={{ height: '100%', minHeight: 0, display: 'flex', flexDirection: 'column', gap: 1 }}>
+      {/* Three separate cards, each with a fixed heading and its own scroll area. Measurements and
+          problems are capped so the clinical questions always keep room. */}
+      <Paper variant="outlined" sx={{ flexShrink: 0, maxHeight: '30%', minHeight: 0, display: 'flex', flexDirection: 'column', pb: 1.5 }}>
+      <Typography variant="overline" sx={{ px: 1.5, pt: 1 }}>Measurements</Typography>
+      <Box component="div" sx={{ minHeight: 0, overflow: 'auto', px: 1.5 }}>
       {latest.size === 0 && <Typography variant="body2" color="text.secondary">None available.</Typography>}
       <Box component="div" sx={{ display: 'grid', gridTemplateColumns: '1fr auto', columnGap: 1, rowGap: 0.25 }}>
         {[...latest.values()].map((o) => (
@@ -57,8 +51,26 @@ export function ClinicalPanel({ patientState, selectedAnatomy, onAnatomySelect, 
         ))}
       </Box>
 
-      <Divider sx={{ my: 1 }} />
-      <Typography variant="overline">Clinical questions ({open} open)</Typography>
+      </Box>
+      </Paper>
+
+      <Paper variant="outlined" sx={{ flexShrink: 0, maxHeight: '22%', minHeight: 0, display: 'flex', flexDirection: 'column', pb: 1.5 }}>
+      <Typography variant="overline" sx={{ px: 1.5, pt: 1 }}>Problems</Typography>
+      <Box component="div" sx={{ minHeight: 0, overflow: 'auto', px: 1.5 }}>
+      {patientState.problems.length === 0 && <Typography variant="body2" color="text.secondary">None recorded.</Typography>}
+      {patientState.problems.map((problem) => (
+        <Stack key={problem.id} direction="row" spacing={1} alignItems="center" sx={{ py: 0.25 }}>
+          <Typography variant="body2" sx={{ flex: 1 }}>{problem.label}</Typography>
+          <Chip size="small" variant="outlined" label={problem.status} onClick={() => onEvidenceSelect(problem.evidenceIds)} />
+        </Stack>
+      ))}
+      </Box>
+      </Paper>
+
+      <Paper variant="outlined" sx={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', pb: 1.5 }}>
+      <Typography variant="overline" sx={{ px: 1.5, pt: 1 }}>Clinical questions ({open} open)</Typography>
+      {/* Clinical questions: scroll independently of the cards above. */}
+      <Box component="div" sx={{ flex: 1, minHeight: 0, overflow: 'auto', px: 1.5 }}>
       {questions.length === 0 && (
         <Typography variant="body2" color="text.secondary">No clinical questions have been derived for this patient.</Typography>
       )}
@@ -86,6 +98,8 @@ export function ClinicalPanel({ patientState, selectedAnatomy, onAnatomySelect, 
           </ListItemButton>
         ))}
       </List>
+      </Box>
+      </Paper>
     </Box>
   );
 }

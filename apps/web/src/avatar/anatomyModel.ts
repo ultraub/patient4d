@@ -148,16 +148,30 @@ const isValve = (id: string) => /^heart\.\w+_valve$/.test(id);
  * 2. Heart valves sit inside the chambers. A hit on a chamber passes through to
  *    a valve if the ray reaches one, so the valves are clickable from outside.
  * 3. Otherwise the nearest structure wins.
+ *
+ * Clicking again where the selected structure was picked cycles through what is behind it:
+ * with `selectedId` among the candidates under the click, the next candidate along the ray is
+ * returned, and after the last one, null (deselect). A click over a lung therefore reaches the
+ * heart behind it on the second click.
  */
-export function pickAnatomy(hitIds: string[]): string | null {
-  const hits = hitIds.filter((id, i) => id !== hitIds[i - 1]);
-  const solid = hits.find((id) => !ENVELOPE_IDS.has(id));
-  const first = solid ?? hits[0] ?? null;
-  if (first && isChamber(first)) {
-    const valve = hits.slice(hits.indexOf(first)).find(isValve);
-    if (valve) return valve;
-  }
-  return first;
+export function pickAnatomy(hitIds: string[], selectedId: string | null = null): string | null {
+  const candidates = pickCandidates(hitIds);
+  if (selectedId === null) return candidates[0] ?? null;
+  const at = candidates.indexOf(selectedId);
+  if (at === -1) return candidates[0] ?? null;
+  return candidates[at + 1] ?? null;
+}
+
+/** Distinct structures under a click, in selection order: the rule's pick first, then the rest by depth. */
+function pickCandidates(hitIds: string[]): string[] {
+  const hits = [...new Set(hitIds)];
+  const solid = hits.filter((id) => !ENVELOPE_IDS.has(id));
+  let first = solid[0] ?? hits[0];
+  if (!first) return [];
+  if (isChamber(first)) first = hits.slice(hits.indexOf(first)).find(isValve) ?? first;
+  // Envelopes stay reachable only where nothing solid is under the click.
+  const rest = (solid.length ? solid : hits).filter((id) => id !== first);
+  return [first, ...rest];
 }
 
 /** Structures in the keyboard-accessible chip list: everything except the whole-region groups. */

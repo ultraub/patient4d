@@ -29,6 +29,8 @@ export const NOT_ASSESSED_COLOR = '#8792a2';
 
 /** Selection outline and the dark edge of the highlight outline. */
 export const INK_COLOR = '#1b1f3b';
+/** Outline of the selected structure: bright green, used nowhere else in the palettes. */
+export const SELECTED_COLOR = '#00e676';
 
 const NOT_ASSESSED: OrganStyle = { color: NOT_ASSESSED_COLOR, opacity: 0.35, pattern: 'wireframe', label: 'Not assessed' };
 const NO_FINDINGS: OrganStyle = { color: NOT_ASSESSED_COLOR, opacity: 0.85, pattern: 'stippled', label: 'Assessed, no findings' };
@@ -121,7 +123,7 @@ export interface OutlineLegendItem {
 export function outlineLegend(heart: { color: string; hatched: boolean } | null): OutlineLegendItem[] {
   const ring: CSSProperties = { ...SWATCH_BASE, width: 14, height: 10, background: 'transparent' };
   return [
-    { label: 'Selected', swatch: { ...ring, border: `2.5px solid ${INK_COLOR}` } },
+    { label: 'Selected', swatch: { ...ring, border: `1.5px solid ${SELECTED_COLOR}` } },
     { label: 'Highlighted (pulsing)', swatch: { ...ring, border: '2px solid #ffffff', outline: `2px solid ${INK_COLOR}` } },
     ...(heart ? [{ label: 'Whole-heart state (thin outline)', swatch: { ...ring, borderRadius: 7, border: `2px ${heart.hatched ? 'dashed' : 'solid'} ${heart.color}` } }] : []),
   ];

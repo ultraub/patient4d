@@ -1,4 +1,4 @@
-import { Alert, Box, Chip, List, ListItemButton, ListItemText, Stack, Typography } from '@mui/material';
+import { Alert, Box, Chip, FormControl, InputLabel, ListItemText, MenuItem, Select, Stack, Typography } from '@mui/material';
 import { anatomy, type PatientState } from '@patient4d/contracts';
 import { ImageViewer } from './ImageViewer';
 
@@ -21,24 +21,44 @@ export function ImagingPanel({ patientState, activeStudyId, onStudySelect, onEvi
   // Findings from this study that a later study has replaced are still part of what it reported.
   const superseded = active ? active.evidenceIds.length - findings.length : 0;
 
-  if (!studies.length) {
-    return <Alert severity="info" sx={{ m: 1.5 }}>No imaging is available at this timepoint.</Alert>;
-  }
   return (
-    <Box component="div" sx={{ display: 'grid', gridTemplateColumns: '220px 1fr', height: '100%', minHeight: 0 }}>
-      <List dense disablePadding sx={{ overflow: 'auto', borderRight: 1, borderColor: 'divider' }}>
-        {studies.map((study) => (
-          <ListItemButton key={study.id} selected={study.id === active?.id} onClick={() => onStudySelect(study.id)}>
-            <ListItemText
-              primary={<Stack direction="row" spacing={0.5} alignItems="center"><Chip size="small" label={study.modality} /><span>{study.description}</span></Stack>}
-              secondary={`${when(study.performedAt)}${study.status !== 'available' ? ` · ${study.status}` : ''}`}
-            />
-          </ListItemButton>
-        ))}
-      </List>
-      <Box component="div" sx={{ overflow: 'auto', p: 1.5 }}>
-        {!active ? (
-          <Typography variant="body2" color="text.secondary">Select a study.</Typography>
+    <Box component="div" sx={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
+      <Box component="div" sx={{ px: 1.5, pt: 1.5 }}>
+        <FormControl size="small" fullWidth disabled={!studies.length}>
+          <InputLabel id="imaging-study-label">Study</InputLabel>
+          <Select
+            labelId="imaging-study-label"
+            label="Study"
+            value={active?.id ?? ''}
+            onChange={(e) => onStudySelect(e.target.value || null)}
+            renderValue={(id) => {
+              const study = studies.find((s) => s.id === id);
+              if (!study) return '';
+              return (
+                <Stack direction="row" spacing={0.75} alignItems="center" sx={{ minWidth: 0 }}>
+                  <Chip size="small" label={study.modality} />
+                  <Typography variant="body2" noWrap>{study.description}</Typography>
+                  <Typography variant="caption" color="text.secondary" noWrap>{when(study.performedAt)}</Typography>
+                </Stack>
+              );
+            }}
+          >
+            {studies.map((study) => (
+              <MenuItem key={study.id} value={study.id}>
+                <ListItemText
+                  primary={<Stack direction="row" spacing={0.5} alignItems="center"><Chip size="small" label={study.modality} /><span>{study.description}</span></Stack>}
+                  secondary={`${when(study.performedAt)}${study.status !== 'available' ? ` · ${study.status}` : ''}`}
+                />
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+      </Box>
+      <Box component="div" sx={{ flex: 1, minHeight: 0, overflow: 'auto', p: 1.5 }}>
+        {!studies.length ? (
+          <Alert severity="info">No imaging is available at this timepoint.</Alert>
+        ) : !active ? (
+          <Typography variant="body2" color="text.secondary">Select a study from the list above.</Typography>
         ) : (
           <Stack spacing={1}>
             <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap">
@@ -48,7 +68,7 @@ export function ImagingPanel({ patientState, activeStudyId, onStudySelect, onEvi
             </Stack>
             {active.status === 'failed' && <Alert severity="error">Imaging processing failed: {active.statusMessage}. No findings from this study are in the patient state.</Alert>}
             {active.status !== 'failed' && active.statusMessage && <Alert severity="warning">{active.statusMessage}</Alert>}
-            <Box component="div" sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', lg: '1fr 1fr' }, gap: 1.5 }}>
+            <Box component="div" sx={{ display: 'grid', gridTemplateColumns: '1fr', gap: 1.5 }}>
               <Box component="div">
                 <Typography variant="overline">Structured findings</Typography>
                 {findings.length === 0 && <Typography variant="body2" color="text.secondary">None.</Typography>}

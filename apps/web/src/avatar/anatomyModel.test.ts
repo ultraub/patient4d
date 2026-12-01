@@ -81,6 +81,20 @@ describe('pickAnatomy', () => {
     expect(pickAnatomy(['kidneys', 'lower_extremities'])).toBe('kidneys');
     expect(pickAnatomy([])).toBeNull();
   });
+  it('clicking the selected structure again moves to the one behind it, then deselects', () => {
+    const ray = ['pleural_space_left', 'lung_left', 'heart.right_ventricle', 'lung_left', 'pleural_space_left'];
+    expect(pickAnatomy(ray, null)).toBe('lung_left');
+    expect(pickAnatomy(ray, 'lung_left')).toBe('heart.right_ventricle');
+    expect(pickAnatomy(ray, 'heart.right_ventricle')).toBeNull();
+    // A selection elsewhere does not affect the pick.
+    expect(pickAnatomy(ray, 'kidneys')).toBe('lung_left');
+  });
+  it('a single structure toggles off on the second click', () => {
+    expect(pickAnatomy(['kidneys', 'kidneys'], 'kidneys')).toBeNull();
+  });
+  it('after the valve, cycles to the chamber in front of it', () => {
+    expect(pickAnatomy(['heart.left_ventricle', 'heart.mitral_valve', 'heart.left_atrium'], 'heart.mitral_valve')).toBe('heart.left_ventricle');
+  });
 });
 
 describe('focusFadedIds', () => {

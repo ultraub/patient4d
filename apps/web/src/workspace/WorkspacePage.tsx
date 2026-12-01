@@ -187,9 +187,9 @@ export function WorkspacePage({ patient = null, encounter = null, height = '100v
       </Paper>
 
       {/* Left: clinical state, below the header */}
-      <Paper variant="outlined" sx={{ gridColumn: '1', gridRow: '2', minHeight: 0, overflow: 'hidden' }}>
+      <Box component="div" sx={{ gridColumn: '1', gridRow: '2', minHeight: 0, overflow: 'hidden' }}>
         <ClinicalPanel patientState={state} selectedAnatomy={ws.view.selectedAnatomyId} onAnatomySelect={ws.selectAnatomy} onEvidenceSelect={ws.openEvidence} onHighlight={highlight} />
-      </Paper>
+      </Box>
 
       <Splitter gridColumn="2" label="Resize clinical column" value={leftWidth} min={LIMITS.left[0]} max={leftMax} direction={1} onChange={(left) => setLayout({ left })} onReset={() => setLayout({ left: LAYOUT_DEFAULTS.left })} />
 

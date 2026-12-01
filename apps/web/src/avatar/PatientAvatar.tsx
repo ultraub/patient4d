@@ -1,6 +1,7 @@
 import { Component, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { Alert, Chip, CircularProgress, Stack, ToggleButton, ToggleButtonGroup, Tooltip, Typography, useTheme } from '@mui/material';
+import CenterFocusStrongIcon from '@mui/icons-material/CenterFocusStrong';
+import { Alert, Chip, CircularProgress, IconButton, Stack, ToggleButton, ToggleButtonGroup, Tooltip, Typography, useTheme } from '@mui/material';
 import { anatomy, type PatientState, type VisualCommand, type VisualLayer } from '@patient4d/contracts';
 import { AvatarScene, CAMERA_FOV, HOME_CAMERA_POSITION, ModelBoundary } from './AvatarScene';
 import { LISTED_IDS, type AnatomyModel } from './anatomyModel';
@@ -60,6 +61,9 @@ class WebGLBoundary extends Component<{ children: ReactNode }, { failed: boolean
  * The avatar. A pure view: patient state and selection in, callbacks out. It
  * never fetches data and never calls the agent (lint-enforced).
  */
+/** Fades the last rows of a scrollable list to show that more are below. */
+const FADE_BOTTOM = 'linear-gradient(to bottom, #000 calc(100% - 28px), transparent)';
+
 export function PatientAvatar({
   patientState,
   selectedAnatomy,
@@ -76,6 +80,15 @@ export function PatientAvatar({
   const theme = useTheme();
   const [mode, setMode] = useState<'avatar' | 'reconstruction'>('avatar');
   const [focus, setFocus] = useState<string[]>([]);
+  const [resetToken, setResetToken] = useState(0);
+  // Selected-structure findings: fade the bottom edge only while more rows are scrolled out of view.
+  const findingsList = useRef<HTMLDivElement>(null);
+  const [moreBelow, setMoreBelow] = useState(false);
+  const updateMoreBelow = useCallback(() => {
+    const el = findingsList.current;
+    setMoreBelow(!!el && el.scrollHeight - el.scrollTop - el.clientHeight > 2);
+  }, []);
+  const resetView = useCallback(() => { setFocus([]); setResetToken((n) => n + 1); }, []);
   const [model, setModel] = useState<AnatomyModel | null>(null);
   const [modelFailed, setModelFailed] = useState(false);
   const [colourPreview, setColourPreview] = useState(false);
@@ -84,8 +97,20 @@ export function PatientAvatar({
   const shownState = useMemo(() => (import.meta.env.DEV && colourPreview ? withPreviewHeart(patientState) : patientState), [colourPreview, patientState]);
   const onModelReady = useCallback((loaded: AnatomyModel) => setModel(loaded), []);
   const onModelError = useCallback(() => setModelFailed(true), []);
-  // Derived (generic) geometry among the selected or highlighted structures: say so on screen.
-  const derivedNotes = model ? model.derivedNotes([...(selectedAnatomy ? [selectedAnatomy] : []), ...highlightedAnatomy]) : [];
+  // Badges and tags float over the canvas as HTML. A wheel or pinch over one would otherwise scroll or
+  // zoom the page; hand it to the canvas instead so the 3D view zooms as it does everywhere else.
+  useEffect(() => {
+    const layer = markers.current;
+    if (!layer || mode !== 'avatar') return;
+    const forward = (event: WheelEvent) => {
+      const canvas = layer.parentElement?.querySelector('canvas');
+      if (!canvas) return;
+      event.preventDefault();
+      canvas.dispatchEvent(new WheelEvent('wheel', event));
+    };
+    layer.addEventListener('wheel', forward, { passive: false });
+    return () => layer.removeEventListener('wheel', forward);
+  }, [mode]);
   useEffect(() => {
     if (!visualCommand) return;
     if (visualCommand.action === 'focus_anatomy' || visualCommand.action === 'show_relationships') {
@@ -98,10 +123,18 @@ export function PatientAvatar({
   const meshCount = Object.values(patientState.organs).filter((o) => o.geometry?.type === 'patient_specific').length;
   const selectedOrgan = selectedAnatomy ? patientState.organs[selectedAnatomy] : undefined;
   const selectedFindings = patientState.findings.filter((f) => selectedOrgan?.findingIds.includes(f.id));
+  useEffect(() => {
+    const el = findingsList.current;
+    updateMoreBelow();
+    if (!el) return;
+    const observer = new ResizeObserver(updateMoreBelow);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [selectedAnatomy, selectedFindings.length, updateMoreBelow]);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
-      <Stack direction="row" spacing={1} alignItems="center" sx={{ px: 1, py: 0.5, flexWrap: 'wrap', rowGap: 0.5 }}>
+      <Stack direction="row" spacing={1} alignItems="center" sx={{ px: 1.5, py: 1.5, flexWrap: 'wrap', rowGap: 1 }}>
         <ToggleButtonGroup size="small" exclusive value={mode} onChange={(_, v) => v && setMode(v)}>
           <ToggleButton value="avatar">Avatar</ToggleButton>
           <ToggleButton value="reconstruction" disabled={!meshCount}>Imaging-derived ({meshCount})</ToggleButton>
@@ -121,7 +154,7 @@ export function PatientAvatar({
           </Tooltip>
         )}
         {mode === 'avatar' && (
-          <Stack direction="row" spacing={1} sx={{ ml: 'auto', flexWrap: 'wrap' }}>
+          <Stack direction="row" spacing={1} sx={{ ml: 'auto', flexWrap: 'wrap', rowGap: 0 }}>
             {LEGENDS[visualLayer].map((item) => (
               <Stack key={item.label} direction="row" spacing={0.5} alignItems="center">
                 <span aria-hidden style={swatchStyle(item.color, item.pattern)} />
@@ -139,7 +172,7 @@ export function PatientAvatar({
       </Stack>
 
       {/* Canvas and structure list side by side, so the 3D view gets the panel's full height. */}
-      <div style={{ flex: 1, minHeight: 0, display: 'flex' }}>
+      <div style={{ flex: 1, minHeight: 0, display: 'flex', borderTop: `1px solid ${theme.palette.divider}` }}>
       <div style={{ flex: 1, minWidth: 0, minHeight: 0, position: 'relative' }}>
         <WebGLBoundary>
           {mode === 'avatar' ? (
@@ -153,6 +186,7 @@ export function PatientAvatar({
                       selectedAnatomyId={selectedAnatomy}
                       highlightedAnatomyIds={highlightedAnatomy}
                       focusAnatomyIds={focus}
+                      resetToken={resetToken}
                       onAnatomySelect={onAnatomySelect}
                       onModelReady={onModelReady}
                       edgeCue={edgeCue}
@@ -161,6 +195,18 @@ export function PatientAvatar({
                   </Suspense>
                 </ModelBoundary>
               </Canvas>
+              {model && (
+                <Tooltip title="Reset view: front view, default zoom" placement="left">
+                  <IconButton
+                    size="small"
+                    aria-label="Reset view"
+                    onClick={resetView}
+                    sx={{ position: 'absolute', top: 8, right: 8, zIndex: 1, bgcolor: 'background.paper', border: 1, borderColor: 'divider', '&:hover': { bgcolor: 'background.paper' } }}
+                  >
+                    <CenterFocusStrongIcon fontSize="small" />
+                  </IconButton>
+                </Tooltip>
+              )}
               {/* Information-gap badges and trajectory tags, positioned by the scene. Only the badges take clicks. */}
               <div ref={markers} style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none' }} />
               {/* Shown by the scene at the canvas edge when the selected structure is off screen; the arrow points to it. */}
@@ -188,27 +234,39 @@ export function PatientAvatar({
                   Could not load the anatomy model. Use the structure list on the right.
                 </Alert>
               )}
-              {derivedNotes.length > 0 && (
-                <Stack spacing={0.5} sx={{ position: 'absolute', top: 8, left: 8, right: 8, pointerEvents: 'none' }}>
-                  {derivedNotes.map((note) => (
-                    <Alert key={note.anatomyId} severity="info" sx={{ py: 0 }} title={note.derivation}>
-                      <strong>{anatomy.label(note.anatomyId)}: derived geometry, not source anatomy and not this patient&apos;s.</strong>
-                      <Typography variant="caption" component="span" sx={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
-                        {note.derivation}
-                      </Typography>
-                    </Alert>
-                  ))}
-                </Stack>
-              )}
             </>
           ) : (
             <ReconstructionView patientState={patientState} resolveAssetUrl={resolveAssetUrl} />
           )}
         </WebGLBoundary>
+              {selectedAnatomy && (
+                // Floats over the bottom of the 3D view so opening it never resizes the canvas. Sized to its
+                // findings (up to 40%); padding outside the scroll area; the list fades out when more rows are below.
+                <div onPointerDown={(e) => e.stopPropagation()} style={{ position: 'absolute', left: 8, right: 8, bottom: 8, zIndex: 2, padding: '8px 12px 12px', maxHeight: '40%', display: 'flex', flexDirection: 'column', background: theme.palette.background.paper, border: `1px solid ${theme.palette.divider}`, borderRadius: 8, boxShadow: theme.shadows[3] }}>
+                  <Typography variant="subtitle2">{anatomy.label(selectedAnatomy)}</Typography>
+                  <div
+                    ref={findingsList}
+                    onScroll={updateMoreBelow}
+                    style={{ minHeight: 0, overflow: 'auto', ...(moreBelow ? { maskImage: FADE_BOTTOM, WebkitMaskImage: FADE_BOTTOM } : {}) }}
+                  >
+                  {!selectedFindings.length ? (
+                    <Typography variant="body2" color="text.secondary">No findings recorded. Not assessed is not the same as normal.</Typography>
+                  ) : (
+                    selectedFindings.map((finding) => (
+                      <Stack key={finding.id} direction="row" spacing={1} alignItems="center" sx={{ py: 0.25 }}>
+                        <Chip size="small" variant="outlined" label={finding.evidenceStatus.replace('_', ' ')} />
+                        <Typography variant="body2" sx={{ flex: 1 }}>{finding.label}</Typography>
+                        <Chip size="small" label="Source" onClick={() => onEvidenceSelect(finding.evidenceIds)} clickable />
+                      </Stack>
+                    ))
+                  )}
+                  </div>
+                </div>
+              )}
       </div>
 
       {/* Structure list: keyboard-accessible selection and the fallback when WebGL is unavailable. */}
-      <Stack spacing={0.5} alignItems="flex-start" sx={{ width: 170, flexShrink: 0, overflowY: 'auto', px: 1, py: 0.5, borderLeft: 1, borderColor: 'divider' }} aria-label="anatomical structures">
+      <Stack spacing={0.5} alignItems="flex-start" sx={{ width: 170, flexShrink: 0, overflowY: 'auto', px: 1, pt: 0.5, pb: 1.5, borderLeft: 1, borderColor: 'divider' }} aria-label="anatomical structures">
         {LISTED_IDS.map((id) => {
           const style = organStyle(shownState.organs[id], visualLayer);
           const questions = shownState.organs[id]?.unresolvedQuestionIds.length ?? 0;
@@ -233,23 +291,6 @@ export function PatientAvatar({
         )}
       </Stack>
       </div>
-
-      {selectedAnatomy && (
-        <div style={{ padding: '8px 12px', borderTop: `1px solid ${theme.palette.divider}`, maxHeight: 150, overflow: 'auto' }}>
-          <Typography variant="subtitle2">{anatomy.label(selectedAnatomy)}</Typography>
-          {!selectedFindings.length ? (
-            <Typography variant="body2" color="text.secondary">No findings recorded. Not assessed is not the same as normal.</Typography>
-          ) : (
-            selectedFindings.map((finding) => (
-              <Stack key={finding.id} direction="row" spacing={1} alignItems="center" sx={{ py: 0.25 }}>
-                <Chip size="small" variant="outlined" label={finding.evidenceStatus.replace('_', ' ')} />
-                <Typography variant="body2" sx={{ flex: 1 }}>{finding.label}</Typography>
-                <Chip size="small" label="Source" onClick={() => onEvidenceSelect(finding.evidenceIds)} clickable />
-              </Stack>
-            ))
-          )}
-        </div>
-      )}
     </div>
   );
 }
