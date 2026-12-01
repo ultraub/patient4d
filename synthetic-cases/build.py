@@ -25,6 +25,7 @@ V3_ACTREASON = "http://terminology.hl7.org/CodeSystem/v3-ActReason"
 OBS_CAT = "http://terminology.hl7.org/CodeSystem/observation-category"
 UCUM = "http://unitsofmeasure.org"
 P4D_EXT = "http://patient4d.example.org/fhir/StructureDefinition"
+ENC_CLASS_DISPLAY = {"AMB": "ambulatory", "VR": "virtual", "IMP": "inpatient encounter", "EMER": "emergency", "OBSENC": "observation encounter"}
 MODALITY_NAME = {"DX": "Digital Radiography", "US": "Ultrasound", "CT": "Computed Tomography", "SEG": "Segmentation"}
 
 
@@ -117,10 +118,14 @@ class Builder:
                       "qualification": [{"code": {"text": pr["role"]}}]})
         lead = getattr(m, "ENCOUNTER_LEAD", {"enc-pcp-annual": "pr-whitfield", "enc-pcp-sick": "pr-whitfield", "enc-phone": "pr-torres",
                                              "enc-echo": "pr-chen", "enc-hf-1": "pr-raman", "enc-hf-2": "pr-raman"})
+        pr_name = {pr["id"]: f"{pr['given']} {pr['family']}, {pr['suffix']}" for pr in m.PRACTITIONERS}
         for e in m.ENCOUNTERS:
             self.add({"resourceType": "Encounter", "id": self.fid(e["id"]), "status": "finished",
-                      "participant": [{"individual": {"reference": f"Practitioner/{self.fid(lead[e['id']])}"}}],
-                      "class": {"system": "http://terminology.hl7.org/CodeSystem/v3-ActCode", "code": e["class"], "display": "virtual" if e["class"] == "VR" else "ambulatory"},
+                      "participant": [{"type": [{"coding": [{"system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType", "code": "PPRF", "display": "primary performer"}],
+                                                  "text": "primary performer"}],
+                                       "period": {"start": e["start"], "end": e["end"]},
+                                       "individual": {"reference": f"Practitioner/{self.fid(lead[e['id']])}", "display": pr_name[lead[e["id"]]]}}],
+                      "class": {"system": "http://terminology.hl7.org/CodeSystem/v3-ActCode", "code": e["class"], "display": ENC_CLASS_DISPLAY[e["class"]]},
                       "type": [{"text": e["type"]}], "serviceType": {"text": e["service"]},
                       "subject": self.subj(), "period": {"start": e["start"], "end": e["end"]}, "reasonCode": [{"text": e["reason"]}]})
             self.ev(e["id"], f"Encounter/{self.fid(e['id'])}", kind="encounter", label=e["type"], t=e["start"], provenance="documented")
