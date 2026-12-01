@@ -138,7 +138,8 @@ async def test_answer_key_scores_perfectly_against_itself():
     gold = GoldReportExtractor(FIXTURES)
     extractions = [await gold.extract(r) for r in REPORTS]
     assert all(e["warnings"] == [] for e in extractions)
-    assert sum(len(e["findings"]) for e in extractions) == 11
+    expected = sum(len(json.loads((FIXTURES / 'imaging' / f"{r['studyId']}.evidence.json").read_text())['evidence']) for r in REPORTS)
+    assert sum(len(e["findings"]) for e in extractions) == expected
     score = score_extractions(extractions, extractions)
     assert (score["precision"], score["recall"], score["extra"], score["missed"]) == (1.0, 1.0, 0, 0)
 
