@@ -99,6 +99,34 @@ choosing one preferred element per concept is a reviewer decision.
   statement in the reports, so "extra" findings are not all errors.
 - RadLex is not in the CDM yet; RadLex candidates need the RSNA release file.
 
+## Reports from FHIR, findings back to FHIR
+
+The same pipeline runs against a patient's record on WintEHR instead of the
+case files:
+
+```bash
+services/api/.venv/bin/python tools/extract_reports.py --fhir-base <fhir base> --patient p4d-clin-hf001 --write [--allow-remote]
+```
+
+Step 1 reads the patient's imaging `DiagnosticReport`s (the signed text in
+`presentedForm`, the study from `imagingStudy`; only reports tagged `HTEST`
+count as synthetic, and the Claude extractor refuses the rest). With
+`--write`, each finding goes back as an `Observation` shaped like the
+authored cases' finding Observations (`p4d/extraction/fhir.py`): category
+imaging; the reviewed SNOMED code when the concept is mapped, else a code in
+the Patient4D CodeSystem; body site from the registry; Present / Absent /
+Suspected as the value, a measurement as `valueQuantity`; severity as a
+component; the quote in `note` and its offsets in an extension;
+`derivedFrom` the study and the report in a `report` extension (R4's
+`derivedFrom` cannot name a DiagnosticReport). They are `status: preliminary`
+and tagged `extracted`, with a `Device` for the extractor and a `Provenance`
+(activity DERIVE, source = the report, "not reviewed") per report. Ids are
+fixed, so re-running updates in place; the report itself is never edited.
+Readers use `Observation?derived-from=ImagingStudy/<id>&_tag=extracted`.
+
+Writing goes through `p4d/ehr/fhir_writer.py`, kept apart from the read
+adapters so the copilot can never write.
+
 ## Published to FHIR
 
 `concept-map.csv` is also served by WintEHR's HAPI server, so the chart, the
