@@ -35,12 +35,19 @@ class MockAgent:
     async def respond(self, request: dict[str, Any], state: dict[str, Any]) -> dict[str, Any]:
         tools = ToolContext(state)
         question = request["question"].lower()
+        latest_study = "What does the latest imaging study contribute?"
+        unknown = "What is still unknown about this patient?"
+        summary = "Summarize the patient's current condition."
         if "hypox" in question or "oxygen" in question:
             assessment, claims = self._hypoxemia(state, tools)
+            follow_ups = [latest_study, unknown] if state["imagingStudies"] else [unknown]
         elif any(word in question for word in ("contribut", "add", "new", "change")) and state["imagingStudies"]:
             assessment, claims = self._latest_study(state, tools)
+            follow_ups = [unknown, summary]
         else:
             assessment, claims = self._summary(state, tools, request.get("selectedAnatomyId"))
+            follow_ups = [latest_study, unknown] if state["imagingStudies"] else [unknown]
+        follow_ups = [q for q in follow_ups if q.lower() != question.strip().lower()]
         self._propose(state, tools)
 
         open_questions = tools.call("get_unresolved_questions")
@@ -58,6 +65,7 @@ class MockAgent:
             "remainingQuestions": open_questions,
             "suggestedActions": tools.suggested_actions,
             "visualCommands": tools.visual_commands,
+            "followUpQuestions": follow_ups,
         }
 
     # ---- answer templates -------------------------------------------------

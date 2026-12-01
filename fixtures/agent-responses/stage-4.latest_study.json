@@ -201,5 +201,9 @@
         "heart.right_atrium"
       ]
     }
+  ],
+  "followUpQuestions": [
+    "What is still unknown about this patient?",
+    "Summarize the patient's current condition."
   ]
 }

@@ -1,0 +1,33 @@
+CARDIOLOGY - HFpEF CLINIC NEW PATIENT CONSULTATION
+Date: 08/20/2026 11:00 EDT | Provider: Priya Raman, MD | Referred by: Maria Alvarez, MD
+
+REASON FOR CONSULTATION: Exertional dyspnea with preserved ejection fraction.
+
+HISTORY: As per Dr. Alvarez's note of 08/10. Four to five months of exertional dyspnea, now stopping after one flight of stairs (NYHA II). No angina, orthopnea or PND. Never smoker. Mother had heart failure. CPAP-adherent OSA.
+
+MEDICATIONS: Losartan 100 mg daily, amlodipine 5 mg daily, metformin 1000 mg BID, atorvastatin 20 mg daily, CPAP.
+
+EXAMINATION: BP 138/80 | HR 78 | RR 16 | SpO2 97% | Wt 93.4 kg | BMI 35.2. JVP 7 cm. S4, no murmur. Lungs clear. Trace ankle edema.
+
+DATA
+TTE today: LVEF 60%, concentric LVH (IVSd 1.3, LVPWd 1.2 cm, RWT 0.55, LVMI 99 g/m2), LAVI 38 mL/m2, grade I diastolic dysfunction (E/A 0.89, septal e' 7, lateral e' 10, E/e' 10), TR 2.6 m/s (RVSP 30), IVC 1.6 cm collapsing. GLS -17%.
+NT-proBNP 168 pg/mL (08/10). ECG: sinus rhythm, LVH by voltage. CXR: mild cardiomegaly, no edema.
+
+HFpEF PROBABILITY
+H2FPEF score 5: obesity (BMI > 30) 2, two antihypertensives 1, age > 60 1, E/e' > 9 1; no AF, PASP not > 35 mmHg. Intermediate-to-high probability.
+HFA-PEFF score 4: functional 1 (E/e' 9-14), morphological 2 (LAVI > 34 mL/m2; concentric LVH), natriuretic peptide 1 (NT-proBNP 125-220). Intermediate: further testing recommended.
+
+ASSESSMENT
+1. Exertional dyspnea with preserved LVEF, concentric LVH and LA enlargement in a woman with obesity, hypertension, diabetes and OSA. Resting filling pressures are normal; HFpEF is likely but not established. Exercise testing is needed.
+2. Coronary disease not excluded: diabetes, hypertension, hyperlipidemia; dyspnea may be an anginal equivalent.
+3. Hypertension, improved on losartan plus amlodipine.
+4. Obesity, BMI 35.2.
+
+PLAN
+1. Coronary CT angiography with calcium score to evaluate for obstructive CAD.
+2. Diastolic (supine bicycle) stress echocardiogram after the CCTA.
+3. No diuretic: euvolemic.
+4. Continue current medications. Encourage daily walking within symptom limits.
+5. Follow-up after testing.
+
+Priya Raman, MD - Heart Failure Cardiology

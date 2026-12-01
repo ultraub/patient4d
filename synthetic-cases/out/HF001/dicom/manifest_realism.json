@@ -1,0 +1,353 @@
+{
+ "CXR001": {
+  "study_uid": "2.25.338725228270995725707351491804998856755",
+  "series": {
+   "PA_AI": {
+    "series_uid": "2.25.327384308933183427899562015861809046842",
+    "modality": "DX",
+    "sop_class": "1.2.840.10008.5.1.4.1.1.7",
+    "description": "CHEST PA - AI-GENERATED SYNTHETIC (uncalibrated)",
+    "number": 101,
+    "instances": [
+     {
+      "uid": "2.25.258633199384976692527283163502295746982",
+      "number": 1,
+      "frames": 1,
+      "file": "CXR001/PA_AI/0001.dcm"
+     }
+    ],
+    "layer": "realism",
+    "calibrated": false,
+    "default_display": true,
+    "asset_id": "CXR001_PA_AI",
+    "version": 1,
+    "kind": "still",
+    "phantom_series_key": "PA",
+    "phantom_series_uid": "2.25.64866832958767648191740545460508825348",
+    "generator": {
+     "name": "ChatGPT image generation (OpenAI)",
+     "version": "unspecified",
+     "date": "2026-11-30"
+    },
+    "prompt_ref": "realism/image_prompts.json#dicom_replacement/CXR001_PA.png",
+    "clinical_review": {
+     "status": "accepted",
+     "reviewer": "Anum Minhas, MD (clinical lead)",
+     "notes": "Cardiomegaly (CTR ~0.54) and hilar prominence match the report. Small effusions / Kerley B lines subtler than reported; lungs appear mildly hyperinflated. GPT to supply revised v2 with more evident effusions and interstitial edema.",
+     "date": "2026-11-30",
+     "decision": "Accepted for synthetic demonstration use as-is; known differences from the reports are noted below and no further image revision is planned."
+    }
+   },
+   "LAT_AI": {
+    "series_uid": "2.25.130044147267312093888322547941672221471",
+    "modality": "DX",
+    "sop_class": "1.2.840.10008.5.1.4.1.1.7",
+    "description": "CHEST LAT - AI-GENERATED SYNTHETIC (uncalibrated)",
+    "number": 102,
+    "instances": [
+     {
+      "uid": "2.25.242500172297325348336126155158063044930",
+      "number": 1,
+      "frames": 1,
+      "file": "CXR001/LAT_AI/0001.dcm"
+     }
+    ],
+    "layer": "realism",
+    "calibrated": false,
+    "default_display": true,
+    "asset_id": "CXR001_LAT_AI",
+    "version": 1,
+    "kind": "still",
+    "phantom_series_key": "LAT",
+    "phantom_series_uid": "2.25.21405447388281580063436221727604516022",
+    "generator": {
+     "name": "ChatGPT image generation (OpenAI)",
+     "version": "unspecified",
+     "date": "2026-11-30"
+    },
+    "prompt_ref": "realism/image_prompts.json#dicom_replacement/CXR001_LAT.png",
+    "clinical_review": {
+     "status": "accepted",
+     "reviewer": "Anum Minhas, MD (clinical lead)",
+     "notes": "Cardiomegaly with reduced retrosternal clear space, basal interstitial markings. Posterior costophrenic sulcus not clearly blunted (report: small effusions). Generated independently of the PA - body habitus similar but not guaranteed identical.",
+     "date": "2026-11-30",
+     "decision": "Accepted for synthetic demonstration use as-is; known differences from the reports are noted below and no further image revision is planned."
+    }
+   }
+  }
+ },
+ "CT001": {
+  "study_uid": "2.25.263587180179137609554413403573087238685",
+  "series": {
+   "KEY_AI": {
+    "series_uid": "2.25.71573879017002369583238380957583462411",
+    "modality": "CT",
+    "sop_class": "1.2.840.10008.5.1.4.1.1.7",
+    "description": "CTA CHEST KEY IMAGES - AI-GENERATED SYNTHETIC (uncalibrated)",
+    "number": 101,
+    "instances": [
+     {
+      "uid": "2.25.144523246673973041658963448514765568606",
+      "number": 1,
+      "frames": 1,
+      "file": "CT001/KEY_AI/0001.dcm"
+     },
+     {
+      "uid": "2.25.142692759525890936513148115843309496024",
+      "number": 2,
+      "frames": 1,
+      "file": "CT001/KEY_AI/0002.dcm"
+     },
+     {
+      "uid": "2.25.282534281843487021569698005658506077167",
+      "number": 3,
+      "frames": 1,
+      "file": "CT001/KEY_AI/0003.dcm"
+     }
+    ],
+    "layer": "realism",
+    "calibrated": false,
+    "default_display": false,
+    "asset_id": "CT001_KEY_AI",
+    "version": 2,
+    "kind": "still",
+    "phantom_series_key": "AX_CTA",
+    "phantom_series_uid": "2.25.29200848888553801863723519753635800647",
+    "generator": {
+     "name": "ChatGPT image generation (OpenAI)",
+     "version": "unspecified",
+     "date": "2026-11-30"
+    },
+    "prompt_ref": "realism/assets/HF001/DELIVERY_SPEC.md#CT001",
+    "clinical_review": {
+     "status": "accepted",
+     "reviewer": "Anum Minhas, MD (clinical lead)",
+     "notes": "v2 replaces v1. Matches: opacified PAs without filling defect; contrast-filled chambers with visible myocardium, dilated LV; bilateral dependent effusions R > L with compressive lower-lobe atelectasis and air bronchograms; standard mediastinal window; correct laterality. Differs: basal R effusion looks moderate-to-large; no coronary calcium visible; 8-bit, no HU. Full phantom CT stays default (user decision 2026-11-30).",
+     "date": "2026-11-30",
+     "decision": "Accepted for synthetic demonstration use as-is; known differences from the reports are noted below and no further image revision is planned."
+    }
+   }
+  }
+ },
+ "ECHO001": {
+  "study_uid": "2.25.194327094982938368776531961443803310496",
+  "series": {
+   "PLAX_AI": {
+    "series_uid": "2.25.275329171419602460374401624337695370326",
+    "modality": "US",
+    "sop_class": "1.2.840.10008.5.1.4.1.1.7",
+    "description": "PLAX 2D - AI-GENERATED SYNTHETIC (uncalibrated)",
+    "number": 101,
+    "instances": [
+     {
+      "uid": "2.25.11989172353099097788578856284894985824",
+      "number": 1,
+      "frames": 1,
+      "file": "ECHO001/PLAX_AI/0001.dcm"
+     }
+    ],
+    "layer": "realism",
+    "calibrated": false,
+    "default_display": true,
+    "asset_id": "ECHO001_PLAX_AI",
+    "version": 1,
+    "kind": "still",
+    "phantom_series_key": "PLAX",
+    "phantom_series_uid": "2.25.126702889322439947006048411651426602846",
+    "generator": {
+     "name": "ChatGPT image generation (OpenAI)",
+     "version": "unspecified",
+     "date": "2026-11-30"
+    },
+    "prompt_ref": "realism/assets/HF001/DELIVERY_SPEC.md#ECHO001",
+    "clinical_review": {
+     "status": "accepted",
+     "reviewer": "Anum Minhas, MD (clinical lead)",
+     "notes": "Correct PLAX orientation; dilated LV, severely enlarged LA, thin mitral leaflets, aortic root. Single still, phase unspecified. Still image, not a cine; uncalibrated (no depth scale).",
+     "date": "2026-11-30",
+     "decision": "Accepted for synthetic demonstration use as-is; known differences from the reports are noted below and no further image revision is planned."
+    }
+   },
+   "PSAX_AI": {
+    "series_uid": "2.25.132734519286190060145309465359013912273",
+    "modality": "US",
+    "sop_class": "1.2.840.10008.5.1.4.1.1.7",
+    "description": "PSAX mid-papillary 2D - AI-GENERATED SYNTHETIC (uncalibrated)",
+    "number": 102,
+    "instances": [
+     {
+      "uid": "2.25.306592017635088676598126815664188190350",
+      "number": 1,
+      "frames": 1,
+      "file": "ECHO001/PSAX_AI/0001.dcm"
+     }
+    ],
+    "layer": "realism",
+    "calibrated": false,
+    "default_display": true,
+    "asset_id": "ECHO001_PSAX_AI",
+    "version": 1,
+    "kind": "still",
+    "phantom_series_key": "PSAX",
+    "phantom_series_uid": "2.25.71646842297703222911926425502327509901",
+    "generator": {
+     "name": "ChatGPT image generation (OpenAI)",
+     "version": "unspecified",
+     "date": "2026-11-30"
+    },
+    "prompt_ref": "realism/assets/HF001/DELIVERY_SPEC.md#ECHO001",
+    "clinical_review": {
+     "status": "accepted",
+     "reviewer": "Anum Minhas, MD (clinical lead)",
+     "notes": "Circular dilated LV with both papillary muscles, RV crescent anterior. Single still. Still image, not a cine; uncalibrated (no depth scale).",
+     "date": "2026-11-30",
+     "decision": "Accepted for synthetic demonstration use as-is; known differences from the reports are noted below and no further image revision is planned."
+    }
+   },
+   "A4C_AI": {
+    "series_uid": "2.25.314170722417552570797160829932232117265",
+    "modality": "US",
+    "sop_class": "1.2.840.10008.5.1.4.1.1.7",
+    "description": "A4C 2D - AI-GENERATED SYNTHETIC (uncalibrated)",
+    "number": 103,
+    "instances": [
+     {
+      "uid": "2.25.166771014104036271696202687932540611068",
+      "number": 1,
+      "frames": 1,
+      "file": "ECHO001/A4C_AI/0001.dcm"
+     }
+    ],
+    "layer": "realism",
+    "calibrated": false,
+    "default_display": true,
+    "asset_id": "ECHO001_A4C_AI",
+    "version": 1,
+    "kind": "still",
+    "phantom_series_key": "A4C",
+    "phantom_series_uid": "2.25.291817068343618824178490974584429904002",
+    "generator": {
+     "name": "ChatGPT image generation (OpenAI)",
+     "version": "unspecified",
+     "date": "2026-11-30"
+    },
+    "prompt_ref": "realism/assets/HF001/DELIVERY_SPEC.md#ECHO001",
+    "clinical_review": {
+     "status": "accepted",
+     "reviewer": "Anum Minhas, MD (clinical lead)",
+     "notes": "Best of 3 A4C candidates: dilated spherical LV, normal-size RV, biatrial enlargement (LA > RA), AV valves closed. Alternates with malformed RV / extra chambers kept unregistered in _not_registered/. Still image, not a cine; uncalibrated (no depth scale).",
+     "date": "2026-11-30",
+     "decision": "Accepted for synthetic demonstration use as-is; known differences from the reports are noted below and no further image revision is planned."
+    }
+   },
+   "A2C_AI": {
+    "series_uid": "2.25.275942037090439873640772367250200682398",
+    "modality": "US",
+    "sop_class": "1.2.840.10008.5.1.4.1.1.7",
+    "description": "A2C 2D - AI-GENERATED SYNTHETIC (uncalibrated)",
+    "number": 104,
+    "instances": [
+     {
+      "uid": "2.25.218815800197603190971376810084416991137",
+      "number": 1,
+      "frames": 1,
+      "file": "ECHO001/A2C_AI/0001.dcm"
+     }
+    ],
+    "layer": "realism",
+    "calibrated": false,
+    "default_display": true,
+    "asset_id": "ECHO001_A2C_AI",
+    "version": 1,
+    "kind": "still",
+    "phantom_series_key": "A2C",
+    "phantom_series_uid": "2.25.242392962324810059919548075768688561199",
+    "generator": {
+     "name": "ChatGPT image generation (OpenAI)",
+     "version": "unspecified",
+     "date": "2026-11-30"
+    },
+    "prompt_ref": "realism/assets/HF001/DELIVERY_SPEC.md#ECHO001",
+    "clinical_review": {
+     "status": "accepted",
+     "reviewer": "Anum Minhas, MD (clinical lead)",
+     "notes": "LV and LA only (correct for A2C); severely enlarged LA; mitral leaflets visible. Still image, not a cine; uncalibrated (no depth scale).",
+     "date": "2026-11-30",
+     "decision": "Accepted for synthetic demonstration use as-is; known differences from the reports are noted below and no further image revision is planned."
+    }
+   },
+   "A4C_CFD_AI": {
+    "series_uid": "2.25.171715144146375518775826364346022844060",
+    "modality": "US",
+    "sop_class": "1.2.840.10008.5.1.4.1.1.7",
+    "description": "A4C color Doppler mitral - AI-GENERATED SYNTHETIC (uncalibrated)",
+    "number": 105,
+    "instances": [
+     {
+      "uid": "2.25.235491598216782120436686440990383193876",
+      "number": 1,
+      "frames": 1,
+      "file": "ECHO001/A4C_CFD_AI/0001.dcm"
+     }
+    ],
+    "layer": "realism",
+    "calibrated": false,
+    "default_display": true,
+    "asset_id": "ECHO001_A4C_CFD_AI",
+    "version": 1,
+    "kind": "still",
+    "phantom_series_key": "A4C_CFD",
+    "phantom_series_uid": "2.25.227537988410709442054029812375879762011",
+    "generator": {
+     "name": "ChatGPT image generation (OpenAI)",
+     "version": "unspecified",
+     "date": "2026-11-30"
+    },
+    "prompt_ref": "realism/assets/HF001/DELIVERY_SPEC.md#ECHO001",
+    "clinical_review": {
+     "status": "accepted",
+     "reviewer": "Anum Minhas, MD (clinical lead)",
+     "notes": "Central MR jet into enlarged LA with aliasing core, consistent with moderate MR. Colour box outline drawn; no colour bar or velocity scale (no text by design). Still image, not a cine; uncalibrated (no depth scale).",
+     "date": "2026-11-30",
+     "decision": "Accepted for synthetic demonstration use as-is; known differences from the reports are noted below and no further image revision is planned."
+    }
+   },
+   "SC_IVC_AI": {
+    "series_uid": "2.25.112276637964881677221351406516551889989",
+    "modality": "US",
+    "sop_class": "1.2.840.10008.5.1.4.1.1.7",
+    "description": "Subcostal IVC - AI-GENERATED SYNTHETIC (uncalibrated)",
+    "number": 106,
+    "instances": [
+     {
+      "uid": "2.25.37380071421894194945358541104886107017",
+      "number": 1,
+      "frames": 1,
+      "file": "ECHO001/SC_IVC_AI/0001.dcm"
+     }
+    ],
+    "layer": "realism",
+    "calibrated": false,
+    "default_display": true,
+    "asset_id": "ECHO001_SC_IVC_AI",
+    "version": 1,
+    "kind": "still",
+    "phantom_series_key": "SC_IVC",
+    "phantom_series_uid": "2.25.57117137988791496037449541401836377707",
+    "generator": {
+     "name": "ChatGPT image generation (OpenAI)",
+     "version": "unspecified",
+     "date": "2026-11-30"
+    },
+    "prompt_ref": "realism/assets/HF001/DELIVERY_SPEC.md#ECHO001",
+    "clinical_review": {
+     "status": "accepted",
+     "reviewer": "Anum Minhas, MD (clinical lead)",
+     "notes": "Dilated IVC entering RA with hepatic vein confluence. Single still - respiratory collapse (<50%) cannot be shown. Still image, not a cine; uncalibrated (no depth scale).",
+     "date": "2026-11-30",
+     "decision": "Accepted for synthetic demonstration use as-is; known differences from the reports are noted below and no further image revision is planned."
+    }
+   }
+  }
+ }
+}

@@ -122,5 +122,37 @@ def test_mesh_asset_and_files_are_served(client):
 
 def test_demo_reset(client):
     release_all(client)
-    assert client.post("/api/demo/reset", json={"patientId": PATIENT}).json()["patientStateVersion"] == 1
+    reset = client.post("/api/demo/reset", json={"patientId": PATIENT}).json()
+    # The version keeps increasing across a reset; it never goes back to an earlier number.
+    assert reset["patientStateVersion"] == 6
+    assert client.get(f"/api/patients/{PATIENT}/state").json()["version"] == 6
     assert all(not step["released"] for step in client.get("/api/demo/steps", params={"patientId": PATIENT}).json())
+
+
+def test_version_is_never_reused_after_reset(client):
+    # Release A, reset, release B: the two one-study states are different and must not share a version.
+    first = client.post("/api/imaging/ingest", json={"patientId": PATIENT, "studyId": "img-cxr-1"}).json()
+    client.post("/api/demo/reset", json={"patientId": PATIENT})
+    second = client.post("/api/imaging/ingest", json={"patientId": PATIENT, "studyId": "img-echo-1"}).json()
+    assert second["patientStateVersion"] > first["patientStateVersion"]
+    # A question asked against the pre-reset state is stale, not answered against the new one.
+    response = ask(client, first["patientStateVersion"])
+    assert response.status_code == 409 and response.json()["error"]["code"] == "stale_state"
+
+
+def test_reset_with_nothing_released_keeps_the_version(client):
+    assert client.post("/api/demo/reset", json={"patientId": PATIENT}).json()["patientStateVersion"] == 1
+
+
+def test_timepoint_must_be_a_timestamp_with_offset(client):
+    for bad in ("2026-11-23T09:00:00", "yesterday", "2026-13-40T00:00:00Z"):
+        response = client.get(f"/api/patients/{PATIENT}/state", params={"at": bad})
+        assert response.status_code == 422, bad
+        assert response.json()["error"]["code"] == "invalid_request"
+    ok = client.get(f"/api/patients/{PATIENT}/state", params={"at": "2026-11-23T10:00:00+01:00"})
+    assert ok.status_code == 200 and ok.json()["asOf"] == "2026-11-23T09:00:00Z"
+
+
+def test_agent_rejects_a_timepoint_without_offset(client):
+    response = ask(client, 1, selectedTimepoint="2026-11-23T09:00:00")
+    assert response.status_code == 422 and response.json()["error"]["code"] == "invalid_request"

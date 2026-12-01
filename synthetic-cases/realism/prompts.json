@@ -1,0 +1,20 @@
+{
+  "CXR001": {
+    "PA": "Erect PA chest radiograph of a 64-year-old man. Mild cardiomegaly with cardiothoracic ratio about 0.54. Pulmonary venous cephalization, bilateral interstitial edema with peribronchial cuffing and Kerley B lines at the lung bases. Small bilateral pleural effusions with blunted costophrenic angles, right slightly greater than left. No consolidation. No pneumothorax. No lines or tubes.",
+    "LAT": "Left lateral chest radiograph of a 64-year-old man with enlarged cardiac silhouette, interstitial edema, and small bilateral pleural effusions blunting the posterior costophrenic sulci.",
+    "negative": "pacemaker, ICD, endotracheal tube, central line, consolidation, pneumothorax, text, letters",
+    "output": "PNG, grayscale, >= 1024 px; aspect ~ 1.2 (w:h) for PA"
+  },
+  "ECHO001": {
+    "views": ["A4C", "A2C", "PLAX", "PSAX"],
+    "conditioning": {"ejection_fraction": 0.28, "lv_dilated": true, "lvedd_cm": 6.4, "heart_rate_bpm": 100},
+    "frames_per_view": {"PLAX": 12, "PSAX": 12, "A4C": 12, "A2C": 12},
+    "note": "EchoNet-Synthetic / EchoFlow-class models are trained mainly on A4C; generate A4C (and A2C if supported), keep procedural PLAX/PSAX/colour/IVC or replace with real open-licensed clips. Export one cardiac cycle as PNG frames 01..12, end-diastole first."
+  },
+  "CT001": {
+    "conditioning": "CT001_labelmap.nii.gz (run export_conditioning.py)",
+    "body_region": "chest", "spacing_mm": [1.0, 1.0, 2.0], "dims": [384, 384, 141],
+    "contrast": "CT pulmonary angiogram phase (bright pulmonary arteries)",
+    "output": "NIfTI in HU on the same grid"
+  }
+}

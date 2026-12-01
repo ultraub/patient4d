@@ -23,6 +23,8 @@ class ClinicalStateEngine(Protocol):
         released: ids of studies/events introduced so far (the store's list).
         at: optional ISO timestamp. Nothing with availableAt later than `at`
             may appear anywhere in the result.
+        The API overwrites `version` with the session store's counter, so the
+        value an engine puts there only matters when it is called directly.
         """
         ...
 

@@ -1,0 +1,45 @@
+PRIMARY CARE - SAME-DAY VISIT
+Date: 11/02/2026 10:00 EST | Provider: Dana Whitfield, MD
+
+CHIEF COMPLAINT: Shortness of breath and leg swelling for 3 weeks.
+
+HISTORY OF PRESENT ILLNESS
+64-year-old man with HTN, T2DM, HLD and a 20 pack-year former smoking history (quit 2014) presenting with 3 weeks of progressive exertional dyspnea. He now becomes short of breath after one flight of stairs (previously walked 30 min without limitation). Sleeps on 3 pillows for the past 10 days and has woken twice nightly gasping for air. Bilateral ankle and leg swelling for 2 weeks; shoes and belt tighter. Home scale shows ~5 kg gain over 3 weeks. Mild dry cough when lying flat. No chest pain or pressure, palpitations, syncope, fever, hemoptysis, calf pain or recent travel. A viral URI ~6 weeks ago resolved. No NSAID use. Alcohol 2-3 beers/week; no other substances.
+
+PAST MEDICAL HISTORY: Hypertension (2012), type 2 diabetes (2016), hyperlipidemia (2016). No known heart disease.
+MEDICATIONS: Lisinopril 20 mg daily; metformin 1000 mg BID; atorvastatin 20 mg daily. NKDA.
+FAMILY HISTORY: Father MI at 70. Mother with hypertension. No known cardiomyopathy or sudden death.
+SOCIAL HISTORY: Retired warehouse supervisor. Lives with wife. Former smoker 20 pack-years.
+
+REVIEW OF SYSTEMS: As per HPI; otherwise negative.
+
+PHYSICAL EXAMINATION
+BP 146/90 | HR 104 regular | RR 22 | SpO2 93% on room air | T 36.9 C | Wt 88.2 kg (+4.8 kg since March)
+General: mildly dyspneic speaking full sentences, sitting upright.
+Neck: JVP 12 cm H2O; positive hepatojugular reflux.
+Heart: tachycardic, regular; S3 present; 2/6 holosystolic murmur at the apex radiating to the axilla; PMI displaced laterally.
+Lungs: bibasilar inspiratory crackles to the lower third bilaterally; no wheeze; no dullness.
+Abdomen: soft, mild hepatomegaly, no ascites.
+Extremities: 3+ pitting edema to mid-shin bilaterally; warm; no calf tenderness.
+
+DATA
+ECG: sinus tachycardia 104 bpm, PR 168 ms, QRS 128 ms nonspecific intraventricular conduction delay, QTc 462 ms, poor R-wave progression V1-V3, no acute ST-T changes. No prior ECG for comparison.
+Labs (point-of-care/stat): NT-proBNP 6840 pg/mL | hs-troponin I 26 ng/L (single value; no chest pain) | Na 135 | K 4.4 | Cl 100 | CO2 25 | BUN 28 | Cr 1.30 (baseline 1.00; eGFR 61) | glucose 162 | Mg 2.0 | Hgb 12.8 | WBC 7.9 | Plt 228 | TSH 2.1 | ALT 44 | AST 39 | albumin 3.7
+Chest radiograph (today): mild cardiomegaly, interstitial edema with cephalization and Kerley B lines, small bilateral effusions; no consolidation or pneumothorax.
+
+ASSESSMENT
+New-onset heart failure with volume overload (NYHA class III), likely new cardiomyopathy; LV function not yet characterized. Differential for etiology includes ischemic, hypertensive, post-viral/myocarditis, alcohol-related and tachycardia-mediated cardiomyopathy. Mild hypoxemia (SpO2 93% RA) without respiratory distress; hemodynamically stable; troponin mildly elevated without anginal symptoms or ischemic ECG changes, consistent with chronic myocardial injury from HF rather than ACS.
+Mild AKI vs. cardiorenal physiology (Cr 1.00 -> 1.30).
+
+PLAN
+1. Shared decision-making regarding ED evaluation vs. outpatient management. Patient is stable, ambulatory, SpO2 >= 92% at rest, normotensive, with reliable follow-up and home scale; he prefers outpatient management. Agreed plan with strict return precautions.
+2. Start furosemide 40 mg PO once daily. Daily morning weights; call if gain > 1 kg/day or 2 kg/week, or if no weight loss in 3 days.
+3. Sodium < 2 g/day; fluid 1.5-2 L/day.
+4. Urgent transthoracic echocardiogram (scheduled 11/05). Urgent Heart Failure Clinic referral.
+5. Continue lisinopril 20 mg daily for now; continue metformin and atorvastatin. Avoid NSAIDs.
+6. Repeat BMP at HF clinic visit.
+7. Pulse oximeter at home; ED if SpO2 < 90%, chest pain, worsening dyspnea at rest, syncope.
+8. Hold alcohol pending evaluation.
+Nurse call-back in 48 hours to review weights and symptoms.
+
+Dana Whitfield, MD - Internal Medicine

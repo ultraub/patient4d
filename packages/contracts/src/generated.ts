@@ -513,6 +513,29 @@ export interface PatientState {
   evidence: EvidenceReference[];
 }
 /**
+ * A FHIR resource behind the answer's evidence, as fetched from the EHR while answering (read-only).
+ *
+ * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema
+ * via the `definition` "FhirSource".
+ */
+export interface FhirSource {
+  evidenceId: string;
+  resourceType: string;
+  resourceId: string;
+  /**
+   * wintehr = fetched live from the WintEHR FHIR server; fixture = the committed FHIR bundle.
+   */
+  source: 'wintehr' | 'fixture';
+  /**
+   * found / not_found in the EHR; unavailable = the EHR could not be reached; not_checked = a resource type the adapter cannot read.
+   */
+  status: 'found' | 'not_found' | 'unavailable' | 'not_checked';
+  /**
+   * true when the agent read the resource in full; false when it was only checked because the answer cites it.
+   */
+  readByAgent: boolean;
+}
+/**
  * One statement in an assessment with its epistemic status. Lets the UI separate established relationships from plausible explanations.
  *
  * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema
@@ -654,6 +677,16 @@ export interface AgentResponse {
         VisualCommand,
         VisualCommand
       ];
+  /**
+   * Questions the clinician might ask next, following on from this answer. The copilot offers them as suggestions; nothing is asked automatically.
+   *
+   * @maxItems 3
+   */
+  followUpQuestions?: [] | [string] | [string, string] | [string, string, string];
+  /**
+   * FHIR resources the agent read or checked in the EHR while answering.
+   */
+  fhirSources?: FhirSource[];
   /**
    * E.g. commands dropped by server-side validation.
    */

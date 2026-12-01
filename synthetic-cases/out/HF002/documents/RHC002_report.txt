@@ -1,0 +1,33 @@
+PROCEDURE: RIGHT HEART CATHETERIZATION AT REST AND WITH SUPINE BICYCLE EXERCISE (INVASIVE CARDIOPULMONARY HEMODYNAMICS)
+
+INDICATION: Exertional dyspnea (NYHA II) with LVEF 60%, concentric LVH and LA enlargement. Normal resting LA pressure by echo; abnormal diastolic stress echo (peak E/e' 17.1, TR 3.4 m/s). Obesity (BMI 35) may confound symptoms. Confirm or exclude HFpEF and characterize pulmonary hemodynamics.
+
+PROCEDURE DETAILS: Informed consent obtained. Moderate sedation not used (exercise study). Ultrasound-guided right internal jugular venous access with a 7 Fr sheath; 7 Fr balloon-tipped catheter. Right radial arterial line for systemic pressure and arterial saturation. Pressures recorded at end-expiration, zeroed at mid-chest. Cardiac output by direct Fick (measured VO2) at rest and at peak. Supine cycle ergometry from 20 W in 10 W steps every 3 minutes to symptom limitation. No complications; sheath removed with manual hemostasis. Estimated blood loss < 5 mL.
+
+HEMODYNAMICS                     Rest          Peak exercise (50 W)
+Heart rate (bpm)                 74            116
+Systemic BP (mmHg)               134/78        182/88
+Right atrium mean (mmHg)         6             14
+RV (mmHg)                        32/7          58/15
+PA (mmHg) s/d (mean)             32/14 (21)    58/30 (42)
+PCWP mean (mmHg)                 14            29 (v wave 38)
+PA saturation (%)                72            48
+Arterial saturation (%)          97            95
+Cardiac output, Fick (L/min)     5.2           8.0
+Cardiac index (L/min/m2)         2.5           3.9
+PVR (WU)                         1.3           1.6
+Transpulmonary gradient (mmHg)   7             13
+
+Derived exercise indices:
+PCWP/CO slope = (29 - 14) / (8.0 - 5.2) = 5.4 mmHg/L/min (abnormal > 2)
+mPAP/CO slope = (42 - 21) / (8.0 - 5.2) = 7.5 mmHg/L/min (abnormal > 3)
+
+FINDINGS:
+1. Normal resting right- and left-sided filling pressures (RA 6, PCWP 14 mmHg) and normal resting pulmonary pressures (mPAP 21 mmHg) and PVR (1.3 WU). Normal resting cardiac index.
+2. Marked exercise-induced rise in PCWP to 29 mmHg at a low workload, with a large v wave, and an abnormal PCWP/CO slope (5.4).
+3. Exercise-induced pulmonary hypertension (mPAP/CO slope 7.5) that is post-capillary: PVR remains normal with exercise (1.6 WU).
+4. Appropriate rise in cardiac output (chronotropic response 116 bpm).
+
+CONCLUSION: Heart failure with preserved ejection fraction confirmed by invasive exercise hemodynamics (exercise PCWP >= 25 mmHg). Exercise-induced isolated post-capillary pulmonary hypertension; no pre-capillary component. Euvolemic at rest.
+
+Electronically signed by: Tunde Adeyemi, MD - Invasive Hemodynamics - 09/17/2026 11:30 EDT

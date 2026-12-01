@@ -1,0 +1,38 @@
+HEART FAILURE CLINIC - FOLLOW-UP
+Date: 11/16/2026 09:00 EST (addended 15:15 EST after CT) | Provider: Priya Raman, MD
+
+INTERVAL HISTORY
+Seen 11/06 for new HFrEF (LVEF 28%). Since then: lisinopril stopped; sacubitril/valsartan 24/26 mg BID started 11/08; metoprolol succinate 25 mg daily, dapagliflozin 10 mg daily and furosemide 40 mg BID started 11/06; IV ferric carboxymaltose 750 mg given 11/06. Tolerating all medications; no lightheadedness, angioedema or genital infection. Weight trend 87.0 -> 84.4 kg. Leg swelling much better; orthopnea improved (2 pillows).
+HOWEVER, breathlessness has not improved in proportion: dyspnea walking ~1 block and new dyspnea at rest some evenings. Home SpO2 89-92% at rest. Dry cough. No fever, chest pain, hemoptysis, calf pain or immobilization.
+
+MEDICATIONS: sacubitril/valsartan 24/26 mg BID; metoprolol succinate 25 mg daily; dapagliflozin 10 mg daily; furosemide 40 mg BID; metformin 1000 mg BID; atorvastatin 20 mg daily.
+
+EXAMINATION
+BP 112/72 | HR 88 regular | RR 22 | SpO2 91% RA at rest, 86% RA after 2-minute walk | T 37.0 C | Wt 84.4 kg (-3.8 kg since 11/02)
+JVP 8 cm H2O. S3 softer. Lungs: dullness to percussion and decreased breath sounds at both bases, right greater than left; minimal crackles. 1+ ankle edema. Warm extremities.
+
+DATA
+Labs today: NT-proBNP 3920 (from 6840) | Na 136 | K 4.7 | Cl 98 | CO2 29 | BUN 34 | Cr 1.42 (eGFR 55) | glucose 139 | Mg 1.9 | Hgb 12.9 | WBC 8.1 | Plt 236.
+CTA chest PE protocol (today, 13:30): no pulmonary embolism; moderate bilateral pleural effusions (R > L) with compressive lower-lobe atelectasis; interstitial edema improved; dilated main PA 3.2 cm; moderate LAD/RCA calcification; 4 mm RUL solid nodule; reactive mediastinal nodes. AI-estimated effusion volumes 650 mL (R) and 410 mL (L), not radiologist-verified.
+
+ASSESSMENT
+1. HFrEF (LVEF 28%), NYHA III, improving systemic congestion (weight, edema, JVP, NT-proBNP) on early GDMT.
+2. Worsening hypoxemia despite effective diuresis: PE excluded. Explained predominantly by moderate bilateral pleural effusions with compressive atelectasis (residual pleural congestion). Exertional desaturation to 86%.
+3. Creatinine 1.35 -> 1.42 and K 4.7: expected hemodynamic change after ARNI/SGLT2i and diuresis; acceptable (< 30% rise).
+4. Moderate coronary calcification with new cardiomyopathy: ischemic etiology now more likely and must be evaluated.
+5. Incidental 4 mm RUL nodule in a former smoker.
+6. Pulmonary hypertension, likely group 2 (post-capillary), RVSP 48 and PA 3.2 cm.
+
+PLAN
+1. Ultrasound-guided RIGHT therapeutic thoracentesis via Interventional Radiology (requested for 11/18), remove up to 1.5 L; send fluid for cell count, protein, LDH, glucose, pH, cytology (Light's criteria; expect transudate). Hold dapagliflozin morning of procedure.
+2. Ambulatory oxygen qualification today (SpO2 86% with exertion): home O2 2 L/min with exertion until reassessed post-thoracentesis.
+3. Continue furosemide 40 mg BID; recheck response after thoracentesis.
+4. START spironolactone 12.5 mg PO daily (K 4.7, eGFR 55). BMP and Mg in 1 week.
+5. Continue sacubitril/valsartan 24/26 mg BID (uptitrate at next visit if BP allows), metoprolol succinate 25 mg, dapagliflozin 10 mg.
+6. INCREASE atorvastatin to 40 mg daily. Discuss aspirin after ischemic evaluation.
+7. Hold metformin for 48 hours after iodinated contrast (resume 11/18 if renal function stable).
+8. Ischemic evaluation: coronary CTA vs invasive coronary angiography after thoracentesis and further decongestion; cardiac MRI with LGE for etiology and viability.
+9. Pulmonary nodule: per Fleischner 2017 (high-risk, < 6 mm), optional CT at 12 months; will coordinate with lung cancer screening program.
+10. Return to HF clinic in 1 week after thoracentesis. ED precautions reviewed.
+
+Priya Raman, MD - Advanced Heart Failure and Transplant Cardiology

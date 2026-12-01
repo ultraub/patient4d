@@ -1,0 +1,30 @@
+PRIMARY CARE - VISIT FOR EXERTIONAL DYSPNEA
+Date: 08/10/2026 10:00 EDT (addended 11:45 EDT with CXR and labs) | Provider: Maria Alvarez, MD
+
+CHIEF COMPLAINT: Shortness of breath with exertion.
+
+HISTORY OF PRESENT ILLNESS
+Since about April she has had progressive breathlessness with exertion. She now has to stop after one flight of stairs and walks her dog more slowly; previously no limitation. No dyspnea at rest, orthopnea, PND, chest pain or pressure, palpitations, presyncope, cough, wheeze, fever or hemoptysis. Mild ankle swelling in the evenings since the spring (amlodipine started in March). Weight stable. Adherent to CPAP. No leg pain or recent immobilization.
+
+MEDICATIONS: Losartan 100 mg daily, amlodipine 5 mg daily, metformin 1000 mg BID, atorvastatin 20 mg daily, CPAP.
+
+EXAMINATION
+BP 138/82 | HR 82 | RR 18 | SpO2 97% RA at rest, 96% after walking the corridor | T 36.7 C | Wt 93.4 kg | BMI 35.2
+JVP about 7 cm H2O, hepatojugular reflux negative. Heart regular, S4 present, no murmur. Lungs clear to auscultation with no crackles, wheeze or dullness. Trace bilateral ankle edema.
+
+DATA
+ECG: sinus rhythm 80 bpm, PR 172 ms, QRS 92 ms, QTc 438 ms; LVH by Cornell voltage (23 mm) with nonspecific lateral T-wave flattening; no Q waves.
+Office spirometry: FEV1 92% predicted, FVC 94% predicted, FEV1/FVC 0.78 (normal).
+Labs: NT-proBNP 168 pg/mL; hs-troponin I 6 ng/L; Na 139, K 4.4, Cl 102, CO2 27, BUN 17, Cr 1.00 (eGFR 62), glucose 151; Hgb 13.1, WBC 7.0, Plt 248; TSH 2.2; albumin 4.0.
+CXR PA/lateral (today): mild cardiomegaly (CTR about 0.53); no edema or pleural effusion.
+
+ASSESSMENT
+67-year-old woman with hypertension, diabetes, obesity and OSA with 4 months of progressive exertional dyspnea (NYHA II). No congestion on examination or CXR. NT-proBNP is only mildly raised, but obesity lowers natriuretic peptide levels, so heart failure with preserved ejection fraction is not excluded; the ECG shows LVH. Differential: HFpEF (high-risk profile: age, obesity, hypertension, diabetes), coronary artery disease presenting as exertional dyspnea, deconditioning/obesity, pulmonary hypertension, suboptimally treated OSA. Anemia, thyroid disease and obstructive lung disease are excluded by today's tests. The trace ankle edema is most likely amlodipine-related.
+
+PLAN
+1. Transthoracic echocardiogram.
+2. Cardiology referral (HFpEF clinic).
+3. Continue current medications. No diuretic: no clinical congestion.
+4. Return precautions: dyspnea at rest, chest pain, orthopnea, syncope.
+
+Maria Alvarez, MD - Internal Medicine

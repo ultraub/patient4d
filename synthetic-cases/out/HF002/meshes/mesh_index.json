@@ -1,0 +1,54 @@
+{
+  "coordinate_system": "glTF meters; X=patient left, Y=superior, Z=anterior; origin = CT isocentre (DICOM LPS 0,0,0)",
+  "source": "DICOM CT002 AX_CCTA, FrameOfReference 2.25.253871243490017272306888278395062850973",
+  "meshes": [
+    {
+      "asset_id": "HF002_CT002_lung_left_v1",
+      "anatomy": "lung_left",
+      "label": "lung_left",
+      "file": "meshes/HF002_CT002_lung_left_v1.glb",
+      "faces": 74344,
+      "volume_mL": 1832.1
+    },
+    {
+      "asset_id": "HF002_CT002_lung_right_v1",
+      "anatomy": "lung_right",
+      "label": "lung_right",
+      "file": "meshes/HF002_CT002_lung_right_v1.glb",
+      "faces": 77720,
+      "volume_mL": 2037.3
+    },
+    {
+      "asset_id": "HF002_CT002_heart_v1",
+      "anatomy": "heart",
+      "label": "heart",
+      "file": "meshes/HF002_CT002_heart_v1.glb",
+      "faces": 32328,
+      "volume_mL": 582.8
+    },
+    {
+      "asset_id": "HF002_CT002_left_ventricle_v1",
+      "anatomy": "heart.left_ventricle",
+      "label": "heart.left_ventricle",
+      "file": "meshes/HF002_CT002_left_ventricle_v1.glb",
+      "faces": 18956,
+      "volume_mL": 340.1
+    },
+    {
+      "asset_id": "HF002_CT002_left_atrium_v1",
+      "anatomy": "heart.left_atrium",
+      "label": "heart.left_atrium",
+      "file": "meshes/HF002_CT002_left_atrium_v1.glb",
+      "faces": 6860,
+      "volume_mL": 80.9
+    },
+    {
+      "asset_id": "HF002_CT002_lv_myocardium_v1",
+      "anatomy": "heart.left_ventricle",
+      "label": "lv_myocardium",
+      "file": "meshes/HF002_CT002_lv_myocardium_v1.glb",
+      "faces": 28256,
+      "volume_mL": 444.6
+    }
+  ]
+}
