@@ -107,10 +107,12 @@ function ArchiveViewer({ studyInstanceUid, description, source }: { studyInstanc
   const [position, setPosition] = useState(0);
   const [ctWindow, setCtWindow] = useState<CtWindow>('soft');
   const [failed, setFailed] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const wheel = useRef(0);
 
   useEffect(() => {
     let live = true;
+    setLoad({ status: 'loading' });
     source.load(studyInstanceUid).then(
       (set) => {
         if (!live) return;
@@ -126,7 +128,7 @@ function ArchiveViewer({ studyInstanceUid, description, source }: { studyInstanc
     return () => {
       live = false;
     };
-  }, [studyInstanceUid, source]);
+  }, [studyInstanceUid, source, attempt]);
 
   const series = load.status === 'ready' ? load.set.series[seriesIndex] : undefined;
   // One entry per displayable image: each frame of each instance, in instance order.
@@ -161,7 +163,17 @@ function ArchiveViewer({ studyInstanceUid, description, source }: { studyInstanc
   }, [current, images, ctWindow]);
 
   if (load.status === 'loading') return <Frame><FrameText>Loading images from the WintEHR image archive…</FrameText></Frame>;
-  if (load.status === 'error') return <Frame><FrameText>Could not load the images: {load.message}</FrameText></Frame>;
+  if (load.status === 'error') {
+    const offline = /unreachable|failed to fetch|network/i.test(load.message);
+    return (
+      <Frame>
+        <Box component="div" sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1 }}>
+          <FrameText>{offline ? 'The WintEHR image archive is not reachable.' : 'The images could not be loaded.'}</FrameText>
+          <Button size="small" variant="outlined" onClick={() => setAttempt((n) => n + 1)}>Retry</Button>
+        </Box>
+      </Frame>
+    );
+  }
   if (!series || images.length === 0) return <Frame><FrameText>The WintEHR image archive has no images for this study.</FrameText></Frame>;
 
   const step = (delta: number) => {
