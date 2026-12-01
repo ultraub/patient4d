@@ -6,7 +6,10 @@
     services/api/.venv/bin/python tools/extract_reports.py --no-vocab         # skip the vocabulary search (and step 4)
     services/api/.venv/bin/python tools/extract_reports.py --no-choose        # steps 1-2 only, no model picks
 
-Input: the synthetic reports in a curated case (default fixtures/cases/hf-001/case.json).
+Input: the synthetic reports in a curated case (default fixtures/cases/hf-001/case.json), or, with
+--fhir-base and --patient, the patient's imaging DiagnosticReports read from a FHIR server (WintEHR).
+With --write the findings go back to that server as preliminary Observations (+ Device + Provenance);
+see p4d/extraction/fhir.py for the shape. Only local servers are written unless --allow-remote.
 Output, in data/mapping-runs/<UTC time>/ (gitignored):
     reports.json       the reports that were read
     extractions.json   one ReportExtraction per report (findings with verified quotes)
@@ -28,11 +31,22 @@ import json
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
+LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1", "hapi-fhir", "host.docker.internal"}
 sys.path.insert(0, str(ROOT / "services" / "api"))
 
-from p4d.extraction import GoldReportExtractor, reports_from_case, score_extractions  # noqa: E402
+from p4d.ehr.fhir_writer import post_transaction  # noqa: E402
+from p4d.ehr.wintehr import WintEHRAdapter  # noqa: E402
+from p4d.extraction import (  # noqa: E402
+    GoldReportExtractor,
+    fetch_reports,
+    findings_to_fhir,
+    reports_from_case,
+    score_extractions,
+    transaction,
+)
 from p4d.mapping_candidates import CandidateFinder, write_review_file  # noqa: E402
 from p4d.radelement import RadElementCatalog  # noqa: E402
 from p4d.vocabulary_db import OmopVocabulary, load_dotenv  # noqa: E402
@@ -55,14 +69,32 @@ def main() -> int:
     parser.add_argument("--no-choose", action="store_true", help="skip step 4 (model picks among candidates)")
     parser.add_argument("--no-radelement", action="store_true", help="do not list RadElement CDEs")
     parser.add_argument("--refresh-radelement", action="store_true", help="fetch the RadElement catalog again")
+    parser.add_argument("--fhir-base", help="read the reports from this FHIR server instead of --case")
+    parser.add_argument("--patient", help="patient id on the FHIR server (with --fhir-base)")
+    parser.add_argument("--bearer", default="", help="bearer token for the FHIR server, if it needs one")
+    parser.add_argument("--write", action="store_true", help="write the findings back to the FHIR server as Observations")
+    parser.add_argument("--allow-remote", action="store_true", help="permit writing to a non-local server you are authorised to")
     parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args()
+    if bool(args.fhir_base) != bool(args.patient):
+        parser.error("--fhir-base and --patient go together")
+    if args.write and not args.fhir_base:
+        parser.error("--write needs --fhir-base")
+    if args.write and (urlparse(args.fhir_base).hostname or "") not in LOCAL_HOSTS and not args.allow_remote:
+        parser.error(f"refusing to write to non-local server '{urlparse(args.fhir_base).hostname}'; pass --allow-remote if you are authorised to")
 
     out = args.out or ROOT / "data" / "mapping-runs" / datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     out.mkdir(parents=True, exist_ok=True)
-    reports = reports_from_case(args.case)
+    report_resources: dict[str, dict] = {}
+    if args.fhir_base:
+        adapter = WintEHRAdapter(args.fhir_base, "", args.bearer)
+        reports, report_resources = asyncio.run(fetch_reports(adapter, args.patient))
+        source = f"{args.fhir_base} (patient {args.patient})"
+    else:
+        reports = reports_from_case(args.case)
+        source = str(args.case.relative_to(ROOT) if args.case.is_relative_to(ROOT) else args.case)
     write(out / "reports.json", reports)
-    print(f"{len(reports)} report(s) from {args.case.relative_to(ROOT) if args.case.is_relative_to(ROOT) else args.case}")
+    print(f"{len(reports)} report(s) from {source}")
 
     # .env (gitignored) may hold ANTHROPIC_API_KEY and the P4D_OMOP_* settings; never the CDM password.
     load_dotenv(ROOT / ".env", ("P4D_OMOP_", "ANTHROPIC_API_KEY"))
@@ -83,7 +115,13 @@ def main() -> int:
     }
     for e in extractions:
         print(f"  {e['reportId']}: {len(e['findings'])} finding(s)" + (f", {len(e['warnings'])} warning(s)" if e["warnings"] else ""))
-    if args.extractor != "gold":
+    if args.write:
+        resources = [r for e in extractions for r in findings_to_fhir(e, report_resources[e["reportId"]])]
+        write(out / "fhir.json", transaction(resources))
+        statuses = asyncio.run(post_transaction(args.fhir_base, transaction(resources), args.bearer))
+        summary["written"] = {"resources": len(resources), "statuses": sorted(set(statuses))}
+        print(f"Wrote {len(resources)} resource(s) to {args.fhir_base}: {', '.join(sorted(set(statuses)))}")
+    if args.extractor != "gold" and not args.fhir_base:
         summary["againstAnswerKey"] = score_extractions(extractions, asyncio.run(extract_all(gold, reports)))
         s = summary["againstAnswerKey"]
         print(f"Against the answer key: precision {s['precision']}, recall {s['recall']} ({s['matched']} matched, {s['extra']} extra, {s['missed']} missed)")
