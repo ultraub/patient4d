@@ -19,25 +19,25 @@ aortic_stenosis,finding,Aortic stenosis,,,,,,,,,unmapped,,,,
 la_dilatation,finding,Left atrial dilatation,,,,,,,,,unmapped,,,,
 ra_dilatation,finding,Right atrial dilatation,,,,,,,,,unmapped,,,,
 rv_systolic_dysfunction,finding,Right ventricular systolic dysfunction,,,,,,,,,unmapped,,,,
-body,anatomy,Whole body,,,,,,,,,unmapped,,,,
-thorax,anatomy,Thorax,,,,,,,,,unmapped,,,,
-heart,anatomy,Heart,,,,,,,,,unmapped,,,,
-heart.left_ventricle,anatomy,Left ventricle,,,,,,,,,unmapped,,,,
-heart.right_ventricle,anatomy,Right ventricle,,,,,,,,,unmapped,,,,
-heart.left_atrium,anatomy,Left atrium,,,,,,,,,unmapped,,,,
-heart.right_atrium,anatomy,Right atrium,,,,,,,,,unmapped,,,,
-heart.mitral_valve,anatomy,Mitral valve,,,,,,,,,unmapped,,,,
-heart.aortic_valve,anatomy,Aortic valve,,,,,,,,,unmapped,,,,
-lung_left,anatomy,Left lung,,,,,,,,,unmapped,,,,
-lung_right,anatomy,Right lung,,,,,,,,,unmapped,,,,
-lung_left.lower_lobe,anatomy,Left lower lobe,,,,,,,,,unmapped,,,,
-lung_right.lower_lobe,anatomy,Right lower lobe,,,,,,,,,unmapped,,,,
-pleural_space_left,anatomy,Left pleural space,,,,,,,,,unmapped,,,,
-pleural_space_right,anatomy,Right pleural space,,,,,,,,,unmapped,,,,
-abdomen,anatomy,Abdomen,,,,,,,,,unmapped,,,,
-kidneys,anatomy,Kidneys,,,,,,,,,unmapped,,,,
-lower_extremities,anatomy,Lower extremities,,,,,,,,,unmapped,,,,
-head,anatomy,Head,,,,,,,,,unmapped,,,,
-brain,anatomy,Brain,,,,,,,,,unmapped,,,,
-eyes,anatomy,Eyes,,,,,,,,,unmapped,,,,
-esophagus,anatomy,Esophagus,,,,,,,,,unmapped,,,,
+body,anatomy,Whole body,38266002,Entire body as a whole,,,,,,,exact,Claude Code,2026-12-01,SNOMED CT US Edition 2024-09-01 (OMOP vocabulary v5.0 27-FEB-25),"Matched by exact concept name in the OMOP SNOMED release (standard concept, domain Spec Anatomic Site); clinical sign-off pending"
+thorax,anatomy,Thorax,51185008,Thoracic structure,,,,,,,exact,Claude Code,2026-12-01,SNOMED CT US Edition 2024-09-01 (OMOP vocabulary v5.0 27-FEB-25),"Matched by exact concept name in the OMOP SNOMED release (standard concept, domain Spec Anatomic Site); clinical sign-off pending"
+heart,anatomy,Heart,80891009,Heart structure,,,,,,,exact,Claude Code,2026-12-01,SNOMED CT US Edition 2024-09-01 (OMOP vocabulary v5.0 27-FEB-25),"Matched by exact concept name in the OMOP SNOMED release (standard concept, domain Spec Anatomic Site); clinical sign-off pending"
+heart.left_ventricle,anatomy,Left ventricle,87878005,Left cardiac ventricular structure,,,,,,,exact,Claude Code,2026-12-01,SNOMED CT US Edition 2024-09-01 (OMOP vocabulary v5.0 27-FEB-25),"Matched by exact concept name in the OMOP SNOMED release (standard concept, domain Spec Anatomic Site); clinical sign-off pending"
+heart.right_ventricle,anatomy,Right ventricle,53085002,Right cardiac ventricular structure,,,,,,,exact,Claude Code,2026-12-01,SNOMED CT US Edition 2024-09-01 (OMOP vocabulary v5.0 27-FEB-25),"Matched by exact concept name in the OMOP SNOMED release (standard concept, domain Spec Anatomic Site); clinical sign-off pending"
+heart.left_atrium,anatomy,Left atrium,82471001,Left atrial structure,,,,,,,exact,Claude Code,2026-12-01,SNOMED CT US Edition 2024-09-01 (OMOP vocabulary v5.0 27-FEB-25),"Matched by exact concept name in the OMOP SNOMED release (standard concept, domain Spec Anatomic Site); clinical sign-off pending"
+heart.right_atrium,anatomy,Right atrium,73829009,Right atrial structure,,,,,,,exact,Claude Code,2026-12-01,SNOMED CT US Edition 2024-09-01 (OMOP vocabulary v5.0 27-FEB-25),"Matched by exact concept name in the OMOP SNOMED release (standard concept, domain Spec Anatomic Site); clinical sign-off pending"
+heart.mitral_valve,anatomy,Mitral valve,91134007,Mitral valve structure,,,,,,,exact,Claude Code,2026-12-01,SNOMED CT US Edition 2024-09-01 (OMOP vocabulary v5.0 27-FEB-25),"Matched by exact concept name in the OMOP SNOMED release (standard concept, domain Spec Anatomic Site); clinical sign-off pending"
+heart.aortic_valve,anatomy,Aortic valve,34202007,Aortic valve structure,,,,,,,exact,Claude Code,2026-12-01,SNOMED CT US Edition 2024-09-01 (OMOP vocabulary v5.0 27-FEB-25),"Matched by exact concept name in the OMOP SNOMED release (standard concept, domain Spec Anatomic Site); clinical sign-off pending"
+lung_left,anatomy,Left lung,44029006,Left lung structure,,,,,,,exact,Claude Code,2026-12-01,SNOMED CT US Edition 2024-09-01 (OMOP vocabulary v5.0 27-FEB-25),"Matched by exact concept name in the OMOP SNOMED release (standard concept, domain Spec Anatomic Site); clinical sign-off pending"
+lung_right,anatomy,Right lung,3341006,Right lung structure,,,,,,,exact,Claude Code,2026-12-01,SNOMED CT US Edition 2024-09-01 (OMOP vocabulary v5.0 27-FEB-25),"Matched by exact concept name in the OMOP SNOMED release (standard concept, domain Spec Anatomic Site); clinical sign-off pending"
+lung_left.lower_lobe,anatomy,Left lower lobe,41224006,Structure of lower lobe of left lung,,,,,,,exact,Claude Code,2026-12-01,SNOMED CT US Edition 2024-09-01 (OMOP vocabulary v5.0 27-FEB-25),"Matched by exact concept name in the OMOP SNOMED release (standard concept, domain Spec Anatomic Site); clinical sign-off pending"
+lung_right.lower_lobe,anatomy,Right lower lobe,266005,Structure of lower lobe of right lung,,,,,,,exact,Claude Code,2026-12-01,SNOMED CT US Edition 2024-09-01 (OMOP vocabulary v5.0 27-FEB-25),"Matched by exact concept name in the OMOP SNOMED release (standard concept, domain Spec Anatomic Site); clinical sign-off pending"
+pleural_space_left,anatomy,Left pleural space,44067009,Structure of left pleural cavity,,,,,,,exact,Claude Code,2026-12-01,SNOMED CT US Edition 2024-09-01 (OMOP vocabulary v5.0 27-FEB-25),"Matched by exact concept name in the OMOP SNOMED release (standard concept, domain Spec Anatomic Site); clinical sign-off pending"
+pleural_space_right,anatomy,Right pleural space,73834008,Structure of right pleural cavity,,,,,,,exact,Claude Code,2026-12-01,SNOMED CT US Edition 2024-09-01 (OMOP vocabulary v5.0 27-FEB-25),"Matched by exact concept name in the OMOP SNOMED release (standard concept, domain Spec Anatomic Site); clinical sign-off pending"
+abdomen,anatomy,Abdomen,818983003,Abdomen,,,,,,,exact,Claude Code,2026-12-01,SNOMED CT US Edition 2024-09-01 (OMOP vocabulary v5.0 27-FEB-25),"Matched by exact concept name in the OMOP SNOMED release (standard concept, domain Spec Anatomic Site); clinical sign-off pending"
+kidneys,anatomy,Kidneys,64033007,Kidney structure,,,,,,,exact,Claude Code,2026-12-01,SNOMED CT US Edition 2024-09-01 (OMOP vocabulary v5.0 27-FEB-25),"Matched by exact concept name in the OMOP SNOMED release (standard concept, domain Spec Anatomic Site); clinical sign-off pending"
+lower_extremities,anatomy,Lower extremities,61685007,Lower limb structure,,,,,,,exact,Claude Code,2026-12-01,SNOMED CT US Edition 2024-09-01 (OMOP vocabulary v5.0 27-FEB-25),"Matched by exact concept name in the OMOP SNOMED release (standard concept, domain Spec Anatomic Site); clinical sign-off pending"
+head,anatomy,Head,69536005,Head structure,,,,,,,exact,Claude Code,2026-12-01,SNOMED CT US Edition 2024-09-01 (OMOP vocabulary v5.0 27-FEB-25),"Matched by exact concept name in the OMOP SNOMED release (standard concept, domain Spec Anatomic Site); clinical sign-off pending"
+brain,anatomy,Brain,12738006,Brain structure,,,,,,,exact,Claude Code,2026-12-01,SNOMED CT US Edition 2024-09-01 (OMOP vocabulary v5.0 27-FEB-25),"Matched by exact concept name in the OMOP SNOMED release (standard concept, domain Spec Anatomic Site); clinical sign-off pending"
+eyes,anatomy,Eyes,81745001,Eye structure,,,,,,,exact,Claude Code,2026-12-01,SNOMED CT US Edition 2024-09-01 (OMOP vocabulary v5.0 27-FEB-25),"Matched by exact concept name in the OMOP SNOMED release (standard concept, domain Spec Anatomic Site); clinical sign-off pending"
+esophagus,anatomy,Esophagus,32849002,Esophageal structure,,,,,,,exact,Claude Code,2026-12-01,SNOMED CT US Edition 2024-09-01 (OMOP vocabulary v5.0 27-FEB-25),"Matched by exact concept name in the OMOP SNOMED release (standard concept, domain Spec Anatomic Site); clinical sign-off pending"

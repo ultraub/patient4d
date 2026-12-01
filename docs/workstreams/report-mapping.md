@@ -98,3 +98,27 @@ choosing one preferred element per concept is a reviewer decision.
 - The answer key covers the findings the demo needs, not every negative
   statement in the reports, so "extra" findings are not all errors.
 - RadLex is not in the CDM yet; RadLex candidates need the RSNA release file.
+
+## Published to FHIR
+
+`concept-map.csv` is also served by WintEHR's HAPI server, so the chart, the
+copilot's FHIR reads and the OMOP sync resolve local concepts in one place:
+
+```bash
+services/api/.venv/bin/python tools/publish_terminology.py --fhir-base <fhir base> --apply [--allow-remote]
+```
+
+renders the CSV as a `CodeSystem` (`.../CodeSystem/concepts`: every finding
+concept and anatomy id, with its kind) and a `ConceptMap`
+(`.../ConceptMap/concepts-to-standard`: reviewed rows only, one group per
+target system, the reviewed relationship as the FHIR equivalence; `no_match`
+rows become `unmatched`, `unmapped` rows are absent). Re-running updates the
+same two resources. HAPI then answers
+`ConceptMap/$translate?url=<map>&system=<code system>&code=heart` with the
+SNOMED code. The renderer is `p4d/fhir_terminology.py`; the CSV stays the
+reviewed source and the resources are never edited on the server.
+
+The 22 avatar structures carry SNOMED CT body-structure codes (anatomy rows,
+`exact`), looked up by concept name in the OMOP SNOMED release and awaiting
+clinical sign-off. `AnatomyRegistry.codings()` and `.by_code()` expose them,
+which is the first step of placing coded clinical data on the avatar.
