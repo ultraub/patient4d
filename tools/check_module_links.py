@@ -4,7 +4,8 @@ through symlinks, one per directory. A directory that is imported as `../<dir>/.
 by a linked directory but has no link of its own builds fine standalone and fails
 only inside WintEHR's Docker build (seen live: `../ui/SectionHeader`, 2026-12-01).
 Exit 1 and name the missing links."""
-import re, sys
+import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
