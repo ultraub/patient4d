@@ -15,6 +15,11 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.6"]
+# Read-only OMOP CDM vocabulary lookups for concept mapping (p4d.vocabulary_db)
+omop = ["psycopg[binary]>=3.2"]
+# Report extraction with Claude (p4d.extraction.claude). The SDK is already a
+# main dependency (the copilot); the extra exists so `.[extraction]` keeps working.
+extraction = ["anthropic>=2.14"]
 
 [build-system]
 requires = ["setuptools>=68"]

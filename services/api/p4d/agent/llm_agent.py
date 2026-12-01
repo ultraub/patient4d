@@ -37,6 +37,7 @@ from p4d.agent.suggestions import build as build_suggestions
 from p4d.agent.tools import TOOLS, ToolContext, tool_definitions
 from p4d.ehr.base import EHRAdapter
 from p4d.errors import P4DError
+from p4d.llm import default_client
 from p4d.settings import REPO_ROOT
 
 log = logging.getLogger(__name__)
@@ -113,7 +114,7 @@ class LLMAgent:
         if self._client is None:
             if not os.getenv("ANTHROPIC_API_KEY"):
                 raise P4DError("agent_unavailable", "ANTHROPIC_API_KEY is not set")
-            self._client = anthropic.AsyncAnthropic(timeout=self.timeout, max_retries=1)
+            self._client = default_client(timeout=self.timeout, max_retries=1)
         return self._client
 
     async def suggest(self, state: dict[str, Any]) -> dict[str, Any]:

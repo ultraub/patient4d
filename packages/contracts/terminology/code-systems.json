@@ -1,0 +1,34 @@
+{
+  "_comment": "Code systems used in concept-map.csv. `uri` is the FHIR Coding.system. Verify any entry marked uriVerified=false against HL7 Terminology (terminology.hl7.org) before exchanging data with other systems.",
+  "systems": {
+    "snomed": {
+      "name": "SNOMED CT",
+      "uri": "http://snomed.info/sct",
+      "uriVerified": true,
+      "omopVocabularyId": "SNOMED",
+      "role": "Primary code for findings and anatomy (OMOP standard)."
+    },
+    "radlex": {
+      "name": "RadLex",
+      "uri": "http://radlex.org",
+      "uriVerified": false,
+      "omopVocabularyId": "RadLex",
+      "omopCustom": true,
+      "role": "Secondary radiology code; loaded into OMOP as a custom non-standard vocabulary mapped to SNOMED."
+    },
+    "radelement": {
+      "name": "RadElement (RSNA/ACR common data elements)",
+      "uri": "https://radelement.org",
+      "uriVerified": false,
+      "omopVocabularyId": null,
+      "role": "Secondary code for structured report elements and their values."
+    },
+    "loinc": {
+      "name": "LOINC",
+      "uri": "http://loinc.org",
+      "uriVerified": true,
+      "omopVocabularyId": "LOINC",
+      "role": "Measurements (anything with a number) and imaging procedures (LOINC/RSNA Radiology Playbook)."
+    }
+  }
+}
