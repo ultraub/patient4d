@@ -82,6 +82,7 @@ def test_findings_become_preliminary_observations_with_device_and_provenance():
     assert effusion["note"] == [{"text": "Moderate bilateral pleural effusions"}]
     ext_by = {e["url"].rsplit("/", 1)[1]: e["valueString"] for e in effusion["extension"] if "valueString" in e and not e["url"].endswith("anatomy-id")}
     assert ext_by["severity"] == "moderate" and ext_by["source"] == "report_extraction" and ext_by["evidence-id"] == "rpt-1-f1"
+    assert ext_by["assertion"] == "present"
     assert ext_by["report-span"] == f"{TEXT.index('Moderate')}-{TEXT.index('Moderate') + len('Moderate bilateral pleural effusions')}"
     assert [e["valueString"] for e in effusion["extension"] if e["url"].endswith("anatomy-id")] == ["pleural_space_left", "pleural_space_right"]
     assert effusion["component"][0]["valueCodeableConcept"] == {"text": "moderate"}

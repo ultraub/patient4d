@@ -160,6 +160,7 @@ def finding_observation(finding: dict[str, Any], extraction: dict[str, Any], rep
     for key, ext in (("severity", "severity"), ("laterality", "laterality"), ("section", "report-section"), ("trajectory", "trajectory")):
         if finding.get(key) and finding[key] not in ("unknown", "unspecified", "not_applicable"):
             extensions.append({"url": f"{P4D_EXT}/{ext}", "valueString": finding[key]})
+    extensions.append({"url": f"{P4D_EXT}/assertion", "valueString": finding["assertion"]})
     extensions.append({"url": f"{P4D_EXT}/source", "valueString": SOURCE})
     extensions.append({"url": f"{P4D_EXT}/evidence-id", "valueString": finding["id"]})
     extensions.append({"url": f"{P4D_EXT}/report-span", "valueString": f"{finding['span']['start']}-{finding['span']['end']}"})

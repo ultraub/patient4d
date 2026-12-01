@@ -127,6 +127,20 @@ Readers use `Observation?derived-from=ImagingStudy/<id>&_tag=extracted`.
 Writing goes through `p4d/ehr/fhir_writer.py`, kept apart from the read
 adapters so the copilot can never write.
 
+## Findings back into the patient state
+
+The FHIR state engine (`p4d/clinical_state/fhir_engine.py`) reads imaging
+finding Observations, authored or extracted, through
+`p4d/clinical_state/fhir_findings.py`: concept from the Patient4D code or the
+reviewed SNOMED code, anatomy from the `anatomy-id` extensions or the body
+site via the registry, assertion, severity, trajectory, measurement, and the
+study. Extracted findings come back as `evidenceStatus: inferred` with a
+document-span evidence entry (the quoted sentence and its report), so the
+chart and the copilot can show the source and say the finding is
+preliminary. Findings from a report's clinical-indication section
+(`report-section: other`) are left out. Organ severity and supersession use
+the rules shared with the curated-case engine (`p4d/clinical_state/rules.py`).
+
 ## Published to FHIR
 
 `concept-map.csv` is also served by WintEHR's HAPI server, so the chart, the

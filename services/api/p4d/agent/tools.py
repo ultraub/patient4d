@@ -12,6 +12,7 @@ order.
 
 from __future__ import annotations
 
+import difflib
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
@@ -42,6 +43,22 @@ class ToolContext:
         self.state = state
         self.visual_commands: list[dict[str, Any]] = []
         self.suggested_actions: list[dict[str, Any]] = []
+
+    def _known(self, kind: str, ids: list[str]) -> list[str]:
+        """Reject ids the state (or the anatomy registry) does not have, naming the closest real ones, so a
+        model that mistypes an id gets a tool error it can correct instead of a silently dropped reference."""
+        if kind == "evidence":
+            known = [e["id"] for e in self.state["evidence"]]
+        elif kind == "study":
+            known = [s["id"] for s in self.state["imagingStudies"]]
+        else:
+            known = get_registry().ids()
+        unknown = [i for i in ids if i not in known] if known else []
+        if unknown:
+            hints = {i: difflib.get_close_matches(i, known, n=2, cutoff=0.5) for i in unknown}
+            detail = "; ".join(f"'{i}'" + (f" (did you mean {', '.join(repr(h) for h in m)}?)" if m else "") for i, m in hints.items())
+            raise ValueError(f"unknown {kind} id {detail}. Use ids exactly as they appear in the patient state.")
+        return ids
 
     def _command(self, action: str, **fields: Any) -> dict[str, Any]:
         command = {"id": f"vc-{len(self.visual_commands) + 1}", "action": action, **fields}
@@ -89,22 +106,30 @@ class ToolContext:
 
     # ---- view tools ------------------------------------------------------
     def highlight_anatomy(self, anatomy_ids: list[str]) -> dict[str, Any]:
-        return self._command("highlight_anatomy", anatomyIds=anatomy_ids)
+        return self._command("highlight_anatomy", anatomyIds=self._known("anatomy", anatomy_ids))
 
     def focus_anatomy(self, anatomy_ids: list[str]) -> dict[str, Any]:
-        return self._command("focus_anatomy", anatomyIds=anatomy_ids)
+        return self._command("focus_anatomy", anatomyIds=self._known("anatomy", anatomy_ids))
 
     def open_imaging_study(self, study_id: str) -> dict[str, Any]:
-        return self._command("open_study", studyId=study_id)
+        return self._command("open_study", studyId=self._known("study", [study_id])[0])
 
     def open_evidence(self, evidence_ids: list[str]) -> dict[str, Any]:
-        return self._command("open_evidence", evidenceIds=evidence_ids)
+        return self._command("open_evidence", evidenceIds=self._known("evidence", evidence_ids))
 
     def set_layer(self, layer: str) -> dict[str, Any]:
         return self._command("set_layer", layer=layer)
 
     def compare_timepoints(self, timepoint: str, comparison_timepoint: str) -> dict[str, Any]:
         return self._command("compare_timepoints", timepoint=timepoint, comparisonTimepoint=comparison_timepoint)
+
+    def set_timepoint(self, timepoint: str) -> dict[str, Any]:
+        return self._command("set_timepoint", timepoint=timepoint)
+
+    def show_uncertainty_for(self, anatomy_ids: list[str]) -> list[dict[str, Any]]:
+        """The uncertainty overlay, with the camera on the structures in question (two existing commands)."""
+        ids = self._known("anatomy", anatomy_ids)
+        return [self._command("set_layer", layer="uncertainty"), self._command("focus_anatomy", anatomyIds=ids)]
 
     # ---- action tools ----------------------------------------------------
     def propose_investigation(
@@ -115,6 +140,7 @@ class ToolContext:
         evidence_ids: list[str] | None = None,
         expected_information_gain: str | None = None,
     ) -> dict[str, Any]:
+        self._known("evidence", evidence_ids or [])
         proposal = {
             "id": f"sa-{len(self.suggested_actions) + 1}",
             "action": action,
@@ -150,7 +176,9 @@ TOOLS: dict[str, Tool] = {
         Tool("open_imaging_study", "Open a study in the imaging panel.", _obj({"study_id": {"type": "string"}}, ["study_id"]), _T.open_imaging_study, "view"),
         Tool("open_evidence", "Show source evidence in the evidence viewer.", _obj({"evidence_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1}}, ["evidence_ids"]), _T.open_evidence, "view"),
         Tool("set_layer", "Switch the avatar overlay.", _obj({"layer": {"type": "string", "enum": ["severity", "trajectory", "uncertainty"]}}, ["layer"]), _T.set_layer, "view"),
-        Tool("compare_timepoints", "Compare the patient state at two timepoints.", _obj({"timepoint": {"type": "string"}, "comparison_timepoint": {"type": "string"}}, ["timepoint", "comparison_timepoint"]), _T.compare_timepoints, "view"),
+        Tool("compare_timepoints", "Show the state at `timepoint` side by side with `comparison_timepoint` (what changed). Use timestamps from the state's `timeline` (or its `asOf`), never later than `asOf`.", _obj({"timepoint": {"type": "string"}, "comparison_timepoint": {"type": "string"}}, ["timepoint", "comparison_timepoint"]), _T.compare_timepoints, "view"),
+        Tool("set_timepoint", "Show the patient as at an earlier timepoint (a timestamp from the state's `timeline`, never later than `asOf`).", _obj({"timepoint": {"type": "string"}}, ["timepoint"]), _T.set_timepoint, "view"),
+        Tool("show_uncertainty_for", "Switch to the uncertainty overlay and move the camera to these structures: use when the answer is about what is unknown or not assessed for an organ.", _obj({"anatomy_ids": ANATOMY_ARRAY}, ["anatomy_ids"]), _T.show_uncertainty_for, "view"),
         Tool(
             "propose_investigation",
             "Propose an investigation or management consideration for clinician review. Never places an order.",

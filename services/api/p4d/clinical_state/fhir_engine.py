@@ -1,9 +1,10 @@
-"""Minimal FHIR-backed state engine for patients without a curated case.
+"""FHIR-backed state engine for patients without a curated case.
 
-Proves the WintEHR read path end to end: demographics, coded observations,
-conditions and imaging studies become a valid PatientState. It derives NO
-findings, organ states or clinical questions; those are workstream 2's job and
-are left empty rather than guessed (unknown is not normal).
+Demographics, coded observations, conditions and imaging studies become a
+PatientState, and imaging finding Observations (authored or extracted from
+reports; p4d/clinical_state/fhir_findings.py) become its findings, with
+organ severity from the shared rules. Clinical questions are still case
+rules and stay empty here (unknown is not normal).
 """
 
 from __future__ import annotations
@@ -14,7 +15,10 @@ from typing import Any
 from p4d import contracts
 from p4d.anatomy import AnatomyRegistry
 from p4d.clinical_state.base import DemoStep
+from p4d.clinical_state.fhir_findings import FindingReader, is_imaging_finding
+from p4d.clinical_state.rules import organ_states, supersede
 from p4d.ehr.base import EHRAdapter
+from p4d.terminology import get_concept_map
 
 LOINC = "http://loinc.org"
 # LOINC code -> (concept, label). Read tolerantly: Synthea/WintEHR write blood
@@ -56,6 +60,7 @@ def _loinc(codeable: dict[str, Any] | None) -> str | None:
 
 class FhirStateEngine:
     def __init__(self, adapter: EHRAdapter, registry: AnatomyRegistry):
+        self._findings = FindingReader(registry, get_concept_map())
         self._adapter = adapter
         self._registry = registry
 
@@ -101,10 +106,20 @@ class FhirStateEngine:
                 }
             )
 
+        findings: list[dict[str, Any]] = []
         for resource in await self._adapter.get_observations(patient_id):
+            if is_imaging_finding(resource):
+                read = self._findings.finding(resource, cutoff)
+                if read:
+                    finding, refs = read
+                    findings.append(finding)
+                    for ref in refs:
+                        evidence[ref["id"]] = ref
+                continue
             add_observation(resource, resource)
             for index, component in enumerate(resource.get("component", [])):
                 add_observation(resource, component, f"-c{index}")
+        findings = supersede(findings)
 
         problems = []
         for condition in await self._adapter.get_conditions(patient_id):
@@ -155,7 +170,7 @@ class FhirStateEngine:
                 "status": "available",
                 "fhirImagingStudyId": study["id"],
                 "viewer": {"kind": "wintehr_dicom", "note": "WintEHR image archive"},
-                "evidenceIds": [],
+                "evidenceIds": [e for f in findings if f.get("studyId") == f"fhir-{study['id']}" for e in f["evidenceIds"][:1]],
                 "meshAssetIds": [],
             }
             if uid:
@@ -186,19 +201,9 @@ class FhirStateEngine:
             "source": "wintehr" if self._adapter.source == "wintehr" else "fixture",
             "demographics": demographics,
             "observations": sorted(observations, key=lambda o: o["observedAt"]),
-            "findings": [],
+            "findings": sorted(findings, key=lambda f: f["availableAt"]),
             "problems": problems,
-            "organs": {
-                anatomy_id: {
-                    "anatomyId": anatomy_id,
-                    "severity": "unknown",
-                    "trajectory": "unknown",
-                    "assessment": "not_assessed",
-                    "findingIds": [],
-                    "unresolvedQuestionIds": [],
-                }
-                for anatomy_id in self._registry.ids()
-            },
+            "organs": organ_states(findings, [], self._registry),
             "imagingStudies": studies,
             "clinicalQuestions": [],
             "interventions": [],
