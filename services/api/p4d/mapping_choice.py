@@ -26,9 +26,10 @@ from p4d import contracts
 from p4d.llm import MODEL, default_client, structured_call
 from p4d.mapping_candidates import ANATOMY_DOMAINS, FINDING_DOMAINS, CandidateFinder
 
-PROMPT_VERSION = "mapping-choice-v2"
+PROMPT_VERSION = "mapping-choice-v3"
 MAX_CANDIDATES = 15
 MAX_ALTERNATIVES = 3
+MAX_RADELEMENT = 6
 CONCURRENCY = 4
 EXPECTED = {
     "finding": ("SNOMED", FINDING_DOMAINS),
@@ -53,7 +54,12 @@ concept adds detail the report does not state); related (associated but not the 
 phrasings in standard clinical terminology (for example the SNOMED CT preferred term) that might find the right \
 concept. Otherwise leave alternative_search_terms empty.
 - confidence: high only when the meaning clearly matches; low when you are guessing.
-- reason: one or two sentences a reviewer can check."""
+- reason: one or two sentences a reviewer can check.
+
+RadElement common data elements (CDEs) may also be listed. They are not codes: they define a reporting item and \
+its allowed values. Pick the one that describes this finding (radelement_choice), preferring published elements \
+from general sets over ones built for an unrelated condition or procedure, or "none" when none fits. A CDE name can \
+also suggest a better search phrasing."""
 
 CRITIC_SYSTEM = """You review a proposed mapping from a term in a radiology report to a standard vocabulary concept, \
 before a clinical informaticist sees it. Judge only whether the concept is an acceptable code for the thing the term \
@@ -65,13 +71,18 @@ or adds detail the report does not support. Answer unsure when the report text i
 Give a one or two sentence reason."""
 
 
-def chooser_schema(count: int) -> dict[str, Any]:
+def chooser_schema(count: int, radelement_ids: list[str] | None = None) -> dict[str, Any]:
     text = {"type": "string"}
     return {
         "type": "object",
         "additionalProperties": False,
-        "required": ["choice", "relationship", "confidence", "reason", "alternative_search_terms"],
+        "required": [
+            "choice", "relationship", "confidence", "reason", "alternative_search_terms",
+            "radelement_choice", "radelement_reason",
+        ],
         "properties": {
+            "radelement_choice": {"type": "string", "enum": [*(radelement_ids or []), "none"]},
+            "radelement_reason": text,
             "choice": {"type": "string", "enum": [*(str(i) for i in range(1, count + 1)), "none"]},
             "relationship": {"type": "string", "enum": ["exact", "broader", "narrower", "related", "none"]},
             "confidence": {"type": "string", "enum": ["high", "medium", "low"]},
@@ -101,6 +112,17 @@ def describe_candidates(candidates: list[dict[str, Any]]) -> str:
             f"{i}. {c['vocabularyId']} {c['conceptCode']} | {c['conceptName']} | domain {c['domainId']}"
             + (f" | {', '.join(extra)}" if extra else "")
         )
+    return "\n".join(lines)
+
+
+def describe_radelement(elements: list[dict[str, Any]]) -> str:
+    if not elements:
+        return "(none listed)"
+    lines = []
+    for e in elements:
+        values = ", ".join(v["name"] for v in e["values"][:8]) or f"{e['valueType']} {e.get('unit', '')}".strip()
+        sets = "; ".join(e["sets"][:2]) or "no set"
+        lines.append(f"- {e['elementId']} | {e['name']} | {e['status']} | values: {values} | sets: {sets}")
     return "\n".join(lines)
 
 
@@ -140,12 +162,17 @@ class MappingChooser:
         quotes = "\n".join(f'- "{q}"' for q in entry["quotes"])
         return f"Term: {entry['term']}\nKind: {entry['kind']}\nReport text:\n{quotes}"
 
-    async def _choose(self, entry: dict[str, Any], candidates: list[dict[str, Any]]) -> tuple[dict[str, Any] | None, str]:
+    async def _choose(
+        self, entry: dict[str, Any], candidates: list[dict[str, Any]], radelement: list[dict[str, Any]]
+    ) -> tuple[dict[str, Any] | None, str]:
+        user = f"{self._context(entry)}\n\nCandidates:\n{describe_candidates(candidates)}"
+        if radelement:
+            user += f"\n\nRadElement CDEs:\n{describe_radelement(radelement)}"
         answer = await structured_call(
             self._client,
             system=CHOOSER_SYSTEM,
-            user=f"{self._context(entry)}\n\nCandidates:\n{describe_candidates(candidates)}",
-            schema=chooser_schema(len(candidates)),
+            user=user,
+            schema=chooser_schema(len(candidates), [e["elementId"] for e in radelement]),
             model=self.model,
         )
         return answer.data, answer.problem or ""
@@ -165,17 +192,35 @@ class MappingChooser:
             return contracts.validate("MappingProposal", {**result, "status": "already_mapped"})
 
         candidates = list(entry["candidates"][:MAX_CANDIDATES])
-        choice, problem = await self._choose(entry, candidates)
+        radelement = list(entry.get("radElement", [])[:MAX_RADELEMENT])
+        choice, problem = await self._choose(entry, candidates, radelement)
         if choice and choice["choice"] == "none" and choice["alternative_search_terms"]:
             seen = {c["conceptId"] for c in candidates}
+            seen_cde = {e["elementId"] for e in radelement}
+            before = (len(candidates), len(radelement))
             for phrase in choice["alternative_search_terms"][:MAX_ALTERNATIVES]:
                 result["searchedTerms"].append(phrase)
                 for c in self._finder.search(entry["kind"], phrase):
                     if c["conceptId"] not in seen and len(candidates) < MAX_CANDIDATES:
                         seen.add(c["conceptId"])
                         candidates.append(c)
-            if len(candidates) > len(entry["candidates"][:MAX_CANDIDATES]):
-                choice, problem = await self._choose(entry, candidates)
+                for e in self._finder.radelement_search(entry["kind"], phrase):
+                    if e["elementId"] not in seen_cde and len(radelement) < MAX_RADELEMENT:
+                        seen_cde.add(e["elementId"])
+                        radelement.append(e)
+            if (len(candidates), len(radelement)) != before:
+                choice, problem = await self._choose(entry, candidates, radelement)
+        if choice and choice.get("radelement_choice", "none") != "none":
+            picked = next((e for e in radelement if e["elementId"] == choice["radelement_choice"]), None)
+            if picked:
+                result["radElement"] = {
+                    "elementId": picked["elementId"],
+                    "name": picked["name"],
+                    "status": picked["status"],
+                    "reason": choice.get("radelement_reason", ""),
+                    "values": [v["name"] for v in picked["values"]]
+                    or [f"{picked['valueType']} {picked.get('unit', '')}".strip()],
+                }
 
         if choice is None:
             return contracts.validate("MappingProposal", {**result, "status": "needs_review", "checks": [f"No choice: {problem}"]})

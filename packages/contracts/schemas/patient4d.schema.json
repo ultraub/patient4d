@@ -1365,7 +1365,14 @@
       "description": "A FHIR resource behind the answer's evidence, as fetched from the EHR while answering (read-only).",
       "type": "object",
       "additionalProperties": false,
-      "required": ["evidenceId", "resourceType", "resourceId", "source", "status", "readByAgent"],
+      "required": [
+        "evidenceId",
+        "resourceType",
+        "resourceId",
+        "source",
+        "status",
+        "readByAgent"
+      ],
       "properties": {
         "evidenceId": {
           "type": "string"
@@ -1379,12 +1386,20 @@
         "source": {
           "description": "wintehr = fetched live from the WintEHR FHIR server; fixture = the committed FHIR bundle.",
           "type": "string",
-          "enum": ["wintehr", "fixture"]
+          "enum": [
+            "wintehr",
+            "fixture"
+          ]
         },
         "status": {
           "description": "found / not_found in the EHR; unavailable = the EHR could not be reached; not_checked = a resource type the adapter cannot read.",
           "type": "string",
-          "enum": ["found", "not_found", "unavailable", "not_checked"]
+          "enum": [
+            "found",
+            "not_found",
+            "unavailable",
+            "not_checked"
+          ]
         },
         "readByAgent": {
           "description": "true when the agent read the resource in full; false when it was only checked because the answer cites it.",
@@ -2057,6 +2072,13 @@
           "items": {
             "$ref": "#/$defs/ConceptCandidate"
           }
+        },
+        "radElement": {
+          "description": "Matching RadElement CDEs (findings and measurements only).",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RadElementCandidate"
+          }
         }
       }
     },
@@ -2172,6 +2194,116 @@
         },
         "promptVersion": {
           "type": "string"
+        },
+        "radElement": {
+          "description": "The RadElement CDE the model picked from the listed ones, if any.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "elementId",
+            "name",
+            "status",
+            "reason"
+          ],
+          "properties": {
+            "elementId": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "values": {
+              "description": "The element's allowed values, or its value type and unit.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "RadElementCandidate": {
+      "description": "A RadElement common data element whose name or values match a term. A hint for meaning and allowed values, not a code.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "elementId",
+        "name",
+        "status",
+        "valueType",
+        "values",
+        "sets",
+        "indexCodes",
+        "matchedOn",
+        "score"
+      ],
+      "properties": {
+        "elementId": {
+          "description": "RadElement element id, e.g. RDE733.",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "valueType": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "values": {
+          "description": "Allowed values (value set), when the element has one.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "name"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "sets": {
+          "description": "Sets the element belongs to (id and name).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "indexCodes": {
+          "description": "Codes RadElement lists for the element itself (rare).",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Coding"
+          }
+        },
+        "matchedOn": {
+          "type": "string",
+          "enum": [
+            "name",
+            "value"
+          ]
+        },
+        "score": {
+          "type": "number"
         }
       }
     }

@@ -5,6 +5,8 @@ For every distinct term the extraction produced:
 - otherwise the OMOP vocabulary is searched (read-only): SNOMED CT for findings and
   anatomy, LOINC for measurements. Results are candidates for a person to review,
   written to a review file; nothing here ever becomes a code by itself.
+- findings and measurements also list matching RadElement CDEs (p4d.radelement):
+  hints for meaning and allowed values, not codes.
 """
 
 from __future__ import annotations
@@ -22,6 +24,10 @@ ANATOMY_DOMAINS = ["Spec Anatomic Site"]
 SEARCH_LIMIT = 8
 REVIEW_CANDIDATES = 5
 QUOTES_KEPT = 3
+
+
+class RadElementSearch(Protocol):
+    def search(self, term: str, limit: int = 3) -> list[dict[str, Any]]: ...
 
 
 class VocabularySearch(Protocol):
@@ -54,9 +60,15 @@ def _candidate(row: dict[str, Any]) -> dict[str, Any]:
 
 
 class CandidateFinder:
-    def __init__(self, vocabulary: VocabularySearch | None, concept_map: ConceptMap | None = None):
+    def __init__(
+        self,
+        vocabulary: VocabularySearch | None,
+        concept_map: ConceptMap | None = None,
+        radelement: RadElementSearch | None = None,
+    ):
         self._vocab = vocabulary
         self._map = concept_map or get_concept_map()
+        self._radelement = radelement
         self._cache: dict[tuple[str, str], list[dict[str, Any]]] = {}
 
     def _search(self, kind: str, term: str) -> list[dict[str, Any]]:
@@ -79,6 +91,12 @@ class CandidateFinder:
     def search(self, kind: str, term: str) -> list[dict[str, Any]]:
         """Candidates for one phrasing (cached). Used again by step 4 for alternative phrasings."""
         return self._search(kind, term)
+
+    def radelement_search(self, kind: str, term: str) -> list[dict[str, Any]]:
+        """Matching RadElement CDEs for findings and measurements; anatomy is not what CDEs describe."""
+        if self._radelement is None or kind == "anatomy":
+            return []
+        return self._radelement.search(term)
 
     def _relaxed(self, kind: str, term: str) -> list[dict[str, Any]]:
         """When every word must match and nothing does, try each variant with one word left out."""
@@ -129,6 +147,9 @@ class CandidateFinder:
                 entry["conceptMapCodes"] = codes
             else:
                 entry["candidates"] = self._search(kind, entry["term"])
+                radelement = self.radelement_search(kind, entry["term"])
+                if radelement:
+                    entry["radElement"] = radelement
             results.append(contracts.validate("MappingCandidates", entry))
         return results
 
@@ -136,6 +157,7 @@ class CandidateFinder:
 REVIEW_COLUMNS = [
     "kind", "term", "concept", "occurrences", "example_quote", "already_mapped",
     "status", "proposed", "relationship", "confidence", "reason", "critic", "checks", "searched_terms",
+    "radelement_proposed", "radelement_values", "radelement_candidates",
     *[f"candidate_{i}" for i in range(1, REVIEW_CANDIDATES + 1)],
     "chosen_vocabulary", "chosen_code", "mapping_type", "reviewed_by", "notes",
 ]  # fmt: skip
@@ -176,6 +198,13 @@ def write_review_file(candidates: list[dict[str, Any]], path: Path, proposals: l
                     )
                 if "critic" in proposal:
                     row["critic"] = f"{proposal['critic']['verdict']}: {proposal['critic']['reason']}"
+                if "radElement" in proposal:
+                    picked = proposal["radElement"]
+                    row["radelement_proposed"] = f"{picked['elementId']} | {picked['name']} | {picked['status']} | {picked['reason']}"
+                    row["radelement_values"] = "; ".join(picked.get("values", []))
+            row["radelement_candidates"] = " || ".join(
+                f"{r['elementId']} {r['name']} [{r['status']}] ({', '.join(r['sets'][:1]) or 'no set'})" for r in entry.get("radElement", [])
+            )
             for i, c in enumerate(entry["candidates"][:REVIEW_CANDIDATES], start=1):
                 row[f"candidate_{i}"] = _concept_label(c)
             writer.writerow(row)

@@ -10,7 +10,7 @@ Input: the synthetic reports in a curated case (default fixtures/cases/hf-001/ca
 Output, in data/mapping-runs/<UTC time>/ (gitignored):
     reports.json       the reports that were read
     extractions.json   one ReportExtraction per report (findings with verified quotes)
-    candidates.json    one MappingCandidates per distinct term
+    candidates.json    one MappingCandidates per distinct term (vocabulary candidates and RadElement CDEs)
     proposals.json     step 4: one MappingProposal per term (model pick, rule checks, critic)
     review.csv         one row per term: proposal, candidates, and columns for the reviewer's decision
     summary.json       counts, warnings and, when an answer key exists, precision/recall
@@ -34,6 +34,7 @@ sys.path.insert(0, str(ROOT / "services" / "api"))
 
 from p4d.extraction import GoldReportExtractor, reports_from_case, score_extractions  # noqa: E402
 from p4d.mapping_candidates import CandidateFinder, write_review_file  # noqa: E402
+from p4d.radelement import RadElementCatalog  # noqa: E402
 from p4d.vocabulary_db import OmopVocabulary, load_dotenv  # noqa: E402
 
 
@@ -52,6 +53,8 @@ def main() -> int:
     parser.add_argument("--model", default=None, help="Claude model id (default: the extractor's default)")
     parser.add_argument("--no-vocab", action="store_true", help="skip the OMOP vocabulary search")
     parser.add_argument("--no-choose", action="store_true", help="skip step 4 (model picks among candidates)")
+    parser.add_argument("--no-radelement", action="store_true", help="do not list RadElement CDEs")
+    parser.add_argument("--refresh-radelement", action="store_true", help="fetch the RadElement catalog again")
     parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args()
 
@@ -91,7 +94,11 @@ def main() -> int:
         print(f"Searching vocabulary schema '{vocabulary.schema}' (read-only)")
     proposals: list[dict] = []
     try:
-        finder = CandidateFinder(vocabulary)
+        radelement = None
+        if not args.no_radelement:
+            radelement = RadElementCatalog.load(ROOT / "data" / "radelement", refresh=args.refresh_radelement)
+            print(f"RadElement catalog: {len(radelement.elements)} elements (cached in data/radelement)")
+        finder = CandidateFinder(vocabulary, radelement=radelement)
         candidates = finder.for_extractions(extractions)
         write(out / "candidates.json", candidates)
         if vocabulary and not args.no_choose:

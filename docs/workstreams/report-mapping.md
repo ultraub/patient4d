@@ -13,7 +13,7 @@ report text ─▶ 1 extract ─▶ 2 concept map? ─▶ 3 vocabulary candidate
 |---|---|---|
 | 1 Extract findings (term, local concept, anatomy, laterality, assertion, severity, change, measurement, verbatim quote) | built | `services/api/p4d/extraction/` |
 | 2 Reuse reviewed codes from the concept map | built | `p4d/terminology.py` |
-| 3 Search SNOMED (findings, anatomy) and LOINC (measurements) in the CDM | built (word match) | `p4d/mapping_candidates.py`, `p4d/vocabulary_db.py` |
+| 3 Search SNOMED (findings, anatomy) and LOINC (measurements) in the CDM; list matching RadElement CDEs for findings and measurements | built (word match) | `p4d/mapping_candidates.py`, `p4d/vocabulary_db.py`, `p4d/radelement.py` |
 | 4 Model picks among the candidates (or suggests other phrasings, searched once more), then rule checks and a separate critic call | built | `p4d/mapping_choice.py` |
 | 5 Reviewer decides in `review.csv`; accepted codes go to `concept-map.csv` | manual | |
 
@@ -26,12 +26,38 @@ npm run reports:extract                               # Claude + vocabulary sear
 npm run reports:extract -- --extractor gold           # no model: the hand-written answer key (fixtures/imaging)
 npm run reports:extract -- --no-vocab                 # skip the vocabulary search (and step 4)
 npm run reports:extract -- --no-choose                # steps 1-3 only
+npm run reports:extract -- --no-radelement            # without RadElement CDEs
 services/api/.venv/bin/python tools/choose_mappings.py data/mapping-runs/<run>   # step 4 on an earlier run
 ```
 
 Output goes to `data/mapping-runs/<UTC time>/` (gitignored): `extractions.json`,
 `candidates.json`, `proposals.json` (step 4), `review.csv`, `summary.json` (with precision/recall against
 the answer key when the model extractor ran).
+
+## RadElement CDEs
+
+RadElement (RSNA/ACR common data elements) defines reporting items and their
+allowed values (e.g. *Pleural effusions*: absent / present / indeterminate /
+unknown). Very few elements carry SNOMED or RadLex codes, so CDEs are used as
+**hints for meaning and allowed values, never as codes**:
+
+- step 2 lists up to 3 matching elements per finding or measurement (not
+  anatomy), ranked by match, fewest extra words, published status and
+  RadElement download count;
+- step 4 may pick one (`radelement_choice`) and searches RadElement again with
+  its alternative phrasings (this is how "septal lines" reaches *Smooth
+  interlobular septal thickening*);
+- `review.csv` shows `radelement_proposed`, `radelement_values` and
+  `radelement_candidates`; a reviewer records the accepted id in the concept
+  map's `radelement_id` column.
+
+The catalog comes from the public API (`api3.rsna.org/radelement/v1/elements`
+and `/sets`, no key) and is cached in `data/radelement/` (gitignored, refreshed
+after 30 days or with `--refresh-radelement`). RadElement's terms of use have
+not been confirmed, so **no RadElement content is committed**; only reviewed
+element ids are. Many findings appear in several sets, some built for a
+specific procedure or disease (e.g. *Pneumothorax* in *Wedge Resection*):
+choosing one preferred element per concept is a reviewer decision.
 
 ## Configuration
 

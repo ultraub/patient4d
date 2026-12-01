@@ -25,7 +25,10 @@ def entry(term, candidates, kind="finding", **extra):
 
 
 def pick(choice, relationship="exact", confidence="high", alternatives=()):
-    return {"choice": choice, "relationship": relationship, "confidence": confidence, "reason": "test", "alternative_search_terms": list(alternatives)}
+    return {
+        "choice": choice, "relationship": relationship, "confidence": confidence, "reason": "test",
+        "alternative_search_terms": list(alternatives), "radelement_choice": "none", "radelement_reason": "",
+    }  # fmt: skip
 
 
 class ScriptedMessages:

@@ -912,6 +912,43 @@ export interface MappingCandidates {
   occurrences: number;
   quotes: string[];
   candidates: ConceptCandidate[];
+  /**
+   * Matching RadElement CDEs (findings and measurements only).
+   */
+  radElement?: RadElementCandidate[];
+}
+/**
+ * A RadElement common data element whose name or values match a term. A hint for meaning and allowed values, not a code.
+ *
+ * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema
+ * via the `definition` "RadElementCandidate".
+ */
+export interface RadElementCandidate {
+  /**
+   * RadElement element id, e.g. RDE733.
+   */
+  elementId: string;
+  name: string;
+  status: string;
+  valueType: string;
+  unit?: string;
+  /**
+   * Allowed values (value set), when the element has one.
+   */
+  values: {
+    code: string;
+    name: string;
+  }[];
+  /**
+   * Sets the element belongs to (id and name).
+   */
+  sets: string[];
+  /**
+   * Codes RadElement lists for the element itself (rare).
+   */
+  indexCodes: Coding[];
+  matchedOn: 'name' | 'value';
+  score: number;
 }
 /**
  * Step 4 of report mapping: the model's pick among the vocabulary candidates for one term, with rule checks and a critic's verdict.
@@ -950,4 +987,17 @@ export interface MappingProposal {
   searchedTerms: string[];
   model?: string;
   promptVersion?: string;
+  /**
+   * The RadElement CDE the model picked from the listed ones, if any.
+   */
+  radElement?: {
+    elementId: string;
+    name: string;
+    status: string;
+    reason: string;
+    /**
+     * The element's allowed values, or its value type and unit.
+     */
+    values?: string[];
+  };
 }
