@@ -168,8 +168,9 @@ export const useWorkspace = create<WorkspaceState>((set, get) => {
         if (!current(patientId)) return;
         const answer: ChatMessage = { id: nextId(), role: 'agent', text: response.assessment, response, version: response.patientStateVersion };
         set({ messages: [...get().messages, answer] });
-        // Commands run automatically only when the answer still matches what is on screen.
-        if (response.patientStateVersion === get().latestVersion) get().runCommands(response.visualCommands);
+        // Only the answer's first, most relevant view action runs automatically, and only when the answer still
+        // matches what is on screen. The others are buttons under the answer for the clinician to apply.
+        if (response.patientStateVersion === get().latestVersion) get().runCommands(response.visualCommands.slice(0, 1));
       } catch (error) {
         if (!current(patientId)) return;
         const stale = error instanceof DataError && error.code === 'stale_state';
