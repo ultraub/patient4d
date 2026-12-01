@@ -96,3 +96,26 @@ async def test_paging_links_with_an_internal_host_are_rebased():
     adapter = WintEHRAdapter("http://wintehr.test/fhir", "http://wintehr.test", transport=httpx.MockTransport(paged_hapi))
     assert [o["id"] for o in await adapter.get_observations(PATIENT)] == ["o1", "o2"]
     assert seen[1] == "http://wintehr.test/fhir?_getpages=abc&_getpagesoffset=200&_count=200"
+
+
+async def test_paging_links_with_a_different_public_path_are_rebased():
+    """HAPI advertising a public address with its own path (seen on wintehrdev after
+    hapi.fhir.server_address was set to https://host/fhir/R4): the link's path must not
+    be carried over, or the adapter asks the internal host for /fhir/R4 and gets 404."""
+    seen = []
+
+    def handler(request):
+        seen.append(str(request.url))
+        if "_getpages" in request.url.params:
+            return httpx.Response(200, json={"resourceType": "Bundle", "entry": []})
+        return httpx.Response(200, json={
+            "resourceType": "Bundle",
+            "entry": [{"resource": {"resourceType": "Observation", "id": "o1"}}],
+            "link": [{"relation": "next",
+                      "url": "https://public.example.org/fhir/R4?_getpages=abc&_getpagesoffset=200&_count=200"}],
+        })
+
+    adapter = WintEHRAdapter("http://hapi-fhir:8080/fhir", "http://wintehr.test", transport=httpx.MockTransport(handler))
+    resources = await adapter.get_observations("p1")
+    assert [r["id"] for r in resources] == ["o1"]
+    assert seen[1] == "http://hapi-fhir:8080/fhir?_getpages=abc&_getpagesoffset=200&_count=200"
