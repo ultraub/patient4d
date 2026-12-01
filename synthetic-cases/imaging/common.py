@@ -6,7 +6,7 @@ from pydicom.uid import ExplicitVRLittleEndian, PYDICOM_IMPLEMENTATION_UID
 
 NS = uuid.UUID("6f1c5b3e-2d0a-4c55-9a77-5e1f00d4a001")
 CASE = "HF001"
-PATIENT = dict(PatientName="Delane^Marcus", PatientID="p4d-hf-001", PatientBirthDate="19620314", PatientSex="M")
+PATIENT = dict(PatientName="Delane^Marcus", PatientID="p4d-clin-hf001", PatientBirthDate="19620314", PatientSex="M")
 
 
 def load_case(argv):
