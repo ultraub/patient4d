@@ -5,7 +5,8 @@
   evidence), every anatomy id in the registry, every study id in the state;
 - offending references and commands are dropped and reported in `warnings`
   rather than failing the whole answer;
-- every suggested action is forced to requiresClinicianReview = true.
+- every suggested action is forced to requiresClinicianReview = true;
+- follow-up questions are trimmed, de-duplicated and capped at three.
 """
 
 from __future__ import annotations
@@ -58,6 +59,15 @@ def validate_agent_response(response: dict[str, Any], state: dict[str, Any]) -> 
         else:
             commands.append(command)
     response["visualCommands"] = commands
+
+    # Follow-ups are suggestions only: trim, drop blanks and repeats, keep at most three.
+    if "followUpQuestions" in response:
+        follow_ups: list[str] = []
+        for q in response["followUpQuestions"]:
+            text = " ".join(str(q).split())[:200]
+            if text and text.lower() not in {f.lower() for f in follow_ups}:
+                follow_ups.append(text)
+        response["followUpQuestions"] = follow_ups[:3]
 
     if warnings:
         response["warnings"] = warnings

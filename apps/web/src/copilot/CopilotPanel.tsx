@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Alert, Box, Button, Chip, CircularProgress, Paper, Stack, TextField, Typography } from '@mui/material';
 import type { AgentClaim, AgentResponse } from '@patient4d/contracts';
+import { suggestionChips } from './followUps';
 
 export interface CopilotMessage {
   id: string;
@@ -75,6 +76,7 @@ export function CopilotPanel({ messages, currentVersion, asking, disabled, sugge
     onAsk(question);
     setDraft('');
   };
+  const { chips, followUps } = suggestionChips(messages, currentVersion, suggestions);
   return (
     <Box component="div" sx={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
       <Box component="div" sx={{ flex: 1, overflow: 'auto', p: 1.5 }}>
@@ -96,8 +98,9 @@ export function CopilotPanel({ messages, currentVersion, asking, disabled, sugge
         <div ref={end} />
       </Box>
       <Stack spacing={0.5} sx={{ p: 1, borderTop: 1, borderColor: 'divider' }}>
+        {followUps && <Typography variant="caption" color="text.secondary">Suggested follow-ups</Typography>}
         <Stack direction="row" spacing={0.5} flexWrap="wrap" rowGap={0.5}>
-          {suggestions.map((s) => <Chip key={s} size="small" variant="outlined" label={s} onClick={() => submit(s)} disabled={asking || disabled} />)}
+          {chips.map((s) => <Chip key={s} size="small" variant="outlined" label={s} onClick={() => submit(s)} disabled={asking || disabled} />)}
         </Stack>
         <Stack direction="row" spacing={1} component="form" onSubmit={(e) => { e.preventDefault(); submit(draft); }}>
           <TextField size="small" fullWidth placeholder="Ask about this patient" value={draft} onChange={(e) => setDraft(e.target.value)} disabled={disabled} inputProps={{ 'aria-label': 'question for the copilot', maxLength: 4000 }} />

@@ -655,6 +655,12 @@ export interface AgentResponse {
         VisualCommand
       ];
   /**
+   * Questions the clinician might ask next, following on from this answer. The copilot offers them as suggestions; nothing is asked automatically.
+   *
+   * @maxItems 3
+   */
+  followUpQuestions?: [] | [string] | [string, string] | [string, string, string];
+  /**
    * E.g. commands dropped by server-side validation.
    */
   warnings?: string[];

@@ -1523,6 +1523,16 @@
           },
           "maxItems": 12
         },
+        "followUpQuestions": {
+          "description": "Questions the clinician might ask next, following on from this answer. The copilot offers them as suggestions; nothing is asked automatically.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "maxItems": 3
+        },
         "warnings": {
           "description": "E.g. commands dropped by server-side validation.",
           "type": "array",
