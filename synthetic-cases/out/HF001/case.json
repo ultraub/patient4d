@@ -1,12 +1,12 @@
 {
   "caseId": "HF001",
-  "fhirPatientId": "p4d-hf-001",
+  "fhirPatientId": "p4d-clin-hf001",
   "title": "New HFrEF (outpatient) with worsening hypoxemia despite diuresis",
   "setting": "ambulatory",
   "status": "draft - clinical lead review",
   "synthetic": true,
   "patient": {
-    "id": "p4d-hf-001",
+    "id": "p4d-clin-hf001",
     "mrn": "P4D-HF001",
     "given": "Marcus",
     "family": "Delane",

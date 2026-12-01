@@ -1,7 +1,7 @@
 # Image gallery
 
 JPG copies (max 1024 px) for viewing on GitHub only. **Not for measurement and not loadable into a viewer**: the DICOM originals
-(with UIDs, pixel spacing and HU) are in the release [`synthetic-cases-data-v1`](https://github.com/ultraub/patient4d/releases/tag/synthetic-cases-data-v1). All images are synthetic.
+(with UIDs, pixel spacing and HU) are in the release [`synthetic-cases-data-v2`](https://github.com/ultraub/patient4d/releases/tag/synthetic-cases-data-v2). All images are synthetic.
 
 ## HF001 - New HFrEF (outpatient)
 

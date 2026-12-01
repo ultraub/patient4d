@@ -13,7 +13,7 @@ Conventions
 """
 
 CASE_ID = "HF001"
-FHIR_PATIENT_ID = "p4d-hf-001"          # matches WintEHR dev: /patients/p4d-hf-001
+FHIR_PATIENT_ID = "p4d-clin-hf001"      # distinct from the team scaffold demo patient p4d-hf-001
 
 PATIENT = {
     "id": FHIR_PATIENT_ID,

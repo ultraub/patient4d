@@ -1,5 +1,5 @@
 {
-  "patientId": "p4d-hf-002",
+  "patientId": "p4d-clin-hf002",
   "caseId": "HF002",
   "asOf": "2026-08-27T16:00:00Z",
   "version": 3,
@@ -8,7 +8,7 @@
   "vitals": [
     {
       "id": "vital_hr_annual",
-      "fhirRef": "Observation/p4d-hf-002-vital-hr-annual",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-hr-annual",
       "label": "Heart rate",
       "value": 74,
       "unit": "beats/min",
@@ -19,7 +19,7 @@
     },
     {
       "id": "vital_rr_annual",
-      "fhirRef": "Observation/p4d-hf-002-vital-rr-annual",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-rr-annual",
       "label": "Respiratory rate",
       "value": 14,
       "unit": "breaths/min",
@@ -30,7 +30,7 @@
     },
     {
       "id": "vital_spo2_annual",
-      "fhirRef": "Observation/p4d-hf-002-vital-spo2-annual",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-spo2-annual",
       "label": "Oxygen saturation in Arterial blood by Pulse oximetry",
       "value": 98,
       "unit": "%",
@@ -41,7 +41,7 @@
     },
     {
       "id": "vital_temp_annual",
-      "fhirRef": "Observation/p4d-hf-002-vital-temp-annual",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-temp-annual",
       "label": "Body temperature",
       "value": 36.6,
       "unit": "Cel",
@@ -52,7 +52,7 @@
     },
     {
       "id": "vital_weight_annual",
-      "fhirRef": "Observation/p4d-hf-002-vital-weight-annual",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-weight-annual",
       "label": "Body weight",
       "value": 93.0,
       "unit": "kg",
@@ -63,7 +63,7 @@
     },
     {
       "id": "vital_height_annual",
-      "fhirRef": "Observation/p4d-hf-002-vital-height-annual",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-height-annual",
       "label": "Body height",
       "value": 163,
       "unit": "cm",
@@ -74,7 +74,7 @@
     },
     {
       "id": "vital_bmi_annual",
-      "fhirRef": "Observation/p4d-hf-002-vital-bmi-annual",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-bmi-annual",
       "label": "Body mass index (BMI) [Ratio]",
       "value": 35.0,
       "unit": "kg/m2",
@@ -85,7 +85,7 @@
     },
     {
       "id": "vital_bp_annual",
-      "fhirRef": "Observation/p4d-hf-002-vital-bp-annual",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-bp-annual",
       "label": "Blood pressure",
       "value": "146/86",
       "unit": "mmHg",
@@ -96,7 +96,7 @@
     },
     {
       "id": "vital_hr_v1",
-      "fhirRef": "Observation/p4d-hf-002-vital-hr-v1",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-hr-v1",
       "label": "Heart rate",
       "value": 82,
       "unit": "beats/min",
@@ -107,7 +107,7 @@
     },
     {
       "id": "vital_rr_v1",
-      "fhirRef": "Observation/p4d-hf-002-vital-rr-v1",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-rr-v1",
       "label": "Respiratory rate",
       "value": 18,
       "unit": "breaths/min",
@@ -118,7 +118,7 @@
     },
     {
       "id": "vital_spo2_v1",
-      "fhirRef": "Observation/p4d-hf-002-vital-spo2-v1",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-spo2-v1",
       "label": "Oxygen saturation in Arterial blood by Pulse oximetry",
       "value": 97,
       "unit": "%",
@@ -129,7 +129,7 @@
     },
     {
       "id": "vital_temp_v1",
-      "fhirRef": "Observation/p4d-hf-002-vital-temp-v1",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-temp-v1",
       "label": "Body temperature",
       "value": 36.7,
       "unit": "Cel",
@@ -140,7 +140,7 @@
     },
     {
       "id": "vital_weight_v1",
-      "fhirRef": "Observation/p4d-hf-002-vital-weight-v1",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-weight-v1",
       "label": "Body weight",
       "value": 93.4,
       "unit": "kg",
@@ -151,7 +151,7 @@
     },
     {
       "id": "vital_height_v1",
-      "fhirRef": "Observation/p4d-hf-002-vital-height-v1",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-height-v1",
       "label": "Body height",
       "value": 163,
       "unit": "cm",
@@ -162,7 +162,7 @@
     },
     {
       "id": "vital_bmi_v1",
-      "fhirRef": "Observation/p4d-hf-002-vital-bmi-v1",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-bmi-v1",
       "label": "Body mass index (BMI) [Ratio]",
       "value": 35.2,
       "unit": "kg/m2",
@@ -173,7 +173,7 @@
     },
     {
       "id": "vital_bp_v1",
-      "fhirRef": "Observation/p4d-hf-002-vital-bp-v1",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-bp-v1",
       "label": "Blood pressure",
       "value": "138/82",
       "unit": "mmHg",
@@ -184,7 +184,7 @@
     },
     {
       "id": "vital_hr_echo",
-      "fhirRef": "Observation/p4d-hf-002-vital-hr-echo",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-hr-echo",
       "label": "Heart rate",
       "value": 76,
       "unit": "beats/min",
@@ -195,7 +195,7 @@
     },
     {
       "id": "vital_weight_echo",
-      "fhirRef": "Observation/p4d-hf-002-vital-weight-echo",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-weight-echo",
       "label": "Body weight",
       "value": 93.4,
       "unit": "kg",
@@ -206,7 +206,7 @@
     },
     {
       "id": "vital_height_echo",
-      "fhirRef": "Observation/p4d-hf-002-vital-height-echo",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-height-echo",
       "label": "Body height",
       "value": 163,
       "unit": "cm",
@@ -217,7 +217,7 @@
     },
     {
       "id": "vital_bmi_echo",
-      "fhirRef": "Observation/p4d-hf-002-vital-bmi-echo",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-bmi-echo",
       "label": "Body mass index (BMI) [Ratio]",
       "value": 35.2,
       "unit": "kg/m2",
@@ -228,7 +228,7 @@
     },
     {
       "id": "vital_bp_echo",
-      "fhirRef": "Observation/p4d-hf-002-vital-bp-echo",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-bp-echo",
       "label": "Blood pressure",
       "value": "136/80",
       "unit": "mmHg",
@@ -239,7 +239,7 @@
     },
     {
       "id": "vital_hr_cards1",
-      "fhirRef": "Observation/p4d-hf-002-vital-hr-cards1",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-hr-cards1",
       "label": "Heart rate",
       "value": 78,
       "unit": "beats/min",
@@ -250,7 +250,7 @@
     },
     {
       "id": "vital_rr_cards1",
-      "fhirRef": "Observation/p4d-hf-002-vital-rr-cards1",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-rr-cards1",
       "label": "Respiratory rate",
       "value": 16,
       "unit": "breaths/min",
@@ -261,7 +261,7 @@
     },
     {
       "id": "vital_spo2_cards1",
-      "fhirRef": "Observation/p4d-hf-002-vital-spo2-cards1",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-spo2-cards1",
       "label": "Oxygen saturation in Arterial blood by Pulse oximetry",
       "value": 97,
       "unit": "%",
@@ -272,7 +272,7 @@
     },
     {
       "id": "vital_weight_cards1",
-      "fhirRef": "Observation/p4d-hf-002-vital-weight-cards1",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-weight-cards1",
       "label": "Body weight",
       "value": 93.4,
       "unit": "kg",
@@ -283,7 +283,7 @@
     },
     {
       "id": "vital_height_cards1",
-      "fhirRef": "Observation/p4d-hf-002-vital-height-cards1",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-height-cards1",
       "label": "Body height",
       "value": 163,
       "unit": "cm",
@@ -294,7 +294,7 @@
     },
     {
       "id": "vital_bmi_cards1",
-      "fhirRef": "Observation/p4d-hf-002-vital-bmi-cards1",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-bmi-cards1",
       "label": "Body mass index (BMI) [Ratio]",
       "value": 35.2,
       "unit": "kg/m2",
@@ -305,7 +305,7 @@
     },
     {
       "id": "vital_bp_cards1",
-      "fhirRef": "Observation/p4d-hf-002-vital-bp-cards1",
+      "fhirRef": "Observation/p4d-clin-hf002-vital-bp-cards1",
       "label": "Blood pressure",
       "value": "138/80",
       "unit": "mmHg",
@@ -318,7 +318,7 @@
   "laboratories": [
     {
       "id": "lab_na_annual",
-      "fhirRef": "Observation/p4d-hf-002-lab-na-annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-na-annual",
       "label": "Sodium",
       "value": 140,
       "unit": "mmol/L",
@@ -329,7 +329,7 @@
     },
     {
       "id": "lab_k_annual",
-      "fhirRef": "Observation/p4d-hf-002-lab-k-annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-k-annual",
       "label": "Potassium",
       "value": 4.3,
       "unit": "mmol/L",
@@ -340,7 +340,7 @@
     },
     {
       "id": "lab_cl_annual",
-      "fhirRef": "Observation/p4d-hf-002-lab-cl-annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-cl-annual",
       "label": "Chloride",
       "value": 103,
       "unit": "mmol/L",
@@ -351,7 +351,7 @@
     },
     {
       "id": "lab_co2_annual",
-      "fhirRef": "Observation/p4d-hf-002-lab-co2-annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-co2-annual",
       "label": "Carbon dioxide, total",
       "value": 26,
       "unit": "mmol/L",
@@ -362,7 +362,7 @@
     },
     {
       "id": "lab_bun_annual",
-      "fhirRef": "Observation/p4d-hf-002-lab-bun-annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-bun-annual",
       "label": "Urea nitrogen",
       "value": 15,
       "unit": "mg/dL",
@@ -373,7 +373,7 @@
     },
     {
       "id": "lab_creat_annual",
-      "fhirRef": "Observation/p4d-hf-002-lab-creat-annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-creat-annual",
       "label": "Creatinine",
       "value": 0.98,
       "unit": "mg/dL",
@@ -384,7 +384,7 @@
     },
     {
       "id": "lab_glucose_annual",
-      "fhirRef": "Observation/p4d-hf-002-lab-glucose-annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-glucose-annual",
       "label": "Glucose",
       "value": 142,
       "unit": "mg/dL",
@@ -395,7 +395,7 @@
     },
     {
       "id": "lab_hgb_annual",
-      "fhirRef": "Observation/p4d-hf-002-lab-hgb-annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-hgb-annual",
       "label": "Hemoglobin",
       "value": 13.0,
       "unit": "g/dL",
@@ -406,7 +406,7 @@
     },
     {
       "id": "lab_wbc_annual",
-      "fhirRef": "Observation/p4d-hf-002-lab-wbc-annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-wbc-annual",
       "label": "Leukocytes",
       "value": 6.8,
       "unit": "10*3/uL",
@@ -417,7 +417,7 @@
     },
     {
       "id": "lab_plt_annual",
-      "fhirRef": "Observation/p4d-hf-002-lab-plt-annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-plt-annual",
       "label": "Platelets",
       "value": 254,
       "unit": "10*3/uL",
@@ -428,7 +428,7 @@
     },
     {
       "id": "lab_a1c_annual",
-      "fhirRef": "Observation/p4d-hf-002-lab-a1c-annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-a1c-annual",
       "label": "Hemoglobin A1c/Hemoglobin.total in Blood",
       "value": 7.1,
       "unit": "%",
@@ -439,7 +439,7 @@
     },
     {
       "id": "lab_ldl_annual",
-      "fhirRef": "Observation/p4d-hf-002-lab-ldl-annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-ldl-annual",
       "label": "Cholesterol in LDL",
       "value": 92,
       "unit": "mg/dL",
@@ -450,7 +450,7 @@
     },
     {
       "id": "lab_alt_annual",
-      "fhirRef": "Observation/p4d-hf-002-lab-alt-annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-alt-annual",
       "label": "Alanine aminotransferase",
       "value": 48,
       "unit": "U/L",
@@ -461,7 +461,7 @@
     },
     {
       "id": "lab_ast_annual",
-      "fhirRef": "Observation/p4d-hf-002-lab-ast-annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-ast-annual",
       "label": "Aspartate aminotransferase",
       "value": 36,
       "unit": "U/L",
@@ -472,7 +472,7 @@
     },
     {
       "id": "lab_alb_annual",
-      "fhirRef": "Observation/p4d-hf-002-lab-alb-annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-alb-annual",
       "label": "Albumin",
       "value": 4.1,
       "unit": "g/dL",
@@ -483,7 +483,7 @@
     },
     {
       "id": "lab_uacr_annual",
-      "fhirRef": "Observation/p4d-hf-002-lab-uacr-annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-uacr-annual",
       "label": "Albumin/Creatinine",
       "value": 38,
       "unit": "mg/g",
@@ -494,7 +494,7 @@
     },
     {
       "id": "lab_egfr_annual",
-      "fhirRef": "Observation/p4d-hf-002-lab-egfr-annual",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-egfr-annual",
       "label": "Glomerular filtration rate/1.73 sq M.predicted",
       "value": 63,
       "unit": "mL/min/1.73m2",
@@ -505,7 +505,7 @@
     },
     {
       "id": "lab_ntprobnp_v1",
-      "fhirRef": "Observation/p4d-hf-002-lab-ntprobnp-v1",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-ntprobnp-v1",
       "label": "NT-proBNP",
       "value": 168,
       "unit": "pg/mL",
@@ -516,7 +516,7 @@
     },
     {
       "id": "lab_hstni_v1",
-      "fhirRef": "Observation/p4d-hf-002-lab-hstni-v1",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-hstni-v1",
       "label": "Troponin I.cardiac",
       "value": 6,
       "unit": "ng/L",
@@ -527,7 +527,7 @@
     },
     {
       "id": "lab_na_v1",
-      "fhirRef": "Observation/p4d-hf-002-lab-na-v1",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-na-v1",
       "label": "Sodium",
       "value": 139,
       "unit": "mmol/L",
@@ -538,7 +538,7 @@
     },
     {
       "id": "lab_k_v1",
-      "fhirRef": "Observation/p4d-hf-002-lab-k-v1",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-k-v1",
       "label": "Potassium",
       "value": 4.4,
       "unit": "mmol/L",
@@ -549,7 +549,7 @@
     },
     {
       "id": "lab_cl_v1",
-      "fhirRef": "Observation/p4d-hf-002-lab-cl-v1",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-cl-v1",
       "label": "Chloride",
       "value": 102,
       "unit": "mmol/L",
@@ -560,7 +560,7 @@
     },
     {
       "id": "lab_co2_v1",
-      "fhirRef": "Observation/p4d-hf-002-lab-co2-v1",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-co2-v1",
       "label": "Carbon dioxide, total",
       "value": 27,
       "unit": "mmol/L",
@@ -571,7 +571,7 @@
     },
     {
       "id": "lab_bun_v1",
-      "fhirRef": "Observation/p4d-hf-002-lab-bun-v1",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-bun-v1",
       "label": "Urea nitrogen",
       "value": 17,
       "unit": "mg/dL",
@@ -582,7 +582,7 @@
     },
     {
       "id": "lab_creat_v1",
-      "fhirRef": "Observation/p4d-hf-002-lab-creat-v1",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-creat-v1",
       "label": "Creatinine",
       "value": 1.0,
       "unit": "mg/dL",
@@ -593,7 +593,7 @@
     },
     {
       "id": "lab_glucose_v1",
-      "fhirRef": "Observation/p4d-hf-002-lab-glucose-v1",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-glucose-v1",
       "label": "Glucose",
       "value": 151,
       "unit": "mg/dL",
@@ -604,7 +604,7 @@
     },
     {
       "id": "lab_hgb_v1",
-      "fhirRef": "Observation/p4d-hf-002-lab-hgb-v1",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-hgb-v1",
       "label": "Hemoglobin",
       "value": 13.1,
       "unit": "g/dL",
@@ -615,7 +615,7 @@
     },
     {
       "id": "lab_wbc_v1",
-      "fhirRef": "Observation/p4d-hf-002-lab-wbc-v1",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-wbc-v1",
       "label": "Leukocytes",
       "value": 7.0,
       "unit": "10*3/uL",
@@ -626,7 +626,7 @@
     },
     {
       "id": "lab_plt_v1",
-      "fhirRef": "Observation/p4d-hf-002-lab-plt-v1",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-plt-v1",
       "label": "Platelets",
       "value": 248,
       "unit": "10*3/uL",
@@ -637,7 +637,7 @@
     },
     {
       "id": "lab_tsh_v1",
-      "fhirRef": "Observation/p4d-hf-002-lab-tsh-v1",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-tsh-v1",
       "label": "Thyrotropin",
       "value": 2.2,
       "unit": "m[IU]/L",
@@ -648,7 +648,7 @@
     },
     {
       "id": "lab_alb_v1",
-      "fhirRef": "Observation/p4d-hf-002-lab-alb-v1",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-alb-v1",
       "label": "Albumin",
       "value": 4.0,
       "unit": "g/dL",
@@ -659,7 +659,7 @@
     },
     {
       "id": "lab_egfr_v1",
-      "fhirRef": "Observation/p4d-hf-002-lab-egfr-v1",
+      "fhirRef": "Observation/p4d-clin-hf002-lab-egfr-v1",
       "label": "Glomerular filtration rate/1.73 sq M.predicted",
       "value": 62,
       "unit": "mL/min/1.73m2",
@@ -672,7 +672,7 @@
   "medications": [
     {
       "id": "rx_losartan",
-      "fhirRef": "MedicationRequest/p4d-hf-002-rx-losartan",
+      "fhirRef": "MedicationRequest/p4d-clin-hf002-rx-losartan",
       "name": "losartan",
       "dose": "100 mg PO once daily",
       "class": "ARB",
@@ -682,7 +682,7 @@
     },
     {
       "id": "rx_metformin",
-      "fhirRef": "MedicationRequest/p4d-hf-002-rx-metformin",
+      "fhirRef": "MedicationRequest/p4d-clin-hf002-rx-metformin",
       "name": "metformin",
       "dose": "1000 mg PO twice daily",
       "class": "biguanide",
@@ -692,7 +692,7 @@
     },
     {
       "id": "rx_atorva20",
-      "fhirRef": "MedicationRequest/p4d-hf-002-rx-atorva20",
+      "fhirRef": "MedicationRequest/p4d-clin-hf002-rx-atorva20",
       "name": "atorvastatin",
       "dose": "20 mg PO once daily",
       "class": "statin",
@@ -702,7 +702,7 @@
     },
     {
       "id": "rx_amlodipine",
-      "fhirRef": "MedicationRequest/p4d-hf-002-rx-amlodipine",
+      "fhirRef": "MedicationRequest/p4d-clin-hf002-rx-amlodipine",
       "name": "amlodipine",
       "dose": "5 mg PO once daily",
       "class": "calcium channel blocker",
@@ -714,7 +714,7 @@
   "findings": [
     {
       "id": "exam_edema_v1",
-      "fhirRef": "Observation/p4d-hf-002-exam-edema-v1",
+      "fhirRef": "Observation/p4d-clin-hf002-exam-edema-v1",
       "concept": "Edema of lower extremity",
       "anatomyIds": [
         "lower_extremities"
@@ -729,7 +729,7 @@
     },
     {
       "id": "exam_jvp_v1",
-      "fhirRef": "Observation/p4d-hf-002-exam-jvp-v1",
+      "fhirRef": "Observation/p4d-clin-hf002-exam-jvp-v1",
       "concept": "Jugular venous pressure estimate",
       "anatomyIds": [
         "heart.right_atrium"
@@ -744,7 +744,7 @@
     },
     {
       "id": "exam_lung_v1",
-      "fhirRef": "Observation/p4d-hf-002-exam-lung-v1",
+      "fhirRef": "Observation/p4d-clin-hf002-exam-lung-v1",
       "concept": "Lung auscultation/percussion",
       "anatomyIds": [
         "lung_left",
@@ -760,7 +760,7 @@
     },
     {
       "id": "exam_nyha_cards1",
-      "fhirRef": "Observation/p4d-hf-002-exam-nyha-cards1",
+      "fhirRef": "Observation/p4d-clin-hf002-exam-nyha-cards1",
       "concept": "NYHA functional class",
       "anatomyIds": [
         "heart"
@@ -775,7 +775,7 @@
     },
     {
       "id": "cxr_cardiomegaly",
-      "fhirRef": "Observation/p4d-hf-002-cxr-cardiomegaly",
+      "fhirRef": "Observation/p4d-clin-hf002-cxr-cardiomegaly",
       "concept": "cardiomegaly",
       "anatomyIds": [
         "heart"
@@ -796,7 +796,7 @@
     },
     {
       "id": "cxr_no_edema",
-      "fhirRef": "Observation/p4d-hf-002-cxr-no-edema",
+      "fhirRef": "Observation/p4d-clin-hf002-cxr-no-edema",
       "concept": "pulmonary_edema",
       "anatomyIds": [
         "lung_left",
@@ -818,7 +818,7 @@
     },
     {
       "id": "cxr_no_effusion",
-      "fhirRef": "Observation/p4d-hf-002-cxr-no-effusion",
+      "fhirRef": "Observation/p4d-clin-hf002-cxr-no-effusion",
       "concept": "pleural_effusion",
       "anatomyIds": [
         "pleural_space_right",
@@ -840,7 +840,7 @@
     },
     {
       "id": "cxr_no_consol",
-      "fhirRef": "Observation/p4d-hf-002-cxr-no-consol",
+      "fhirRef": "Observation/p4d-clin-hf002-cxr-no-consol",
       "concept": "consolidation",
       "anatomyIds": [
         "lung_left",
@@ -862,7 +862,7 @@
     },
     {
       "id": "echo_lvef",
-      "fhirRef": "Observation/p4d-hf-002-echo-lvef",
+      "fhirRef": "Observation/p4d-clin-hf002-echo-lvef",
       "concept": "lv_ejection_fraction",
       "anatomyIds": [
         "heart.left_ventricle"
@@ -886,7 +886,7 @@
     },
     {
       "id": "echo_lvh",
-      "fhirRef": "Observation/p4d-hf-002-echo-lvh",
+      "fhirRef": "Observation/p4d-clin-hf002-echo-lvh",
       "concept": "concentric_lv_hypertrophy",
       "anatomyIds": [
         "heart.left_ventricle"
@@ -910,7 +910,7 @@
     },
     {
       "id": "echo_gls",
-      "fhirRef": "Observation/p4d-hf-002-echo-gls",
+      "fhirRef": "Observation/p4d-clin-hf002-echo-gls",
       "concept": "lv_global_longitudinal_strain",
       "anatomyIds": [
         "heart.left_ventricle"
@@ -934,7 +934,7 @@
     },
     {
       "id": "echo_la",
-      "fhirRef": "Observation/p4d-hf-002-echo-la",
+      "fhirRef": "Observation/p4d-clin-hf002-echo-la",
       "concept": "left_atrial_enlargement",
       "anatomyIds": [
         "heart.left_atrium"
@@ -958,7 +958,7 @@
     },
     {
       "id": "echo_diastolic",
-      "fhirRef": "Observation/p4d-hf-002-echo-diastolic",
+      "fhirRef": "Observation/p4d-clin-hf002-echo-diastolic",
       "concept": "diastolic_dysfunction",
       "anatomyIds": [
         "heart.left_ventricle",
@@ -980,7 +980,7 @@
     },
     {
       "id": "echo_tr",
-      "fhirRef": "Observation/p4d-hf-002-echo-tr",
+      "fhirRef": "Observation/p4d-clin-hf002-echo-tr",
       "concept": "tricuspid_regurgitation_peak_velocity",
       "anatomyIds": [
         "pulmonary_arteries",
@@ -1005,7 +1005,7 @@
     },
     {
       "id": "echo_rv",
-      "fhirRef": "Observation/p4d-hf-002-echo-rv",
+      "fhirRef": "Observation/p4d-clin-hf002-echo-rv",
       "concept": "rv_systolic_dysfunction",
       "anatomyIds": [
         "heart.right_ventricle"
@@ -1026,7 +1026,7 @@
     },
     {
       "id": "echo_ivc",
-      "fhirRef": "Observation/p4d-hf-002-echo-ivc",
+      "fhirRef": "Observation/p4d-clin-hf002-echo-ivc",
       "concept": "ivc_plethora",
       "anatomyIds": [
         "heart.right_atrium"
@@ -1047,7 +1047,7 @@
     },
     {
       "id": "ct_cac",
-      "fhirRef": "Observation/p4d-hf-002-ct-cac",
+      "fhirRef": "Observation/p4d-clin-hf002-ct-cac",
       "concept": "coronary_artery_calcium_score",
       "anatomyIds": [
         "coronary_arteries"
@@ -1071,7 +1071,7 @@
     },
     {
       "id": "ct_lad_plaque",
-      "fhirRef": "Observation/p4d-hf-002-ct-lad-plaque",
+      "fhirRef": "Observation/p4d-clin-hf002-ct-lad-plaque",
       "concept": "coronary_stenosis",
       "anatomyIds": [
         "coronary_arteries"
@@ -1092,7 +1092,7 @@
     },
     {
       "id": "ct_lvh",
-      "fhirRef": "Observation/p4d-hf-002-ct-lvh",
+      "fhirRef": "Observation/p4d-clin-hf002-ct-lvh",
       "concept": "lv_wall_thickening",
       "anatomyIds": [
         "heart.left_ventricle"
@@ -1116,7 +1116,7 @@
     },
     {
       "id": "ct_la",
-      "fhirRef": "Observation/p4d-hf-002-ct-la",
+      "fhirRef": "Observation/p4d-clin-hf002-ct-la",
       "concept": "left_atrial_enlargement",
       "anatomyIds": [
         "heart.left_atrium"
@@ -1137,7 +1137,7 @@
     },
     {
       "id": "ct_no_effusion",
-      "fhirRef": "Observation/p4d-hf-002-ct-no-effusion",
+      "fhirRef": "Observation/p4d-clin-hf002-ct-no-effusion",
       "concept": "pleural_effusion",
       "anatomyIds": [
         "pleural_space_right",
@@ -1159,7 +1159,7 @@
     },
     {
       "id": "ct_pa",
-      "fhirRef": "Observation/p4d-hf-002-ct-pa",
+      "fhirRef": "Observation/p4d-clin-hf002-ct-pa",
       "concept": "main_pulmonary_artery_diameter",
       "anatomyIds": [
         "pulmonary_arteries"
@@ -1183,7 +1183,7 @@
     },
     {
       "id": "ct_steatosis",
-      "fhirRef": "Observation/p4d-hf-002-ct-steatosis",
+      "fhirRef": "Observation/p4d-clin-hf002-ct-steatosis",
       "concept": "hepatic_steatosis",
       "anatomyIds": [
         "liver"
@@ -1368,8 +1368,8 @@
   "imagingStudies": [
     {
       "studyId": "CXR002",
-      "fhirRef": "ImagingStudy/p4d-hf-002-cxr002",
-      "reportRef": "DiagnosticReport/p4d-hf-002-report-cxr002",
+      "fhirRef": "ImagingStudy/p4d-clin-hf002-cxr002",
+      "reportRef": "DiagnosticReport/p4d-clin-hf002-report-cxr002",
       "modality": "DX",
       "description": "XR CHEST 2 VIEWS",
       "studyInstanceUid": "2.25.161412224202943363608459605256329465653",
@@ -1378,8 +1378,8 @@
     },
     {
       "studyId": "ECHO002",
-      "fhirRef": "ImagingStudy/p4d-hf-002-echo002",
-      "reportRef": "DiagnosticReport/p4d-hf-002-report-echo002",
+      "fhirRef": "ImagingStudy/p4d-clin-hf002-echo002",
+      "reportRef": "DiagnosticReport/p4d-clin-hf002-report-echo002",
       "modality": "US",
       "description": "TRANSTHORACIC ECHO COMPLETE",
       "studyInstanceUid": "2.25.39294376355564866808953360118317332983",
@@ -1388,8 +1388,8 @@
     },
     {
       "studyId": "CT002",
-      "fhirRef": "ImagingStudy/p4d-hf-002-ct002",
-      "reportRef": "DiagnosticReport/p4d-hf-002-report-ct002",
+      "fhirRef": "ImagingStudy/p4d-clin-hf002-ct002",
+      "reportRef": "DiagnosticReport/p4d-clin-hf002-report-ct002",
       "modality": "CT",
       "description": "CTA CORONARY ARTERIES",
       "studyInstanceUid": "2.25.133523537071403395639815381518616784457",

@@ -1,5 +1,5 @@
 {
-  "_comment": "OMOP CDM v5.4 + OHDSI Medical Imaging extension (image_occurrence, image_feature). *_concept_id null = resolve from Athena vocabulary via '_resolve*' hints (drop '_' fields on load). 8507=MALE, 9202=Outpatient Visit, 32838=EHR prescription.",
+  "_comment": "OMOP CDM v5.4 + OHDSI Medical Imaging extension (image_occurrence, image_feature). *_concept_id null = resolve from Athena vocabulary via '_resolve*' hints (drop '_' fields on load). 8507=MALE, 8532=FEMALE, 9202=Outpatient Visit, 32838=EHR prescription.",
   "person": [
     {
       "person_id": 1001,
@@ -8,7 +8,7 @@
       "year_of_birth": 1962,
       "month_of_birth": 3,
       "day_of_birth": 14,
-      "person_source_value": "p4d-hf-001"
+      "person_source_value": "p4d-clin-hf001"
     }
   ],
   "visit_occurrence": [
