@@ -32,9 +32,10 @@ const Patient4DTab = ({ patientId, currentPatient }) => {
     <WorkspacePage
       patient={effectivePatientId}
       encounter={currentEncounter?.id ?? null}
-      // Fill the tab's content area (WintEHR gives each tab a full-height box
-      // below its own header), so nothing is cut off at the bottom.
-      height="100%"
+      // WintEHR's chart scrolls at natural height under a sticky patient header
+      // and tab bar, so "100%" has nothing to resolve against. Fill the visible
+      // area below the tab bar instead, so nothing is cut off at the bottom.
+      height="fill"
       embedded
     />
   );

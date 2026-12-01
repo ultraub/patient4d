@@ -8,6 +8,16 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
+# An untracked .env at the repo root (see .env.example) is read before any setting, so
+# P4D_AGENT_MODE=llm there takes effect. Variables already set in the environment win.
+# Optional: an install without python-dotenv still starts (from the environment alone).
+try:
+    from dotenv import load_dotenv
+except ImportError:
+    pass
+else:
+    load_dotenv(REPO_ROOT / ".env", override=False)
+
 
 @dataclass(frozen=True)
 class Settings:

@@ -13,6 +13,7 @@ import { diffStates, useWorkspace } from '../state/workspaceStore';
 // import { TimelinePanel } from '../timeline/TimelinePanel'; // timeline hidden for now
 import { EvidenceDialog } from './EvidenceDialog';
 import { Splitter } from './Splitter';
+import { MIN_FILL_HEIGHT, useFillHeight } from './useFillHeight';
 import { SectionIconTile } from '../ui/SectionHeader';
 import { cardSx, withWorkspaceStyle } from '../ui/theme';
 
@@ -49,15 +50,22 @@ function saveLayout(layout: Layout) {
 export interface WorkspacePageProps {
   patient?: string | null;
   encounter?: string | null;
-  /** CSS height of the workspace. A host that embeds it passes the space it has. */
+  /**
+   * CSS height of the workspace, or 'fill': fill the visible part of the host's scroll area below
+   * where the workspace starts (for hosts whose page scrolls at natural height, like WintEHR's chart).
+   */
   height?: string;
   /** True inside a host EHR's chart: the link back to the chart is redundant there. */
   embedded?: boolean;
 }
 
-export function WorkspacePage(props: WorkspacePageProps) {
+export function WorkspacePage({ height = '100%', ...props }: WorkspacePageProps) {
+  const fill = height === 'fill';
+  const [fillRef, fillHeight] = useFillHeight(fill);
   // Workspace styling layered over the host's theme, so it looks the same standalone and inside WintEHR.
-  return <ThemeProvider theme={withWorkspaceStyle}><Workspace {...props} /></ThemeProvider>;
+  const workspace = <ThemeProvider theme={withWorkspaceStyle}><Workspace {...props} height={fill ? '100%' : height} /></ThemeProvider>;
+  if (!fill) return workspace;
+  return <div ref={fillRef} style={{ height: fillHeight ?? MIN_FILL_HEIGHT }}>{workspace}</div>;
 }
 
 function Workspace({ patient = null, encounter = null, height = '100%', embedded = false }: WorkspacePageProps) {

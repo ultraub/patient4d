@@ -1,4 +1,11 @@
+# ruff: noqa: E402  (the agent mode is pinned before p4d is imported)
 from __future__ import annotations
+
+import os
+
+# Tests use the scripted agent whatever a developer's local .env says; tests that need the
+# LLM agent construct it explicitly. Set before p4d.settings loads .env (it never overrides).
+os.environ["P4D_AGENT_MODE"] = "mock"
 
 import json
 from pathlib import Path
