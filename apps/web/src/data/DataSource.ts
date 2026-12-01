@@ -1,6 +1,7 @@
 import type {
   AgentRequest,
   AgentResponse,
+  AgentStreamEvent,
   AgentSuggestions,
   DicomImageSet,
   ImagingEvidenceBundle,
@@ -56,6 +57,9 @@ export interface DataSource {
   reset(patientId: string): Promise<void>;
   getImagingEvidence(patientId: string, studyId: string): Promise<ImagingEvidenceBundle>;
   ask(request: AgentRequest): Promise<AgentResponse>;
+  /** The same answer, streamed: `onEvent` receives the model's thinking and each step as they happen (workstream 1).
+   *  Optional: a source without it is asked with `ask`. */
+  askStream?(request: AgentRequest, onEvent: (event: AgentStreamEvent) => void): Promise<AgentResponse>;
   /** Questions the agent suggests the clinician consider at this timepoint (workstream 1). */
   suggest(request: SuggestionRequest): Promise<AgentSuggestions>;
   /** The images of a study in the host EHR's image archive. Rejects with ehr_unavailable when there is none. */

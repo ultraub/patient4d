@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Alert, Box, Button, Chip, CircularProgress, Paper, Stack, TextField, Typography, alpha } from '@mui/material';
+import { Alert, Box, Button, Chip, CircularProgress, Collapse, Paper, Stack, TextField, Typography, alpha } from '@mui/material';
 import type { AgentClaim, AgentResponse, FhirSource, VisualCommand } from '@patient4d/contracts';
 import { useWorkspace } from '../state/workspaceStore';
 import { suggestionChips } from './followUps';
@@ -10,6 +10,10 @@ export interface CopilotMessage {
   id: string;
   role: 'clinician' | 'agent' | 'system';
   text: string;
+  /** Streamed answers: the model's thinking summary and its steps; `pending` while the answer is forming. */
+  thinking?: string;
+  steps?: string[];
+  pending?: boolean;
   response?: AgentResponse;
   version: number;
 }
@@ -54,6 +58,38 @@ function FhirSources({ sources }: { sources: FhirSource[] }) {
           Not confirmed: {checkable.filter((s) => s.status !== 'found').map((s) => `${s.resourceType}/${s.resourceId} (${s.status.replace('_', ' ')})`).join(', ')}
         </Typography>
       )}
+    </Box>
+  );
+}
+
+/**
+ * The model's thinking, as it happens. While the answer is forming it is open and updates live (the thinking
+ * summary and each step the agent takes); once the answer arrives it folds into a "Reasoning" toggle above it.
+ */
+function Thinking({ thinking, steps, live }: { thinking: string; steps: string[]; live: boolean }) {
+  const [open, setOpen] = useState(live);
+  const body = useRef<HTMLDivElement>(null);
+  useEffect(() => { setOpen(live); }, [live]);
+  useEffect(() => { if (live && body.current) body.current.scrollTop = body.current.scrollHeight; }, [thinking, steps.length, live]);
+  return (
+    <Box component="div" sx={{ mb: live ? 0 : 1 }}>
+      <Stack direction="row" spacing={0.75} alignItems="center">
+        {live && <CircularProgress size={12} />}
+        <Button size="small" onClick={() => setOpen((o) => !o)} sx={{ textTransform: 'none', px: 0.5, minWidth: 0, color: 'text.secondary' }} aria-expanded={open}>
+          {live ? 'Thinking…' : `Reasoning${steps.length ? ` · ${steps.length} step${steps.length === 1 ? '' : 's'}` : ''}`} {open ? '▾' : '▸'}
+        </Button>
+      </Stack>
+      <Collapse in={open}>
+        <Box component="div" ref={body} sx={{ maxHeight: 180, overflow: 'auto', borderLeft: 2, borderColor: 'divider', pl: 1, py: 0.25 }}>
+          {thinking && <Typography variant="caption" color="text.secondary" sx={{ whiteSpace: 'pre-wrap', fontStyle: 'italic', display: 'block', mb: steps.length ? 0.5 : 0 }}>{thinking}</Typography>}
+          {steps.map((step, index) => (
+            <Typography key={index} variant="caption" display="block" color="text.secondary">
+              {live && index === steps.length - 1 ? '…' : '✓'} {step}
+            </Typography>
+          ))}
+          {live && !thinking && steps.length === 0 && <Typography variant="caption" color="text.secondary">Reading the record…</Typography>}
+        </Box>
+      </Collapse>
     </Box>
   );
 }
@@ -139,14 +175,17 @@ export function CopilotPanel({ messages, currentVersion, asking, disabled, sugge
         <Stack spacing={1.25}>
           {messages.map((message) => (
             <Paper key={message.id} variant="outlined" sx={{ px: 1.5, py: 1.25, borderRadius: 2.5, boxShadow: 'none', alignSelf: message.role === 'clinician' ? 'flex-end' : 'stretch', bgcolor: message.role === 'clinician' ? (t) => alpha(t.palette.primary.main, t.palette.mode === 'dark' ? 0.18 : 0.08) : 'background.paper', borderColor: message.role === 'clinician' ? 'transparent' : 'divider', borderBottomRightRadius: message.role === 'clinician' ? 6 : undefined, maxWidth: message.role === 'clinician' ? '90%' : '100%' }}>
-              {message.response ? (
+              {(message.pending || message.thinking || message.steps?.length) && (
+                <Thinking thinking={message.thinking ?? ''} steps={message.steps ?? []} live={Boolean(message.pending)} />
+              )}
+              {message.pending ? null : message.response ? (
                 <Answer response={message.response} stale={message.version < currentVersion} onEvidenceSelect={onEvidenceSelect} onRunCommands={onRunCommands} />
               ) : (
                 <Typography variant="body2" color={message.role === 'system' ? 'warning.main' : 'text.primary'}>{message.text}</Typography>
               )}
             </Paper>
           ))}
-          {asking && <Stack direction="row" spacing={1} alignItems="center"><CircularProgress size={16} /><Typography variant="caption">Reviewing the record…</Typography></Stack>}
+          {asking && !messages.some((m) => m.pending) && <Stack direction="row" spacing={1} alignItems="center"><CircularProgress size={16} /><Typography variant="caption">Reviewing the record…</Typography></Stack>}
         </Stack>
         <div ref={end} />
       </Box>

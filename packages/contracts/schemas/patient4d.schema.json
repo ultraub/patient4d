@@ -1423,6 +1423,35 @@
         }
       ]
     },
+    "AgentStreamEvent": {
+      "description": "One server-sent event from POST /api/agent/chat/stream: the model's thinking (summarized) and each step as they happen, then the final AgentResponse, or an error.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["thinking", "step", "answer", "error"]
+        },
+        "text": {
+          "description": "thinking: the next piece of the model's thinking summary.",
+          "type": "string"
+        },
+        "label": {
+          "description": "step: what the agent is doing, in plain language.",
+          "type": "string"
+        },
+        "response": {
+          "$ref": "#/$defs/AgentResponse"
+        },
+        "code": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    },
     "SuggestionRequest": {
       "description": "Ask the agent which questions the clinician should consider at this timepoint.",
       "type": "object",
