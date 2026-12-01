@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Alert, Box, Button, Chip, CircularProgress, Paper, Stack, TextField, Typography } from '@mui/material';
-import type { AgentClaim, AgentResponse } from '@patient4d/contracts';
+import type { AgentClaim, AgentResponse, FhirSource } from '@patient4d/contracts';
 import { suggestionChips } from './followUps';
 
 export interface CopilotMessage {
@@ -29,6 +29,32 @@ const CERTAINTY: Record<AgentClaim['certainty'], { label: string; color: 'succes
   speculative: { label: 'Speculative', color: 'default' },
 };
 
+/** Which FHIR resources behind this answer were read or checked in the EHR while answering. */
+function FhirSources({ sources }: { sources: FhirSource[] }) {
+  const where = sources[0].source === 'wintehr' ? 'WintEHR FHIR server' : 'local FHIR bundle (fixture mode)';
+  const checkable = sources.filter((s) => s.status !== 'not_checked');
+  const found = checkable.filter((s) => s.status === 'found').length;
+  const read = sources.filter((s) => s.readByAgent && s.status === 'found');
+  const problem = checkable.some((s) => s.status !== 'found');
+  return (
+    <Box component="div" sx={{ borderLeft: 2, borderColor: problem ? 'warning.main' : 'success.main', pl: 1 }}>
+      <Typography variant="caption" display="block">
+        Sources checked in the {where}: {found} of {checkable.length} found.
+      </Typography>
+      {read.length > 0 && (
+        <Typography variant="caption" display="block" color="text.secondary">
+          Read in full: {read.map((s) => `${s.resourceType}/${s.resourceId}`).join(', ')}
+        </Typography>
+      )}
+      {problem && (
+        <Typography variant="caption" display="block" color="warning.main">
+          Not confirmed: {checkable.filter((s) => s.status !== 'found').map((s) => `${s.resourceType}/${s.resourceId} (${s.status.replace('_', ' ')})`).join(', ')}
+        </Typography>
+      )}
+    </Box>
+  );
+}
+
 function Answer({ response, stale, onEvidenceSelect, onRunCommands }: { response: AgentResponse; stale: boolean } & Pick<CopilotPanelProps, 'onEvidenceSelect' | 'onRunCommands'>) {
   return (
     <Stack spacing={0.75}>
@@ -43,6 +69,7 @@ function Answer({ response, stale, onEvidenceSelect, onRunCommands }: { response
           {claim.evidenceIds.length > 0 && <Chip size="small" variant="outlined" label="Source" onClick={() => onEvidenceSelect(claim.evidenceIds)} />}
         </Stack>
       ))}
+      {response.fhirSources && response.fhirSources.length > 0 && <FhirSources sources={response.fhirSources} />}
       {response.suggestedActions.length > 0 && (
         <Box component="div">
           <Typography variant="overline">For clinician review</Typography>
