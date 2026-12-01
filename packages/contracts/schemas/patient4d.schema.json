@@ -1353,6 +1353,37 @@
         }
       ]
     },
+    "FhirSource": {
+      "description": "A FHIR resource behind the answer's evidence, as fetched from the EHR while answering (read-only).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidenceId", "resourceType", "resourceId", "source", "status", "readByAgent"],
+      "properties": {
+        "evidenceId": {
+          "type": "string"
+        },
+        "resourceType": {
+          "type": "string"
+        },
+        "resourceId": {
+          "type": "string"
+        },
+        "source": {
+          "description": "wintehr = fetched live from the WintEHR FHIR server; fixture = the committed FHIR bundle.",
+          "type": "string",
+          "enum": ["wintehr", "fixture"]
+        },
+        "status": {
+          "description": "found / not_found in the EHR; unavailable = the EHR could not be reached; not_checked = a resource type the adapter cannot read.",
+          "type": "string",
+          "enum": ["found", "not_found", "unavailable", "not_checked"]
+        },
+        "readByAgent": {
+          "description": "true when the agent read the resource in full; false when it was only checked because the answer cites it.",
+          "type": "boolean"
+        }
+      }
+    },
     "AgentClaim": {
       "description": "One statement in an assessment with its epistemic status. Lets the UI separate established relationships from plausible explanations.",
       "type": "object",
@@ -1532,6 +1563,13 @@
             "maxLength": 200
           },
           "maxItems": 3
+        },
+        "fhirSources": {
+          "description": "FHIR resources the agent read or checked in the EHR while answering.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FhirSource"
+          }
         },
         "warnings": {
           "description": "E.g. commands dropped by server-side validation.",

@@ -50,6 +50,12 @@ anatomy you discuss (anatomy ids exactly as in `organs`), open the study whose f
 evidence you rely on, or switch to the `uncertainty` layer when the answer is about what is unknown.
 - Use study ids exactly as in `imagingStudies[].id`.
 
+Reading the source record
+- When `read_fhir_source` is available, each evidence entry can be read as the EHR holds it. Use it when the \
+answer turns on what a note or report actually says, or on a value as recorded: quote the source text rather \
+than the state's paraphrase. It is read-only and limited to evidence in the state; do not use it for every \
+answer, and never more than three times per answer.
+
 Follow-up questions
 - In `submit_answer`, give 2-3 short questions the clinician is likely to ask next, following on from this \
 answer: what it leaves open, the evidence behind it, or what an investigation would clarify. Write them as \
