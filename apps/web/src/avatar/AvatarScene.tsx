@@ -25,6 +25,8 @@ interface SceneProps {
   edgeCue: RefObject<HTMLDivElement>;
   /** A DOM layer over the canvas for the information-gap badges and trajectory tags. */
   markers: RefObject<HTMLDivElement>;
+  /** Dark host theme: lighter context anatomy, outlines and lighting, so the body reads on a dark ground. */
+  dark?: boolean;
 }
 
 export const CAMERA_FOV = 40;
@@ -40,6 +42,8 @@ const FOCUS_MARGIN = 1.15;
 /** Space kept above the top badge in the home view (CSS pixels), on top of HOME_MARGIN. */
 const BADGE_GAP_PX = 2;
 const NEUTRAL = '#9aa5b4';
+/** Context anatomy (skin, supporting heart structures) on a dark ground: lighter, so it does not sink into the background. */
+const NEUTRAL_DARK = '#dde3ec';
 /** Iris (orientation only): dark, outside the clinical colour scales. The eye globes are the selectable structure 'eyes'. */
 const EYE_IRIS = '#2b3140';
 /** Opacity factor for structures outside an active focus. */
@@ -52,6 +56,9 @@ const HIGHLIGHT_CORE_PX = 3.5;
 /** Pleura rim edge: thinner and lower contrast than the selection outline, so it never reads as selected. */
 const PLEURA_EDGE_PX = 1.25;
 const PLEURA_EDGE_COLOR = '#5b6275';
+const PLEURA_EDGE_COLOR_DARK = '#a9b3c6';
+/** Not-assessed wireframes on a dark ground: a little more opaque, so the grey lines stay visible. */
+const WIREFRAME_OPACITY_DARK = 0.55;
 const EDGE_CUE_INSET = 28;
 /** Lungs, their lobes and the pleural envelopes: faded together on hover. */
 const isLungRegion = (id: string) => /^(lung_(left|right)|pleural_space_(left|right))(\.|$)/.test(id);
@@ -72,8 +79,9 @@ export class ModelBoundary extends Component<{ children: ReactNode; onError: () 
 
 type PleuraMode = 'rim' | 'full' | null;
 
-function Part({ part, style, seeThrough, focusFaded, pleura }: {
+function Part({ part, style, seeThrough, focusFaded, pleura, dark }: {
   part: AnatomyPart;
+  dark: boolean;
   style: ReturnType<typeof organStyle>;
   /** See-through while the pointer is over the lungs, so the heart behind them is visible. */
   seeThrough: boolean;
@@ -86,7 +94,8 @@ function Part({ part, style, seeThrough, focusFaded, pleura }: {
    */
   pleura: PleuraMode;
 }) {
-  let opacity = pleura === 'rim' ? Math.min(style.opacity, 0.5) : pleura === 'full' ? Math.min(style.opacity, 0.3) : style.opacity;
+  const base = dark && style.pattern === 'wireframe' ? Math.max(style.opacity, WIREFRAME_OPACITY_DARK) : style.opacity;
+  let opacity = pleura === 'rim' ? Math.min(base, 0.5) : pleura === 'full' ? Math.min(base, 0.3) : base;
   if (seeThrough) opacity = Math.min(opacity, 0.12);
   if (focusFaded) opacity *= FOCUS_FADE;
   return (
@@ -136,10 +145,10 @@ function Overlay({ part, material, renderOrder }: { part: AnatomyPart; material:
 }
 
 /** Skin and supporting heart structures: neutral, translucent, never selectable (no handlers, outside the clickable group). */
-function ContextPart({ part }: { part: AnatomyPart }) {
+function ContextPart({ part, dark }: { part: AnatomyPart; dark: boolean }) {
   const skin = part.sourceNode.includes('VH_M_skin');
   const look = part.sourceNode.some((n) => n.startsWith('VH_M_iris_')) ? { color: EYE_IRIS, opacity: 0.7 }
-    : { color: NEUTRAL, opacity: skin ? 0.1 : 0.25 };
+    : { color: dark ? NEUTRAL_DARK : NEUTRAL, opacity: skin ? (dark ? 0.14 : 0.1) : (dark ? 0.36 : 0.25) };
   return (
     <mesh geometry={part.geometry} position={part.position} quaternion={part.quaternion} scale={part.scale} renderOrder={skin ? RENDER_ORDER.skin : RENDER_ORDER.context} raycast={noRaycast}>
       <meshStandardMaterial color={look.color} transparent opacity={look.opacity} depthWrite={false} roughness={0.8} />
@@ -148,7 +157,7 @@ function ContextPart({ part }: { part: AnatomyPart }) {
 }
 
 /** Masks and outline materials, created once per scene and disposed with it. */
-function useOutlineKit() {
+function useOutlineKit(dark: boolean) {
   const kit = useMemo(() => {
     const uniforms = createOutlineUniforms();
     return {
@@ -170,6 +179,8 @@ function useOutlineKit() {
   useEffect(() => () => {
     for (const material of [...Object.values(kit.masks), kit.pleuraMask, kit.pleuraEdge, kit.heart, kit.selected, kit.highlightInk, kit.highlightCore]) material.dispose();
   }, [kit]);
+  // Theme switch: a uniform change, no new material.
+  useEffect(() => kit.pleuraEdge.setColor(dark ? PLEURA_EDGE_COLOR_DARK : PLEURA_EDGE_COLOR), [kit, dark]);
   return kit;
 }
 
@@ -323,7 +334,7 @@ function CameraRig({ model, focusAnatomyIds, resetToken, badgeTopY }: { model: A
  * Suspends while the GLB loads; meshopt is decoded locally, Draco is off, so no
  * decoder is fetched from a CDN.
  */
-export function AvatarScene({ patientState, layer, selectedAnatomyId, highlightedAnatomyIds, focusAnatomyIds, resetToken = 0, onAnatomySelect, onModelReady, edgeCue, markers }: SceneProps) {
+export function AvatarScene({ patientState, layer, selectedAnatomyId, highlightedAnatomyIds, focusAnatomyIds, resetToken = 0, onAnatomySelect, onModelReady, edgeCue, markers, dark = false }: SceneProps) {
   const { scene } = useGLTF(modelUrl, false, true);
   const model = useMemo(() => buildAnatomyModel(scene), [scene]);
   useEffect(() => onModelReady(model), [model, onModelReady]);
@@ -337,7 +348,7 @@ export function AvatarScene({ patientState, layer, selectedAnatomyId, highlighte
     if (import.meta.env.DEV) Object.assign(window, { __p4dRenderer: gl, __p4dCamera: camera });
   }, [gl, camera]);
 
-  const kit = useOutlineKit();
+  const kit = useOutlineKit(dark);
   // Pattern period and outline width follow the canvas size and pixel ratio (uniforms: no recompile).
   useEffect(() => {
     PATTERN_UNIFORMS.p4dDpr.value = dpr;
@@ -400,11 +411,12 @@ export function AvatarScene({ patientState, layer, selectedAnatomyId, highlighte
 
   return (
     <>
-      <ambientLight intensity={0.75} />
+      {/* Dark ground: a little more fill, and a cool rim light from behind so the silhouette separates from the background. */}
+      <ambientLight intensity={dark ? 0.85 : 0.75} />
       <directionalLight position={[2, 3, 4]} intensity={1.1} />
-      <directionalLight position={[-3, 1, -2]} intensity={0.35} />
+      <directionalLight position={[-3, 1, -2]} intensity={dark ? 0.7 : 0.35} color={dark ? '#c7d2fe' : '#ffffff'} />
       <group>
-        {model.contextParts.map((part) => <ContextPart key={part.name} part={part} />)}
+        {model.contextParts.map((part) => <ContextPart key={part.name} part={part} dark={dark} />)}
       </group>
       <group
         onClick={click}
@@ -421,6 +433,7 @@ export function AvatarScene({ patientState, layer, selectedAnatomyId, highlighte
               style={organStyle(patientState.organs[id], layer)}
               seeThrough={seeThrough && isLungRegion(id)}
               focusFaded={faded.has(id)}
+              dark={dark}
               pleura={ENVELOPE_IDS.has(id) ? (selected.has(id) || highlighted.has(id) ? 'full' : 'rim') : null}
             />
           );

@@ -32,9 +32,9 @@ const Patient4DTab = ({ patientId, currentPatient }) => {
     <WorkspacePage
       patient={effectivePatientId}
       encounter={currentEncounter?.id ?? null}
-      // Tall enough for the 3D view to be usable on a laptop screen; the chart
-      // page scrolls when the window is shorter than this.
-      height="max(900px, calc(100vh - 200px))"
+      // Fill the tab's content area (WintEHR gives each tab a full-height box
+      // below its own header), so nothing is cut off at the bottom.
+      height="100%"
       embedded
     />
   );

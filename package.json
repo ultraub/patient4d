@@ -19,6 +19,7 @@
     "dev:mock": "npm run dev:mock -w @patient4d/web",
     "contracts:generate": "npm run generate -w @patient4d/contracts",
     "contracts:check": "npm run check -w @patient4d/contracts",
+    "demo": "services/api/.venv/bin/python tools/demo_feed.py",
     "fixtures": "services/api/.venv/bin/python tools/build_fixtures.py",
     "fixtures:check": "services/api/.venv/bin/python tools/build_fixtures.py --check",
     "typecheck": "npm run typecheck --workspaces --if-present",

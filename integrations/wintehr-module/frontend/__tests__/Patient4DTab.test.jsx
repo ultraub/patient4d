@@ -60,8 +60,9 @@ it('renders the workspace for the chart patient and encounter', async () => {
     '/demo/steps': [],
   });
   render(<Patient4DTab patientId="pat-1" />);
-  expect(await screen.findByText('Test Patient')).toBeInTheDocument();
-  expect(screen.getByText(/No clinical questions have been derived/)).toBeInTheDocument();
+  // Patient identity is WintEHR's banner, not repeated in the workspace.
+  expect(await screen.findByText(/No clinical questions have been derived/)).toBeInTheDocument();
+  expect(screen.queryByText('Test Patient')).not.toBeInTheDocument();
   expect(screen.getByText(/No imaging is available/)).toBeInTheDocument();
   const contextCall = fetch.mock.calls.map(([url]) => String(url)).find((url) => url.includes('/context'));
   expect(contextCall).toBe('/api/patient4d/context?patient=pat-1&encounter=enc-9');

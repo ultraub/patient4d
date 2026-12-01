@@ -1,7 +1,7 @@
 import { Component, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Canvas } from '@react-three/fiber';
 import CenterFocusStrongIcon from '@mui/icons-material/CenterFocusStrong';
-import { Alert, Chip, CircularProgress, IconButton, Stack, ToggleButton, ToggleButtonGroup, Tooltip, Typography, useTheme } from '@mui/material';
+import { alpha, Alert, Chip, CircularProgress, IconButton, Stack, ToggleButton, ToggleButtonGroup, Tooltip, Typography, useTheme } from '@mui/material';
 import { anatomy, type PatientState, type VisualCommand, type VisualLayer } from '@patient4d/contracts';
 import { AvatarScene, CAMERA_FOV, HOME_CAMERA_POSITION, ModelBoundary } from './AvatarScene';
 import { LISTED_IDS, type AnatomyModel } from './anatomyModel';
@@ -70,6 +70,7 @@ export function PatientAvatar({
   // Plain divs, not MUI Box, in this file: Box's polymorphic props combined with
   // react-three-fiber's JSX element types exceed TypeScript's union limit.
   const theme = useTheme();
+  const dark = theme.palette.mode === 'dark';
   const panel = useSnapLists<HTMLDivElement>();
   const [mode, setMode] = useState<'avatar' | 'reconstruction'>('avatar');
   const [focus, setFocus] = useState<string[]>([]);
@@ -162,7 +163,7 @@ export function PatientAvatar({
 
       {/* Canvas and structure list side by side, so the 3D view gets the panel's full height. */}
       <div style={{ flex: 1, minHeight: 0, display: 'flex', borderTop: mode === 'avatar' ? `1px solid ${theme.palette.divider}` : undefined }}>
-      <div style={{ flex: 1, minWidth: 0, minHeight: 0, position: 'relative' }}>
+      <div style={{ flex: 1, minWidth: 0, minHeight: 0, position: 'relative', background: dark ? `radial-gradient(ellipse at 50% 40%, ${alpha(theme.palette.primary.light, 0.1)} 0%, transparent 70%)` : undefined }}>
         <WebGLBoundary>
           {mode === 'avatar' ? (
             <>
@@ -180,6 +181,7 @@ export function PatientAvatar({
                       onModelReady={onModelReady}
                       edgeCue={edgeCue}
                       markers={markers}
+                      dark={dark}
                     />
                   </Suspense>
                 </ModelBoundary>

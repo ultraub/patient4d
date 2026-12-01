@@ -20,14 +20,15 @@ npm run setup        # npm install + Python venv (use PYTHON=python3.12 npm run 
 npm run dev          # API on :8010, web on http://localhost:5180
 ```
 
-Click **Introduce: …** in the header to add the chest radiograph, the echo,
-the day-3 reassessment and the CT one at a time, and watch the clinical
+In a second terminal, run `npm run demo` and press space to add the chest
+radiograph, the echo, the day-3 reassessment and the CT one at a time
+(`r` resets, `q` quits), and watch the clinical
 questions, the avatar and the copilot's answers change. Then ask
 *"Why is this patient still hypoxic despite diuresis?"*.
 
 | Command | What it does |
 |---|---|
-| `npm run dev:mock` | Web only, driven by committed fixtures. No backend at all. |
+| `npm run dev:mock` | Web only, driven by committed fixtures. No backend at all, so `npm run demo` cannot advance it (it stays at the presentation). |
 | `npm run check` | Everything CI runs: contracts, fixtures, types, lint, tests, build. |
 | `npm run fixtures` | Regenerate derived fixtures after editing a case or imaging bundle. |
 | `npm run contracts:generate` | Regenerate TypeScript types after editing the schema. |

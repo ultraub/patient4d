@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
-import { Alert, Box, Button, Chip, CircularProgress, Fab, IconButton, Paper, Stack, ThemeProvider, Tooltip, Typography } from '@mui/material';
+import { Alert, Box, Button, CircularProgress, Fab, IconButton, Paper, Stack, ThemeProvider, Tooltip, Typography } from '@mui/material';
 import ChatIcon from '@mui/icons-material/Chat';
-import PersonOutlineIcon from '@mui/icons-material/PersonOutline';
 import ForumOutlinedIcon from '@mui/icons-material/ForumOutlined';
 import CloseIcon from '@mui/icons-material/Close';
 import { anatomy, type VisualCommand } from '@patient4d/contracts';
@@ -38,7 +37,6 @@ function loadLayout(): Layout {
 function saveLayout(layout: Layout) {
   try { window.localStorage.setItem(LAYOUT_KEY, JSON.stringify(layout)); } catch { /* storage unavailable: layout just isn't remembered */ }
 }
-const when = (iso: string) => new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 
 /**
  * The integrated workspace (workstream 5). It owns layout and wiring only:
@@ -62,7 +60,7 @@ export function WorkspacePage(props: WorkspacePageProps) {
   return <ThemeProvider theme={withWorkspaceStyle}><Workspace {...props} /></ThemeProvider>;
 }
 
-function Workspace({ patient = null, encounter = null, height = '100vh', embedded = false }: WorkspacePageProps) {
+function Workspace({ patient = null, encounter = null, height = '100%', embedded = false }: WorkspacePageProps) {
   const ws = useWorkspace();
   // The copilot is a floating, toggleable panel for now; its final placement is still to be decided.
   const [copilotOpen, setCopilotOpen] = useState(false);
@@ -111,7 +109,9 @@ function Workspace({ patient = null, encounter = null, height = '100vh', embedde
   }
 
   const state = ws.state;
-  const nextStep = ws.steps.find((step) => !step.released);
+  const returnUrl = embedded ? null : ws.context.returnUrl;
+  const showBackLink = !!returnUrl;
+  const hasControls = showBackLink || !!ws.notice || !!rejected || !!diff;
   const highlight = (anatomyIds: string[]) => ws.runCommands([{ id: `ui-${Date.now()}`, action: 'highlight_anatomy', anatomyIds }]);
 
   // Each column's upper limit also leaves room for the other columns and a usable avatar.
@@ -144,7 +144,7 @@ function Workspace({ patient = null, encounter = null, height = '100vh', embedde
         position: 'relative',
         display: 'grid',
         height,
-        gridTemplateRows: 'auto minmax(0, 1fr)' /* was 'auto 1fr 132px' with a full-width header and the timeline row */,
+        gridTemplateRows: 'auto minmax(0, 1fr)',
         // clinical | handle | avatar | handle | imaging
         gridTemplateColumns: `${leftWidth}px ${GUTTER}px minmax(${MIN_AVATAR}px, 1fr) ${GUTTER}px ${imagingWidth}px`,
         rowGap: 2,
@@ -152,56 +152,32 @@ function Workspace({ patient = null, encounter = null, height = '100vh', embedde
         bgcolor: 'background.default',
       }}
     >
-      {/* Header: patient, status tags and demo controls, stacked in the left column so the avatar can run full height */}
-      <Paper elevation={0} sx={(t) => ({ ...cardSx(t), gridColumn: '1', gridRow: '1', px: 2, py: 1.5, maxHeight: '45vh', overflow: 'auto' })}>
-        <Stack spacing={1}>
-          <Typography variant="overline" color="primary" sx={{ lineHeight: 1 }}>Patient4D</Typography>
-          <Stack direction="row" spacing={1.5} alignItems="center">
-            <SectionIconTile><PersonOutlineIcon /></SectionIconTile>
-            <Box component="div" sx={{ minWidth: 0 }}>
-            <Typography component="h1" sx={{ fontWeight: 700, fontSize: '1.125rem', letterSpacing: '-0.01em', lineHeight: 1.3 }}>{state.demographics.name}</Typography>
-          <Typography variant="body2" color="text.secondary">
-            {[state.demographics.ageYears != null ? `${state.demographics.ageYears} y` : null, state.demographics.sex, state.demographics.mrn].filter(Boolean).join(' · ')}
-          </Typography>
-            </Box>
+      {/* Notices only. Patient identity and encounter context belong to the host EHR's own banner, and new
+          evidence arrives from the record (in the demo: tools/demo_feed.py), so there are no controls here. */}
+      {hasControls && (
+        <Paper elevation={0} sx={(t) => ({ ...cardSx(t), gridColumn: '1', gridRow: '1', px: 2, py: 1.5 })}>
+          <Stack spacing={1}>
+          {returnUrl && <Box component="div"><Button size="small" href={returnUrl} target="_top">Back to WintEHR chart</Button></Box>}
+          {ws.notice && <Alert severity="warning" onClose={ws.dismissNotice} sx={{ py: 0 }}>{ws.notice}</Alert>}
+          {rejected && <Alert severity="info" sx={{ py: 0 }}>A view command was ignored: {rejected.reason}</Alert>}
+          {diff && (
+            <Alert severity="info" sx={{ py: 0 }}>
+              Changes since the comparison timepoint:{' '}
+              {[
+                ...diff.studies.map((s) => `new study ${s.description}`),
+                ...diff.questions.map((q) => `“${q.question.question}” ${q.before?.replace('_', ' ')} → ${q.question.status.replace('_', ' ')}`),
+                ...diff.organs.slice(0, 6).map((o) => `${anatomy.label(o.anatomyId)} ${o.from.severity} → ${o.to.severity}`),
+              ].join('; ') || 'none'}
+            </Alert>
+          )}
           </Stack>
-          <Stack direction="row" flexWrap="wrap" gap={0.5}>
-            {state.encounterId && <Chip size="small" variant="outlined" label={`Encounter ${state.encounterId}`} />}
-            {state.synthetic && <Chip size="small" color="warning" label="Synthetic patient" />}
-            <Chip size="small" color={state.isHistorical ? 'warning' : 'default'} label={`${state.isHistorical ? 'Viewing as of' : 'As of'} ${when(state.asOf)}`} />
-            <Tooltip title="Increases every time the derived patient state changes"><Chip size="small" variant="outlined" label={`State v${state.version}`} /></Tooltip>
-            <Chip size="small" variant="outlined" label={data.kind === 'fixtures' ? 'Fixture mode (no backend)' : `Source: ${state.source ?? 'api'}`} />
-          </Stack>
-          <Stack direction="row" flexWrap="wrap" gap={0.75} alignItems="center" sx={{ pt: 1, borderTop: 1, borderColor: 'divider' }}>
-            {nextStep ? (
-              <Button size="small" variant="contained" disabled={ws.busy} onClick={() => void ws.release(nextStep)}>
-                {ws.busy ? 'Processing…' : `Introduce: ${nextStep.label}`}
-              </Button>
-            ) : ws.steps.length > 0 ? (
-              <Chip size="small" label="All demo evidence introduced" />
-            ) : null}
-            {ws.steps.some((step) => step.released) && <Button size="small" onClick={() => void ws.resetDemo()}>Reset demo</Button>}
-            {ws.context.returnUrl && !embedded && <Button size="small" href={ws.context.returnUrl} target="_top">Back to WintEHR chart</Button>}
-          </Stack>
-        </Stack>
-        {ws.notice && <Alert severity="warning" onClose={ws.dismissNotice} sx={{ mt: 1, py: 0 }}>{ws.notice}</Alert>}
-        {rejected && <Alert severity="info" sx={{ mt: 1, py: 0 }}>A view command was ignored: {rejected.reason}</Alert>}
-        {diff && (
-          <Alert severity="info" sx={{ mt: 1, py: 0 }}>
-            Changes since the comparison timepoint:{' '}
-            {[
-              ...diff.studies.map((s) => `new study ${s.description}`),
-              ...diff.questions.map((q) => `“${q.question.question}” ${q.before?.replace('_', ' ')} → ${q.question.status.replace('_', ' ')}`),
-              ...diff.organs.slice(0, 6).map((o) => `${anatomy.label(o.anatomyId)} ${o.from.severity} → ${o.to.severity}`),
-            ].join('; ') || 'none'}
-          </Alert>
-        )}
-      </Paper>
+        </Paper>
+      )}
 
       {/* Left: clinical state, below the header */}
       {/* overflow stays visible so the cards' shadows are not clipped square at the corners;
           the lists inside scroll on their own. */}
-      <Box component="div" sx={{ gridColumn: '1', gridRow: '2', minHeight: 0 }}>
+      <Box component="div" sx={{ gridColumn: '1', gridRow: hasControls ? '2' : '1 / -1', minHeight: 0 }}>
         <ClinicalPanel patientState={state} selectedAnatomy={ws.view.selectedAnatomyId} onAnatomySelect={ws.selectAnatomy} onEvidenceSelect={ws.openEvidence} onHighlight={highlight} />
       </Box>
 

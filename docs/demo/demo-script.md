@@ -6,7 +6,13 @@ mode; "Target" is what the finished demo shows at that stage.
 
 Patient: Morgan Ellery (SYNTHETIC), 64, `p4d-hf-001`. Timeline 20 to 23 Nov 2026.
 
-Before starting: `Reset demo` in the header (or restart the API). State v1.
+New information is fed from a terminal, not from the workspace (in real use it
+arrives from the record): run `npm run demo` next to `npm run dev` (behind
+WintEHR: `npm run demo -- --api https://<host>/api/patient4d`). Space or enter
+introduces the next study or event, `r` resets, `q` quits. The workspace picks
+each change up within 5 seconds.
+
+Before starting: press `r` in the demo feed (or restart the API). State v1.
 
 ## Stage 1: clinical presentation (state v1)
 
@@ -14,7 +20,6 @@ Say: "This is the patient as the record knows them on arrival."
 
 | Panel | Shows |
 |---|---|
-| Header | name, age, encounter, "Synthetic patient", As of 20 Nov, State v1 |
 | Clinical | Suspected new-onset heart failure. HR 112, RR 28, SpO2 89%, BP 108/72, NT-proBNP 3,850, weight 92.4 kg. Five open questions, all unresolved |
 | Avatar, severity | lungs moderate, lower extremities severe, heart envelope moderate; chambers and valves grey wireframe (not assessed) |
 | Avatar, uncertainty | every cardiac sub-structure "not assessed"; lungs "open questions" |
@@ -25,7 +30,7 @@ Point to make: grey wireframe means unknown, not normal.
 
 ## Stage 2: chest radiograph (v2)
 
-Action: **Introduce: Chest radiograph, PA and lateral**.
+Action: press space in the demo feed (introduces **Chest radiograph, PA and lateral**).
 
 | Panel | Change |
 |---|---|
@@ -39,7 +44,7 @@ valvular function unknown.
 
 ## Stage 3: echocardiogram (v3)
 
-Action: **Introduce: Transthoracic echocardiogram**.
+Action: press space in the demo feed (introduces **Transthoracic echocardiogram**).
 
 | Panel | Change |
 |---|---|
@@ -53,7 +58,7 @@ Target: cine loop or still frames in the image viewer.
 
 ## Stage 4: response to diuresis (v4)
 
-Action: **Introduce: Day 3 reassessment after diuresis**.
+Action: press space in the demo feed (introduces **Day 3 reassessment after diuresis**).
 
 | Panel | Change |
 |---|---|
@@ -67,7 +72,7 @@ agent says what it does not know.
 
 ## Stage 5: chest CT (v5)
 
-Action: **Introduce: CT chest without contrast**.
+Action: press space in the demo feed (introduces **CT chest without contrast**).
 
 | Panel | Change |
 |---|---|
