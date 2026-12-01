@@ -5,12 +5,31 @@ export const MIN_FILL_HEIGHT = 360;
 
 const scrolls = (el: Element) => /(auto|scroll)/.test(getComputedStyle(el).overflowY);
 
-/** The nearest ancestor that scrolls, or null for the window. */
+/**
+ * The nearest ancestor that scrolls AND has a height of its own, or null for the window.
+ *
+ * An `overflow: auto` box whose height comes from its content is not a viewport: measuring
+ * against it is circular (its height is whatever we set), and the result collapses to the
+ * minimum. WintEHR's chart has exactly such a box around every tab (`flex: 1; overflow: auto`
+ * inside a column that is itself content-sized). The test is direct: collapse the node and see
+ * whether the candidate shrinks. The change is undone before the browser paints.
+ */
 function scrollParent(node: HTMLElement): HTMLElement | null {
-  for (let el = node.parentElement; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
-    if (scrolls(el)) return el;
+  const inline = node.style.height;
+  node.style.height = '0px';
+  try {
+    for (let el = node.parentElement; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+      if (!scrolls(el)) continue;
+      const collapsed = el.clientHeight;
+      node.style.height = inline;
+      const restored = el.clientHeight;
+      node.style.height = '0px';
+      if (collapsed === restored) return el; // its height does not depend on us
+    }
+    return null;
+  } finally {
+    node.style.height = inline;
   }
-  return null;
 }
 
 /** Padding and border under the node, from its parent up to and including the scroll container. */
