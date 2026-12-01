@@ -10,7 +10,7 @@ WintEHR facts this relies on (verified against the WintEHR repo, 2026-11):
 
 from __future__ import annotations
 
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import urlsplit
 
 import httpx
 
@@ -40,16 +40,16 @@ class WintEHRAdapter:
     def _rebase(self, url: str) -> str:
         """Point a paging link back at the configured base URL.
 
-        HAPI builds `next` links from its own server address. Behind Docker without
-        `hapi.fhir.server_address` set, that is the internal host
-        (e.g. http://hapi-fhir:8080/fhir?_getpages=...), which is unreachable from
-        here. Keep the link's path below the FHIR root and its query; replace the rest.
+        HAPI builds `next` links from its own advertised address (`hapi.fhir.server_address`),
+        which can differ from the address this adapter reaches it on in both host and path:
+        the internal host behind Docker (http://hapi-fhir:8080/fhir?_getpages=...), or a
+        public name with a different path (https://host/fhir/R4?_getpages=...). A paging
+        link is the FHIR base plus the `_getpages` query and nothing else, so only the
+        query is kept.
         """
-        if url.startswith(self._base):
+        if url.startswith(self._base + "?"):
             return url
-        link, base = urlsplit(url), urlsplit(self._base)
-        rest = link.path[len(base.path):] if link.path.startswith(base.path) else ""
-        return urlunsplit((base.scheme, base.netloc, base.path + rest, link.query, ""))
+        return f"{self._base}?{urlsplit(url).query}"
 
     def _client(self) -> httpx.AsyncClient:
         return httpx.AsyncClient(headers=self._headers, timeout=20.0, transport=self._transport)
