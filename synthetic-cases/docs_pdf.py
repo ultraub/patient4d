@@ -1,11 +1,14 @@
 """Render a clinical document (report or note) to PDF bytes with an EHR-style header."""
 import io, re
+from reportlab import rl_config
 from reportlab.lib.pagesizes import letter
 from reportlab.lib import colors
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import inch
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Preformatted, Spacer, Table, TableStyle
 from xml.sax.saxutils import escape
+
+rl_config.invariant = 1  # fixed creation date and document id, so rebuilds give identical PDFs
 
 BODY = ParagraphStyle("b", fontName="Helvetica", fontSize=9.5, leading=12.5, spaceAfter=2)
 HEAD = ParagraphStyle("h", fontName="Helvetica-Bold", fontSize=9.5, leading=13, spaceBefore=6, spaceAfter=1)
