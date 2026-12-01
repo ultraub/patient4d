@@ -550,174 +550,24 @@ export interface PatientState {
   evidence: EvidenceReference[];
 }
 /**
- * Ask the agent which questions the clinician should consider at this timepoint.
+ * One server-sent event from POST /api/agent/chat/stream: the model's thinking (summarized) and each step as they happen, then the final AgentResponse, or an error.
  *
  * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema
- * via the `definition` "SuggestionRequest".
+ * via the `definition` "AgentStreamEvent".
  */
-export interface SuggestionRequest {
-  patientId: string;
-  patientStateVersion: number;
-  selectedTimepoint?: Timestamp;
-}
-/**
- * A question the agent suggests the clinician consider, grounded in the record. A prompt for the clinician, not a finding and not an order.
- *
- * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema
- * via the `definition` "SuggestedQuestion".
- */
-export interface SuggestedQuestion {
-  id: string;
-  question: string;
+export interface AgentStreamEvent {
+  type: 'thinking' | 'step' | 'answer' | 'error';
   /**
-   * One sentence: what in the record prompts this question.
+   * thinking: the next piece of the model's thinking summary.
    */
-  rationale: string;
+  text?: string;
   /**
-   * high = could change immediate management or safety; medium = affects the diagnosis or plan this admission; low = useful context. The list is ordered by this, highest first.
+   * step: what the agent is doing, in plain language.
    */
-  priority: 'high' | 'medium' | 'low';
-  /**
-   * The kind of concern: data that conflict, raised by imaging, raised by a lab or vital sign, information missing from the record, or about the current treatment.
-   */
-  category: 'conflicting_data' | 'imaging' | 'labs_vitals' | 'missing_information' | 'treatment';
-  evidenceIds: string[];
-}
-/**
- * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema
- * via the `definition` "AgentSuggestions".
- */
-export interface AgentSuggestions {
-  patientId: string;
-  patientStateVersion: number;
-  asOf?: Timestamp;
-  generatedAt: Timestamp;
-  /**
-   * mock = scripted, not an LLM. The UI shows this.
-   */
-  mode: 'mock' | 'llm';
-  /**
-   * Every concern the agent finds, ordered by priority (highest first); there is no target count. The ceiling only guards the panel.
-   *
-   * @maxItems 10
-   */
-  questions:
-    | []
-    | [SuggestedQuestion]
-    | [SuggestedQuestion, SuggestedQuestion]
-    | [SuggestedQuestion, SuggestedQuestion, SuggestedQuestion]
-    | [SuggestedQuestion, SuggestedQuestion, SuggestedQuestion, SuggestedQuestion]
-    | [SuggestedQuestion, SuggestedQuestion, SuggestedQuestion, SuggestedQuestion, SuggestedQuestion]
-    | [
-        SuggestedQuestion,
-        SuggestedQuestion,
-        SuggestedQuestion,
-        SuggestedQuestion,
-        SuggestedQuestion,
-        SuggestedQuestion
-      ]
-    | [
-        SuggestedQuestion,
-        SuggestedQuestion,
-        SuggestedQuestion,
-        SuggestedQuestion,
-        SuggestedQuestion,
-        SuggestedQuestion,
-        SuggestedQuestion
-      ]
-    | [
-        SuggestedQuestion,
-        SuggestedQuestion,
-        SuggestedQuestion,
-        SuggestedQuestion,
-        SuggestedQuestion,
-        SuggestedQuestion,
-        SuggestedQuestion,
-        SuggestedQuestion
-      ]
-    | [
-        SuggestedQuestion,
-        SuggestedQuestion,
-        SuggestedQuestion,
-        SuggestedQuestion,
-        SuggestedQuestion,
-        SuggestedQuestion,
-        SuggestedQuestion,
-        SuggestedQuestion,
-        SuggestedQuestion
-      ]
-    | [
-        SuggestedQuestion,
-        SuggestedQuestion,
-        SuggestedQuestion,
-        SuggestedQuestion,
-        SuggestedQuestion,
-        SuggestedQuestion,
-        SuggestedQuestion,
-        SuggestedQuestion,
-        SuggestedQuestion,
-        SuggestedQuestion
-      ];
-  warnings?: string[];
-}
-/**
- * A FHIR resource behind the answer's evidence, as fetched from the EHR while answering (read-only).
- *
- * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema
- * via the `definition` "FhirSource".
- */
-export interface FhirSource {
-  evidenceId: string;
-  resourceType: string;
-  resourceId: string;
-  /**
-   * wintehr = fetched live from the WintEHR FHIR server; fixture = the committed FHIR bundle.
-   */
-  source: 'wintehr' | 'fixture';
-  /**
-   * found / not_found in the EHR; unavailable = the EHR could not be reached; not_checked = a resource type the adapter cannot read.
-   */
-  status: 'found' | 'not_found' | 'unavailable' | 'not_checked';
-  /**
-   * true when the agent read the resource in full; false when it was only checked because the answer cites it.
-   */
-  readByAgent: boolean;
-}
-/**
- * One statement in an assessment with its epistemic status. Lets the UI separate established relationships from plausible explanations.
- *
- * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema
- * via the `definition` "AgentClaim".
- */
-export interface AgentClaim {
-  text: string;
-  certainty: 'established' | 'plausible' | 'speculative';
-  evidenceIds: string[];
-}
-/**
- * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema
- * via the `definition` "ConversationTurn".
- */
-export interface ConversationTurn {
-  role: 'clinician' | 'agent';
-  text: string;
-}
-/**
- * POST /agent/chat body.
- *
- * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema
- * via the `definition` "AgentRequest".
- */
-export interface AgentRequest {
-  patientId: string;
-  patientStateVersion: number;
-  question: string;
-  selectedAnatomyId?: AnatomyId;
-  selectedTimepoint?: Timestamp;
-  /**
-   * @maxItems 40
-   */
-  conversation?: ConversationTurn[];
+  label?: string;
+  response?: AgentResponse;
+  code?: string;
+  message?: string;
 }
 /**
  * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema
@@ -839,6 +689,176 @@ export interface AgentResponse {
    * E.g. commands dropped by server-side validation.
    */
   warnings?: string[];
+}
+/**
+ * One statement in an assessment with its epistemic status. Lets the UI separate established relationships from plausible explanations.
+ *
+ * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema
+ * via the `definition` "AgentClaim".
+ */
+export interface AgentClaim {
+  text: string;
+  certainty: 'established' | 'plausible' | 'speculative';
+  evidenceIds: string[];
+}
+/**
+ * A FHIR resource behind the answer's evidence, as fetched from the EHR while answering (read-only).
+ *
+ * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema
+ * via the `definition` "FhirSource".
+ */
+export interface FhirSource {
+  evidenceId: string;
+  resourceType: string;
+  resourceId: string;
+  /**
+   * wintehr = fetched live from the WintEHR FHIR server; fixture = the committed FHIR bundle.
+   */
+  source: 'wintehr' | 'fixture';
+  /**
+   * found / not_found in the EHR; unavailable = the EHR could not be reached; not_checked = a resource type the adapter cannot read.
+   */
+  status: 'found' | 'not_found' | 'unavailable' | 'not_checked';
+  /**
+   * true when the agent read the resource in full; false when it was only checked because the answer cites it.
+   */
+  readByAgent: boolean;
+}
+/**
+ * Ask the agent which questions the clinician should consider at this timepoint.
+ *
+ * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema
+ * via the `definition` "SuggestionRequest".
+ */
+export interface SuggestionRequest {
+  patientId: string;
+  patientStateVersion: number;
+  selectedTimepoint?: Timestamp;
+}
+/**
+ * A question the agent suggests the clinician consider, grounded in the record. A prompt for the clinician, not a finding and not an order.
+ *
+ * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema
+ * via the `definition` "SuggestedQuestion".
+ */
+export interface SuggestedQuestion {
+  id: string;
+  question: string;
+  /**
+   * One sentence: what in the record prompts this question.
+   */
+  rationale: string;
+  /**
+   * high = could change immediate management or safety; medium = affects the diagnosis or plan this admission; low = useful context. The list is ordered by this, highest first.
+   */
+  priority: 'high' | 'medium' | 'low';
+  /**
+   * The kind of concern: data that conflict, raised by imaging, raised by a lab or vital sign, information missing from the record, or about the current treatment.
+   */
+  category: 'conflicting_data' | 'imaging' | 'labs_vitals' | 'missing_information' | 'treatment';
+  evidenceIds: string[];
+}
+/**
+ * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema
+ * via the `definition` "AgentSuggestions".
+ */
+export interface AgentSuggestions {
+  patientId: string;
+  patientStateVersion: number;
+  asOf?: Timestamp;
+  generatedAt: Timestamp;
+  /**
+   * mock = scripted, not an LLM. The UI shows this.
+   */
+  mode: 'mock' | 'llm';
+  /**
+   * Every concern the agent finds, ordered by priority (highest first); there is no target count. The ceiling only guards the panel.
+   *
+   * @maxItems 10
+   */
+  questions:
+    | []
+    | [SuggestedQuestion]
+    | [SuggestedQuestion, SuggestedQuestion]
+    | [SuggestedQuestion, SuggestedQuestion, SuggestedQuestion]
+    | [SuggestedQuestion, SuggestedQuestion, SuggestedQuestion, SuggestedQuestion]
+    | [SuggestedQuestion, SuggestedQuestion, SuggestedQuestion, SuggestedQuestion, SuggestedQuestion]
+    | [
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion
+      ]
+    | [
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion
+      ]
+    | [
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion
+      ]
+    | [
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion
+      ]
+    | [
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion,
+        SuggestedQuestion
+      ];
+  warnings?: string[];
+}
+/**
+ * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema
+ * via the `definition` "ConversationTurn".
+ */
+export interface ConversationTurn {
+  role: 'clinician' | 'agent';
+  text: string;
+}
+/**
+ * POST /agent/chat body.
+ *
+ * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema
+ * via the `definition` "AgentRequest".
+ */
+export interface AgentRequest {
+  patientId: string;
+  patientStateVersion: number;
+  question: string;
+  selectedAnatomyId?: AnatomyId;
+  selectedTimepoint?: Timestamp;
+  /**
+   * @maxItems 40
+   */
+  conversation?: ConversationTurn[];
 }
 /**
  * Who and what the workspace is showing. Produced by the EHR adapter (fixture or WintEHR launch).

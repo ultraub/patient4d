@@ -10,6 +10,11 @@ export interface ChatMessage {
   response?: AgentResponse;
   /** State version the message was produced against; older than the current version means stale. */
   version: number;
+  /** Streamed answers (workstream 1): the model's thinking summary and the steps it took, shown while it works. */
+  thinking?: string;
+  steps?: string[];
+  /** True while the answer is still streaming in. */
+  pending?: boolean;
 }
 
 interface WorkspaceState {
@@ -156,23 +161,42 @@ export const useWorkspace = create<WorkspaceState>((set, get) => {
       const patientId = context.patientId;
       const asked: ChatMessage = { id: nextId(), role: 'clinician', text: question, version: latestVersion };
       set({ asking: true, messages: [...messages, asked] });
+      const request = {
+        patientId,
+        patientStateVersion: latestVersion,
+        question,
+        ...(view.selectedAnatomyId ? { selectedAnatomyId: view.selectedAnatomyId } : {}),
+        ...(view.timepoint ? { selectedTimepoint: view.timepoint } : {}),
+        conversation: messages.filter((m) => m.role !== 'system').slice(-10).map((m) => ({ role: m.role as 'clinician' | 'agent', text: m.text })),
+      };
+      // Streaming sources show the answer forming: one pending agent message, updated as events arrive.
+      const pendingId = nextId();
+      const updatePending = (change: (m: ChatMessage) => ChatMessage) =>
+        set({ messages: get().messages.map((m) => (m.id === pendingId ? change(m) : m)) });
       try {
-        const response = await getDataSource().ask({
-          patientId,
-          patientStateVersion: latestVersion,
-          question,
-          ...(view.selectedAnatomyId ? { selectedAnatomyId: view.selectedAnatomyId } : {}),
-          ...(view.timepoint ? { selectedTimepoint: view.timepoint } : {}),
-          conversation: messages.filter((m) => m.role !== 'system').slice(-10).map((m) => ({ role: m.role as 'clinician' | 'agent', text: m.text })),
-        });
+        const data = getDataSource();
+        let response;
+        if (data.askStream) {
+          set({ messages: [...get().messages, { id: pendingId, role: 'agent', text: '', version: latestVersion, thinking: '', steps: [], pending: true }] });
+          response = await data.askStream(request, (event) => {
+            if (!current(patientId)) return;
+            if (event.type === 'thinking' && event.text) updatePending((m) => ({ ...m, thinking: (m.thinking ?? '') + event.text }));
+            if (event.type === 'step' && event.label) updatePending((m) => ({ ...m, steps: [...(m.steps ?? []), event.label!] }));
+          });
+        } else {
+          response = await data.ask(request);
+        }
         if (!current(patientId)) return;
-        const answer: ChatMessage = { id: nextId(), role: 'agent', text: response.assessment, response, version: response.patientStateVersion };
-        set({ messages: [...get().messages, answer] });
+        const pending = get().messages.find((m) => m.id === pendingId);
+        const answer: ChatMessage = { id: nextId(), role: 'agent', text: response.assessment, response, version: response.patientStateVersion,
+          ...(pending ? { thinking: pending.thinking, steps: pending.steps } : {}) };
+        set({ messages: [...get().messages.filter((m) => m.id !== pendingId), answer] });
         // Only the answer's first, most relevant view action runs automatically, and only when the answer still
         // matches what is on screen. The others are buttons under the answer for the clinician to apply.
         if (response.patientStateVersion === get().latestVersion) get().runCommands(response.visualCommands.slice(0, 1));
       } catch (error) {
         if (!current(patientId)) return;
+        set({ messages: get().messages.filter((m) => m.id !== pendingId) });
         const stale = error instanceof DataError && error.code === 'stale_state';
         if (stale) await get().refresh();
         const text = stale ? 'The patient record changed while you were asking. The view has been updated; please ask again.' : `The copilot could not answer: ${describe(error)}`;
