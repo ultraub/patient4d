@@ -8,10 +8,14 @@ problem string, never as an exception the caller has to guess about.
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass
 from typing import Any
 
-MODEL = "claude-opus-5-5"
+# The mapping steps read whole reports and choose among vocabulary candidates:
+# correctness matters more than latency, so the default is the Opus tier. The
+# copilot's interactive model is configured separately (CLAUDE_MODEL).
+MODEL = os.getenv("P4D_MAPPING_MODEL", "claude-opus-5-5")
 
 
 @dataclass
@@ -21,10 +25,14 @@ class StructuredAnswer:
     problem: str | None = None
 
 
-def default_client() -> Any:
-    import anthropic  # optional dependency: pip install -e '.[extraction]'
+def default_client(timeout: float | None = None, max_retries: int = 1) -> Any:
+    """The one place a Claude client is built. Credentials come from the
+    environment (ANTHROPIC_API_KEY, or an `ant auth login` profile)."""
+    import anthropic
 
-    return anthropic.AsyncAnthropic()
+    if timeout is None:
+        timeout = float(os.getenv("P4D_LLM_TIMEOUT", "300"))
+    return anthropic.AsyncAnthropic(timeout=timeout, max_retries=max_retries)
 
 
 async def structured_call(

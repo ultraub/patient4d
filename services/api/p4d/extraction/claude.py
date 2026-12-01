@@ -17,9 +17,9 @@ from typing import Any
 
 from p4d.anatomy import get_registry
 from p4d.extraction.base import build_extraction
+from p4d.llm import MODEL, default_client
 from p4d.terminology import get_concept_map
 
-MODEL = "claude-opus-5-5"
 PROMPT_VERSION = "report-extraction-v1"
 NEW_CONCEPT = "new"
 TRAJECTORY = {"improving": "improving", "stable": "stable", "worsening": "worsening"}
@@ -101,9 +101,7 @@ class ClaudeReportExtractor:
 
     def __init__(self, client: Any | None = None, model: str = MODEL, effort: str = "high"):
         if client is None:
-            import anthropic  # optional dependency: pip install -e '.[extraction]'
-
-            client = anthropic.AsyncAnthropic()
+            client = default_client()
         self._client = client
         self.model = model
         self.effort = effort
