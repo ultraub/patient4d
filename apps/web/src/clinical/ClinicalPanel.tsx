@@ -49,7 +49,8 @@ export function ClinicalPanel({ patientState, onEvidenceSelect, children }: Clin
       </Box>
       </Paper>
 
-      <Paper elevation={0} sx={(t) => ({ ...cardSx(t), flex: '0 1 auto', minHeight: 0, display: 'flex', flexDirection: 'column', pb: 1.25, overflow: 'hidden' })}>
+      {/* Capped so the host's cards below keep a usable share of the column; the list scrolls past that. */}
+      <Paper elevation={0} sx={(t) => ({ ...cardSx(t), flex: '0 1 auto', maxHeight: '36%', minHeight: 0, display: 'flex', flexDirection: 'column', pb: 1.25, overflow: 'hidden' })}>
       <SectionHeader dense icon={<ListAltOutlinedIcon />} title="Problems" />
       <Box component="div" {...SNAP_LIST} sx={{ minHeight: 0, overflow: 'auto', px: 2 }}>
       {patientState.problems.length === 0 && <Typography variant="body2" color="text.secondary">None recorded.</Typography>}

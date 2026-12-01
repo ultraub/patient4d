@@ -192,7 +192,7 @@ function Workspace({ patient = null, encounter = null, height = '100%', embedded
       <Box component="div" sx={{ gridColumn: '1', gridRow: hasControls ? '2' : '1 / -1', minHeight: 0 }}>
         <ClinicalPanel patientState={state} selectedAnatomy={ws.view.selectedAnatomyId} onAnatomySelect={ws.selectAnatomy} onEvidenceSelect={ws.openEvidence} onHighlight={highlight}>
           {/* The avatar's controls sit in this column so the 3D view gets the whole centre panel. */}
-          <Paper elevation={0} sx={(t) => ({ ...cardSx(t), flex: '1 1 0', minHeight: 120, display: 'flex', flexDirection: 'column', overflow: 'hidden' })}>
+          <Paper elevation={0} sx={(t) => ({ ...cardSx(t), flex: '1 1 0', minHeight: 200, display: 'flex', flexDirection: 'column', overflow: 'hidden' })}>
             <AvatarControls
               patientState={state}
               mode={avatarMode}
