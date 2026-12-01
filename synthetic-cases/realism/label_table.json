@@ -1,0 +1,24 @@
+{
+  "labels": {
+    "1": "lung_right",
+    "2": "lung_left",
+    "3": "heart",
+    "4": "pleural_space_right",
+    "5": "pleural_space_left",
+    "6": "atelectasis",
+    "7": "bone (HU>250)",
+    "8": "other body soft tissue"
+  },
+  "note": "Remap to MAISI label_dict.json (e.g. lungs -> its lung-lobe labels, heart, pleural effusion if present in your MAISI version); keep voxel spacing 1x1x2 mm and dims 384x384x141 so outputs drop straight into wrap_dicom.py.",
+  "ground_truth_volumes_mL": {
+    "lung_right": 1380.2,
+    "lung_left": 1428.9,
+    "lung_right.upper_lobe": 886.1,
+    "lung_right.lower_lobe": 109.8,
+    "lung_left.lower_lobe": 268.6,
+    "heart": 751.7,
+    "pleural_space_right": 649.8,
+    "pleural_space_left": 409.7,
+    "atelectasis": 141.2
+  }
+}

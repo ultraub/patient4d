@@ -1,0 +1,93 @@
+{
+ "_comment": "Contract E. Stable anatomy IDs shared by P1-P5. Extends the roadmap registry with atria, coronary/pulmonary arteries and lung lobes. SNOMED body-site codes for FHIR bodySite / OMOP anatomic_site mapping.",
+ "heart": {
+  "label": "Heart",
+  "snomed": "80891009",
+  "parent": null
+ },
+ "heart.left_ventricle": {
+  "label": "Left ventricle",
+  "snomed": "87878005",
+  "parent": "heart"
+ },
+ "heart.right_ventricle": {
+  "label": "Right ventricle",
+  "snomed": "53085002",
+  "parent": "heart"
+ },
+ "heart.left_atrium": {
+  "label": "Left atrium",
+  "snomed": "82471001",
+  "parent": "heart"
+ },
+ "heart.right_atrium": {
+  "label": "Right atrium",
+  "snomed": "73829009",
+  "parent": "heart"
+ },
+ "heart.mitral_valve": {
+  "label": "Mitral valve",
+  "snomed": "91134007",
+  "parent": "heart"
+ },
+ "coronary_arteries": {
+  "label": "Coronary arteries",
+  "snomed": "41801008",
+  "parent": "heart"
+ },
+ "pulmonary_arteries": {
+  "label": "Pulmonary arteries",
+  "snomed": "81040000",
+  "parent": null
+ },
+ "lung_left": {
+  "label": "Left lung",
+  "snomed": "44029006",
+  "parent": null
+ },
+ "lung_right": {
+  "label": "Right lung",
+  "snomed": "3341006",
+  "parent": null
+ },
+ "lung_left.lower_lobe": {
+  "label": "Left lower lobe",
+  "snomed": "41224006",
+  "parent": "lung_left"
+ },
+ "lung_right.lower_lobe": {
+  "label": "Right lower lobe",
+  "snomed": "266005",
+  "parent": "lung_right"
+ },
+ "lung_right.upper_lobe": {
+  "label": "Right upper lobe",
+  "snomed": "45653009",
+  "parent": "lung_right"
+ },
+ "pleural_space_left": {
+  "label": "Left pleural cavity",
+  "snomed": null,
+  "parent": null
+ },
+ "pleural_space_right": {
+  "label": "Right pleural cavity",
+  "snomed": null,
+  "parent": null
+ },
+ "kidneys": {
+  "label": "Kidneys",
+  "snomed": "64033007",
+  "parent": null
+ },
+ "lower_extremities": {
+  "label": "Lower extremities",
+  "snomed": "61685007",
+  "parent": null
+ },
+ "liver": {
+  "label": "Liver",
+  "snomed": "10200004",
+  "parent": null
+ }
+}

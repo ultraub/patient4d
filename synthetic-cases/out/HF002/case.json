@@ -1,0 +1,1549 @@
+{
+  "caseId": "HF002",
+  "fhirPatientId": "p4d-hf-002",
+  "title": "Obesity-phenotype HFpEF (outpatient): exertional dyspnea, normal resting filling pressures, confirmed by exercise RHC",
+  "setting": "ambulatory",
+  "status": "draft - clinical lead review",
+  "synthetic": true,
+  "patient": {
+    "id": "p4d-hf-002",
+    "mrn": "P4D-HF002",
+    "given": "Eleanor",
+    "family": "Bennett",
+    "gender": "female",
+    "birthDate": "1959-02-12",
+    "smoking": {
+      "status": "never"
+    },
+    "address": {
+      "city": "Columbus",
+      "state": "OH"
+    }
+  },
+  "encounters": [
+    {
+      "id": "enc-pcp-annual",
+      "class": "AMB",
+      "type": "Primary care annual visit",
+      "start": "2026-03-10T13:30:00Z",
+      "end": "2026-03-10T14:10:00Z",
+      "service": "Primary care",
+      "reason": "Annual visit: hypertension, type 2 diabetes, obesity, obstructive sleep apnea"
+    },
+    {
+      "id": "enc-pcp-dyspnea",
+      "class": "AMB",
+      "type": "Primary care visit",
+      "start": "2026-08-10T14:00:00Z",
+      "end": "2026-08-10T15:45:00Z",
+      "service": "Primary care",
+      "reason": "Progressive exertional dyspnea for about 4 months"
+    },
+    {
+      "id": "enc-echo",
+      "class": "AMB",
+      "type": "Outpatient echocardiography",
+      "start": "2026-08-20T13:00:00Z",
+      "end": "2026-08-20T14:00:00Z",
+      "service": "Cardiology - echo lab",
+      "reason": "Exertional dyspnea; LVH on ECG; assess LV structure, function and filling pressures"
+    },
+    {
+      "id": "enc-cards-1",
+      "class": "AMB",
+      "type": "Cardiology new patient",
+      "start": "2026-08-20T15:00:00Z",
+      "end": "2026-08-20T16:00:00Z",
+      "service": "Cardiology - HFpEF clinic",
+      "reason": "Exertional dyspnea with preserved ejection fraction"
+    },
+    {
+      "id": "enc-ccta",
+      "class": "AMB",
+      "type": "Coronary CT angiography",
+      "start": "2026-08-27T13:00:00Z",
+      "end": "2026-08-27T14:30:00Z",
+      "service": "Cardiology - cardiac CT",
+      "reason": "Exclude obstructive coronary artery disease"
+    },
+    {
+      "id": "enc-stress",
+      "class": "AMB",
+      "type": "Diastolic stress echocardiography",
+      "start": "2026-09-03T13:00:00Z",
+      "end": "2026-09-03T14:30:00Z",
+      "service": "Cardiology - echo lab",
+      "reason": "Exertional dyspnea, intermediate HFpEF probability"
+    },
+    {
+      "id": "enc-cards-2",
+      "class": "AMB",
+      "type": "Cardiology follow-up",
+      "start": "2026-09-03T15:00:00Z",
+      "end": "2026-09-03T15:40:00Z",
+      "service": "Cardiology - HFpEF clinic",
+      "reason": "Review coronary CTA and stress echocardiogram"
+    },
+    {
+      "id": "enc-rhc",
+      "class": "AMB",
+      "type": "Invasive exercise hemodynamics (outpatient)",
+      "start": "2026-09-17T12:00:00Z",
+      "end": "2026-09-17T17:00:00Z",
+      "service": "Cardiology - cardiac catheterization laboratory",
+      "reason": "Confirm or exclude HFpEF; characterize pulmonary hemodynamics"
+    },
+    {
+      "id": "enc-phone",
+      "class": "VR",
+      "type": "Nurse telephone follow-up",
+      "start": "2026-10-15T14:00:00Z",
+      "end": "2026-10-15T14:15:00Z",
+      "service": "Cardiology - HFpEF clinic",
+      "reason": "Semaglutide tolerance and dose escalation"
+    },
+    {
+      "id": "enc-cards-3",
+      "class": "AMB",
+      "type": "Cardiology follow-up",
+      "start": "2026-11-19T15:00:00Z",
+      "end": "2026-11-19T15:45:00Z",
+      "service": "Cardiology - HFpEF clinic",
+      "reason": "Follow-up after HFpEF treatment initiation"
+    }
+  ],
+  "synopsis": "67-year-old woman, never smoker, with hypertension, type 2 diabetes, obesity (BMI 35) and obstructive sleep apnea on CPAP. Annual visit (10 Mar): no dyspnea, BP 146/86 on losartan -> amlodipine added. From April, progressive exertional dyspnea; by 10 Aug she stops after one flight of stairs. No orthopnea/PND, trace ankle edema (amlodipine), clear lungs, JVP not raised. ECG: LVH by voltage. NT-proBNP 168 pg/mL (low for symptoms; obesity lowers natriuretic peptides). CXR: mild cardiomegaly, no edema or effusion. TTE (20 Aug): LVEF 60%, concentric LVH (LVMI 99 g/m2, RWT 0.55), LAVI 38 mL/m2, grade I diastolic dysfunction with normal resting LA pressure; H2FPEF 5 and HFA-PEFF 4 (intermediate). Coronary CTA (27 Aug): CAC 42, mild proximal LAD plaque (CAD-RADS 2), LVH, LA enlargement, hepatic steatosis, no effusion. Diastolic stress echo (3 Sep): symptoms at 50 W, peak average E/e' 17.1, TR 3.4 m/s, no inducible wall-motion abnormality. Exercise RHC (17 Sep): normal resting hemodynamics (PCWP 14, mPAP 21, PVR 1.3 WU); at 50 W PCWP 29 mmHg, PCWP/CO slope 5.4 -> HFpEF confirmed, exercise-induced post-capillary PH. Started empagliflozin and semaglutide; no loop diuretic (euvolemic). Follow-up (19 Nov): NYHA I-II, weight -2.6 kg, NT-proBNP 132; spironolactone added.",
+  "teachingPoints": [
+    "Preserved EF and a normal resting echo do not exclude heart failure: HFpEF may be unmasked only with exercise.",
+    "Obesity lowers natriuretic peptides; an NT-proBNP of 168 pg/mL does not rule out HFpEF in a patient with a BMI of 35.",
+    "H2FPEF and HFA-PEFF scores frame pre-test probability; intermediate scores call for diastolic stress testing or invasive exercise hemodynamics.",
+    "Exercise PCWP >= 25 mmHg (and a PCWP/CO slope > 2 mmHg/L/min) is the reference standard for HFpEF.",
+    "Exclude obstructive CAD as the cause of exertional dyspnea; coronary CTA also shows LVH and LA size.",
+    "Therapy targets the phenotype: SGLT2 inhibitor, GLP-1 RA for obesity, MRA, BP control, CPAP, and exercise training; no loop diuretic when euvolemic."
+  ],
+  "demoTimepoints": [
+    {
+      "label": "T0",
+      "asOf": "2026-03-10T14:10:00Z",
+      "scene": "Annual visit: cardiometabolic risk factors, no dyspnea"
+    },
+    {
+      "label": "T1",
+      "asOf": "2026-08-10T15:45:00Z",
+      "scene": "PCP: exertional dyspnea; CXR without edema, NT-proBNP 168"
+    },
+    {
+      "label": "T2",
+      "asOf": "2026-08-27T16:00:00Z",
+      "scene": "Resting echo and coronary CTA: preserved EF, LVH, LA enlargement, non-obstructive CAD"
+    },
+    {
+      "label": "T3",
+      "asOf": "2026-09-03T15:40:00Z",
+      "scene": "Diastolic stress echo abnormal; referred for exercise RHC"
+    },
+    {
+      "label": "T4",
+      "asOf": "2026-09-17T17:00:00Z",
+      "scene": "Exercise RHC confirms HFpEF; SGLT2i and GLP-1 RA started"
+    },
+    {
+      "label": "T5",
+      "asOf": "2026-11-19T15:45:00Z",
+      "scene": "Follow-up: symptoms and weight improved; MRA added"
+    }
+  ],
+  "vitals": [
+    {
+      "label": "annual",
+      "encounter": "enc-pcp-annual",
+      "t": "2026-03-10T13:35:00Z",
+      "hr": 74,
+      "rr": 14,
+      "spo2": 98,
+      "sbp": 146,
+      "dbp": 86,
+      "temp": 36.6,
+      "weight": 93.0,
+      "height": 163
+    },
+    {
+      "label": "v1",
+      "encounter": "enc-pcp-dyspnea",
+      "t": "2026-08-10T14:05:00Z",
+      "hr": 82,
+      "rr": 18,
+      "spo2": 97,
+      "sbp": 138,
+      "dbp": 82,
+      "temp": 36.7,
+      "weight": 93.4,
+      "height": 163
+    },
+    {
+      "label": "echo",
+      "encounter": "enc-echo",
+      "t": "2026-08-20T13:05:00Z",
+      "hr": 76,
+      "sbp": 136,
+      "dbp": 80,
+      "weight": 93.4,
+      "height": 163
+    },
+    {
+      "label": "cards1",
+      "encounter": "enc-cards-1",
+      "t": "2026-08-20T15:05:00Z",
+      "hr": 78,
+      "rr": 16,
+      "spo2": 97,
+      "sbp": 138,
+      "dbp": 80,
+      "weight": 93.4,
+      "height": 163
+    },
+    {
+      "label": "stress",
+      "encounter": "enc-stress",
+      "t": "2026-09-03T13:05:00Z",
+      "hr": 76,
+      "spo2": 97,
+      "sbp": 140,
+      "dbp": 82
+    },
+    {
+      "label": "rhc",
+      "encounter": "enc-rhc",
+      "t": "2026-09-17T12:10:00Z",
+      "hr": 74,
+      "rr": 16,
+      "spo2": 97,
+      "sbp": 134,
+      "dbp": 78,
+      "temp": 36.6,
+      "weight": 93.2,
+      "height": 163
+    },
+    {
+      "label": "v3",
+      "encounter": "enc-cards-3",
+      "t": "2026-11-19T15:05:00Z",
+      "hr": 72,
+      "rr": 15,
+      "spo2": 98,
+      "sbp": 128,
+      "dbp": 76,
+      "temp": 36.6,
+      "weight": 90.8,
+      "height": 163
+    }
+  ],
+  "labs": [
+    {
+      "label": "annual",
+      "encounter": "enc-pcp-annual",
+      "t": "2026-03-10T14:00:00Z",
+      "na": 140,
+      "k": 4.3,
+      "cl": 103,
+      "co2": 26,
+      "bun": 15,
+      "creat": 0.98,
+      "glucose": 142,
+      "hgb": 13.0,
+      "wbc": 6.8,
+      "plt": 254,
+      "a1c": 7.1,
+      "ldl": 92,
+      "alt": 48,
+      "ast": 36,
+      "alb": 4.1,
+      "uacr": 38,
+      "egfr": 63
+    },
+    {
+      "label": "v1",
+      "encounter": "enc-pcp-dyspnea",
+      "t": "2026-08-10T14:40:00Z",
+      "ntprobnp": 168,
+      "hstni": 6,
+      "na": 139,
+      "k": 4.4,
+      "cl": 102,
+      "co2": 27,
+      "bun": 17,
+      "creat": 1.0,
+      "glucose": 151,
+      "hgb": 13.1,
+      "wbc": 7.0,
+      "plt": 248,
+      "tsh": 2.2,
+      "alb": 4.0,
+      "egfr": 62
+    },
+    {
+      "label": "rhc",
+      "encounter": "enc-rhc",
+      "t": "2026-09-17T12:20:00Z",
+      "na": 139,
+      "k": 4.3,
+      "cl": 102,
+      "co2": 26,
+      "bun": 16,
+      "creat": 0.97,
+      "glucose": 138,
+      "hgb": 12.9,
+      "wbc": 6.9,
+      "plt": 251,
+      "egfr": 64
+    },
+    {
+      "label": "v3",
+      "encounter": "enc-cards-3",
+      "t": "2026-11-19T15:10:00Z",
+      "ntprobnp": 132,
+      "na": 140,
+      "k": 4.4,
+      "cl": 103,
+      "co2": 25,
+      "bun": 19,
+      "creat": 1.04,
+      "glucose": 118,
+      "mg": 2.0,
+      "hgb": 13.3,
+      "a1c": 6.8,
+      "ldl": 64,
+      "alt": 31,
+      "ast": 25,
+      "alb": 4.2,
+      "uacr": 24,
+      "egfr": 59
+    }
+  ],
+  "medications": [
+    {
+      "id": "rx_losartan",
+      "dose": "100 mg PO once daily",
+      "class": "ARB",
+      "start": "2018-03-01",
+      "drug": "losartan",
+      "stop": null,
+      "why": null
+    },
+    {
+      "id": "rx_metformin",
+      "dose": "1000 mg PO twice daily",
+      "class": "biguanide",
+      "start": "2014-06-15",
+      "drug": "metformin",
+      "stop": null,
+      "why": null
+    },
+    {
+      "id": "rx_atorva20",
+      "dose": "20 mg PO once daily",
+      "class": "statin",
+      "start": "2014-06-15",
+      "drug": "atorvastatin",
+      "stop": "2026-09-03T15:40:00Z",
+      "why": "Dose increased (non-obstructive CAD on coronary CTA, diabetes)"
+    },
+    {
+      "id": "rx_amlodipine",
+      "dose": "5 mg PO once daily",
+      "class": "calcium channel blocker",
+      "start": "2026-03-10T14:10:00Z",
+      "drug": "amlodipine",
+      "stop": null,
+      "why": "Added for BP 146/86 on losartan 100 mg"
+    },
+    {
+      "id": "rx_atorva40",
+      "dose": "40 mg PO once daily",
+      "class": "statin",
+      "start": "2026-09-03T15:40:00Z",
+      "drug": "atorvastatin",
+      "stop": null,
+      "why": null
+    },
+    {
+      "id": "rx_empagliflozin",
+      "dose": "10 mg PO once daily",
+      "class": "SGLT2i",
+      "start": "2026-09-17T17:00:00Z",
+      "drug": "empagliflozin",
+      "stop": null,
+      "why": "HFpEF (EMPEROR-Preserved); also T2DM and albuminuria"
+    },
+    {
+      "id": "rx_sema025",
+      "dose": "0.25 mg SC once weekly (escalation step 1)",
+      "class": "GLP-1 RA",
+      "start": "2026-09-17T17:00:00Z",
+      "drug": "semaglutide",
+      "stop": "2026-10-15T14:15:00Z",
+      "why": "Dose escalated after 4 weeks"
+    },
+    {
+      "id": "rx_sema05",
+      "dose": "0.5 mg SC once weekly (escalation step 2)",
+      "class": "GLP-1 RA",
+      "start": "2026-10-15T14:15:00Z",
+      "drug": "semaglutide",
+      "stop": null,
+      "why": null
+    },
+    {
+      "id": "rx_spironolactone",
+      "dose": "12.5 mg PO once daily",
+      "class": "MRA",
+      "start": "2026-11-19T15:45:00Z",
+      "drug": "spironolactone",
+      "stop": null,
+      "why": "K 4.4, eGFR 59; BMP at 1 and 4 weeks"
+    }
+  ],
+  "administrations": [
+    {
+      "drug": "metoprolol tartrate",
+      "dose": [
+        50,
+        "mg"
+      ],
+      "t": "2026-08-27T13:05:00Z",
+      "reason": "Heart-rate control before coronary CTA (HR 78 -> 61)"
+    },
+    {
+      "drug": "nitroglycerin",
+      "dose": [
+        0.8,
+        "mg"
+      ],
+      "t": "2026-08-27T13:38:00Z",
+      "reason": "Coronary vasodilation for coronary CTA"
+    },
+    {
+      "drug": "iohexol 350 mgI/mL",
+      "dose": [
+        80,
+        "mL"
+      ],
+      "t": "2026-08-27T13:40:00Z",
+      "reason": "Coronary CTA contrast"
+    }
+  ],
+  "imaging": [
+    {
+      "studyId": "CXR002",
+      "modality": "DX",
+      "procedure": {
+        "system": "http://loinc.org",
+        "code": "36643-5",
+        "display": "XR Chest 2 Views",
+        "verified": true
+      },
+      "started": "2026-08-10T15:00:00Z",
+      "encounter": "enc-pcp-dyspnea",
+      "reason": "Progressive exertional dyspnea; evaluate for congestion or lung disease",
+      "report": {
+        "findings": "Mild cardiomegaly (cardiothoracic ratio approximately 0.53). No pulmonary vascular congestion. No interstitial or alveolar edema. No pleural effusion; costophrenic angles are sharp. Breast and soft-tissue attenuation from body habitus over the lung bases. No consolidation or pneumothorax.",
+        "impression": "1. Mild cardiomegaly.\n2. No pulmonary edema or pleural effusion."
+      },
+      "dicom": {
+        "PA": {
+          "series_uid": "2.25.20526569617860617243498975602146260895",
+          "instances": 1,
+          "description": "CHEST PA"
+        },
+        "LAT": {
+          "series_uid": "2.25.290535327352085348327949297667470415472",
+          "instances": 1,
+          "description": "CHEST LAT"
+        }
+      },
+      "findings": [
+        {
+          "id": "cxr_cardiomegaly",
+          "concept": "cardiomegaly",
+          "anatomy": [
+            "heart"
+          ],
+          "severity": "mild",
+          "assertion": "present"
+        },
+        {
+          "id": "cxr_no_edema",
+          "concept": "pulmonary_edema",
+          "anatomy": [
+            "lung_left",
+            "lung_right"
+          ],
+          "severity": "normal",
+          "assertion": "absent"
+        },
+        {
+          "id": "cxr_no_effusion",
+          "concept": "pleural_effusion",
+          "anatomy": [
+            "pleural_space_right",
+            "pleural_space_left"
+          ],
+          "severity": "normal",
+          "assertion": "absent"
+        },
+        {
+          "id": "cxr_no_consol",
+          "concept": "consolidation",
+          "anatomy": [
+            "lung_left",
+            "lung_right"
+          ],
+          "severity": "normal",
+          "assertion": "absent"
+        }
+      ]
+    },
+    {
+      "studyId": "ECHO002",
+      "modality": "US",
+      "procedure": {
+        "system": "http://snomed.info/sct",
+        "code": "433236007",
+        "display": "Transthoracic echocardiography",
+        "verified": false
+      },
+      "started": "2026-08-20T13:00:00Z",
+      "encounter": "enc-echo",
+      "reason": "Exertional dyspnea, LVH on ECG; assess LV structure/function and filling pressures",
+      "report": {
+        "findings": "LV: normal cavity size (LVIDd 4.4 cm), concentric hypertrophy (IVSd 1.3 cm, LVPWd 1.2 cm, RWT 0.55, LVMI 99 g/m2). LVEF 60% (biplane); GLS -17%. No regional wall-motion abnormality.\nDiastolic function: grade I (impaired relaxation); E/A 0.89, septal e' 7, lateral e' 10 cm/s, average E/e' 10; resting LA pressure not elevated.\nLA: mildly to moderately dilated (LAVI 38 mL/m2).\nRV: normal size and function (TAPSE 21 mm). TR velocity 2.6 m/s, RVSP 30 mmHg (RAP 3).\nValves: trace MR and TR; no stenosis.\nIVC 1.6 cm with > 50% collapse. No pericardial effusion.",
+        "impression": "1. Normal LV size with concentric LV hypertrophy; LVEF 60%.\n2. Grade I diastolic dysfunction with mild-moderate LA enlargement; resting filling pressures not elevated.\n3. Normal RV function; no echocardiographic evidence of pulmonary hypertension at rest.\n4. H2FPEF 5 / HFA-PEFF 4 (intermediate): consider diastolic stress testing."
+      },
+      "dicom": {
+        "PLAX": {
+          "series_uid": "2.25.55770963907475419785854930294630024657",
+          "instances": 12,
+          "description": "PLAX 2D"
+        },
+        "PSAX": {
+          "series_uid": "2.25.312088300911375674201422320307492047519",
+          "instances": 12,
+          "description": "PSAX mid-papillary 2D"
+        },
+        "A4C": {
+          "series_uid": "2.25.274104945998001396334855040650978426838",
+          "instances": 12,
+          "description": "A4C 2D"
+        },
+        "A2C": {
+          "series_uid": "2.25.97872888844712079427296325445873575530",
+          "instances": 12,
+          "description": "A2C 2D"
+        },
+        "SC_IVC": {
+          "series_uid": "2.25.15458679412271140860498153129528804427",
+          "instances": 6,
+          "description": "Subcostal IVC"
+        }
+      },
+      "findings": [
+        {
+          "id": "echo_lvef",
+          "concept": "lv_ejection_fraction",
+          "anatomy": [
+            "heart.left_ventricle"
+          ],
+          "severity": "normal",
+          "assertion": "present"
+        },
+        {
+          "id": "echo_lvh",
+          "concept": "concentric_lv_hypertrophy",
+          "anatomy": [
+            "heart.left_ventricle"
+          ],
+          "severity": "mild",
+          "assertion": "present"
+        },
+        {
+          "id": "echo_gls",
+          "concept": "lv_global_longitudinal_strain",
+          "anatomy": [
+            "heart.left_ventricle"
+          ],
+          "severity": "mild",
+          "assertion": "present"
+        },
+        {
+          "id": "echo_la",
+          "concept": "left_atrial_enlargement",
+          "anatomy": [
+            "heart.left_atrium"
+          ],
+          "severity": "mild",
+          "assertion": "present"
+        },
+        {
+          "id": "echo_diastolic",
+          "concept": "diastolic_dysfunction",
+          "anatomy": [
+            "heart.left_ventricle",
+            "heart.left_atrium"
+          ],
+          "severity": "mild",
+          "assertion": "present"
+        },
+        {
+          "id": "echo_tr",
+          "concept": "tricuspid_regurgitation_peak_velocity",
+          "anatomy": [
+            "pulmonary_arteries",
+            "heart.right_ventricle"
+          ],
+          "severity": "normal",
+          "assertion": "present"
+        },
+        {
+          "id": "echo_rv",
+          "concept": "rv_systolic_dysfunction",
+          "anatomy": [
+            "heart.right_ventricle"
+          ],
+          "severity": "normal",
+          "assertion": "absent"
+        },
+        {
+          "id": "echo_ivc",
+          "concept": "ivc_plethora",
+          "anatomy": [
+            "heart.right_atrium"
+          ],
+          "severity": "normal",
+          "assertion": "absent"
+        }
+      ]
+    },
+    {
+      "studyId": "CT002",
+      "modality": "CT",
+      "procedure": {
+        "system": "http://loinc.org",
+        "code": null,
+        "display": "CT angiography heart/coronary arteries W contrast IV (LOINC lookup pending)",
+        "verified": false
+      },
+      "started": "2026-08-27T13:40:00Z",
+      "encounter": "enc-ccta",
+      "reason": "Exertional dyspnea in a woman with diabetes and hypertension; exclude obstructive CAD",
+      "report": {
+        "findings": "Coronary calcium score (Agatston) 42, all in the LAD (MESA 62nd percentile). Left main normal. LAD: mild (25-49%) partially calcified plaque in the proximal segment, no high-risk features. LCx and RCA without plaque. CAD-RADS 2.\nHeart: concentric LV wall thickening (basal septum 13 mm); LA enlarged; no pericardial effusion. Main PA 2.6 cm.\nExtracardiac: lungs clear; no pleural effusion. Diffuse hepatic steatosis (liver 38 HU, spleen 52 HU).",
+        "impression": "1. Mild non-obstructive CAD (proximal LAD 25-49%); CAD-RADS 2. CAC 42.\n2. Concentric LV wall thickening and LA enlargement, consistent with echo.\n3. No pleural effusion; normal main PA caliber.\n4. Hepatic steatosis."
+      },
+      "dicom": {
+        "AX_CCTA": {
+          "series_uid": "2.25.292919933977519904687215917421392397288",
+          "instances": 141,
+          "description": "CCTA 2.0mm axial"
+        },
+        "AX_LUNG": {
+          "series_uid": "2.25.301629555219166408796701431871315250858",
+          "instances": 141,
+          "description": "Lung kernel 2.0mm axial (full FOV)"
+        },
+        "SEG_AI": {
+          "series_uid": "2.25.5583343072685110405519806602865657831",
+          "instances": 1,
+          "description": "AI segmentation: lungs, heart, LV myocardium, left atrium (UNREVIEWED)"
+        }
+      },
+      "findings": [
+        {
+          "id": "ct_cac",
+          "concept": "coronary_artery_calcium_score",
+          "anatomy": [
+            "coronary_arteries"
+          ],
+          "severity": "mild",
+          "assertion": "present"
+        },
+        {
+          "id": "ct_lad_plaque",
+          "concept": "coronary_stenosis",
+          "anatomy": [
+            "coronary_arteries"
+          ],
+          "severity": "mild",
+          "assertion": "present"
+        },
+        {
+          "id": "ct_lvh",
+          "concept": "lv_wall_thickening",
+          "anatomy": [
+            "heart.left_ventricle"
+          ],
+          "severity": "mild",
+          "assertion": "present"
+        },
+        {
+          "id": "ct_la",
+          "concept": "left_atrial_enlargement",
+          "anatomy": [
+            "heart.left_atrium"
+          ],
+          "severity": "mild",
+          "assertion": "present"
+        },
+        {
+          "id": "ct_no_effusion",
+          "concept": "pleural_effusion",
+          "anatomy": [
+            "pleural_space_right",
+            "pleural_space_left"
+          ],
+          "severity": "normal",
+          "assertion": "absent"
+        },
+        {
+          "id": "ct_pa",
+          "concept": "main_pulmonary_artery_diameter",
+          "anatomy": [
+            "pulmonary_arteries"
+          ],
+          "severity": "normal",
+          "assertion": "present"
+        },
+        {
+          "id": "ct_steatosis",
+          "concept": "hepatic_steatosis",
+          "anatomy": [
+            "liver"
+          ],
+          "severity": "mild",
+          "assertion": "present"
+        }
+      ]
+    }
+  ],
+  "procedures": [
+    {
+      "id": "STRESS002",
+      "description": "DIASTOLIC STRESS ECHOCARDIOGRAM (SUPINE BICYCLE)",
+      "started": "2026-09-03T13:15:00Z",
+      "encounter": "enc-stress",
+      "conclusion": "Abnormal diastolic stress test: dyspnea reproduced at 50 W with peak average E/e' 17.1 (>= 15) and TR velocity 3.4 m/s. No inducible wall-motion abnormality. Findings support exercise-induced elevation of LV filling pressure (HFpEF).",
+      "findings": [
+        {
+          "id": "stress_workload",
+          "concept": "peak_workload",
+          "anatomy": [
+            "heart"
+          ],
+          "severity": "moderate",
+          "assertion": "present",
+          "quantity": [
+            50,
+            "W"
+          ],
+          "condition": "Peak exercise, 6 min supine bicycle; stopped for dyspnea"
+        },
+        {
+          "id": "stress_ee_rest",
+          "concept": "average_E_over_e_prime",
+          "anatomy": [
+            "heart.left_ventricle",
+            "heart.left_atrium"
+          ],
+          "severity": "normal",
+          "assertion": "present",
+          "quantity": [
+            10,
+            "ratio"
+          ],
+          "condition": "Rest"
+        },
+        {
+          "id": "stress_ee_peak",
+          "concept": "average_E_over_e_prime",
+          "anatomy": [
+            "heart.left_ventricle",
+            "heart.left_atrium"
+          ],
+          "severity": "moderate",
+          "assertion": "present",
+          "quantity": [
+            17.1,
+            "ratio"
+          ],
+          "condition": "Peak exercise 50 W"
+        },
+        {
+          "id": "stress_tr_peak",
+          "concept": "tricuspid_regurgitation_peak_velocity",
+          "anatomy": [
+            "pulmonary_arteries",
+            "heart.right_ventricle"
+          ],
+          "severity": "mild",
+          "assertion": "present",
+          "quantity": [
+            3.4,
+            "m/s"
+          ],
+          "condition": "Peak exercise 50 W"
+        },
+        {
+          "id": "stress_no_wma",
+          "concept": "inducible_wall_motion_abnormality",
+          "anatomy": [
+            "heart.left_ventricle",
+            "coronary_arteries"
+          ],
+          "severity": "normal",
+          "assertion": "absent",
+          "condition": "Peak exercise 50 W"
+        }
+      ]
+    },
+    {
+      "id": "RHC002",
+      "description": "RIGHT HEART CATHETERIZATION WITH SUPINE BICYCLE EXERCISE",
+      "started": "2026-09-17T13:00:00Z",
+      "encounter": "enc-rhc",
+      "conclusion": "Normal resting hemodynamics (RA 6, mPAP 21, PCWP 14 mmHg, CI 2.5, PVR 1.3 WU). With 50 W supine exercise PCWP rose to 29 mmHg (PCWP/CO slope 5.4 mmHg/L/min) and mPAP to 42 mmHg (mPAP/CO slope 7.5): HFpEF confirmed, with exercise-induced post-capillary pulmonary hypertension and no pre-capillary component.",
+      "findings": [
+        {
+          "id": "rhc_ra_rest",
+          "concept": "right_atrial_pressure",
+          "anatomy": [
+            "heart.right_atrium"
+          ],
+          "severity": "normal",
+          "assertion": "present",
+          "quantity": [
+            6,
+            "mmHg"
+          ],
+          "condition": "Rest, end-expiration"
+        },
+        {
+          "id": "rhc_mpap_rest",
+          "concept": "mean_pulmonary_artery_pressure",
+          "anatomy": [
+            "pulmonary_arteries"
+          ],
+          "severity": "normal",
+          "assertion": "present",
+          "quantity": [
+            21,
+            "mmHg"
+          ],
+          "condition": "Rest, end-expiration"
+        },
+        {
+          "id": "rhc_pcwp_rest",
+          "concept": "pulmonary_capillary_wedge_pressure",
+          "anatomy": [
+            "heart.left_atrium"
+          ],
+          "severity": "normal",
+          "assertion": "present",
+          "quantity": [
+            14,
+            "mmHg"
+          ],
+          "condition": "Rest, end-expiration"
+        },
+        {
+          "id": "rhc_co_rest",
+          "concept": "cardiac_output",
+          "anatomy": [
+            "heart"
+          ],
+          "severity": "normal",
+          "assertion": "present",
+          "quantity": [
+            5.2,
+            "L/min"
+          ],
+          "condition": "Rest (direct Fick)"
+        },
+        {
+          "id": "rhc_pvr",
+          "concept": "pulmonary_vascular_resistance",
+          "anatomy": [
+            "pulmonary_arteries"
+          ],
+          "severity": "normal",
+          "assertion": "present",
+          "quantity": [
+            1.3,
+            "WU"
+          ],
+          "condition": "Rest"
+        },
+        {
+          "id": "rhc_ra_peak",
+          "concept": "right_atrial_pressure",
+          "anatomy": [
+            "heart.right_atrium"
+          ],
+          "severity": "mild",
+          "assertion": "present",
+          "quantity": [
+            14,
+            "mmHg"
+          ],
+          "condition": "Peak exercise 50 W, end-expiration"
+        },
+        {
+          "id": "rhc_mpap_peak",
+          "concept": "mean_pulmonary_artery_pressure",
+          "anatomy": [
+            "pulmonary_arteries"
+          ],
+          "severity": "moderate",
+          "assertion": "present",
+          "quantity": [
+            42,
+            "mmHg"
+          ],
+          "condition": "Peak exercise 50 W, end-expiration"
+        },
+        {
+          "id": "rhc_pcwp_peak",
+          "concept": "pulmonary_capillary_wedge_pressure",
+          "anatomy": [
+            "heart.left_atrium",
+            "heart.left_ventricle"
+          ],
+          "severity": "severe",
+          "assertion": "present",
+          "quantity": [
+            29,
+            "mmHg"
+          ],
+          "condition": "Peak exercise 50 W, end-expiration (diagnostic threshold >= 25)"
+        },
+        {
+          "id": "rhc_co_peak",
+          "concept": "cardiac_output",
+          "anatomy": [
+            "heart"
+          ],
+          "severity": "normal",
+          "assertion": "present",
+          "quantity": [
+            8.0,
+            "L/min"
+          ],
+          "condition": "Peak exercise 50 W (direct Fick)"
+        },
+        {
+          "id": "rhc_pcwp_co_slope",
+          "concept": "pcwp_cardiac_output_slope",
+          "anatomy": [
+            "heart.left_ventricle",
+            "heart.left_atrium"
+          ],
+          "severity": "severe",
+          "assertion": "present",
+          "quantity": [
+            5.4,
+            "mmHg/(L/min)"
+          ],
+          "condition": "Rest to peak (abnormal > 2)"
+        },
+        {
+          "id": "rhc_mpap_co_slope",
+          "concept": "mpap_cardiac_output_slope",
+          "anatomy": [
+            "pulmonary_arteries"
+          ],
+          "severity": "moderate",
+          "assertion": "present",
+          "quantity": [
+            7.5,
+            "mmHg/(L/min)"
+          ],
+          "condition": "Rest to peak (abnormal > 3)"
+        }
+      ]
+    }
+  ],
+  "clinicalQuestions": [
+    {
+      "id": "q_dyspnea",
+      "question": "What is causing her exertional dyspnea?",
+      "anatomy": [
+        "heart",
+        "lung_left",
+        "lung_right"
+      ],
+      "priority": "high",
+      "status": {
+        "T0": "not_applicable",
+        "T1": "unresolved",
+        "T2": "partially_resolved",
+        "T3": "partially_resolved",
+        "T4": "characterized",
+        "T5": "characterized"
+      },
+      "evidence": {
+        "T1": [
+          "exam_lung_v1",
+          "lab_ntprobnp_v1",
+          "cxr_no_edema",
+          "cxr_cardiomegaly",
+          "ecg_v1"
+        ],
+        "T2": [
+          "echo_lvef",
+          "echo_lvh",
+          "echo_la",
+          "echo_diastolic",
+          "ct_lad_plaque"
+        ],
+        "T3": [
+          "echo_lvef",
+          "stress_ee_peak",
+          "stress_tr_peak",
+          "stress_no_wma"
+        ],
+        "T4": [
+          "rhc_pcwp_rest",
+          "rhc_pcwp_peak",
+          "rhc_pcwp_co_slope"
+        ]
+      },
+      "suggested": {
+        "T1": [
+          [
+            "Transthoracic echocardiography",
+            "Exertional dyspnea, LVH on ECG; NT-proBNP 168 is unreliable with BMI 35"
+          ]
+        ],
+        "T2": [
+          [
+            "Diastolic (exercise) stress echocardiography",
+            "H2FPEF 5 / HFA-PEFF 4: intermediate probability; resting LA pressure normal"
+          ]
+        ],
+        "T3": [
+          [
+            "Invasive exercise hemodynamics (RHC)",
+            "Peak E/e' 17.1 abnormal but TR 3.4 m/s borderline and obesity confounds symptoms"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q_lv",
+      "question": "What are LV structure and systolic function?",
+      "anatomy": [
+        "heart.left_ventricle"
+      ],
+      "priority": "high",
+      "status": {
+        "T0": "not_applicable",
+        "T1": "unresolved",
+        "T2": "characterized",
+        "T3": "characterized",
+        "T4": "characterized",
+        "T5": "characterized"
+      },
+      "evidence": {
+        "T1": [
+          "ecg_v1",
+          "cxr_cardiomegaly"
+        ],
+        "T2": [
+          "echo_lvef",
+          "echo_lvh",
+          "echo_gls",
+          "ct_lvh"
+        ]
+      }
+    },
+    {
+      "id": "q_cad",
+      "question": "Is obstructive coronary disease contributing?",
+      "anatomy": [
+        "coronary_arteries"
+      ],
+      "priority": "high",
+      "status": {
+        "T0": "not_applicable",
+        "T1": "unresolved",
+        "T2": "characterized",
+        "T3": "characterized",
+        "T4": "characterized",
+        "T5": "characterized"
+      },
+      "evidence": {
+        "T2": [
+          "ct_cac",
+          "ct_lad_plaque"
+        ],
+        "T3": [
+          "ct_cac",
+          "ct_lad_plaque",
+          "stress_no_wma"
+        ]
+      },
+      "suggested": {
+        "T1": [
+          [
+            "Coronary CTA",
+            "Exertional dyspnea may be an anginal equivalent in a woman with diabetes and hypertension"
+          ]
+        ],
+        "T2": [
+          [
+            "Intensify statin (atorvastatin 40 mg)",
+            "Non-obstructive CAD (CAD-RADS 2) with diabetes; LDL 92"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q_filling",
+      "question": "Are LV filling pressures elevated at rest or with exercise?",
+      "anatomy": [
+        "heart.left_ventricle",
+        "heart.left_atrium"
+      ],
+      "priority": "high",
+      "status": {
+        "T0": "not_applicable",
+        "T1": "unresolved",
+        "T2": "partially_resolved",
+        "T3": "partially_resolved",
+        "T4": "characterized",
+        "T5": "characterized"
+      },
+      "evidence": {
+        "T2": [
+          "echo_diastolic",
+          "echo_la"
+        ],
+        "T3": [
+          "echo_diastolic",
+          "stress_ee_rest",
+          "stress_ee_peak"
+        ],
+        "T4": [
+          "rhc_pcwp_rest",
+          "rhc_pcwp_peak",
+          "rhc_pcwp_co_slope"
+        ]
+      }
+    },
+    {
+      "id": "q_ph",
+      "question": "Is there pulmonary hypertension or pulmonary vascular disease?",
+      "anatomy": [
+        "pulmonary_arteries",
+        "heart.right_ventricle"
+      ],
+      "priority": "medium",
+      "status": {
+        "T0": "not_applicable",
+        "T1": "not_applicable",
+        "T2": "partially_resolved",
+        "T3": "partially_resolved",
+        "T4": "characterized",
+        "T5": "characterized"
+      },
+      "evidence": {
+        "T2": [
+          "echo_tr",
+          "echo_rv",
+          "ct_pa"
+        ],
+        "T3": [
+          "echo_tr",
+          "stress_tr_peak"
+        ],
+        "T4": [
+          "rhc_mpap_rest",
+          "rhc_pvr",
+          "rhc_mpap_peak",
+          "rhc_mpap_co_slope"
+        ]
+      }
+    },
+    {
+      "id": "q_volume",
+      "question": "Is she congested at rest (is a loop diuretic needed)?",
+      "anatomy": [
+        "lower_extremities",
+        "lung_left",
+        "lung_right"
+      ],
+      "priority": "medium",
+      "status": {
+        "T0": "not_applicable",
+        "T1": "unresolved",
+        "T2": "characterized",
+        "T3": "characterized",
+        "T4": "characterized",
+        "T5": "characterized"
+      },
+      "evidence": {
+        "T1": [
+          "exam_edema_v1",
+          "exam_jvp_v1",
+          "cxr_no_edema",
+          "cxr_no_effusion"
+        ],
+        "T2": [
+          "echo_ivc",
+          "cxr_no_edema",
+          "ct_no_effusion"
+        ],
+        "T4": [
+          "rhc_ra_rest",
+          "rhc_pcwp_rest",
+          "echo_ivc"
+        ],
+        "T5": [
+          "exam_edema_v3",
+          "vital_weight_v3"
+        ]
+      }
+    },
+    {
+      "id": "q_treatment",
+      "question": "Which therapies target her HFpEF phenotype?",
+      "anatomy": [
+        "heart"
+      ],
+      "priority": "high",
+      "status": {
+        "T0": "not_applicable",
+        "T1": "not_applicable",
+        "T2": "not_applicable",
+        "T3": "not_applicable",
+        "T4": "partially_resolved",
+        "T5": "characterized"
+      },
+      "evidence": {
+        "T4": [
+          "rx_empagliflozin",
+          "rx_sema025",
+          "rhc_pcwp_peak"
+        ],
+        "T5": [
+          "rx_empagliflozin",
+          "rx_sema05",
+          "rx_spironolactone",
+          "vital_weight_v3",
+          "lab_ntprobnp_v3",
+          "exam_nyha_v3"
+        ]
+      },
+      "suggested": {
+        "T4": [
+          [
+            "SGLT2 inhibitor",
+            "HFpEF (EMPEROR-Preserved, DELIVER); also T2DM with albuminuria"
+          ],
+          [
+            "GLP-1 receptor agonist (semaglutide)",
+            "Obesity-phenotype HFpEF with T2DM (STEP-HFpEF DM)"
+          ],
+          [
+            "Supervised exercise training",
+            "Improves exercise capacity in HFpEF"
+          ]
+        ],
+        "T5": [
+          [
+            "Mineralocorticoid receptor antagonist (spironolactone)",
+            "TOPCAT (Americas); K 4.4, eGFR 59"
+          ],
+          [
+            "BMP at 1 and 4 weeks",
+            "MRA started"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q_liver",
+      "question": "Incidental hepatic steatosis: what follow-up?",
+      "anatomy": [
+        "liver"
+      ],
+      "priority": "low",
+      "status": {
+        "T0": "not_applicable",
+        "T1": "not_applicable",
+        "T2": "partially_resolved",
+        "T3": "partially_resolved",
+        "T4": "partially_resolved",
+        "T5": "characterized"
+      },
+      "evidence": {
+        "T2": [
+          "ct_steatosis",
+          "lab_alt_annual",
+          "lab_ast_annual"
+        ],
+        "T5": [
+          "ct_steatosis",
+          "lab_alt_v3",
+          "lab_ast_v3",
+          "vital_weight_v3"
+        ]
+      },
+      "suggested": {
+        "T2": [
+          [
+            "Calculate FIB-4",
+            "Steatosis on CT; ALT 48, AST 36"
+          ]
+        ]
+      }
+    }
+  ],
+  "codeAudit": {
+    "unverified": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "414916001",
+        "display": "Obesity",
+        "verified": false
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "78275009",
+        "display": "Obstructive sleep apnea syndrome",
+        "verified": false
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "60845006",
+        "display": "Dyspnea on exertion",
+        "verified": false
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "197321007",
+        "display": "Steatosis of liver",
+        "verified": false
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "446221000",
+        "display": "Heart failure with normal ejection fraction",
+        "verified": false
+      },
+      {
+        "system": "http://radlex.org",
+        "code": null,
+        "display": "cardiomegaly (RID lookup pending)",
+        "verified": false
+      },
+      {
+        "system": "http://radlex.org",
+        "code": null,
+        "display": "consolidation (RID lookup pending)",
+        "verified": false
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "55827005",
+        "display": "Left ventricular hypertrophy",
+        "verified": false
+      },
+      {
+        "system": "http://patient4d.example.org/CodeSystem/p4d",
+        "code": "lv_gls",
+        "display": "LV global longitudinal strain",
+        "verified": false
+      },
+      {
+        "system": "http://patient4d.example.org/CodeSystem/p4d",
+        "code": "lavi",
+        "display": "Left atrial volume index (map to LOINC/DICOM CID 12200)",
+        "verified": false
+      },
+      {
+        "system": "http://patient4d.example.org/CodeSystem/p4d",
+        "code": "lv_diastolic_dysfunction",
+        "display": "LV diastolic dysfunction",
+        "verified": false
+      },
+      {
+        "system": "http://patient4d.example.org/CodeSystem/p4d",
+        "code": "tr_vmax",
+        "display": "Tricuspid regurgitation peak velocity",
+        "verified": false
+      },
+      {
+        "system": "http://patient4d.example.org/CodeSystem/p4d",
+        "code": "rv_dysfunction",
+        "display": "RV systolic dysfunction",
+        "verified": false
+      },
+      {
+        "system": "http://patient4d.example.org/CodeSystem/p4d",
+        "code": "ivc_plethoric",
+        "display": "Plethoric IVC",
+        "verified": false
+      },
+      {
+        "system": "http://patient4d.example.org/CodeSystem/p4d",
+        "code": "cac_agatston",
+        "display": "Coronary artery calcium score (Agatston) - map to LOINC",
+        "verified": false
+      },
+      {
+        "system": "http://patient4d.example.org/CodeSystem/p4d",
+        "code": "cad_rads_2",
+        "display": "CAD-RADS 2 (mild stenosis 25-49%)",
+        "verified": false
+      },
+      {
+        "system": "http://patient4d.example.org/CodeSystem/p4d",
+        "code": "la_enlargement",
+        "display": "Left atrial enlargement",
+        "verified": false
+      },
+      {
+        "system": "http://patient4d.example.org/CodeSystem/p4d",
+        "code": "mpa_diameter",
+        "display": "Main pulmonary artery diameter",
+        "verified": false
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "433236007",
+        "display": "Transthoracic echocardiography",
+        "verified": false
+      },
+      {
+        "system": "http://loinc.org",
+        "code": null,
+        "display": "CT angiography heart/coronary arteries W contrast IV (LOINC lookup pending)",
+        "verified": false
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "102572006",
+        "display": "Edema of lower extremity",
+        "verified": false
+      },
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "1545653",
+        "display": "empagliflozin",
+        "verified": false
+      },
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "1991302",
+        "display": "semaglutide",
+        "verified": false
+      },
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": null,
+        "display": "iohexol 350 mgI/mL",
+        "verified": false
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": null,
+        "display": "Diastolic stress echocardiography",
+        "verified": false
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "40403005",
+        "display": "Right heart cardiac catheterization",
+        "verified": false
+      },
+      {
+        "system": "http://loinc.org",
+        "code": "51990-0",
+        "display": "Basic metabolic panel - Blood",
+        "verified": false
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": null,
+        "display": "Supervised exercise training",
+        "verified": false
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": null,
+        "display": "Diastolic stress echocardiography, supine bicycle (code lookup pending)",
+        "verified": false
+      },
+      {
+        "system": "http://patient4d.example.org/CodeSystem/p4d",
+        "code": "stress_peak_workload",
+        "display": "Peak exercise workload",
+        "verified": false
+      },
+      {
+        "system": "http://patient4d.example.org/CodeSystem/p4d",
+        "code": "avg_e_over_e_prime",
+        "display": "Average mitral E/e' ratio",
+        "verified": false
+      },
+      {
+        "system": "http://patient4d.example.org/CodeSystem/p4d",
+        "code": "inducible_wma",
+        "display": "Inducible regional wall-motion abnormality",
+        "verified": false
+      },
+      {
+        "system": "http://patient4d.example.org/CodeSystem/p4d",
+        "code": "ra_mean",
+        "display": "Right atrial mean pressure",
+        "verified": false
+      },
+      {
+        "system": "http://patient4d.example.org/CodeSystem/p4d",
+        "code": "mpap",
+        "display": "Mean pulmonary artery pressure",
+        "verified": false
+      },
+      {
+        "system": "http://patient4d.example.org/CodeSystem/p4d",
+        "code": "pcwp",
+        "display": "Pulmonary capillary wedge pressure",
+        "verified": false
+      },
+      {
+        "system": "http://patient4d.example.org/CodeSystem/p4d",
+        "code": "cardiac_output",
+        "display": "Cardiac output",
+        "verified": false
+      },
+      {
+        "system": "http://patient4d.example.org/CodeSystem/p4d",
+        "code": "pvr",
+        "display": "Pulmonary vascular resistance",
+        "verified": false
+      },
+      {
+        "system": "http://patient4d.example.org/CodeSystem/p4d",
+        "code": "pcwp_co_slope",
+        "display": "PCWP/cardiac output slope",
+        "verified": false
+      },
+      {
+        "system": "http://patient4d.example.org/CodeSystem/p4d",
+        "code": "mpap_co_slope",
+        "display": "mPAP/cardiac output slope",
+        "verified": false
+      }
+    ],
+    "note": "verified=False entries drafted from memory or RadLex RID pending; confirm before release."
+  }
+}
