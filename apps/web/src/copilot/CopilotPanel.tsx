@@ -4,6 +4,7 @@ import type { AgentClaim, AgentResponse, FhirSource, VisualCommand } from '@pati
 import { useWorkspace } from '../state/workspaceStore';
 import { suggestionChips } from './followUps';
 import { citedStudies, commandLabel, labelContext } from './viewActions';
+import { RolePicker } from './RolePicker';
 import { SuggestedQuestions } from './SuggestedQuestions';
 
 export interface CopilotMessage {
@@ -171,6 +172,7 @@ export function CopilotPanel({ messages, currentVersion, asking, disabled, sugge
         {messages.length === 0 && (
           <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>Ask about this patient. Answers cite the record and separate what is established from what is plausible.</Typography>
         )}
+        <RolePicker />
         <SuggestedQuestions collapsed={messages.length > 0} />
         <Stack spacing={1.25}>
           {messages.map((message) => (

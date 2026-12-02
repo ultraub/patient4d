@@ -13,6 +13,7 @@ import type {
 import stateIndex from '@fixtures/patient-states/index.json';
 import agentIndex from '@fixtures/agent-responses/index.json';
 import { DataError, type DataSource, type DemoStep } from './DataSource';
+import { ROLE_LEAD } from '../copilot/roles';
 
 const stateFiles = import.meta.glob<PatientState>('@fixtures/patient-states/stage-*.json', { eager: true, import: 'default' });
 const agentFiles = import.meta.glob<AgentResponse>('@fixtures/agent-responses/stage-*.json', { eager: true, import: 'default' });
@@ -109,7 +110,9 @@ export class FixtureDataSource implements DataSource {
     const questions: Omit<SuggestedQuestion, 'id'>[] = [];
     const latest = [...state.imagingStudies].sort((a, b) => b.availableAt.localeCompare(a.availableAt))[0];
     if (latest) {
-      questions.push({ question: `What does the ${latest.description.toLowerCase()} change, and what does it leave open?`, rationale: `${latest.description} is the most recent study in the record.`, priority: 'high', category: 'imaging', evidenceIds: (latest.evidenceIds ?? []).slice(0, 3) });
+      const study = latest.description.toLowerCase();
+      const text = request.role ? ROLE_LEAD[request.role](study) : `What does the ${study} change, and what does it leave open?`;
+      questions.push({ question: text, rationale: `${latest.description} is the most recent study in the record.`, priority: 'high', category: 'imaging', evidenceIds: (latest.evidenceIds ?? []).slice(0, 3) });
     }
     const rank: Record<string, number> = { high: 0, medium: 1, low: 2 };
     state.clinicalQuestions
@@ -133,6 +136,7 @@ export class FixtureDataSource implements DataSource {
       asOf: state.asOf,
       generatedAt: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
       mode: 'mock',
+      ...(request.role ? { role: request.role } : {}),
       questions: questions.slice(0, 10).map((q, i) => ({ id: `sq-${i + 1}`, ...q })) as AgentSuggestions['questions'],
     };
   }

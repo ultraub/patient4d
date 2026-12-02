@@ -69,9 +69,9 @@ class MockAgent:
             "followUpQuestions": follow_ups,
         }
 
-    async def suggest(self, state: dict[str, Any]) -> dict[str, Any]:
+    async def suggest(self, state: dict[str, Any], role: str | None = None) -> dict[str, Any]:
         """Scripted suggested questions (AgentSuggestions)."""
-        return mock_suggestions(state)
+        return mock_suggestions(state, role)
 
     # ---- answer templates -------------------------------------------------
     def _hypoxemia(self, state: dict[str, Any], tools: ToolContext) -> tuple[str, list[dict[str, Any]]]:

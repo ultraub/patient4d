@@ -35,6 +35,8 @@ from dotenv import load_dotenv
 from p4d.agent.fhir_reader import READ_FHIR_SOURCE_TOOL, FhirReader
 from p4d.agent.progress import step_label
 from p4d.agent.prompts import SUBMIT_ANSWER_TOOL, SYSTEM_PROMPT
+from p4d.agent.roles import answer_focus, suggest_focus
+from p4d.agent.roles import known as known_role
 from p4d.agent.suggestions import SUBMIT_SUGGESTIONS_TOOL, SUGGEST_INSTRUCTIONS
 from p4d.agent.suggestions import build as build_suggestions
 from p4d.agent.tools import TOOLS, ToolContext, tool_definitions
@@ -83,6 +85,8 @@ def _messages(request: dict[str, Any], state: dict[str, Any]) -> list[dict[str, 
         else:
             messages.append({"role": role, "content": turn["text"]})
     context = []
+    if focus := answer_focus(request.get("role")):
+        context.append(focus)
     if request.get("selectedAnatomyId"):
         context.append(f"The clinician has selected anatomy `{request['selectedAnatomyId']}`.")
     context.append(f"Timepoint: {state['asOf']}" + (" (historical view)." if state.get("isHistorical") else "."))
@@ -118,7 +122,7 @@ class LLMAgent:
             self.tools.append(READ_FHIR_SOURCE_TOOL)
         self.tools.append(SUBMIT_ANSWER_TOOL)
         self.last_latency_s: float | None = None
-        self._suggestion_cache: dict[tuple[str, int, str], dict[str, Any]] = {}
+        self._suggestion_cache: dict[tuple[str, int, str, str], dict[str, Any]] = {}
 
     def _get_client(self) -> Any:
         if self._client is None:
@@ -127,17 +131,19 @@ class LLMAgent:
             self._client = default_client(timeout=self.timeout, max_retries=1)
         return self._client
 
-    async def suggest(self, state: dict[str, Any]) -> dict[str, Any]:
-        """Suggested questions for the clinician at this timepoint (AgentSuggestions). One model call,
-        cached per state version and timepoint so reopening the panel costs nothing."""
-        key = (state["patientId"], state["version"], state["asOf"])
+    async def suggest(self, state: dict[str, Any], role: str | None = None) -> dict[str, Any]:
+        """Suggested questions for the clinician at this timepoint (AgentSuggestions), tailored to their role
+        when given. One model call, cached per state version, timepoint and role so reopening the panel
+        costs nothing."""
+        role = known_role(role)
+        key = (state["patientId"], state["version"], state["asOf"], role or "")
         if key in self._suggestion_cache:
             return self._suggestion_cache[key]
         started = time.monotonic()
         messages: list[dict[str, Any]] = [
             {"role": "user", "content": f"<patient_state>\n{_state_for_prompt(state)}\n</patient_state>"},
             {"role": "assistant", "content": "I have the patient state for this timepoint."},
-            {"role": "user", "content": f"Timepoint: {state['asOf']}.\n\n{SUGGEST_INSTRUCTIONS}"},
+            {"role": "user", "content": f"Timepoint: {state['asOf']}.\n\n{SUGGEST_INSTRUCTIONS}{suggest_focus(role)}"},
         ]
         questions = None
         for _ in range(2):  # one nudge if the model answers in text
@@ -152,7 +158,7 @@ class LLMAgent:
             raise P4DError("agent_unavailable", "The model did not return suggestions")
         self.last_latency_s = round(time.monotonic() - started, 2)
         log.info("llm suggestions in %.2fs (model %s)", self.last_latency_s, self.model)
-        payload = build_suggestions(state, self.mode, questions)
+        payload = build_suggestions(state, self.mode, questions, role)
         self._suggestion_cache[key] = payload
         return payload
 

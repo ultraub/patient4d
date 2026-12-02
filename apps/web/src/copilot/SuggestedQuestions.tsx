@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { Alert, Box, Button, Chip, CircularProgress, Collapse, Link, Paper, Stack, Tooltip, Typography } from '@mui/material';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import type { AgentSuggestions, SuggestedQuestion } from '@patient4d/contracts';
+import type { AgentSuggestions, ClinicianRole, SuggestedQuestion } from '@patient4d/contracts';
 import { getDataSource } from '../data';
 import { useWorkspace } from '../state/workspaceStore';
+import { roleLabel } from './roles';
 
 /** What kind of concern a question is: the tag label, and what it means (shown on hover). */
 const CATEGORY: Record<SuggestedQuestion['category'], { label: string; meaning: string }> = {
@@ -45,21 +46,21 @@ type Load = { status: 'idle' | 'loading' } | { status: 'error'; message: string 
  * the record changes (a study is introduced) or the timepoint moves; ignores
  * answers that arrive after the view has moved on.
  */
-export function useSuggestedQuestions(patientId: string | undefined, version: number, timepoint: string | null) {
+export function useSuggestedQuestions(patientId: string | undefined, version: number, timepoint: string | null, role: ClinicianRole | null = null) {
   const [load, setLoad] = useState<Load>({ status: 'idle' });
   const [attempt, setAttempt] = useState(0);
   const latest = useRef(0);
   useEffect(() => {
-    if (!patientId || version < 1) return;
+    if (!patientId || version < 1 || !role) return;
     const id = ++latest.current;
     setLoad({ status: 'loading' });
     getDataSource()
-      .suggest({ patientId, patientStateVersion: version, ...(timepoint ? { selectedTimepoint: timepoint } : {}) })
+      .suggest({ patientId, patientStateVersion: version, ...(timepoint ? { selectedTimepoint: timepoint } : {}), role })
       .then((data) => { if (id === latest.current) setLoad({ status: 'ready', data }); })
       .catch((error: unknown) => {
         if (id === latest.current) setLoad({ status: 'error', message: error instanceof Error ? error.message : String(error) });
       });
-  }, [patientId, version, timepoint, attempt]);
+  }, [patientId, version, timepoint, role, attempt]);
   return { load, retry: () => setAttempt((n) => n + 1) };
 }
 
@@ -86,6 +87,7 @@ export function SuggestedQuestionsCard({ load, disabled, collapsed = false, onAs
         <Typography variant="overline" sx={{ flex: 1, lineHeight: 1.6 }}>
           Questions to consider{data ? ` (${data.questions.length})` : ''}
         </Typography>
+        {data?.role && <Chip size="small" variant="outlined" color="primary" label={`For: ${roleLabel(data.role)}`} />}
         {data?.mode === 'mock' && <Chip size="small" color="warning" variant="outlined" label="Scripted, not an AI model" />}
         <Button size="small" onClick={() => setOpen((o) => !o)} endIcon={open ? <ExpandLessIcon /> : <ExpandMoreIcon />} aria-label={open ? 'hide suggested questions' : 'show suggested questions'}>
           {open ? 'Hide' : 'Show'}
@@ -146,7 +148,9 @@ export function SuggestedQuestions({ collapsed }: { collapsed: boolean }) {
   const asking = useWorkspace((s) => s.asking);
   const ask = useWorkspace((s) => s.ask);
   const openEvidence = useWorkspace((s) => s.openEvidence);
-  const { load, retry } = useSuggestedQuestions(patientId, version, timepoint);
+  const role = useWorkspace((s) => s.role);
+  const { load, retry } = useSuggestedQuestions(patientId, version, timepoint, role);
+  if (!role) return null;
   return (
     <SuggestedQuestionsCard load={load} disabled={asking} collapsed={collapsed} onAsk={(q) => void ask(q)} onEvidenceSelect={openEvidence} onRetry={retry} />
   );

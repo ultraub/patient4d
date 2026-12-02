@@ -331,14 +331,15 @@ def create_app(
                            {"currentVersion": current, "requestVersion": request["patientStateVersion"]})
         state = await services.state(patient_id, _timepoint(request.get("selectedTimepoint"), "selectedTimepoint"))
         warnings: list[str] = []
+        role = {"role": request["role"]} if request.get("role") else {}
         try:
             if services.agent is None or not hasattr(services.agent, "suggest"):
                 raise P4DError("agent_unavailable", "No agent with suggestions is configured")
-            result = await services.agent.suggest(state)
+            result = await services.agent.suggest(state, **role)
         except P4DError as exc:
             if exc.code != "agent_unavailable" or os.getenv("P4D_AGENT_FALLBACK_TO_MOCK", "true").lower() != "true":
                 raise
-            result = await services.fallback_agent.suggest(state)
+            result = await services.fallback_agent.suggest(state, **role)
             warnings.append(f"Reasoning service unavailable ({exc.message}). These are scripted suggestions.")
         result = validate_suggestions(result, state)
         if warnings:
