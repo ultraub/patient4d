@@ -69,4 +69,15 @@ describe('FixtureDataSource: suggested questions', () => {
     expect(second.questions[0]?.category).toBe('imaging');
     expect(second.questions.length).toBeLessThanOrEqual(10);
   });
+
+  it('frames the lead question for the clinician role and says which role it is for', async () => {
+    const data = new FixtureDataSource();
+    await data.release(PATIENT, (await data.getSteps(PATIENT))[0]);
+    const ed = await data.suggest({ patientId: PATIENT, patientStateVersion: 2, role: 'emergency' });
+    expect(contractErrors('AgentSuggestions', ed)).toEqual([]);
+    expect(ed.role).toBe('emergency');
+    expect(ed.questions[0]?.question).toBe('What here is most urgent, and what diagnosis must not be missed?');
+    const none = await data.suggest({ patientId: PATIENT, patientStateVersion: 2 });
+    expect(none.role).toBeUndefined();
+  });
 });

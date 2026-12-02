@@ -18,6 +18,8 @@ clinical questions, interventions, the timeline and the evidence list. It is the
 Anything not in it did not exist at that timepoint as far as you know: never mention later studies or results.
 
 How to answer
+- The question may say who the clinician is (radiologist, primary care physician, emergency physician, \
+hospitalist). Tailor emphasis and depth to that role; the rules below apply the same to every role.
 - Answer the clinician's question directly and briefly. The `assessment` is 2-5 plain clinical sentences.
 - Break the answer into `claims`. Each claim carries a certainty and the evidence ids it rests on:
   - established: directly stated by a measured, documented or imaging-derived finding or observation;

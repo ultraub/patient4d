@@ -1467,8 +1467,16 @@
         },
         "selectedTimepoint": {
           "$ref": "#/$defs/Timestamp"
+        },
+        "role": {
+          "$ref": "#/$defs/ClinicianRole"
         }
       }
+    },
+    "ClinicianRole": {
+      "description": "Who is using the copilot, chosen once in the copilot. Tailors suggested questions and answer framing; never changes the rules.",
+      "type": "string",
+      "enum": ["radiologist", "primary_care", "emergency", "hospitalist"]
     },
     "SuggestedQuestion": {
       "description": "A question the agent suggests the clinician consider, grounded in the record. A prompt for the clinician, not a finding and not an order.",
@@ -1529,6 +1537,10 @@
           "description": "mock = scripted, not an LLM. The UI shows this.",
           "type": "string",
           "enum": ["mock", "llm"]
+        },
+        "role": {
+          "description": "The role these suggestions were tailored to, when one was given.",
+          "$ref": "#/$defs/ClinicianRole"
         },
         "questions": {
           "type": "array",
@@ -1675,6 +1687,9 @@
             "$ref": "#/$defs/ConversationTurn"
           },
           "maxItems": 40
+        },
+        "role": {
+          "$ref": "#/$defs/ClinicianRole"
         }
       }
     },
