@@ -244,3 +244,11 @@ def test_llm_mode_without_the_sdk_fails_with_a_clear_message():
     result = _run_without_llm_sdk("import p4d.app", "llm")
     assert result.returncode != 0
     assert "P4D_AGENT_MODE=llm needs the LLM agent's dependencies" in result.stderr
+
+
+def test_role_frames_the_question_and_unknown_roles_are_ignored():
+    from p4d.agent.llm_agent import _messages
+    state = load(STAGE5)
+    framed = _messages(request(state, role="primary_care"), state)[-1]["content"]
+    assert "primary care physician" in framed and framed.rstrip().endswith("despite diuresis?")
+    assert "The clinician is" not in _messages(request(state, role="surgeon"), state)[-1]["content"]

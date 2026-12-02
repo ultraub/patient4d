@@ -77,6 +77,13 @@ export type VisualCommand = {
   timepoint?: Timestamp;
   comparisonTimepoint?: Timestamp;
 };
+/**
+ * Who is using the copilot, chosen once in the copilot. Tailors suggested questions and answer framing; never changes the rules.
+ *
+ * This interface was referenced by `Patient4DContractsRoot`'s JSON-Schema
+ * via the `definition` "ClinicianRole".
+ */
+export type ClinicianRole = 'radiologist' | 'primary_care' | 'emergency' | 'hospitalist';
 
 /**
  * Single source of truth for every payload exchanged between Patient4D modules. TypeScript types are GENERATED from this file (npm run contracts:generate); Python validates against it directly. Change procedure: CONTRIBUTING.md, Contract changes.
@@ -734,6 +741,7 @@ export interface SuggestionRequest {
   patientId: string;
   patientStateVersion: number;
   selectedTimepoint?: Timestamp;
+  role?: ClinicianRole;
 }
 /**
  * A question the agent suggests the clinician consider, grounded in the record. A prompt for the clinician, not a finding and not an order.
@@ -771,6 +779,10 @@ export interface AgentSuggestions {
    * mock = scripted, not an LLM. The UI shows this.
    */
   mode: 'mock' | 'llm';
+  /**
+   * Who is using the copilot, chosen once in the copilot. Tailors suggested questions and answer framing; never changes the rules.
+   */
+  role?: 'radiologist' | 'primary_care' | 'emergency' | 'hospitalist';
   /**
    * Every concern the agent finds, ordered by priority (highest first); there is no target count. The ceiling only guards the panel.
    *
@@ -859,6 +871,7 @@ export interface AgentRequest {
    * @maxItems 40
    */
   conversation?: ConversationTurn[];
+  role?: ClinicianRole;
 }
 /**
  * Who and what the workspace is showing. Produced by the EHR adapter (fixture or WintEHR launch).

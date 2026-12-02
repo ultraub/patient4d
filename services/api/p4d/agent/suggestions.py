@@ -15,6 +15,8 @@ from datetime import UTC, datetime
 from typing import Any
 
 from p4d import contracts
+from p4d.agent.roles import ROLES
+from p4d.agent.roles import known as known_role
 from p4d.errors import P4DError
 
 # No target count: the model lists each genuine concern. The ceiling only guards the panel against a runaway list.
@@ -92,9 +94,10 @@ def _now() -> str:
     return datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
-def build(state: dict[str, Any], mode: str, questions: list[dict[str, Any]]) -> dict[str, Any]:
+def build(state: dict[str, Any], mode: str, questions: list[dict[str, Any]], role: str | None = None) -> dict[str, Any]:
     """An AgentSuggestions payload, before the guard."""
     return {
+        **({"role": role} if known_role(role) else {}),
         "patientId": state["patientId"],
         "patientStateVersion": state["version"],
         "asOf": state["asOf"],
@@ -144,13 +147,17 @@ def validate_suggestions(payload: dict[str, Any], state: dict[str, Any]) -> dict
         raise P4DError("agent_unavailable", f"Agent produced invalid suggestions: {exc}") from exc
 
 
-def mock_suggestions(state: dict[str, Any]) -> dict[str, Any]:
-    """Scripted stand-in: the latest study, then every open clinical question. Not an LLM."""
+def mock_suggestions(state: dict[str, Any], role: str | None = None) -> dict[str, Any]:
+    """Scripted stand-in: the latest study (framed for the role, when given), then every open clinical
+    question. Not an LLM."""
+    role = known_role(role)
     questions: list[dict[str, Any]] = []
     if state["imagingStudies"]:
         study = max(state["imagingStudies"], key=lambda s: s["availableAt"])
         ids = list(study.get("evidenceIds", []))[:3]
-        questions.append({"question": f"What does the {study['description'].lower()} change, and what does it leave open?",
+        text = (ROLES[role]["lead"].format(study=study["description"].lower()) if role
+                else f"What does the {study['description'].lower()} change, and what does it leave open?")
+        questions.append({"question": text,
                           "rationale": f"{study['description']} is the most recent study in the record.",
                           "priority": "high", "category": "imaging", "evidenceIds": ids})
     open_questions = [q for q in state["clinicalQuestions"] if q["status"] in ("unresolved", "partially_resolved")]
@@ -164,4 +171,4 @@ def mock_suggestions(state: dict[str, Any]) -> dict[str, Any]:
             "category": "missing_information" if missing else "treatment",
             "evidenceIds": q.get("evidenceIds", [])[:3],
         })
-    return build(state, "mock", questions[:MAX_SUGGESTIONS])
+    return build(state, "mock", questions[:MAX_SUGGESTIONS], role)

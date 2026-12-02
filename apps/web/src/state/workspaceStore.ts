@@ -1,5 +1,6 @@
 import { create } from 'zustand';
-import type { AgentResponse, ClinicalEvent, PatientContext, PatientState, VisualLayer } from '@patient4d/contracts';
+import type { AgentResponse, ClinicalEvent, ClinicianRole, PatientContext, PatientState, VisualLayer } from '@patient4d/contracts';
+import { loadRole, saveRole } from '../copilot/roles';
 import { DataError, getDataSource, type DemoStep } from '../data';
 import { initialView, runCommands, type CommandLogEntry, type ViewState } from './visualCommands';
 
@@ -35,7 +36,10 @@ interface WorkspaceState {
   view: ViewState;
   commandLog: CommandLogEntry[];
   messages: ChatMessage[];
+  /** Who is using the copilot (asked once, remembered in this browser). Tailors suggestions and answers. */
+  role: ClinicianRole | null;
 
+  setRole(role: ClinicianRole | null): void;
   init(params: { patient?: string | null; encounter?: string | null }): Promise<void>;
   refresh(): Promise<void>;
   release(step: DemoStep): Promise<void>;
@@ -112,6 +116,12 @@ export const useWorkspace = create<WorkspaceState>((set, get) => {
     view: initialView,
     commandLog: [],
     messages: [],
+    role: loadRole(),
+
+    setRole(role) {
+      saveRole(role);
+      set({ role });
+    },
 
     async init(params) {
       // A new launch context is a new patient: nothing carries over.
@@ -180,6 +190,7 @@ export const useWorkspace = create<WorkspaceState>((set, get) => {
         question,
         ...(view.selectedAnatomyId ? { selectedAnatomyId: view.selectedAnatomyId } : {}),
         ...(view.timepoint ? { selectedTimepoint: view.timepoint } : {}),
+        ...(get().role ? { role: get().role! } : {}),
         conversation: messages.filter((m) => m.role !== 'system').slice(-10).map((m) => ({ role: m.role as 'clinician' | 'agent', text: m.text })),
       };
       // Streaming sources show the answer forming: one pending agent message, updated as events arrive.

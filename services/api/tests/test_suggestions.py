@@ -104,3 +104,28 @@ def test_unavailable_llm_falls_back_to_scripted_suggestions():
 
     body = _ask(TestClient(create_app(agent=DownAgent()))).json()
     assert body["mode"] == "mock" and "scripted" in body["warnings"][0]
+
+
+async def test_suggestions_are_tailored_to_the_role_and_cached_per_role():
+    state = load(STAGE5)
+    client = FakeClient(reply(tool_use("submit_suggestions", {"questions": []})), reply(tool_use("submit_suggestions", {"questions": []})))
+    agent = LLMAgent(client=client)
+    out = validate_suggestions(await agent.suggest(state, role="radiologist"), state)
+    assert out["role"] == "radiologist"
+    assert "The clinician is a radiologist." in client.requests[0]["messages"][-1]["content"]
+    await agent.suggest(state, role="radiologist")
+    await agent.suggest(state, role="emergency")
+    assert len(client.requests) == 2
+    assert "emergency physician" in client.requests[1]["messages"][-1]["content"]
+
+
+def test_unknown_role_is_ignored_and_mock_frames_the_lead_question():
+    state = load(STAGE5)
+    assert "role" not in mock_suggestions(state, role="surgeon")
+    lead = mock_suggestions(state, role="emergency")["questions"][0]["question"]
+    assert lead == "What here is most urgent, and what diagnosis must not be missed?"
+
+
+def test_endpoint_passes_the_role(client):
+    assert _ask(client, role="primary_care").json()["role"] == "primary_care"
+    assert _ask(client, role="surgeon").status_code == 422
