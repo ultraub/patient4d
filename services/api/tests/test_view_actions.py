@@ -108,3 +108,16 @@ def test_mistyped_ids_are_tool_errors_with_a_hint():
     with pytest.raises(ValueError, match="unknown anatomy"):
         tools.call("highlight_anatomy", {"anatomy_ids": ["left_lung"]})
     assert tools.suggested_actions == [] and tools.visual_commands == []
+
+
+def test_open_evidence_is_never_first_because_it_opens_a_modal():
+    """The first action runs automatically; a modal evidence dialog there blocked every other button."""
+    state = load(STAGE4)
+    commands = [
+        {"id": "a", "action": "open_evidence", "evidenceIds": ["note-ed-1"]},
+        {"id": "b", "action": "set_layer", "layer": "uncertainty"},
+        {"id": "c", "action": "focus_anatomy", "anatomyIds": ["heart.left_ventricle"]},
+    ]
+    out = derive_view_actions(commands, [], state)
+    assert [c["action"] for c in out] == ["set_layer", "focus_anatomy", "open_evidence"]
+    assert [c["id"] for c in out] == ["vc-1", "vc-2", "vc-3"]
