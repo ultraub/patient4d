@@ -12,6 +12,30 @@ teaching EHR.
 > Decision support is for demonstration; this is not a medical device. Never
 > load real patient data: WintEHR is an educational system with demo-grade auth.
 
+## See it
+
+Recorded in the Patient4D tab of a WintEHR chart, on the synthetic patient
+Marcus Delane.
+
+**One patient, three ways to read the anatomy.** Severity, trajectory and
+uncertainty are layers over the same body. Selecting the heart lists what is
+known about it, marked imaging-derived or inferred, and every item opens its
+source in the record.
+
+![Switching the avatar between severity, trajectory and uncertainty, then opening the source of a finding](docs/media/anatomy-layers.gif)
+
+**Imaging in context.** Each study brings its structured findings and source
+images beside the anatomy they concern: chest radiograph, echocardiogram, CT.
+
+![Stepping through the chest radiograph, echocardiogram and CT](docs/media/imaging-studies.gif)
+
+**The copilot.** It asks who is asking, then answers *"Why is this patient
+still hypoxic despite diuresis?"* from the record: each statement is marked
+established or plausible and links to its source, it says what the record
+cannot show, and its suggestions are suggestions only.
+
+![Asking the copilot why the patient is still hypoxic despite diuresis](docs/media/copilot.gif)
+
 ## Purpose
 
 A patient's story is scattered across systems: structured data in the EHR,
