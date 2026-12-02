@@ -48,6 +48,15 @@ class FixtureEHRAdapter:
     async def get_imaging_studies(self, patient_id: str) -> list[Resource]:
         return self._for_patient("ImagingStudy", patient_id)
 
+    async def get_imaging_study_by_uid(self, study_uid: str) -> Resource | None:
+        uid = study_uid.removeprefix("urn:oid:")
+        for r in self._resources:
+            if r["resourceType"] == "ImagingStudy" and any(
+                (i.get("value") or "").removeprefix("urn:oid:") == uid for i in r.get("identifier", [])
+            ):
+                return r
+        return None
+
     async def get_diagnostic_reports(self, patient_id: str) -> list[Resource]:
         return self._for_patient("DiagnosticReport", patient_id)
 

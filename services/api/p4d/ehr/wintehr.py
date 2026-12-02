@@ -98,6 +98,11 @@ class WintEHRAdapter:
     async def get_imaging_studies(self, patient_id: str) -> list[Resource]:
         return await self._search("ImagingStudy", {"patient": patient_id})
 
+    async def get_imaging_study_by_uid(self, study_uid: str) -> Resource | None:
+        uid = study_uid.removeprefix("urn:oid:")
+        found = await self._search("ImagingStudy", {"identifier": f"urn:oid:{uid}"})
+        return found[0] if found else None
+
     async def get_diagnostic_reports(self, patient_id: str) -> list[Resource]:
         return await self._search("DiagnosticReport", {"patient": patient_id})
 

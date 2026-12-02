@@ -152,6 +152,26 @@ export interface DicomImageSet {
        */
       numberOfFrames: number;
     }[];
+    /**
+     * DICOM series number, from the ImagingStudy when it lists this series.
+     */
+    seriesNumber?: number;
+    /**
+     * Series description from the ImagingStudy, when it lists this series.
+     */
+    description?: string;
+    /**
+     * Which layer of a synthetic study this series is: `realism` = AI-generated stills for display only (uncalibrated); `computational` = the phantom images that measurements, segmentations and meshes come from. Absent for a real archive series.
+     */
+    layer?: 'realism' | 'computational';
+    /**
+     * The study's author marked this series as the one to show first.
+     */
+    displayDefault?: boolean;
+    /**
+     * False when the pixels carry no calibrated geometry (measurement tools should be off).
+     */
+    measurementCalibrated?: boolean;
   }[];
 }
 /**

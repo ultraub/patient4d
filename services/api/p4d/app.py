@@ -10,6 +10,7 @@ from __future__ import annotations
 import asyncio
 import inspect
 import json
+import logging
 import os
 from dataclasses import asdict
 from datetime import UTC, datetime
@@ -27,6 +28,7 @@ from p4d.agent.suggestions import validate_suggestions
 from p4d.anatomy import get_registry
 from p4d.clinical_state import ClinicalStateEngine, FhirStateEngine, ReferenceCaseEngine
 from p4d.ehr import EHRAdapter, FixtureEHRAdapter, WintEHRAdapter, WintEHRImageArchive
+from p4d.ehr.wintehr_images import annotate_image_set
 from p4d.errors import P4DError
 from p4d.imaging import FixtureImagingEngine, ImagingEngine
 from p4d.settings import Settings, get_settings
@@ -75,6 +77,8 @@ class Services:
         state["version"] = self.store.version(patient_id)
         return state
 
+
+log = logging.getLogger(__name__)
 
 def _configured_agent(mode: str, ehr: EHRAdapter) -> Agent | None:
     """mock -> MockAgent; llm -> LLMAgent, imported only here so mock mode needs no LLM SDK."""
@@ -223,7 +227,16 @@ def create_app(
 
     @app.get("/api/dicom/studies/{study_uid}")
     async def dicom_image_set(study_uid: str) -> dict[str, Any]:
-        return contracts.validate("DicomImageSet", await _archive().image_set(study_uid))
+        image_set = await _archive().image_set(study_uid)
+        # The ImagingStudy knows what the archive does not: descriptions, and for
+        # synthetic studies which series are AI stills for display and which are
+        # the calibrated phantom. Images still show if that lookup fails.
+        try:
+            study = await services.ehr.get_imaging_study_by_uid(image_set["studyInstanceUid"])
+        except P4DError as exc:
+            log.warning("ImagingStudy lookup for %s failed: %s", study_uid, exc.message)
+            study = None
+        return contracts.validate("DicomImageSet", annotate_image_set(image_set, study))
 
     @app.get("/api/dicom/studies/{study_uid}/series/{series_uid}/instances/{sop_uid}/image")
     async def dicom_image(

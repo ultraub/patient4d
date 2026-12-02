@@ -93,3 +93,56 @@ def test_routes_say_when_no_archive_is_connected(client):
     response = client.get(f"/api/dicom/studies/{STUDY}")
     assert response.status_code == 502
     assert response.json()["error"]["code"] == "ehr_unavailable"
+
+
+# ---- Series labels from the ImagingStudy ----------------------------------------
+
+from p4d.ehr.wintehr_images import annotate_image_set  # noqa: E402
+
+EXT = "http://patient4d.example.org/fhir/StructureDefinition"
+
+
+def imaging_study():
+    def series(uid, number, description, layer, default, calibrated):
+        return {"uid": uid, "number": number, "description": description, "extension": [
+            {"url": f"{EXT}/display-layer", "valueCode": layer},
+            {"url": f"{EXT}/display-default", "valueBoolean": default},
+            {"url": f"{EXT}/measurement-calibrated", "valueBoolean": calibrated},
+        ]}
+    return {"resourceType": "ImagingStudy", "id": "s", "identifier": [{"value": f"urn:oid:{STUDY}"}], "series": [
+        series("1.2.3.4.1", 1, "A4C 2D", "computational", False, True),
+        series("urn:oid:1.2.3.4.2", 101, "A4C 2D - AI-GENERATED SYNTHETIC (uncalibrated)", "realism", True, False),
+    ]}
+
+
+async def test_series_are_labelled_from_the_imaging_study_and_the_default_comes_first(archive):
+    image_set = annotate_image_set(await archive.image_set(STUDY), imaging_study())
+    first, second = image_set["series"]
+    assert first["seriesInstanceUid"] == "1.2.3.4.2" and first["layer"] == "realism" and first["displayDefault"] is True
+    assert first["measurementCalibrated"] is False and first["seriesNumber"] == 101 and first["description"].startswith("A4C 2D - AI")
+    assert second["layer"] == "computational" and second["measurementCalibrated"] is True and second["seriesNumber"] == 1
+    contracts.validate("DicomImageSet", image_set)
+
+
+async def test_series_the_study_does_not_list_are_left_alone(archive):
+    image_set = annotate_image_set(await archive.image_set(STUDY), {"series": [{"uid": "9.9", "description": "other"}]})
+    assert all("layer" not in s and "description" not in s for s in image_set["series"])
+    assert annotate_image_set(await archive.image_set(STUDY), None)["series"]
+
+
+class StudyLookup:
+    """Minimal adapter: only what the image-set route asks for."""
+
+    source = "wintehr"
+
+    async def get_imaging_study_by_uid(self, study_uid):
+        return imaging_study() if study_uid == STUDY else None
+
+    async def get_patient(self, patient_id):
+        raise P4DError("patient_not_found", "n/a")
+
+
+def test_route_returns_labelled_series(archive):
+    client = TestClient(create_app(image_archive=archive, ehr=StudyLookup()))
+    body = client.get(f"/api/dicom/studies/{STUDY}").json()
+    assert [s.get("layer") for s in body["series"]] == ["realism", "computational"]
