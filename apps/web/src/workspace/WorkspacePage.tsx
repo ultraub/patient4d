@@ -210,7 +210,14 @@ function Workspace({ patient = null, encounter = null, height = '100%', embedded
       <Splitter gridColumn="2" label="Resize clinical column" value={leftWidth} min={LIMITS.left[0]} max={leftMax} direction={1} onChange={(left) => setLayout({ left })} onReset={() => setLayout({ left: LAYOUT_DEFAULTS.left })} />
 
       {/* Centre: avatar, full height */}
-      <Paper elevation={0} sx={(t) => ({ ...cardSx(t), gridColumn: '3', gridRow: '1 / -1', minHeight: 0, overflow: 'hidden' })}>
+      <Paper elevation={0} sx={(t) => ({ ...cardSx(t), gridColumn: '3', gridRow: '1 / -1', minHeight: 0, overflow: 'hidden', position: 'relative' })}>
+        {/* Copilot toggle: top-left of the 3D view (the re-centre button has top-right). Not in a corner of the
+            workspace: host EHRs pin their own buttons there (WintEHR's decision-support pill, bottom-right). */}
+        <Tooltip title={copilotOpen ? 'Hide copilot' : 'Ask the copilot'} placement="right">
+          <Fab color="primary" size="medium" aria-label={copilotOpen ? 'Hide copilot' : 'Open copilot'} onClick={() => setCopilotOpen((open) => !open)} sx={{ position: 'absolute', left: 8, top: 8, zIndex: 3 }}>
+            {copilotOpen ? <CloseIcon /> : <ChatIcon />}
+          </Fab>
+        </Tooltip>
         <PatientAvatar
           patientState={state}
           selectedAnatomy={ws.view.selectedAnatomyId}
@@ -232,7 +239,8 @@ function Workspace({ patient = null, encounter = null, height = '100%', embedded
         <ImagingPanel patientState={state} activeStudyId={ws.view.activeStudyId} onStudySelect={ws.openStudy} onEvidenceSelect={ws.openEvidence} onHighlight={highlight} resolveAssetUrl={(relative) => data.fileUrl(relative)} dicom={dicom} />
       </Paper>
 
-      {/* Copilot: floating panel toggled by the button in the bottom-right corner.
+      {/* Copilot: floating panel, toggled by the button at the top-left of the avatar view. Its bottom stays
+          clear of the host's corner buttons.
           Kept mounted while closed so a half-typed question survives. */}
       <Paper
         elevation={0}
@@ -256,11 +264,6 @@ function Workspace({ patient = null, encounter = null, height = '100%', embedded
           <CopilotPanel messages={ws.messages} currentVersion={ws.latestVersion} asking={ws.asking} suggestions={SUGGESTIONS} onAsk={(q) => void ws.ask(q)} onEvidenceSelect={ws.openEvidence} onRunCommands={ws.runCommands} />
         </Box>
       </Paper>
-      <Tooltip title={copilotOpen ? 'Hide copilot' : 'Ask the copilot'}>
-        <Fab color="primary" size="medium" aria-label={copilotOpen ? 'Hide copilot' : 'Open copilot'} onClick={() => setCopilotOpen((open) => !open)} sx={{ position: 'absolute', right: 16, bottom: 16, zIndex: 11 }}>
-          {copilotOpen ? <CloseIcon /> : <ChatIcon />}
-        </Fab>
-      </Tooltip>
 
       {/* Bottom: timeline. Hidden for now; may be moved or replaced later.
       <Paper variant="outlined" sx={{ gridColumn: '1 / -1', minHeight: 0, overflow: 'hidden' }}>
