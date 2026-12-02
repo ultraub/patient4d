@@ -13,8 +13,9 @@ way to see it:
 It also tidies the list so applying every command in order gives one coherent
 view: at most one `open_study`, one `set_layer` and one timepoint command (the
 first, which is the model's most relevant choice). The model's order is kept,
-derived commands go after it, and ids are renumbered. Everything here only
-changes the view.
+derived commands go after it, `open_evidence` (a modal dialog) goes last so it
+never runs automatically, and ids are renumbered. Everything here only changes
+the view.
 """
 
 from __future__ import annotations
@@ -24,6 +25,7 @@ from typing import Any
 MAX_HIGHLIGHT = 8
 _SINGLE = {"open_study", "set_layer", "set_timepoint", "compare_timepoints"}
 _TIMEPOINT = {"set_timepoint", "compare_timepoints"}
+_MODAL = {"open_evidence"}
 
 
 def derive_view_actions(commands: list[dict[str, Any]], cited: list[str], state: dict[str, Any]) -> list[dict[str, Any]]:
@@ -41,6 +43,10 @@ def derive_view_actions(commands: list[dict[str, Any]], cited: list[str], state:
         anatomy = [a for f in state["findings"] if cited_set & set(f["evidenceIds"]) for a in f["anatomyIds"]]
         if anatomy:
             out.append({"action": "highlight_anatomy", "anatomyIds": list(dict.fromkeys(anatomy))[:MAX_HIGHLIGHT]})
+
+    # `open_evidence` opens a modal dialog. As the first action it would run automatically when the answer
+    # arrives and block every other button until closed, so it always goes last (still one click away).
+    out.sort(key=lambda c: c["action"] in _MODAL)
 
     tidy: list[dict[str, Any]] = []
     seen: set[str] = set()
