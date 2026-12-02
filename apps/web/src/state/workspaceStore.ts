@@ -54,6 +54,15 @@ const describe = (error: unknown) => (error instanceof Error ? error.message : '
 let messageSeq = 0;
 const nextId = () => `m-${(messageSeq += 1)}`;
 
+/** The study performed last (then made available last), or null when the state has none. */
+export function latestStudyId(state: Pick<PatientState, 'imagingStudies'> | null): string | null {
+  const studies = state?.imagingStudies ?? [];
+  if (!studies.length) return null;
+  const later = (a: (typeof studies)[number], b: (typeof studies)[number]) =>
+    Date.parse(b.performedAt) - Date.parse(a.performedAt) || Date.parse(b.availableAt) - Date.parse(a.availableAt);
+  return studies.reduce((a, b) => (later(a, b) > 0 ? b : a)).id;
+}
+
 export const useWorkspace = create<WorkspaceState>((set, get) => {
   /** True while `patientId` is still the patient on screen; guards against late responses after a switch. */
   const current = (patientId: string) => get().context?.patientId === patientId;
@@ -111,6 +120,10 @@ export const useWorkspace = create<WorkspaceState>((set, get) => {
         const context = await getDataSource().getContext(params);
         set({ context });
         await load();
+        // Opening a patient shows their most recent study, if they have any. Only here: refreshes keep the
+        // clinician's own choice, including no study.
+        const latest = latestStudyId(get().state);
+        if (latest && !get().view.activeStudyId) set({ view: { ...get().view, activeStudyId: latest } });
       } catch (error) {
         set({ status: 'error', error: describe(error) });
       }
