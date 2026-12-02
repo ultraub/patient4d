@@ -176,6 +176,30 @@
                     }
                   }
                 }
+              },
+              "seriesNumber": {
+                "description": "DICOM series number, from the ImagingStudy when it lists this series.",
+                "type": "integer"
+              },
+              "description": {
+                "description": "Series description from the ImagingStudy, when it lists this series.",
+                "type": "string"
+              },
+              "layer": {
+                "description": "Which layer of a synthetic study this series is: `realism` = AI-generated stills for display only (uncalibrated); `computational` = the phantom images that measurements, segmentations and meshes come from. Absent for a real archive series.",
+                "type": "string",
+                "enum": [
+                  "realism",
+                  "computational"
+                ]
+              },
+              "displayDefault": {
+                "description": "The study's author marked this series as the one to show first.",
+                "type": "boolean"
+              },
+              "measurementCalibrated": {
+                "description": "False when the pixels carry no calibrated geometry (measurement tools should be off).",
+                "type": "boolean"
               }
             }
           }
@@ -1427,11 +1451,18 @@
       "description": "One server-sent event from POST /api/agent/chat/stream: the model's thinking (summarized) and each step as they happen, then the final AgentResponse, or an error.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["type"],
+      "required": [
+        "type"
+      ],
       "properties": {
         "type": {
           "type": "string",
-          "enum": ["thinking", "step", "answer", "error"]
+          "enum": [
+            "thinking",
+            "step",
+            "answer",
+            "error"
+          ]
         },
         "text": {
           "description": "thinking: the next piece of the model's thinking summary.",
@@ -1456,7 +1487,10 @@
       "description": "Ask the agent which questions the clinician should consider at this timepoint.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["patientId", "patientStateVersion"],
+      "required": [
+        "patientId",
+        "patientStateVersion"
+      ],
       "properties": {
         "patientId": {
           "type": "string"
@@ -1476,13 +1510,25 @@
     "ClinicianRole": {
       "description": "Who is using the copilot, chosen once in the copilot. Tailors suggested questions and answer framing; never changes the rules.",
       "type": "string",
-      "enum": ["radiologist", "primary_care", "emergency", "hospitalist"]
+      "enum": [
+        "radiologist",
+        "primary_care",
+        "emergency",
+        "hospitalist"
+      ]
     },
     "SuggestedQuestion": {
       "description": "A question the agent suggests the clinician consider, grounded in the record. A prompt for the clinician, not a finding and not an order.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "question", "rationale", "priority", "category", "evidenceIds"],
+      "required": [
+        "id",
+        "question",
+        "rationale",
+        "priority",
+        "category",
+        "evidenceIds"
+      ],
       "properties": {
         "id": {
           "type": "string"
@@ -1500,12 +1546,22 @@
         "priority": {
           "description": "high = could change immediate management or safety; medium = affects the diagnosis or plan this admission; low = useful context. The list is ordered by this, highest first.",
           "type": "string",
-          "enum": ["high", "medium", "low"]
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
         },
         "category": {
           "description": "The kind of concern: data that conflict, raised by imaging, raised by a lab or vital sign, information missing from the record, or about the current treatment.",
           "type": "string",
-          "enum": ["conflicting_data", "imaging", "labs_vitals", "missing_information", "treatment"]
+          "enum": [
+            "conflicting_data",
+            "imaging",
+            "labs_vitals",
+            "missing_information",
+            "treatment"
+          ]
         },
         "evidenceIds": {
           "type": "array",
@@ -1518,7 +1574,13 @@
     "AgentSuggestions": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["patientId", "patientStateVersion", "generatedAt", "mode", "questions"],
+      "required": [
+        "patientId",
+        "patientStateVersion",
+        "generatedAt",
+        "mode",
+        "questions"
+      ],
       "properties": {
         "patientId": {
           "type": "string"
@@ -1536,7 +1598,10 @@
         "mode": {
           "description": "mock = scripted, not an LLM. The UI shows this.",
           "type": "string",
-          "enum": ["mock", "llm"]
+          "enum": [
+            "mock",
+            "llm"
+          ]
         },
         "role": {
           "description": "The role these suggestions were tailored to, when one was given.",

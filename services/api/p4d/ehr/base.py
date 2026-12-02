@@ -22,6 +22,10 @@ class EHRAdapter(Protocol):
 
     async def get_imaging_studies(self, patient_id: str) -> list[Resource]: ...
 
+    async def get_imaging_study_by_uid(self, study_uid: str) -> Resource | None:
+        """The ImagingStudy whose identifier is this DICOM study UID, or None."""
+        ...
+
     async def get_diagnostic_reports(self, patient_id: str) -> list[Resource]: ...
 
     def chart_url(self, patient_id: str) -> str | None:

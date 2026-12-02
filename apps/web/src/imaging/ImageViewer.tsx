@@ -2,6 +2,7 @@ import { Box, Button, Slider, ToggleButton, ToggleButtonGroup, Typography } from
 import { useEffect, useMemo, useRef, useState, type ReactNode, type WheelEvent } from 'react';
 import type { DicomImageSet, ImagingStudy } from '@patient4d/contracts';
 import type { DicomFrameRef } from '../data/DataSource';
+import { defaultSeriesIndex, frames, hasHiddenLayer, layerCaption, seriesLabel, visibleSeries } from './seriesDisplay';
 
 /** Where archive images come from (the workspace passes its DataSource). */
 export interface DicomImageSource {
@@ -95,14 +96,10 @@ const overlaySx = { position: 'absolute', zIndex: 1, bgcolor: 'rgba(11,15,20,0.7
 
 type Load = { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; set: DicomImageSet };
 
-/** Index of the series to open first: the one with the most images (the axial stack rather than a scout). */
-function defaultSeries(set: DicomImageSet): number {
-  const sizes = set.series.map((s) => s.instances.reduce((n, i) => n + i.numberOfFrames, 0));
-  return sizes.indexOf(Math.max(...sizes));
-}
-
 function ArchiveViewer({ studyInstanceUid, description, source }: { studyInstanceUid: string; description: string; source: DicomImageSource }) {
   const [load, setLoad] = useState<Load>({ status: 'loading' });
+  // The phantom (calibrated) layer of a synthetic study stays hidden until asked for.
+  const [showCalibrated, setShowCalibrated] = useState(false);
   const [seriesIndex, setSeriesIndex] = useState(0);
   const [position, setPosition] = useState(0);
   const [ctWindow, setCtWindow] = useState<CtWindow>('soft');
@@ -116,11 +113,13 @@ function ArchiveViewer({ studyInstanceUid, description, source }: { studyInstanc
     source.load(studyInstanceUid).then(
       (set) => {
         if (!live) return;
-        const first = set.series.length ? defaultSeries(set) : 0;
-        const count = set.series[first]?.instances.reduce((n, i) => n + i.numberOfFrames, 0) ?? 0;
+        const shown = visibleSeries(set, false);
+        const first = shown.length ? defaultSeriesIndex(shown) : 0;
+        const count = shown[first] ? frames(shown[first]) : 0;
+        setShowCalibrated(false);
         setSeriesIndex(first);
         // A CT opens mid-stack, where the anatomy is; other studies at their first image.
-        setPosition(set.series[first]?.modality === 'CT' ? Math.floor(count / 2) : 0);
+        setPosition(shown[first]?.modality === 'CT' ? Math.floor(count / 2) : 0);
         setLoad({ status: 'ready', set });
       },
       (error: Error) => live && setLoad({ status: 'error', message: error.message }),
@@ -130,7 +129,8 @@ function ArchiveViewer({ studyInstanceUid, description, source }: { studyInstanc
     };
   }, [studyInstanceUid, source, attempt]);
 
-  const series = load.status === 'ready' ? load.set.series[seriesIndex] : undefined;
+  const shown = load.status === 'ready' ? visibleSeries(load.set, showCalibrated) : [];
+  const series = shown[seriesIndex];
   // One entry per displayable image: each frame of each instance, in instance order.
   const images = useMemo(
     () => series?.instances.flatMap((instance) => Array.from({ length: instance.numberOfFrames }, (_, f) => ({ instance, frame: f + 1 }))) ?? [],
@@ -210,23 +210,43 @@ function ArchiveViewer({ studyInstanceUid, description, source }: { studyInstanc
         )}
       </Box>
 
-      {load.set.series.length > 1 && (
-        <Box component="div" sx={{ ...overlaySx, top: 6, left: 6, display: 'flex', gap: 0.5, p: 0.25 }}>
-          {load.set.series.map((s, index) => (
+      {(shown.length > 1 || hasHiddenLayer(load.set)) && (
+        <Box component="div" sx={{ ...overlaySx, top: 6, left: 6, maxWidth: 'calc(100% - 12px)', display: 'flex', flexWrap: 'wrap', gap: 0.5, p: 0.25 }}>
+          {shown.map((s, index) => (
             <Button
               key={s.seriesInstanceUid}
               size="small"
               variant={index === seriesIndex ? 'contained' : 'text'}
+              title={s.description}
               onClick={() => {
                 setFailed(null);
                 setSeriesIndex(index);
                 setPosition(0);
               }}
-              sx={{ minWidth: 0, px: 1, py: 0, fontSize: 11, lineHeight: '20px' }}
+              sx={{ minWidth: 0, px: 1, py: 0, fontSize: 11, lineHeight: '20px', textTransform: 'none' }}
             >
-              {`${s.modality} ${index + 1}`}
+              {seriesLabel(s, index)}
             </Button>
           ))}
+          {hasHiddenLayer(load.set) && (
+            <Button
+              size="small"
+              variant="text"
+              onClick={() => {
+                const next = !showCalibrated;
+                const current = series?.seriesInstanceUid;
+                const nextShown = visibleSeries(load.set, next);
+                const keep = nextShown.findIndex((s) => s.seriesInstanceUid === current);
+                setShowCalibrated(next);
+                setSeriesIndex(keep >= 0 ? keep : defaultSeriesIndex(nextShown));
+                if (keep < 0) setPosition(0);
+                setFailed(null);
+              }}
+              sx={{ minWidth: 0, px: 1, py: 0, fontSize: 11, lineHeight: '20px', textTransform: 'none', color: muted }}
+            >
+              {showCalibrated ? 'Hide calibrated images' : 'Show calibrated images'}
+            </Button>
+          )}
         </Box>
       )}
 
@@ -247,6 +267,9 @@ function ArchiveViewer({ studyInstanceUid, description, source }: { studyInstanc
 
       <Box component="div" sx={{ ...overlaySx, left: 6, right: 6, bottom: 6, display: 'flex', alignItems: 'center', gap: 1.5, px: 1.25 }}>
         <Typography variant="caption" sx={{ color: muted, whiteSpace: 'nowrap', minWidth: 92, textAlign: 'left' }}>{counter}</Typography>
+        {layerCaption(series) && (
+          <Typography variant="caption" sx={{ color: muted, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{layerCaption(series)}</Typography>
+        )}
         {images.length > 1 && (
           <Slider
             size="small"

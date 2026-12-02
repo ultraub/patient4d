@@ -112,3 +112,54 @@ class WintEHRImageArchive:
         # The archive renders colour and multi-frame objects itself, which can take a while.
         response = await self._get(path, params, timeout=120.0)
         return response.content, response.headers.get("content-type", "image/png")
+
+
+# ---- Labels from the ImagingStudy ----------------------------------------------
+
+P4D_EXT = "http://patient4d.example.org/fhir/StructureDefinition"
+LAYERS = {"realism", "computational"}
+
+
+def _series_extensions(series: dict[str, Any]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for ext in series.get("extension") or []:
+        name = (ext.get("url") or "").rsplit("/", 1)[-1]
+        for key in ("valueCode", "valueString", "valueBoolean"):
+            if key in ext:
+                out[name] = ext[key]
+    return out
+
+
+def annotate_image_set(image_set: dict[str, Any], imaging_study: dict[str, Any] | None) -> dict[str, Any]:
+    """Add what the FHIR ImagingStudy says about each archive series: description,
+    number, and for synthetic studies the layer (`realism` AI stills for display,
+    `computational` phantom images that measurements come from), whether it is
+    the author's default for display and whether its geometry is calibrated.
+    Series the study does not list are left as they are. Order: default series
+    first, then by series number, so a viewer that takes the first series shows
+    what the author intended."""
+    if not imaging_study:
+        return image_set
+    by_uid: dict[str, dict[str, Any]] = {}
+    for series in imaging_study.get("series") or []:
+        uid = (series.get("uid") or "").removeprefix("urn:oid:")
+        if uid:
+            by_uid[uid] = series
+    for entry in image_set["series"]:
+        fhir = by_uid.get(entry["seriesInstanceUid"])
+        if not fhir:
+            continue
+        ext = _series_extensions(fhir)
+        if fhir.get("description"):
+            entry["description"] = fhir["description"]
+        if isinstance(fhir.get("number"), int):
+            entry["seriesNumber"] = fhir["number"]
+        if ext.get("display-layer") in LAYERS:
+            entry["layer"] = ext["display-layer"]
+        if isinstance(ext.get("display-default"), bool):
+            entry["displayDefault"] = ext["display-default"]
+        if isinstance(ext.get("measurement-calibrated"), bool):
+            entry["measurementCalibrated"] = ext["measurement-calibrated"]
+    image_set["series"].sort(key=lambda e: (not e.get("displayDefault", False), e.get("seriesNumber", 10**6)))
+    return image_set
+
