@@ -210,8 +210,9 @@ function ArchiveViewer({ studyInstanceUid, description, source }: { studyInstanc
         )}
       </Box>
 
+      {/* One row that scrolls sideways, so six echo views do not cover a 220 px frame; the CT window toggle keeps the top-right corner. */}
       {(shown.length > 1 || hasHiddenLayer(load.set)) && (
-        <Box component="div" sx={{ ...overlaySx, top: 6, left: 6, maxWidth: 'calc(100% - 12px)', display: 'flex', flexWrap: 'wrap', gap: 0.5, p: 0.25 }}>
+        <Box component="div" sx={{ ...overlaySx, top: 6, left: 6, maxWidth: isCt ? 'calc(100% - 150px)' : 'calc(100% - 12px)', display: 'flex', flexWrap: 'nowrap', overflowX: 'auto', gap: 0.5, p: 0.25, scrollbarWidth: 'none', '&::-webkit-scrollbar': { display: 'none' } }}>
           {shown.map((s, index) => (
             <Button
               key={s.seriesInstanceUid}
@@ -223,7 +224,7 @@ function ArchiveViewer({ studyInstanceUid, description, source }: { studyInstanc
                 setSeriesIndex(index);
                 setPosition(0);
               }}
-              sx={{ minWidth: 0, px: 1, py: 0, fontSize: 11, lineHeight: '20px', textTransform: 'none' }}
+              sx={{ minWidth: 0, px: 1, py: 0, fontSize: 11, lineHeight: '20px', textTransform: 'none', flex: '0 0 auto', maxWidth: 96, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', display: 'block' }}
             >
               {seriesLabel(s, index)}
             </Button>
@@ -242,9 +243,9 @@ function ArchiveViewer({ studyInstanceUid, description, source }: { studyInstanc
                 if (keep < 0) setPosition(0);
                 setFailed(null);
               }}
-              sx={{ minWidth: 0, px: 1, py: 0, fontSize: 11, lineHeight: '20px', textTransform: 'none', color: muted }}
+              sx={{ minWidth: 0, px: 1, py: 0, fontSize: 11, lineHeight: '20px', textTransform: 'none', color: muted, flex: '0 0 auto', whiteSpace: 'nowrap' }}
             >
-              {showCalibrated ? 'Hide calibrated images' : 'Show calibrated images'}
+              {showCalibrated ? 'Hide calibrated' : 'Show calibrated'}
             </Button>
           )}
         </Box>
