@@ -950,6 +950,14 @@
       "findingIds": [],
       "unresolvedQuestionIds": []
     },
+    "bowel.appendix": {
+      "anatomyId": "bowel.appendix",
+      "severity": "unknown",
+      "trajectory": "unknown",
+      "assessment": "not_assessed",
+      "findingIds": [],
+      "unresolvedQuestionIds": []
+    },
     "kidneys": {
       "anatomyId": "kidneys",
       "severity": "unknown",

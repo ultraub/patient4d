@@ -29,7 +29,7 @@ describe('anatomy model (hra-male-avatar.glb)', () => {
   it('only uses registry ids, and indexes by userData.anatomyId', () => {
     for (const id of model.drawnIds) expect(anatomy.has(id), id).toBe(true);
     expect(model.drawnIds.sort()).toEqual([
-      'bowel.large_intestine', 'bowel.small_intestine', 'brain', 'esophagus', 'eyes',
+      'bowel.appendix', 'bowel.large_intestine', 'bowel.small_intestine', 'brain', 'esophagus', 'eyes',
       'heart.aortic_valve', 'heart.left_atrium', 'heart.left_ventricle', 'heart.mitral_valve', 'heart.right_atrium', 'heart.right_ventricle',
       'kidneys', 'liver', 'lower_extremities', 'lung_left', 'lung_left.lower_lobe', 'lung_right', 'lung_right.lower_lobe',
       'pleural_space_left', 'pleural_space_right', 'trachea', 'upper_extremities',
@@ -38,8 +38,8 @@ describe('anatomy model (hra-male-avatar.glb)', () => {
 
   it('expands groups without a mesh of their own', () => {
     expect(model.resolve('heart').sort()).toEqual(['heart.aortic_valve', 'heart.left_atrium', 'heart.left_ventricle', 'heart.mitral_valve', 'heart.right_atrium', 'heart.right_ventricle']);
-    expect(model.resolve('abdomen').sort()).toEqual(['bowel.large_intestine', 'bowel.small_intestine', 'kidneys', 'liver']);
-    expect(model.resolve('bowel').sort()).toEqual(['bowel.large_intestine', 'bowel.small_intestine']);
+    expect(model.resolve('abdomen').sort()).toEqual(['bowel.appendix', 'bowel.large_intestine', 'bowel.small_intestine', 'kidneys', 'liver']);
+    expect(model.resolve('bowel').sort()).toEqual(['bowel.appendix', 'bowel.large_intestine', 'bowel.small_intestine']);
     expect(model.resolve('head').sort()).toEqual(['brain', 'eyes']);
     expect(model.partsFor(['eyes'])).toHaveLength(2);
     expect(model.resolve('thorax')).toContain('pleural_space_right');
@@ -73,6 +73,11 @@ describe('anatomy model (hra-male-avatar.glb)', () => {
     expect(trachea.max.z).toBeGreaterThan(eso.max.z); // in front of the esophagus
     expect(bowel.max.y).toBeLessThan(liver.max.y); // the splenic flexure rises under the diaphragm, below the liver's dome
     expect(bowel.min.y).toBeLessThan(kidneys.min.y); // down into the pelvis (sigmoid colon, rectum)
+    // The appendix hangs from the caecum: on the patient's right (-X), low in the abdomen, below the kidneys' upper poles.
+    const appendix = model.box(['bowel.appendix'])!;
+    expect(appendix.max.x).toBeLessThan(0);
+    expect(appendix.max.y).toBeLessThan(kidneys.max.y);
+    expect(appendix.min.y).toBeGreaterThan(bowel.min.y);
     expect(model.derivedNotes(['liver', 'trachea', 'bowel'])).toHaveLength(0); // source geometry, not generic
   });
 
@@ -115,11 +120,11 @@ describe('anatomy model (hra-male-avatar.glb)', () => {
   });
 
   it('lists every registry id except the whole-region groups', () => {
-    expect(LISTED_IDS).toHaveLength(24);
+    expect(LISTED_IDS).toHaveLength(25);
     expect(LISTED_IDS).toContain('brain');
     expect(LISTED_IDS).toContain('esophagus');
     expect(LISTED_IDS).toContain('eyes');
-    for (const id of ['trachea', 'liver', 'bowel', 'bowel.small_intestine', 'bowel.large_intestine', 'upper_extremities']) expect(LISTED_IDS).toContain(id);
+    for (const id of ['trachea', 'liver', 'bowel', 'bowel.small_intestine', 'bowel.large_intestine', 'bowel.appendix', 'upper_extremities']) expect(LISTED_IDS).toContain(id);
     expect(LISTED_IDS).not.toContain('head');
   });
 });

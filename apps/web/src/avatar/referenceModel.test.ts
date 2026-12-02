@@ -48,9 +48,9 @@ describe('female anatomy model (hra-female-avatar.glb)', () => {
   it('comes from the female set, except the liver and bowel, which are marked as fitted from the male set', () => {
     for (const part of female.anatomyParts) {
       const fromMale = part.sourceNode.some((n) => n.startsWith('VH_M_'));
-      expect(fromMale, `${part.anatomyId} ${part.sourceNode.join(',')}`).toBe(['liver', 'bowel.small_intestine', 'bowel.large_intestine'].includes(part.anatomyId!));
+      expect(fromMale, `${part.anatomyId} ${part.sourceNode.join(',')}`).toBe(['liver', 'bowel.small_intestine', 'bowel.large_intestine', 'bowel.appendix'].includes(part.anatomyId!));
     }
-    for (const id of ['liver', 'bowel.small_intestine', 'bowel.large_intestine']) {
+    for (const id of ['liver', 'bowel.small_intestine', 'bowel.large_intestine', 'bowel.appendix']) {
       const [note] = female.derivedNotes([id]);
       expect(note.derivation).toMatch(/^Generic geometry fitted to this body.*HRA united male v1\.9/);
     }

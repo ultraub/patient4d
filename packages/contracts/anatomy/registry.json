@@ -26,6 +26,7 @@
     { "id": "bowel", "label": "Bowel", "parentId": "abdomen" },
     { "id": "bowel.small_intestine", "label": "Small intestine", "parentId": "bowel" },
     { "id": "bowel.large_intestine", "label": "Large intestine", "parentId": "bowel" },
+    { "id": "bowel.appendix", "label": "Appendix", "parentId": "bowel" },
     { "id": "kidneys", "label": "Kidneys", "parentId": "abdomen", "laterality": "bilateral" },
     { "id": "upper_extremities", "label": "Upper extremities", "parentId": "body", "laterality": "bilateral" },
     { "id": "lower_extremities", "label": "Lower extremities", "parentId": "body", "laterality": "bilateral" }

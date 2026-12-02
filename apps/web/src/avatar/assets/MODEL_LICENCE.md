@@ -115,6 +115,11 @@ Each node's `extras.sourceNode` records the source node it came from.
    - Normals regenerated as smooth area-weighted vertex normals for the arms and the skin (the skin is welded across its internal cut seams first). Re-quantised (int16 positions, int8 normals); skin vertices move by at most the quantisation step (under 0.02 mm).
    - Every other mesh is unchanged in content (checked vertex by vertex in world space).
 
+13. **Appendix** (`bowel.appendix`, under `bowel`), added 2026-12-02
+   - Split out of `bowel.large_intestine` as it is in this file; no new source geometry. The appendix (`VH_M_vermiform_appendix`) is the large intestine mesh's smallest connected piece: 26 triangles, 16 vertices, about 58 × 21 × 20 mm, on the patient's right, medial to the caecum. The simplification in change 11 left it this coarse.
+   - Its triangles moved to a new mesh with the same node transform, quantisation and material; `bowel.large_intestine` keeps the other 5,911 triangles and no longer lists `VH_M_vermiform_appendix` in `extras.sourceNode`.
+   - Checked: every other mesh is unchanged (same quantised vertices, normals and triangles, transforms and extras), and the appendix and large intestine together are exactly the previous large intestine.
+
 ## Known source characteristics kept as-is
 
 - The right atrium has non-manifold edges and degenerate triangles.

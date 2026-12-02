@@ -65,13 +65,15 @@ Steps 1 and 3 to 9 follow the male file (`MODEL_LICENCE.md`, same numbering for 
     - It still touches the trachea, aorta, main bronchi, left atrium and vertebral column at its rim (up to about 1.6 mm, in the outer quarter of the tube's radius). Length 264 mm, 2,600 triangles. The stomach is not shown; the tube ends 6 mm from the fitted esophageal impression.
 11. **Liver, trachea and bowel**
     - `trachea`: `VH_F_trachea`, source anatomy (the mesh without its cartilage rings), 2,268 to 2,000 triangles.
-    - `liver`, `bowel.small_intestine`, `bowel.large_intestine`: **generic geometry fitted to this body; the female set has no liver or bowel.** They are the male set's meshes (same parts as the male file), each **uniformly scaled and translated, not rotated**, with `extras.derived = true`, a derivation note and `extras.sourceSet = "HRA united male v1.9"`:
+    - `liver`, `bowel.small_intestine`, `bowel.large_intestine` (and `bowel.appendix`, split from it: item 13): **generic geometry fitted to this body; the female set has no liver or bowel.** They are the male set's meshes (same parts as the male file), each **uniformly scaled and translated, not rotated**, with `extras.derived = true`, a derivation note and `extras.sourceSet = "HRA united male v1.9"`:
       - liver: scale 0.820, translation (−24.7, +34.5, −75.3) mm.
       - bowel (both meshes): scale 0.820, translation (+18.3, +6.0, −80.8) mm.
     - **How the fit was chosen.** Both sets have the organs' blood vessels. A similarity fit of the male to the female vessel centroids (6 hepatic and portal veins; 20 colic, mesenteric, iliac and rectal vessels) gave the starting rotation and position; scale started from the body-height ratio (0.909) and was allowed to vary ±10%. Translation and scale were then refined to keep the organ inside the skin and clear of the female lungs, heart, kidneys, vertebral column, pelvis and uterus, while bringing the female set's own vessels close to the organ. The fitted rotation (47° for the liver, 13° for the bowel) was dropped because the fits without rotation scored better on both counts.
     - **Result:** liver: no overlap with those structures; the female hepatic and portal veins lie a median 7.7 mm from the liver surface (90th percentile 40 mm). Bowel: under 0.2% of its surface points fall inside the kidneys and 0.03% inside the pelvis; the female colic and rectal vessels lie a median 2.9 mm from it (90th percentile 10 mm). Both lie wholly inside the body surface.
     - Simplified like the male file: liver 27,860 to 4,000 triangles; small intestine 32,122 to 6,000; large intestine 30,082 to 5,938.
 12. **Arms:** same method as the male file. Axilla level y = 0.383 m (left axilla (160, 383, −100) mm, right (−172, 383, −102) mm); cut-plane normals left (0.438, −0.899, 0), right (−0.430, −0.903, 0). Left arm 5,163 triangles, right arm 4,379; skin 30,000 to 22,600 triangles.
+
+13. **Appendix** (`bowel.appendix`): split out of the fitted `bowel.large_intestine` the same way as in the male file (change 13 there): 26 triangles, about 47 × 17 × 16 mm at this scale; the large intestine keeps 5,912. Like the rest of the bowel it is generic geometry fitted from the male set (`extras.derived = true`, same derivation note and `extras.sourceSet`).
 
 Totals: 168,235 triangles, 1.1 MB.
 
