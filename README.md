@@ -85,23 +85,32 @@ flowchart LR
   any report not marked synthetic before making a request.
 - **Everything mocked or placeholder is labelled on screen.**
 
-## The demo patients (all synthetic)
+## The example patient: Marcus Delane (synthetic)
 
-| Patient | Story | Source |
+A 64-year-old man with hypertension, type 2 diabetes and a 20 pack-year
+smoking history, seen by his primary care physician for three weeks of
+breathlessness, orthopnea, leg swelling and weight gain. The case
+(`p4d-clin-hf001`) was authored by the team's clinical lead and is loaded
+into WintEHR as ordinary FHIR resources, reports and images.
+
+| When | What arrives | What changes in Patient4D |
 |---|---|---|
-| Marcus Delane, 64 (`p4d-clin-hf001`) | New heart failure with reduced ejection fraction; hypoxemia from effusions despite diuresis | Clinician-authored and reviewed (`synthetic-cases/`) |
-| Eleanor Bennett, 67 (`p4d-clin-hf002`) | Obesity-phenotype heart failure with preserved ejection fraction, confirmed by exercise right heart catheterisation | Clinician-authored; clinical review pending |
-| Morgan Ellery, 64 (`p4d-hf-001`) | The scaffold case the walkthrough below uses: presentation, chest radiograph, echocardiogram, response to diuresis, chest CT | `fixtures/cases/` |
+| 2 Nov, clinic visit | History, exam, labs (NT-proBNP 6,840 pg/mL). No imaging yet | Suspected new heart failure. The cardiac structures are drawn as not assessed; the open questions sit on the heart and lungs |
+| 2 Nov, later | Chest radiograph: cardiomegaly, interstitial edema, small bilateral effusions | Pulmonary congestion is characterised; the pleural spaces appear; left ventricular function is still open |
+| 5 to 6 Nov | Echocardiogram: dilated left ventricle, ejection fraction 28%, moderate functional mitral regurgitation | New heart failure with reduced ejection fraction is established; the cause is still undetermined. Guideline therapy starts |
+| 16 Nov, follow-up | Weight down 3.8 kg and edema improving, yet oxygen saturation is worse. CT pulmonary angiogram the same day | The trajectories diverge: congestion improving, oxygenation worsening. The CT explains why |
 
-Each clinician-authored case is generated from one source file into a FHIR
-bundle, patient-state fixtures, OMOP rows, DICOM manifests and the reports
-and notes, all sharing the same ids. See
+The question the case is built around: *"Why is this patient still hypoxic
+despite diuresis?"* The copilot answers from the evidence at the selected
+point in time, cites it, and says what the record still cannot show.
+
+A second clinician-authored case, Eleanor Bennett (`p4d-clin-hf002`,
+heart failure with preserved ejection fraction confirmed by exercise right
+heart catheterisation), is built the same way; its clinical review is
+pending. Each case is generated from one source file into a FHIR bundle,
+patient-state fixtures, OMOP rows, DICOM manifests and the reports and notes,
+all sharing the same ids. See
 [synthetic-cases/README.md](synthetic-cases/README.md).
-
-The walkthrough is in [docs/demo/demo-script.md](docs/demo/demo-script.md):
-studies are introduced one at a time and the clinical questions, the avatar
-and the copilot's answers change with each. Then ask *"Why is this patient
-still hypoxic despite diuresis?"*.
 
 ## Run it (no WintEHR needed)
 
@@ -113,8 +122,11 @@ npm run dev          # API on :8010, web on http://localhost:5180
 ```
 
 In a second terminal, run `npm run demo` and press space to add the chest
-radiograph, the echo, the day-3 reassessment and the CT one at a time
-(`r` resets, `q` quits).
+radiograph, the echo, the reassessment and the CT one at a time
+(`r` resets, `q` quits). Standalone, this drives the scaffold version of the
+same story (patient `p4d-hf-001`, committed fixtures); Marcus Delane's full
+record is the one loaded into WintEHR. The walkthrough is in
+[docs/demo/demo-script.md](docs/demo/demo-script.md).
 
 The copilot runs as a scripted, labelled mock by default. Set
 `P4D_AGENT_MODE=llm` and `ANTHROPIC_API_KEY` in an untracked `.env` to use
@@ -126,7 +138,7 @@ the Claude agent; if the model is unavailable it falls back to the mock.
 | `npm run check` | Everything CI runs: contracts, fixtures, types, lint, tests, build. |
 | `npm run fixtures` | Regenerate derived fixtures after editing a case or imaging bundle. |
 | `npm run contracts:generate` | Regenerate TypeScript types after editing the schema. |
-| `npm run reports:extract` | Run the report findings pipeline on the demo case's synthetic reports. |
+| `npm run reports:extract` | Run the report findings pipeline on the case's synthetic reports. |
 | `npm run omop:check` | Check the read-only connection to the OMOP vocabulary. |
 
 Standalone pages, one per workstream (work with `dev` or `dev:mock`):
@@ -151,7 +163,7 @@ OMOP CDM v5.4 with the medical imaging extension (MI-CDM).
 
 ```
 packages/contracts/     JSON Schema (source of truth), generated TS types, validators, anatomy registry, concept map
-fixtures/               scaffold case, imaging bundles, staged patient states, agent answers, error cases
+fixtures/               scaffold case (the standalone demo), imaging bundles, staged patient states, agent answers, error cases
 synthetic-cases/        clinician-authored cases and the generator for their FHIR, OMOP, DICOM and documents
 services/api/p4d/       one FastAPI process: ehr/ clinical_state/ imaging/ agent/ extraction/ + app.py
 apps/web/src/           workspace/ avatar/ clinical/ imaging/ copilot/ timeline/ state/ data/ harness/
