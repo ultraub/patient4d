@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, Box, Button, CircularProgress, Fab, IconButton, Paper, Stack, ThemeProvider, Tooltip, Typography } from '@mui/material';
 import ChatIcon from '@mui/icons-material/Chat';
 import ForumOutlinedIcon from '@mui/icons-material/ForumOutlined';
@@ -13,6 +13,7 @@ import { ImagingPanel } from '../imaging/ImagingPanel';
 import { diffStates, useWorkspace } from '../state/workspaceStore';
 // import { TimelinePanel } from '../timeline/TimelinePanel'; // timeline hidden for now
 import { EvidenceDialog } from './EvidenceDialog';
+import { FloatingPanel } from './FloatingPanel';
 import { Splitter } from './Splitter';
 import { MIN_FILL_HEIGHT, useFillHeight } from './useFillHeight';
 import { SectionIconTile } from '../ui/SectionHeader';
@@ -132,22 +133,6 @@ function Workspace({ patient = null, encounter = null, height = '100%', embedded
   const imagingMax = Math.max(LIMITS.imaging[0], Math.min(LIMITS.imaging[1], room(layout.left)));
   const leftWidth = Math.min(layout.left, leftMax);
   const imagingWidth = Math.min(layout.imaging, imagingMax);
-  const clampTo = (value: number, [min, max]: readonly [number, number]) => Math.round(Math.min(max, Math.max(min, value)));
-  // Copilot: dragging its top-left corner resizes it (it is anchored bottom-right).
-  const resizeCopilot = (event: ReactPointerEvent<HTMLDivElement>) => {
-    const handle = event.currentTarget;
-    handle.setPointerCapture(event.pointerId);
-    const start = { x: event.clientX, y: event.clientY, width: layout.copilotWidth, height: layout.copilotHeight };
-    const move = (e: PointerEvent) => setLayout({
-      copilotWidth: clampTo(start.width - (e.clientX - start.x), LIMITS.copilotWidth),
-      copilotHeight: clampTo(start.height - (e.clientY - start.y), LIMITS.copilotHeight),
-    });
-    const up = () => { handle.removeEventListener('pointermove', move); handle.removeEventListener('pointerup', up); handle.removeEventListener('pointercancel', up); };
-    handle.addEventListener('pointermove', move);
-    handle.addEventListener('pointerup', up);
-    handle.addEventListener('pointercancel', up);
-  };
-
   return (
     <Box
       component="div"
@@ -239,31 +224,26 @@ function Workspace({ patient = null, encounter = null, height = '100%', embedded
         <ImagingPanel patientState={state} activeStudyId={ws.view.activeStudyId} onStudySelect={ws.openStudy} onEvidenceSelect={ws.openEvidence} onHighlight={highlight} resolveAssetUrl={(relative) => data.fileUrl(relative)} dicom={dicom} />
       </Paper>
 
-      {/* Copilot: floating panel, toggled by the button at the top-left of the avatar view. Its bottom stays
-          clear of the host's corner buttons.
+      {/* Copilot: floating panel, toggled by the button at the top-left of the avatar view. Opens centred;
+          drag the title bar to move it, any edge or corner to resize it; its size is remembered.
           Kept mounted while closed so a half-typed question survives. */}
-      <Paper
-        elevation={0}
-        sx={{ border: 1, borderColor: 'divider', borderRadius: 2.25, boxShadow: 8, display: copilotOpen ? 'flex' : 'none', flexDirection: 'column', position: 'absolute', right: 16, bottom: 80, width: layout.copilotWidth, height: layout.copilotHeight, maxWidth: 'calc(100% - 32px)', maxHeight: 'calc(100% - 96px)', zIndex: 10, overflow: 'hidden' }}
+      <FloatingPanel
+        open={copilotOpen}
+        label="Copilot"
+        size={{ width: layout.copilotWidth, height: layout.copilotHeight }}
+        defaultSize={{ width: LAYOUT_DEFAULTS.copilotWidth, height: LAYOUT_DEFAULTS.copilotHeight }}
+        limits={{ minWidth: LIMITS.copilotWidth[0], maxWidth: LIMITS.copilotWidth[1], minHeight: LIMITS.copilotHeight[0], maxHeight: LIMITS.copilotHeight[1] }}
+        onSizeChange={({ width, height }) => setLayout({ copilotWidth: width, copilotHeight: height })}
+        header={
+          <Stack direction="row" alignItems="center" spacing={1.5} sx={{ pl: 2.5, pr: 1.5, py: 1.5, borderBottom: 1, borderColor: 'divider' }}>
+            <SectionIconTile size={32}><ForumOutlinedIcon /></SectionIconTile>
+            <Typography component="h2" sx={{ flex: 1, fontWeight: 700, fontSize: '1rem', letterSpacing: '-0.01em' }}>Copilot</Typography>
+            <IconButton size="small" aria-label="Close copilot" onClick={() => setCopilotOpen(false)}><CloseIcon fontSize="small" /></IconButton>
+          </Stack>
+        }
       >
-        <Box
-          component="div"
-          role="separator"
-          aria-label="Resize copilot"
-          title="Drag to resize, double-click to reset"
-          onPointerDown={resizeCopilot}
-          onDoubleClick={() => setLayout({ copilotWidth: LAYOUT_DEFAULTS.copilotWidth, copilotHeight: LAYOUT_DEFAULTS.copilotHeight })}
-          sx={{ position: 'absolute', top: 0, left: 0, width: 16, height: 16, cursor: 'nwse-resize', touchAction: 'none', zIndex: 1, borderTop: 3, borderLeft: 3, borderColor: 'divider', borderTopLeftRadius: 4, '&:hover': { borderColor: 'primary.main' } }}
-        />
-        <Stack direction="row" alignItems="center" spacing={1.5} sx={{ pl: 2.5, pr: 1.5, py: 1.5, borderBottom: 1, borderColor: 'divider' }}>
-          <SectionIconTile size={32}><ForumOutlinedIcon /></SectionIconTile>
-          <Typography component="h2" sx={{ flex: 1, fontWeight: 700, fontSize: '1rem', letterSpacing: '-0.01em' }}>Copilot</Typography>
-          <IconButton size="small" aria-label="Close copilot" onClick={() => setCopilotOpen(false)}><CloseIcon fontSize="small" /></IconButton>
-        </Stack>
-        <Box component="div" sx={{ flex: 1, minHeight: 0, overflow: 'hidden' }}>
-          <CopilotPanel messages={ws.messages} currentVersion={ws.latestVersion} asking={ws.asking} suggestions={SUGGESTIONS} onAsk={(q) => void ws.ask(q)} onEvidenceSelect={ws.openEvidence} onRunCommands={ws.runCommands} />
-        </Box>
-      </Paper>
+        <CopilotPanel messages={ws.messages} currentVersion={ws.latestVersion} asking={ws.asking} suggestions={SUGGESTIONS} onAsk={(q) => void ws.ask(q)} onEvidenceSelect={ws.openEvidence} onRunCommands={ws.runCommands} />
+      </FloatingPanel>
 
       {/* Bottom: timeline. Hidden for now; may be moved or replaced later.
       <Paper variant="outlined" sx={{ gridColumn: '1 / -1', minHeight: 0, overflow: 'hidden' }}>
